@@ -234,6 +234,15 @@
       "page_link_label": "Story Archives →",
       "items": [
         {
+          "date": "2026-12-01",
+          "title": "Story of the Month: Carolyn Hooper, Still Serving",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-carolyn-hooper-still-serving.html",
+          "listen_url": "https://palmhillnews.vercel.app/pages/2026-12-listen-carolyn-hooper-still-serving.html",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
           "date": "2026-11-01",
           "title": "Smiling @ the Ladies Luncheon",
           "url": "https://palmhillnews.vercel.app/pages/2026-11-smiling-at-the-ladies-luncheon.html",
@@ -1603,6 +1612,14 @@
       "email_link_label": "Did You Know Archives →",
       "page_link_label": "Did You Know Archives →",
       "items": [
+        {
+          "date": "2026-12-06",
+          "title": "HOLIDAY DECORATIONS",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-06-did-you-know-holiday-decorations.html",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
         {
           "date": "2026-11-22",
           "title": "USE OF COMMON GROUNDS AND RECREATIONAL FACILITIES",

@@ -12,11 +12,17 @@ VOL_NO = 21
 SHORT = "dec6"
 DEFAULT_REPO = "/workspace/phnews-dec6-prep"
 DEFAULT_WORK = "/workspace/phnews-consolidation/dec6"
-# Community Story (R45). Steven dropped the section for this issue (chat, Nov 30, 2026 6:58 AM ET).
-# "Smiling @ the Ladies Luncheon" already ran Nov 29; do not repeat. Not inventing a story.
-STORY = None
-STORY_OMIT_APPROVED = 'Steven Leonowicz, Nov 30, 2026 6:58 AM ET, chat: "Drop community story."'
-STORY_OMIT_DRYRUN_NOTE = 'Omit approved Nov 30, 2026 6:58 AM ET, chat: "Drop community story."'
+# Community Story (R45/R83/R84). Steven, Nov 30, 2026 7:28 AM ET, chat: "Yes please"
+# (to Carolyn Hooper, "Still Serving", December 2026 Link p.13, including the two portrait photos).
+# This pick replaces the earlier Nov 30, 2026 6:58 AM ET omit ("Drop community story.").
+# Verbatim from the December Link page; story + listen pages staged by builder/dec6/stage_dec6_content.py.
+STORY = dict(
+    json="builder/dec6/data/community-story-carolyn-hooper.json",
+    listen="2026-12-listen-carolyn-hooper-still-serving.html",
+    teaser_sentences=1,
+)
+STORY_PICK_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:28 AM ET, chat: "Yes please"'
+STORY_OMIT_DRYRUN_NOTE = None         # Dec 6 has a story (Carolyn Hooper); the 6:58 AM ET omit was replaced
 # Carry policy (set up Oct 24 2026 8:3x PM; Steven confirms Friday): keep notices still valid on/after Nov 1, drop Oct 25 one-offs.
 NOTICES_DROPPED = ["Library Closed starting the week of October 26th", "Info from Linda", "North Clubhouse Ice Machine Moved",
                    "Help with maintaining Sanitation Field", "Please observe important stop sign rules",
@@ -1187,7 +1193,7 @@ RULES_ARCHIVE_TITLE = "Rules and Regulations Committee Report"
 RULES_ARCHIVE_SOURCE = "Source: Rules and Regulations Committee Report (Bob Newport)"
 
 # ---------- Community Story archive row label (story itself: STORY above) ----------
-STORY_DATE_LABEL = "Nov 2026"   # archive "date_label" for this issue's story row (Link month, same form as Feb 2026 / Oct 2026)
+STORY_DATE_LABEL = "Dec 2026"   # archive "date_label" for this issue's story row (Link month, same form as Feb 2026 / Oct 2026)
 
 # ---------- Weekly Manager Update (page items, PDF attachment, main-page card) ----------
 # Weekly Manager Update Nov 13 (Megan Leftwich, "Weekly Update 2026.11.13", originally sent Fri Nov 13 2026
@@ -1293,11 +1299,13 @@ DYK_ROW_DATE = "2026-10-25"; DYK_ROW_ISSUES = ["2026-10-25"]   # archive rows fo
 # Nov 22 BOX-ONLY TEST (DRAFT PICK pending Steven): the other unused Dave Bates email, 'rule for newsletter' (Nov 9) = Rules and
 # Regulations V.A, golf course use (his B. paragraph stops mid-sentence, so only V.A). Same R126 shape as Nov 15. R89 keeps Rule VI.G
 # (Nov 15) off this main page.
-DYK_NEW_JSON = None   # early draft: no DYK pick yet; section hidden (R104/R89). Do not repeat Rule III.A or last week's Rule V.A.
+# Steven, Nov 30, 2026 7:20 AM ET, chat: "1 is great timing thx" — Holiday decorations (XI.H.2).
+DYK_PICK_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:20 AM ET, chat: "1 is great timing thx"'
+DYK_NEW_JSON = "builder/dec6/data/dyk-holiday-decorations.json"
 DYK_PARKED_PAGES = ["2026-11-01-did-you-know-spectrum-unplugging.html"]   # must not be linked or archived while parked
 DYK_REPRISE = None
 # R89 (Steven Oct 29 2026 11:33 AM "Remove last week's dyk items from the main nl page"): Oct 25 items stay in the archive only
-DYK_CARRY_PREVIOUS = False   # R89; HIDE_SECTIONS dyk until Steven picks (do not repeat Rule III.A)
+DYK_CARRY_PREVIOUS = False   # R89: main page shows only this issue's new XI.H.2 item (not prior DYKs)
 # R66c (Steven Oct 24 3:34 PM): Oct 18 Traffic Rules archive row teaser in R66 style (archive row only)
 R66C_SOURCE_JSON = "builder/oct18/data/dyk-traffic-rules-source.json"; R66C_ROW_DATE = "2026-10-18"; R66C_ROW_ID = "traffic-rules"
 R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators under 16", "motorcycles", "golf cart registration"]
@@ -1396,9 +1404,7 @@ FIRST_NOTICE = SPECTRUM_TITLE  # R103: first of the PROPOSED Dec 6 keep-list (pe
 HIDE_SECTIONS = {
     'president': "Henry Klain's October message ran Oct 25 and Nov 1; no new message (Steven Nov 1 11:55 AM)",
     'shareholders': 'September 30 monthly report; no newer monthly report (Steven Nov 7 2026)',
-    'dyk': 'Did You Know pick pending Steven. Candidates reported Nov 30; not adding a DYK until he picks. Not repeating Nov 22 Use of Common Grounds / golf course, and not repeating Rule III.A (Oct 25) without his OK.',
     'manager': 'Steven, Nov 30, 2026 ~6:55 AM ET, voice: "Yeah, Megan\'s report November 13th, we can pull that out." No newer Megan weekly update in palmhillblast.',
-    'story': 'Steven Leonowicz, Nov 30, 2026 6:58 AM ET, chat: "Drop community story."',
 }
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
 # Golf Advisory Committee minutes (meeting Nov 10, Carolyn Story, Tue Nov 24 9:11 PM ET) stay on the main page.
