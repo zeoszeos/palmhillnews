@@ -12,10 +12,11 @@ VOL_NO = 21
 SHORT = "dec6"
 DEFAULT_REPO = "/workspace/phnews-dec6-prep"
 DEFAULT_WORK = "/workspace/phnews-consolidation/dec6"
-# Community Story (R45). No new story is slated. "Smiling @ the Ladies Luncheon" already ran Nov 29; do not repeat.
-# Needs Steven's pick, or his recorded R45 OK to omit the section. Not inventing a story. STORY_OMIT_APPROVED is intentionally unset.
+# Community Story (R45). Steven dropped the section for this issue (chat, Nov 30, 2026 6:58 AM ET).
+# "Smiling @ the Ladies Luncheon" already ran Nov 29; do not repeat. Not inventing a story.
 STORY = None
-STORY_OMIT_DRYRUN_NOTE = "Early draft Mon Nov 30 2026: no new Community Story slated; Ladies Luncheon ran Nov 29. Needs Steven's pick or R45 omit approval."
+STORY_OMIT_APPROVED = 'Steven Leonowicz, Nov 30, 2026 6:58 AM ET, chat: "Drop community story."'
+STORY_OMIT_DRYRUN_NOTE = 'Omit approved Nov 30, 2026 6:58 AM ET, chat: "Drop community story."'
 # Carry policy (set up Oct 24 2026 8:3x PM; Steven confirms Friday): keep notices still valid on/after Nov 1, drop Oct 25 one-offs.
 NOTICES_DROPPED = ["Library Closed starting the week of October 26th", "Info from Linda", "North Clubhouse Ice Machine Moved",
                    "Help with maintaining Sanitation Field", "Please observe important stop sign rules",
@@ -81,13 +82,11 @@ LOCKED = {
         'Palm Hill Annual Golf Cart Parade',
         'Christmas Golf Cart Route',
     ],
-    # Nov 22: Communications Committee report from Tony Ciaramitaro (tonysee99@outlook.com) to Chuck Silcox,
-    # cc Terri MacGilvray and palmhillblast, "Communications Committee Report - November 9, 2026 Meeting",
-    # Mon Nov 16 2026 12:54 PM ET (thread 1a1e57f65bfd72ee). Direct from Tony (not a Chuck forward).
-    # Meeting of Nov 9 is inside the 30-day window (cutoff Oct 23). Replaces the R104b placeholder.
+    # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, voice: "you can leave in the November 10th one"):
+    # main-page Chair Reports keeps only Golf Advisory Nov 10. Communications Nov 9 stays in the
+    # archive and on its report page (R154 CHAIR_MAIN_OMIT).
     "CHAIR_EXPECTED": {
         'Golf Advisory Committee': 'During winter play, use the cart path to allow grass to grow. The 90-degree rule is enforced.',
-        'Communications Committee': 'Website: the new home page went live November 2, with a Coming Up box and near real-time notices.',
     },
 }
 
@@ -1008,6 +1007,10 @@ PE_1014 = [
 # R79 (Steven, Oct 26 2026 11:25 AM): "a link named See the All Events List and a note on the all events page that says These are
 # all events that are not on the Recurring Events Page" -- his wording, verbatim (no arrow, no trailing period).
 ALL_EVENTS_PAGE = True
+# R152 (Steven Nov 30 2026 ~6:55 AM ET, voice: ear cleanings are still okay to put in as an event).
+# Tony calendar: Ear Cleaning, Wed Dec 16, 8:30 AM–12:00, Board Room South, category Meetings.
+# Standing MasterPlan allowlist is unchanged. Do not confuse with AS_RECURRING "Ear Wax Removal".
+EVENTS_FROM_MEETINGS_CATEGORY = ["Ear Cleaning"]
 # R81 (Steven approved Oct 24; "go" Oct 26 2026 11:49 AM): Helpful Webpages 9 -> 7 links (docs/NOV1-START.md carry-over a)
 LINKS_SEVEN = True
 # R82 (Steven Oct 26 2026 11:49 AM): More → pages built from the calendar listing only; run_checks checks this calendar wording is on the page
@@ -1364,9 +1367,11 @@ ICE_SOURCE_LABEL = "Oct P&E Committee Report"         # R60c linked Source wordi
 # R92 (Steven Oct 30 2026 11:40 AM): Events - Next Week (Nov 8-14) directly under This Week; label derived from ISSUE (L08).
 NEXT_WEEK_SECTION = True
 UPCOMING_LABEL_EXPECTED = None   # unused with NEXT_WEEK_SECTION (was stale Oct 25 carry-over "November 1 through November 22")
-CHAIR_DATES_EXPECTED = ["Monday, Nov 9, 2026"]   # L14 chair report dates
-CHAIR_DATES_LABEL = "chair dates Communications Nov 9 (3-letter months)"
-RECURRING_CHECK_LABEL = "Recurring: Oct 25 window, By Date/Name/Location pages"
+CHAIR_DATES_EXPECTED = ["Tuesday, Nov 10, 2026"]   # L14 chair report dates (Golf Advisory only)
+CHAIR_DATES_LABEL = "chair dates Golf Advisory Nov 10 (3-letter months)"
+RECURRING_CHECK_LABEL = "Recurring: Dec 6 through January 4, 2027, By Date/Name/Location pages"
+# R154: Communications Nov 9 off the main page only; report page and archive row stay.
+CHAIR_MAIN_OMIT = [("Communications Committee", "2026-11-09")]
 
 # R100 (Steven Oct 31 2026 6:07 PM "Drop community notice"): Tony's Facebook group notice off the main page; Did You Know item kept.
 TONY_FB_NOTICE = False
@@ -1388,7 +1393,13 @@ FIRST_NOTICE = SPECTRUM_TITLE  # R103: first of the PROPOSED Dec 6 keep-list (pe
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.
-HIDE_SECTIONS = {'president': "Henry Klain's October message ran Oct 25 and Nov 1; no new message (Steven Nov 1 11:55 AM)", 'shareholders': 'September 30 monthly report; no newer monthly report (Steven Nov 7 2026)', 'dyk': 'Did You Know pick pending Steven. Not repeating Nov 22 Use of Common Grounds / golf course, and not repeating Rule III.A (Oct 25) without his OK. CARRIED FROM 2026-11-29.'}
-# Weekly Manager Update: Nov 13 (redacted per R142) stays until a newer Megan update arrives (no age cutoff).
-# No new Megan weekly update in palmhillblast since the Nov 13 report (checked Mon Nov 30 2026 3:01 AM ET; Susan flagged the 11/13 date on Nov 28).
-# Golf Advisory Committee minutes (meeting Nov 10, Carolyn Story, Tue Nov 24 9:11 PM ET) stay in this issue.
+HIDE_SECTIONS = {
+    'president': "Henry Klain's October message ran Oct 25 and Nov 1; no new message (Steven Nov 1 11:55 AM)",
+    'shareholders': 'September 30 monthly report; no newer monthly report (Steven Nov 7 2026)',
+    'dyk': 'Did You Know pick pending Steven. Candidates reported Nov 30; not adding a DYK until he picks. Not repeating Nov 22 Use of Common Grounds / golf course, and not repeating Rule III.A (Oct 25) without his OK.',
+    'manager': 'Steven, Nov 30, 2026 ~6:55 AM ET, voice: "Yeah, Megan\'s report November 13th, we can pull that out." No newer Megan weekly update in palmhillblast.',
+    'story': 'Steven Leonowicz, Nov 30, 2026 6:58 AM ET, chat: "Drop community story."',
+}
+# Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
+# Golf Advisory Committee minutes (meeting Nov 10, Carolyn Story, Tue Nov 24 9:11 PM ET) stay on the main page.
+# Communications Committee Nov 9 stays in the archive only (R154).

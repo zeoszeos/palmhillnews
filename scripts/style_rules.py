@@ -6,6 +6,7 @@
 - listen_fix(html): Listen link one line, right cell 14px inset.
 """
 import re, html as _h
+from datetime import date as _date
 MON3 = ("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec")
 FULL = ("January","February","March","April","May","June","July","August","September","October","November","December")
 _ABBR = {**{m: FULL[i] for i, m in enumerate(MON3)}, "Sept": "September"}
@@ -2212,3 +2213,158 @@ def calendar_location_problems(html, events, overrides=None, venue_map=None, tit
                 f"but the {source} wording is {expected!r}{where}"
             )
     return hits
+
+
+# R151 (Steven, Nov 30 2026 ~6:55 AM ET, voice: fix the Recurring year so the label
+# reads January 4, 2027). A section window that spans two calendar years must carry
+# the end date's year, not a hardcoded start year.
+R151_FROM = "2026-12-06"
+R151_GUARD = "window_range_year_problems"
+R151_SECTION = "Recurring Meetings & Events"
+
+
+def window_through_label(start_iso, end_iso, months=MON3):
+    """Short window label used in the builder before enforce_title_months (R151)."""
+    a, b = _date.fromisoformat(start_iso), _date.fromisoformat(end_iso)
+    return f"{months[a.month - 1]} {a.day} through {months[b.month - 1]} {b.day}, {b.year}"
+
+
+def window_range_year_problems(html, start_iso, end_iso, section=None, label=""):
+    """R151: the section's 'through' range must use the end date's year."""
+    if not html or not start_iso or not end_iso:
+        return []
+    a, b = _date.fromisoformat(start_iso), _date.fromisoformat(end_iso)
+    section = section or R151_SECTION
+    where = f" in {label}" if label else ""
+    start = -1
+    for n in (section, section.replace("&", "&amp;"), section.replace("&amp;", "&")):
+        i = html.find(">" + n + "</span>")
+        if i >= 0:
+            start = i
+            break
+    if start < 0:
+        return []
+    end = len(html)
+    for stop in ("Community Notices", "Committee Chair Reports", "Weekly Manager Update",
+                 "Community Stories", "All Events"):
+        j = html.find(">" + stop + "</span>", start + 1)
+        if 0 < j < end:
+            end = j
+    text = _h.unescape(re.sub(r"<[^>]+>", " ", html[start:end]))
+    text = re.sub(r"\s+", " ", text)
+    mon_full, mon3 = FULL[b.month - 1], MON3[b.month - 1]
+    right = re.compile(rf"through\s+(?:{mon_full}|{mon3})\.?\s+{b.day},\s+{b.year}\b")
+    hits = []
+    if not right.search(text):
+        hits.append(
+            f"R151: {section} range must end with {mon_full} {b.day}, {b.year}{where}"
+        )
+    if a.year != b.year:
+        wrong = re.compile(rf"through\s+(?:{mon_full}|{mon3})\.?\s+{b.day},\s+{a.year}\b")
+        if wrong.search(text):
+            hits.append(
+                f"R151: {section} shows {mon_full} {b.day}, {a.year} but the window ends in {b.year}{where}"
+            )
+    return hits
+
+
+# R152 (Steven, Nov 30 2026 ~6:55 AM ET, voice: ear cleanings are still okay to put
+# in as an event). A Meetings-category calendar item that is not a committee/board
+# meeting stays off This Week / Next Week / All Events unless the content file
+# lists its exact calendar name in EVENTS_FROM_MEETINGS_CATEGORY. MasterPlan stays
+# on the standing allowlist.
+R152_FROM = "2026-12-06"
+R152_GUARD = "meetings_allowlist_problems"
+DEFAULT_MEETINGS_CAT_ALLOWED = frozenset({"Palm Hill MasterPlan Team"})
+R152_EVENT_SECTIONS = ("Events - This Week", "Events - Next Week", "Events - Upcoming")
+
+
+def meetings_cat_allowed(extra=None):
+    """Standing MasterPlan allowlist plus this issue's EVENTS_FROM_MEETINGS_CATEGORY."""
+    extra = extra or []
+    return set(DEFAULT_MEETINGS_CAT_ALLOWED) | {str(x).strip() for x in extra if str(x).strip()}
+
+
+def meetings_allowlist_problems(html, events, allowlist, this_week=None, next_week=None, label=""):
+    """R152: an allowlisted Meetings-category event in This Week or Next Week must appear there."""
+    if not html:
+        return []
+    names = meetings_cat_allowed(allowlist)
+    where = f" in {label}" if label else ""
+    shown = {(title, date_iso) for section, title, loc, date_iso in r150_calendar_rows_from_html(html)
+             if section in R152_EVENT_SECTIONS}
+    hits = []
+    for e in events or []:
+        name = (e.get("name") or "").strip()
+        if e.get("category") != "Meetings" or name not in names:
+            continue
+        if e.get("status") and e.get("status") != "CONFIRMED":
+            continue
+        d = (e.get("date") or "").strip()
+        window = None
+        if this_week and this_week[0] <= d <= this_week[1]:
+            window = "Events - This Week"
+        elif next_week and next_week[0] <= d <= next_week[1]:
+            window = "Events - Next Week"
+        if not window:
+            continue
+        if (name, d) not in shown:
+            hits.append(f"R152: {name!r} on {d} is allowlisted but missing from {window}{where}")
+    return hits
+
+
+# R153 (Steven, Nov 30 2026 ~6:55 AM ET, voice: pull Megan's November 13 report).
+# When HIDE_SECTIONS includes 'manager', the Weekly Manager Update header stays off
+# this issue (R104). Archive manager pages are not rewritten.
+R153_FROM = "2026-12-06"
+R153_GUARD = "hidden_manager_section_problems"
+
+
+def hidden_manager_section_problems(html, hide_sections=None, label=""):
+    """R153: HIDE_SECTIONS 'manager' means the Weekly Manager Update header is absent."""
+    if not hide_sections or "manager" not in hide_sections:
+        return []
+    if html and ">Weekly Manager Update</span>" in html:
+        where = f" in {label}" if label else ""
+        return [f"R153: Weekly Manager Update is hidden for this issue but the header is present{where}"]
+    return []
+
+
+# R154 (Steven, Nov 30 2026 ~6:55 AM ET, voice: leave in the November 10 chair report).
+# CHAIR_MAIN_OMIT drops named committee/date cards from the main page only. Full
+# report pages and archive rows stay.
+R154_FROM = "2026-12-06"
+R154_GUARD = "chair_main_omit_problems"
+
+
+def _r154_omit_keys(omit_list):
+    keys = set()
+    for item in omit_list or []:
+        if isinstance(item, (list, tuple)) and len(item) >= 2:
+            keys.add((str(item[0]), str(item[1])))
+        else:
+            keys.add((str(item), None))
+    return keys
+
+
+def chair_main_omit_problems(html, omit_list, label=""):
+    """R154: an omitted chair card's committee heading must not appear on the main page."""
+    if not html or not omit_list:
+        return []
+    h = html.find(">Committee Chair Reports</span>")
+    if h < 0:
+        return []
+    end = len(html)
+    for stop in ("Weekly Manager Update", "Community Stories", "Community Notices",
+                 "Recurring Meetings &amp; Events", "Recurring Meetings & Events"):
+        j = html.find(">" + stop + "</span>", h + 1)
+        if 0 < j < end:
+            end = j
+    sec = html[h:end]
+    where = f" in {label}" if label else ""
+    hits = []
+    for name, dt in _r154_omit_keys(omit_list):
+        if f">{name}</td>" in sec or f">{name}</span>" in sec:
+            hits.append(f"R154: {name}{(' ('+dt+')') if dt else ''} is on CHAIR_MAIN_OMIT but still on the main page{where}")
+    return hits
+

@@ -77,7 +77,7 @@ for e in sorted([e for e in events if ok(e) and is_cmte(e) and inw(e, MEETINGS)]
     if k in seen and not globals().get("MEETINGS_ALL_IN_WINDOW", False): continue   # R87: Nov 1+ keeps every meeting in the window
     seen.add(k); meetings.append(dict(e, name=nm))
 # L09: Tony "Meetings" category stays out of This Week/Upcoming, except MasterPlan Team (L25, Oct 10).
-MEETINGS_CAT_ALLOWED = {"Palm Hill MasterPlan Team"}
+MEETINGS_CAT_ALLOWED = {"Palm Hill MasterPlan Team"} | {str(x).strip() for x in (globals().get("EVENTS_FROM_MEETINGS_CATEGORY") or []) if str(x).strip()}  # R152
 def evsel(w):
     return sorted([e for e in events if ok(e) and inw(e, w) and not e.get("recurring") and not is_cmte(e)
                    and e["name"] not in AS_RECURRING and e.get("category") != "CLOSURE" and not e.get("allDay")
@@ -317,6 +317,17 @@ def chair_cards():
     for c in sorted(CHAIR, key=lambda c: c[1], reverse=True): latest.setdefault(c[0], c)
     shown = [c for c in latest.values() if c[1] >= cutoff]
     print("chair reports dropped (30-day rule):", [(c[0], c[1]) for c in latest.values() if c[1] < cutoff])
+    # R154 (Steven Nov 30 2026): CHAIR_MAIN_OMIT drops named cards from the main page only; archive pages stay.
+    _omit154 = set()
+    for _item in (globals().get("CHAIR_MAIN_OMIT") or []):
+        if isinstance(_item, (list, tuple)) and len(_item) >= 2:
+            _omit154.add((_item[0], _item[1]))
+        else:
+            _omit154.add((_item, None))
+    if _omit154:
+        _kept = [c for c in shown if (c[0], c[1]) not in _omit154 and (c[0], None) not in _omit154]
+        print("chair reports omitted from main page (R154):", [(c[0], c[1]) for c in shown if c not in _kept])
+        shown = _kept
     # President's Message + weekly/monthly Manager reports: stay until replaced by a newer one or Steven overrides (no age cutoff)
     if not shown:   # R104b (Steven, Nov 12 2026): keep the heading; body is the one placeholder line
         out.append(f'<tr style="background:{bg(0)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;">'
@@ -427,7 +438,7 @@ if _AE:  # R79 All Events pages are written by recurring.py + recurring_grouped.
     for _o in ("date", "name", "location"):
         assert (PAGES / f"{ISSUE}-all-events-by-{_o}.html").exists(), f"R79: run recurring.py + recurring_grouped.py first ({ISSUE}-all-events-by-{_o}.html)"
 # Recurring: window text; Oct 18 recurring pages don't exist yet -> keep live Oct 11 pages (flagged)
-s = s.replace("Oct 11 through Nov 9, 2026", f"{md(RECURRING[0])} through {md(RECURRING[1])}, 2026")
+s = s.replace("Oct 11 through Nov 9, 2026", _sr121.window_through_label(RECURRING[0], RECURRING[1]))  # R151: end-date year, not a hardcoded 2026
 # STYLE-RULES R20: the issue links to its own week's Recurring pages (recurring_oct18.py + recurring_grouped.py ... 2026-10-18)
 s = s.replace("2026-10-11-recurring-activities-by-", f"{RECURRING[0]}-recurring-activities-by-")
 

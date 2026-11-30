@@ -145,7 +145,8 @@ else:
     L.ok("L16", ch.count(">Read Full Report →</a>") == n and ">Committee Report Archives →</a>" in ch, "Read Full Report → each + archives link")
 # L17 Recurring
 rc = lc._section(page, "Recurring Meetings &amp; Events")
-L.ok("L17", f">{_W('RECURRING')}, 2026<" in rc and rc.count(lc.BASE + f"{C.ISSUE}-recurring-activities-by-") == 3
+_ry = __import__("datetime").date.fromisoformat(C.WINDOWS["RECURRING"][1]).year  # R151: use the window end year
+L.ok("L17", f">{_W('RECURRING')}, {_ry}<" in rc and rc.count(lc.BASE + f"{C.ISSUE}-recurring-activities-by-") == 3
      and "confirmed recurring" not in rc.lower(), C.RECURRING_CHECK_LABEL)
 # no stale Oct 18 issue dates leaked into links
 L.ok("L31", "previews/2026-10-18" not in page and "2026-10-18-recurring" not in page, "no Oct 18 preview/recurring links")
@@ -191,7 +192,7 @@ if getattr(C, "ALL_EVENTS_PAGE", False):
     _base = [e for e in _cal if e.get("status") == "CONFIRMED" and e["name"] != "Private Event" and not _sr83.reserved_only_name(e.get("name")) and "test" not in e["name"].lower() and _w[0] <= e["date"] <= _w[1]]
     _rec = {(e["date"], e["name"]) for e in _base if e.get("recurring") or e["name"] in _asr}
     _exp = {(e["date"], e["name"]) for e in _base if (e["date"], e["name"]) not in _rec and not _cre.search(e["name"]) and e.get("category") not in ("CLOSURE",)
-            and not e.get("allDay") and (e.get("category") != "Meetings" or e["name"] == "Palm Hill MasterPlan Team")}
+            and not e.get("allDay") and (e.get("category") != "Meetings" or e["name"] in _sr83.meetings_cat_allowed(getattr(C, "EVENTS_FROM_MEETINGS_CATEGORY", None)))}  # R152
     _got = {tuple(x) for x in audit.get("all_events", [])}
     L.ok("R79", not (_got & _rec), f"All Events has no Recurring-page event {sorted(_got & _rec)}")
     _expn = len(_sr83.collapse_multiday([e for e in _base if (e["date"], e["name"]) in _exp], _cal))  # R124: multi-day runs are one row
@@ -771,6 +772,39 @@ if C.ISSUE >= _sr83.R150_FROM:
     for _n150, _x150 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p150 = _sr83.calendar_location_problems(_x150, _evs150, overrides=_ok150, title_map=_titles150, label=_n150)
         L.ok("R150", not _p150, f"{_n150}: calendar-sourced event locations match the club calendar wording" + (f" {_p150}" if _p150 else ""))
+
+# R151 (Steven Nov 30 2026 ~6:55 AM ET): a Recurring window that crosses a year
+# must show the end date's year (January 4, 2027), not a hardcoded start year.
+if C.ISSUE >= _sr83.R151_FROM:
+    _rw = C.WINDOWS["RECURRING"]
+    for _n151, _x151 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p151 = _sr83.window_range_year_problems(_x151, _rw[0], _rw[1], label=_n151)
+        L.ok("R151", not _p151, f"{_n151}: Recurring window label uses the end date's year" + (f" {_p151}" if _p151 else ""))
+
+# R152 (Steven Nov 30 2026 ~6:55 AM ET): EVENTS_FROM_MEETINGS_CATEGORY items in
+# This Week / Next Week must appear in that events section.
+if C.ISSUE >= _sr83.R152_FROM:
+    _al152 = getattr(C, "EVENTS_FROM_MEETINGS_CATEGORY", None) or []
+    _cals152 = sorted(_glob150.glob(str(ROOT / "data" / "cal-*.json"))) if "_glob150" in dir() else sorted(__import__("glob").glob(str(ROOT / "data" / "cal-*.json")))
+    _evs152 = (__import__("json").load(open(_cals152[-1], encoding="utf-8")).get("events") or []) if _cals152 else []
+    _tw152, _nw152 = C.WINDOWS["THIS_WEEK"], C.WINDOWS.get("NEXT_WEEK")
+    for _n152, _x152 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p152 = _sr83.meetings_allowlist_problems(_x152, _evs152, _al152, this_week=_tw152, next_week=_nw152, label=_n152)
+        L.ok("R152", not _p152, f"{_n152}: allowlisted Meetings-category events appear in This Week / Next Week" + (f" {_p152}" if _p152 else ""))
+
+# R153 (Steven Nov 30 2026 ~6:55 AM ET): HIDE_SECTIONS manager means no WMU header.
+if C.ISSUE >= _sr83.R153_FROM:
+    _hs153 = getattr(C, "HIDE_SECTIONS", None) or {}
+    for _n153, _x153 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p153 = _sr83.hidden_manager_section_problems(_x153, _hs153, label=_n153)
+        L.ok("R153", not _p153, f"{_n153}: hidden Weekly Manager Update has no header" + (f" {_p153}" if _p153 else ""))
+
+# R154 (Steven Nov 30 2026 ~6:55 AM ET): CHAIR_MAIN_OMIT cards stay off the main page.
+if C.ISSUE >= _sr83.R154_FROM:
+    _om154 = getattr(C, "CHAIR_MAIN_OMIT", None) or []
+    for _n154, _x154 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p154 = _sr83.chair_main_omit_problems(_x154, _om154, label=_n154)
+        L.ok("R154", not _p154, f"{_n154}: omitted chair reports are not on the main page" + (f" {_p154}" if _p154 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
