@@ -806,6 +806,13 @@ if C.ISSUE >= _sr83.R154_FROM:
         _p154 = _sr83.chair_main_omit_problems(_x154, _om154, label=_n154)
         L.ok("R154", not _p154, f"{_n154}: omitted chair reports are not on the main page" + (f" {_p154}" if _p154 else ""))
 
+# R155 (Steven Nov 30 2026 7:52 AM ET, chat: "Four notices r ok" / "No volunteer notice"):
+# Dec 6 Community Notices are exactly the approved keep-list; expired and volunteer notices stay off.
+if C.ISSUE >= _sr83.R155_FROM:
+    for _n155, _x155 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p155 = _sr83.dec6_notices_keep_problems(C.ISSUE, _x155, label=_n155)
+        L.ok("R155", not _p155, f"{_n155}: Community Notices are the approved keep-list; expired and volunteer notices stay off" + (f" {_p155}" if _p155 else ""))
+
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
 for r in res:

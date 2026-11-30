@@ -60,29 +60,30 @@ NOTICES_DROPPED = ["Library Closed starting the week of October 26th", "Info fro
                    "Amazon Scam Email",                          # ran Nov 15
                    "Exercise Class",                             # began Nov 17
                    "Taste of Golf Instructions",                # Taste of Golf was Nov 18
-                   # Dec 6 early draft: Nov 29 notices that are expired or stale before Sun Dec 6 (R53),
-                   # plus R130 drops that are not on the PROPOSED keep-list. Pages and archive rows stay.
+                   # Dec 6: Nov 29 notices expired or stale before Sun Dec 6 (R53), plus R130 drops
+                   # that are not on the approved keep-list. Pages and archive rows stay.
                    "South Coffee and Christmas Breakfast",      # event Tue Dec 1; already over by Sun Dec 6
                    "Ladies Christmas Luncheon",                 # luncheon Wed Dec 2 at The Bayou Club; already over
                    "Pianist Needed for Cantata Ensemble",       # notice named a Sun Dec 6 cantata; Tony's calendar has
                                                                  # Nativity Pageant Dec 6 3:30 PM North Main Hall
-                                                                 # "In place of the December Worship Service" and no cantata performance (FLAG)
-                   "2027 South Rec Club Seeking Officers"]      # flyer deadline Dec 2; Tony Nov 28 still needs 2 South volunteers (FLAG)
-# R130: a notice that ran in the previous sent issue (Nov 29, to be frozen at pages/archive/issues/2026-11-29.html) stays off this
-# issue unless Steven keeps it by name. PROPOSED keep-list for the early draft (NOT yet approved by Steven): Nov 29 notices
-# still ahead of Sun Dec 6, or an ongoing new service. Proposed drops (expired or stale; flagged for Steven): South Coffee
-# and Christmas Breakfast (Tue Dec 1); Ladies Christmas Luncheon (Wed Dec 2); Pianist Needed for Cantata Ensemble (calendar
-# has Nativity Pageant Dec 6 in place of the December Worship Service, no cantata performance); 2027 South Rec Club Seeking
-# Officers (deadline Dec 2; Tony Nov 28 still asked for 2 South volunteer roles).
+                                                                 # "In place of the December Worship Service" and no cantata performance
+                   "2027 South Rec Club Seeking Officers"]      # flyer deadline Dec 2; Steven Nov 30 7:52 AM ET: "No volunteer notice"
+# R130 / R155 (Steven, Nov 30, 2026 7:52 AM ET, chat: "Four notices r ok"): a notice that ran in the previous
+# sent issue (Nov 29, frozen at pages/archive/issues/2026-11-29.html) stays off this issue unless Steven keeps it
+# by name. Approved keep-list: Spectrum Fiber Upgrade, New Valet Trash Service, Palm Hill Annual Golf Cart Parade,
+# Christmas Golf Cart Route. Same message: "No volunteer notice" -- do not add a South volunteer notice; the four
+# expired Nov 29 notices stay dropped (South Coffee, Ladies Luncheon, Pianist Needed, 2027 South Rec Officers).
 # Inbox since Fri Nov 27: no new Webmaster, RPM, Megan, committee agenda, or chair-report items to add after the Nov 29 send.
-NOTICES_KEEP_FROM_PREVIOUS = ["Spectrum Fiber Upgrade",              # unupgraded accounts disconnected Dec 8 (PROPOSED)
-                              "New Valet Trash Service",            # started Dec 1; ongoing new service (PROPOSED; flag started)
-                              "Palm Hill Annual Golf Cart Parade",   # Sat Dec 12 (PROPOSED)
-                              "Christmas Golf Cart Route"]           # pairs with the parade (PROPOSED)
+NOTICES_KEEP_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:52 AM ET, chat: "Four notices r ok"'
+NOTICES_NO_VOLUNTEER_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:52 AM ET, chat: "No volunteer notice"'
+NOTICES_KEEP_FROM_PREVIOUS = ["Spectrum Fiber Upgrade",              # unupgraded accounts disconnected Dec 8
+                              "New Valet Trash Service",            # started Dec 1; ongoing new service
+                              "Palm Hill Annual Golf Cart Parade",   # Sat Dec 12
+                              "Christmas Golf Cart Route"]           # pairs with the parade
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
-    "NOTICES_EXPECTED": [   # R130: Nov 29 repeats dropped except the PROPOSED keep-list (pending Steven)
+    "NOTICES_EXPECTED": [   # R130/R155: Nov 29 repeats dropped except the approved keep-list (Steven Nov 30 7:52 AM ET)
         'Spectrum Fiber Upgrade',
         'New Valet Trash Service',
         'Palm Hill Annual Golf Cart Parade',
@@ -193,7 +194,7 @@ TITLE = {"Bookclub:Foster by Claire Keegan": "Book Club: Foster by Claire Keegan
 # calendar sections, not Community Notices. These notices also describe a calendar-dated event, but
 # Steven has already approved them as Community Notices; leave them until he applies R143 to them.
 R143_KEEP_AS_NOTICE = {
-    "Palm Hill Annual Golf Cart Parade",  # calendar: Christmas Golf Cart Parade, Dec 12; R56 More -> existing notice. PROPOSED keep (pending Steven)
+    "Palm Hill Annual Golf Cart Parade",  # calendar: Christmas Golf Cart Parade, Dec 12; R56 More -> existing notice. R155 approved keep (Steven Nov 30 7:52 AM ET)
 }
 
 # Oct 25: events new to the issue window (calendar re-pull Oct 20 2:40 PM). Detail = the calendar listing text (light edits only).
@@ -1387,7 +1388,7 @@ TONY_FB_NOTICE = False
 # R102 (Steven Oct 31 2026 7:33 PM, voice): flyer phone numbers Steven OKs are printed verbatim and must be tap-to-call
 # in the NL row (preview + SEND) and on the copy page. (label, number as printed, page file)
 REQUIRED_TEL = [("Spectrum Fiber Upgrade", "855-326-5115", WM_COPY_SPECTRUM),
-                 ("Christmas Golf Cart Route", "(727) 581-8729", WM_COPY_ROUTE)]  # R133 (Steven Nov 15 2026): official office number; only notices on this issue's PROPOSED keep-list  # R133 (Steven Nov 15 2026): official office number
+                 ("Christmas Golf Cart Route", "(727) 581-8729", WM_COPY_ROUTE)]  # R133 (Steven Nov 15 2026): official office number; only notices on this issue's approved keep-list
 _NOV1_TOP_BANNER = dict(heading="\u23f0 Did you set your clocks back one hour?",
                   body="Daylight Saving Time ended at 2 a.m. on Sunday, November 1. Enjoy the extra hour!")
 # R101 (Steven Oct 31 2026 7:34 PM, voice: "don't forget to vote on Tuesday" / "you can vote here in the park"): second small
@@ -1397,7 +1398,7 @@ VOTE_BANNER = dict(heading="\u2605 Don't forget to vote on Tuesday, November 3!"
 TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
-FIRST_NOTICE = SPECTRUM_TITLE  # R103: first of the PROPOSED Dec 6 keep-list (pending Steven)
+FIRST_NOTICE = SPECTRUM_TITLE  # R103: first of the approved Dec 6 keep-list (Steven Nov 30 7:52 AM ET, "Four notices r ok")
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.

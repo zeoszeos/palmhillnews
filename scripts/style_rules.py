@@ -2368,3 +2368,46 @@ def chair_main_omit_problems(html, omit_list, label=""):
             hits.append(f"R154: {name}{(' ('+dt+')') if dt else ''} is on CHAIR_MAIN_OMIT but still on the main page{where}")
     return hits
 
+
+# R155 (Steven, Nov 30 2026 7:52 AM ET, chat: "Four notices r ok" / "No volunteer notice").
+# The Dec 6 Community Notices section is exactly the approved R130 keep-list, in
+# this order. The four expired Nov 29 notices stay dropped. No South volunteer
+# notice is added. Pages and archive rows stay.
+R155_FROM = "2026-12-06"
+R155_GUARD = "dec6_notices_keep_problems"
+R155_DEC6_NOTICES = [
+    "Spectrum Fiber Upgrade",
+    "New Valet Trash Service",
+    "Palm Hill Annual Golf Cart Parade",
+    "Christmas Golf Cart Route",
+]
+R155_DEC6_DROPPED = [
+    "South Coffee and Christmas Breakfast",
+    "Ladies Christmas Luncheon",
+    "Pianist Needed for Cantata Ensemble",
+    "2027 South Rec Club Seeking Officers",
+]
+R155_KEEP_LISTS = {"2026-12-06": R155_DEC6_NOTICES}
+R155_DROPPED_LISTS = {"2026-12-06": R155_DEC6_DROPPED}
+
+
+def dec6_notices_keep_problems(issue, html, expected=None, dropped=None, label=""):
+    """R155: Community Notices match the approved keep-list; expired and volunteer notices stay off."""
+    if not issue or issue < R155_FROM:
+        return []
+    if expected is None:
+        expected = R155_KEEP_LISTS.get(issue)
+    if dropped is None:
+        dropped = R155_DROPPED_LISTS.get(issue)
+    if expected is None:
+        return []
+    where = f" in {label}" if label else ""
+    titles = [t for t, _d in r143_notices_from_html(html)]
+    hits = []
+    if titles != list(expected):
+        hits.append(f"R155: Community Notices are {titles}, expected exactly {list(expected)}{where}")
+    for name in dropped or []:
+        if name in titles:
+            hits.append(f"R155: dropped notice {name!r} is still in Community Notices{where}")
+    return hits
+
