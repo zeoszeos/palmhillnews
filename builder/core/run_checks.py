@@ -813,6 +813,13 @@ if C.ISSUE >= _sr83.R155_FROM:
         _p155 = _sr83.dec6_notices_keep_problems(C.ISSUE, _x155, label=_n155)
         L.ok("R155", not _p155, f"{_n155}: Community Notices are the approved keep-list; expired and volunteer notices stay off" + (f" {_p155}" if _p155 else ""))
 
+# R156 (Steven Dec 1 2026 11:05 PM ET, voice): the Dec 6 main page shows Henry Klain's Oct 10 President's Message as a summary;
+# its three links resolve to the October 2026 archive entry and the teaser is verbatim from the archived message.
+if C.ISSUE >= _sr83.R156_FROM and getattr(C, "PRESIDENT", None):
+    for _n156, _x156 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p156 = _sr83.dec6_president_summary_problems(C.ISSUE, _x156, C.PRESIDENT, _repo_arch, label=_n156)
+        L.ok("R156", not _p156, f"{_n156}: President's Message summary links the October 2026 archive entry; teaser verbatim from the archived message" + (f" {_p156}" if _p156 else ""))
+
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
 for r in res:

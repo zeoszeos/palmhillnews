@@ -1403,10 +1403,24 @@ FIRST_NOTICE = SPECTRUM_TITLE  # R103: first of the approved Dec 6 keep-list (St
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.
 HIDE_SECTIONS = {
-    'president': "Henry Klain's October message ran Oct 25 and Nov 1; no new message (Steven Nov 1 11:55 AM)",
     'shareholders': 'September 30 monthly report; no newer monthly report (Steven Nov 7 2026)',
     'manager': 'Steven, Nov 30, 2026 ~6:55 AM ET, voice: "Yeah, Megan\'s report November 13th, we can pull that out." No newer Megan weekly update in palmhillblast.',
 }
+# R156 (Steven, Dec 1 2026 11:05 PM ET, voice -- counts as his decision): Henry Klain's Oct 10 land purchase message is shown again on
+# the main page as a summary linking the existing October 2026 archive entry, because the December 2026 Link (pp. 4-5) reprinted it.
+# 'president' is therefore NOT in HIDE_SECTIONS for this issue (R104 hide note "ran Oct 25 and Nov 1; no new message" retired for Dec 6).
+# One item, the existing October message; no new message page. Teaser = Henry's own words from the Oct 10 email, trimmed with " … ";
+# every fragment must be verbatim in the archived message page (guard). At most 3 lines at 390px (R18). Source line stays
+# "Source: Henry Klain, Board President" (no rule allows a Link source line on this item). Draft only.
+PRESIDENT = dict(
+    page="2026-10-10-henry-klain-presidents-message-october.html",
+    listen="2026-10-10-listen-henry-klain-presidents-message-october.html",
+    archive="pages/archive/presidents-message.html",   # repo path of the President's Message archive page
+    date_iso="2026-10-10",
+    teaser_fragments=["On September 30th, the Board",
+                      "unanimously adopted the following motion to establish a Land Advisory Team"],
+    approved='Steven Leonowicz, Dec 1, 2026 11:05 PM ET, voice: add the land purchase President\'s Message to the Dec 6 draft main page',
+)
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
 # Golf Advisory Committee minutes (meeting Nov 10, Carolyn Story, Tue Nov 24 9:11 PM ET) stay on the main page.
 # Communications Committee Nov 9 stays in the archive only (R154).

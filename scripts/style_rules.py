@@ -2411,3 +2411,106 @@ def dec6_notices_keep_problems(issue, html, expected=None, dropped=None, label="
             hits.append(f"R155: dropped notice {name!r} is still in Community Notices{where}")
     return hits
 
+
+
+# R156 (Steven, Dec 1 2026 11:05 PM ET, voice): Henry Klain's Oct 10 land purchase message is shown again on the
+# Dec 6 main page, as a short summary that links the existing October 2026 archive entry, because the December Link
+# reprinted it. The issue content file's PRESIDENT dict holds the data (existing message page, Listen page, archive
+# page, teaser fragments in Henry's own words). No new message page is created. The teaser is the fragments joined by
+# " … " and every fragment must be a verbatim substring of the archived message page (whitespace and quotes
+# normalised). Max 3 lines at 390px (R18) = R66 character cap. R104 (hide) no longer applies on Dec 6.
+R156_FROM = "2026-12-06"
+R156_GUARD = "dec6_president_summary_problems"
+R156_BASE = "https://palmhillnews.vercel.app/pages/"
+R156_SECTION = "From the Board President"
+R156_MAX_CHARS = 135  # same 3-line phone cap as R66 (15px, ~45 chars a line at 390px, conservative)
+_R156_SEP = " \u2026 "
+
+
+def _r156_norm(t):
+    t = _h.unescape(re.sub(r"<[^>]+>", " ", t or ""))
+    t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _r156_section(html):
+    h = html.find(f">{R156_SECTION}</span>")
+    if h < 0:
+        return None
+    a = max(html.rfind('<div class="canonical-section"', 0, h), html.rfind('<div class="section04"', 0, h))  # SEND adds a style attr
+    nxt = [x for x in (html.find('<div class="canonical-section"', h), html.find('<div class="section04"', h)) if x > 0]
+    return max(a, 0), (min(nxt) if nxt else len(html))
+
+
+def r156_teaser(cfg):
+    return _R156_SEP.join(cfg["teaser_fragments"])
+
+
+def apply_president_summary(html, cfg):
+    """R156: put the approved teaser on the President's Message row and use the R131 48px Listen icon (the seed row still
+    has the old 512px icon). Row, date line, links, Source stay exactly as the Oct 25 / Nov 1 issues rendered them."""
+    span = _r156_section(html)
+    if not span:
+        raise SystemExit("R156: From the Board President section is not on the page (is 'president' still in HIDE_SECTIONS?)")
+    a, b = span
+    sec = html[a:b]
+    m = re.search(r'(<div style="font-size:15px;color:#333333;margin-top:3px;">)(.*?)(</div>)', sec, re.S)
+    if not m:
+        raise SystemExit("R156: President's Message teaser line not found in the seed row")
+    sec = sec[:m.start(2)] + _h.escape(r156_teaser(cfg), quote=False) + sec[m.end(2):]
+    sec = re.sub(r'(<img src=")[^"]*speaker-read-aloud-green-gold-[^"]*(")', lambda x: x.group(1) + LISTEN_ICON_URL + x.group(2), sec)
+    return html[:a] + sec + html[b:]
+
+
+def dec6_president_summary_problems(issue, html, cfg, repo=None, label=""):
+    """R156 guard: Dec 6 main page has the From the Board President section with ONE item, the existing October 2026
+    message; Read Full Message / Listen / archive links are absolute and resolve to the October 2026 archive entry; the
+    teaser's fragments are verbatim in the archived message; no new message page was made."""
+    if not issue or issue < R156_FROM or not cfg:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    repo = _repo_root(repo)
+    span = _r156_section(html or "")
+    if not span or (html or "").count(f">{R156_SECTION}</span>") != 1:
+        return [f"R156: the From the Board President section must be on the page exactly once{where}"]
+    sec = html[span[0]:span[1]]
+    page_url, listen_url = R156_BASE + cfg["page"], R156_BASE + cfg["listen"]
+    arch_url = "https://palmhillnews.vercel.app/" + cfg["archive"]
+    if sec.count("President&#x27;s Message</td>") + sec.count("President's Message</td>") != 1 or sec.count("Read Full Message \u2192</a>") != 1:
+        hits.append(f"R156: the section must hold exactly one President's Message item{where}")
+    if re.search(r"President(?:&#x27;|')s Message</td>", sec) and re.search(r"President(?:&#x27;|')s Message[^<]*(?:20\d\d|Oct|October)[^<]*</td>", sec):
+        hits.append(f"R156/R19: item title must not carry a date{where}")
+    for name, url, txt in (("Read Full Message", page_url, "Read Full Message \u2192"), ("Listen", listen_url, "Listen"),
+                           ("President's Message Archives", arch_url, "President's Message Archives \u2192")):
+        if not re.search(r'<a href="' + re.escape(url) + r'"[^>]*>(?:<img[^>]*>)?' + re.escape(txt) + "</a>", sec):
+            hits.append(f"R156: {name} link must be the absolute {url}{where}")
+    for rel in ("pages/" + cfg["page"], "pages/" + cfg["listen"], cfg["archive"]):
+        if not (repo / rel).is_file():
+            hits.append(f"R156: linked file {rel} does not exist in the repo{where}")
+    # the three links resolve to the October 2026 archive entry (archive page lists it with the same page + Listen)
+    arch_f = repo / cfg["archive"]
+    arch_t = arch_f.read_text(encoding="utf-8") if arch_f.is_file() else ""
+    if cfg["page"] not in arch_t or cfg["listen"] not in arch_t:
+        hits.append(f"R156: archive page {cfg['archive']} does not list the October 2026 entry (page + Listen){where}")
+    try:
+        items = _json.loads((repo / "archive/archive-items.json").read_text(encoding="utf-8"))["sections"]["presidents-message"]["items"]
+        ent = [i for i in items if i.get("page") == cfg["page"]]
+        if len(ent) != 1 or ent[0].get("listen") != cfg["listen"] or ent[0].get("date") != cfg["date_iso"]:
+            hits.append(f"R156: archive-items.json has no single presidents-message entry for {cfg['page']} with Listen {cfg['listen']} dated {cfg['date_iso']}{where}")
+    except Exception as e:  # fail closed
+        hits.append(f"R156: archive-items.json president entry could not be read ({e}){where}")
+    # teaser: exact text, fragments verbatim in the archived message, length cap, no invented text
+    m = re.search(r'<div style="font-size:15px;color:#333333;margin-top:3px;">(.*?)</div>', sec, re.S)
+    teaser = _r156_norm(m.group(1)) if m else ""
+    want = _r156_norm(r156_teaser(cfg))
+    if teaser != want:
+        hits.append(f"R156: teaser on the page is {teaser!r}, expected {want!r}{where}")
+    if len(want) > R156_MAX_CHARS:
+        hits.append(f"R156/R18: teaser is {len(want)} characters (max {R156_MAX_CHARS}, 3 lines at 390px){where}")
+    msg_f = repo / "pages" / cfg["page"]
+    msg_t = _r156_norm(msg_f.read_text(encoding="utf-8")) if msg_f.is_file() else ""
+    for frag in cfg["teaser_fragments"]:
+        if _r156_norm(frag) not in msg_t:
+            hits.append(f"R156: teaser fragment {frag!r} is not verbatim in the archived message pages/{cfg['page']}{where}")
+    return hits

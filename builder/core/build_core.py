@@ -814,6 +814,13 @@ print(f"R18b summary_trim: {len(_um)} saved trim(s) not in this issue" + "".join
 for _pre, _u, _c in _um:
     if _c: _todo(f"R18b: saved trim {_pre[:60]!r} no longer matches its item ({_u}); update summary_trim.SHORT")
 s = _st.trim(s)
+# R156 (Steven, Dec 1 2026 11:05 PM ET, voice): the content file's PRESIDENT dict = the From the Board President item shown again as a summary
+# of the existing October message (teaser in Henry's words, R131 icon). Applied after the saved trims; a guard stops the build on any miss.
+if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in (globals().get("HIDE_SECTIONS") or {}):
+    s = _sr.apply_president_summary(s, PRESIDENT)
+    _p156 = _sr.dec6_president_summary_problems(ISSUE, s, PRESIDENT, REPO, "build")
+    if _p156: raise SystemExit("R156: " + "; ".join(_p156))
+    print("R156 President's Message summary:", _sr.r156_teaser(PRESIDENT))
 import check_notices as _cn; _cnf = _cn.static(s)
 if _cnf: raise SystemExit("R60: " + "; ".join(_cnf))
 # STYLE-RULES R42: one source email = one Community Notice (source-to-sections map; split / missing section fails the build)

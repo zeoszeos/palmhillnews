@@ -29,6 +29,7 @@ L_FAMILY = {  # locked checks (run_checks.py / locked_checks.py), by number
     "L31": ("no links to an older issue's preview/recurring pages", "rebuild from the current content file"),
 }
 FIX = {  # R-rules with a specific fix line (others: rule title from STYLE-RULES.md)
+    "R156": "fix PRESIDENT in builder/issues/2026-12-06.py (page, listen, archive, teaser_fragments verbatim from the archived message page, <= 135 characters) and rebuild; never hand-edit the HTML",
     "R88": "set DYK_NEW_JSON items (title_display, verbatim teaser, preview_page) and rerun builder/nov1/stage_nov1_content.py + the build",
     "R89": "set DYK_CARRY_PREVIOUS = False and DYK_NEW_JSON in the content file; never delete the previous items' pages or archive rows",
 "R131": "set SPK in build_core.py to style_rules.LISTEN_ICON_URL (48px PNG in public/assets/images/phnews/v4/); rebuild",
