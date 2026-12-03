@@ -1420,6 +1420,15 @@ PRESIDENT = dict(
     teaser_fragments=["On September 30th, the Board",
                       "unanimously adopted the following motion to establish a Land Advisory Team"],
     approved='Steven Leonowicz, Dec 1, 2026 11:05 PM ET, voice: add the land purchase President\'s Message to the Dec 6 draft main page',
+    # R157 (Steven, Dec 2 2026, voice): the FULL archived message replaces the R156 teaser on the main page, with a small italic
+    # "Reprint" note above the date line that credits the December 2026 Link (R83 phrasing family, accurate: Henry's Oct 10 email
+    # was first). Exempt from R18. Remove this `reprint` key to go back to the R156 teaser. The text is the archived page, unchanged.
+    reprint=dict(
+        label="Reprint",
+        link_text="Palm Hill Link, December 2026",
+        link_url="https://palmhillnews.vercel.app/pages/archive/link/Link-2026-12.pdf",
+        approved='Steven Leonowicz, Dec 2, 2026 ~11:15 PM ET, voice: show the full land purchase message as a reprint on the Dec 6 main page with a small Reprint note; Dec 2 ~11:20 PM ET: cross-link the December 2026 Link',
+    ),
 )
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
 # Golf Advisory Committee minutes (meeting Nov 10, Carolyn Story, Tue Nov 24 9:11 PM ET) stay on the main page.
