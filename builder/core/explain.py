@@ -31,6 +31,7 @@ L_FAMILY = {  # locked checks (run_checks.py / locked_checks.py), by number
 FIX = {  # R-rules with a specific fix line (others: rule title from STYLE-RULES.md)
     "R156": "fix PRESIDENT in builder/issues/2026-12-06.py (page, listen, archive, teaser_fragments verbatim from the archived message page, <= 135 characters) and rebuild; never hand-edit the HTML",
     "R157": "fix PRESIDENT[\"reprint\"] in builder/issues/2026-12-06.py (label, link_text, link_url, approved), the archive-items.json also_in entry, then rebuild with scripts/build_archive.js and builder/build_issue.py; never hand-edit the HTML",
+    "R161": "comment out (do not delete) any code that reads or applies PH Newsletter Gmail labels and add the R161 retirement comment; emails are identified by sender per R158; do not change issue content or HTML; the gotwicz exclusion folder is a separate open item the builder does not check",
     "R88": "set DYK_NEW_JSON items (title_display, verbatim teaser, preview_page) and rerun builder/nov1/stage_nov1_content.py + the build",
     "R89": "set DYK_CARRY_PREVIOUS = False and DYK_NEW_JSON in the content file; never delete the previous items' pages or archive rows",
 "R131": "set SPK in build_core.py to style_rules.LISTEN_ICON_URL (48px PNG in public/assets/images/phnews/v4/); rebuild",

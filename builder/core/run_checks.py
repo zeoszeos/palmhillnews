@@ -823,6 +823,11 @@ if C.ISSUE >= _sr83.R156_FROM and getattr(C, "PRESIDENT", None):
         else:
             L.ok("R156", not _p156, f"{_n156}: President's Message summary links the October 2026 archive entry; teaser verbatim from the archived message" + (f" {_p156}" if _p156 else ""))
 
+# R161 (Steven Dec 2 2026 11:56 PM ET, voice): Gmail label-folder intake is retired; emails are identified by sender (R158).
+# The gotwicz phnews-omit folder is a separate open item; the builder does not check it.
+_p161 = _sr83.gmail_label_intake_retired_problems(_repo_arch)
+L.ok("R161", not _p161, "no active code reads or applies retired PH Newsletter Gmail labels; emails are identified by sender (R158)" + (f" {_p161}" if _p161 else ""))
+
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
 for r in res:

@@ -2695,3 +2695,186 @@ def dec6_president_reprint_problems(issue, html, cfg, repo=None, label=""):
     except Exception as e:
         hits.append(f"R157: archive cross-link could not be checked ({e}){where}")
     return hits
+
+
+# --- R161 begin (retired Gmail label names may appear in this block) ---
+# R161 (Steven, Dec 2 2026 11:56 PM ET, voice): Gmail label-folder intake is retired.
+# Gmail label intake retired Dec 2, 2026 (Steven): emails are identified by sender per R158. The gotwicz phnews-omit folder is a separate open item; the builder does not check it.
+# No code in this repo read or applied those labels (searched scripts/, builder/, docs/, tests/, and git history on dec6-draft at 598e302c, and there is no legacy-pipeline tree), so nothing was commented out. Sender searches and R158 stay active.
+R161_GUARD = "gmail_label_intake_retired_problems"
+R161_RETIRED_NOTE = (
+    "Gmail label intake retired Dec 2, 2026 (Steven): emails are identified by sender per R158. "
+    "The gotwicz phnews-omit folder is a separate open item; the builder does not check it."
+)
+# Unambiguous Gmail label names only. Do not list bare "PH Newsletter" (NAS paths) or bare
+# "shareholders-report" / "community-notice" (archive page slugs and source-copy wording).
+R161_LABEL_PATTERNS = (
+    r"chair-meetings",
+    r"shareholders-weekly",
+    r"shareholders-monthly",
+    r"phnews-omit",
+    r"PH Newsletter/(?:community-notice|chair-meetings|shareholders-weekly|shareholders-monthly|shareholders-report|phnews-omit)",
+    r"""label\s*:\s*['\"]PH Newsletter['\"]""",
+)
+R161_LABEL_RES = tuple(re.compile(p) for p in R161_LABEL_PATTERNS)
+R161_REQUIRED_PHRASES = (
+    "Gmail label-folder intake is retired",
+    "emails are identified by sender",
+    "R158",
+    "Dec 2, 2026",
+    "chair-meetings",
+    "shareholders-weekly",
+    "shareholders-monthly",
+    "shareholders-report",
+    "phnews-omit",
+    "builder does not check it",
+    "gotwicz",
+    "palmhillblast",
+)
+R161_SCAN_ROOTS = ("scripts", "builder", "docs", "tests")
+R161_SKIP_SUFFIXES = {".html", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".pyc", ".ico", ".woff", ".woff2", ".ttf", ".eot"}
+R161_SKIP_PARTS = ("golden", "__pycache__", "node_modules")
+R161_ALLOW_RELPATHS = frozenset({
+    "STYLE-RULES.md",
+    "tests/test_r161_gmail_label_intake.py",
+})
+R161_BLOCK_BEGIN = "# --- R161 begin (retired Gmail label names may appear in this block) ---"
+R161_BLOCK_END = "# --- R161 end ---"
+
+
+def _r161_rule_text(repo):
+    """Return the STYLE-RULES.md R161 table row, or '' if it is missing."""
+    p = _Path(repo) / "STYLE-RULES.md"
+    if not p.is_file():
+        return ""
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.startswith("| R161 |"):
+            return line
+    return ""
+
+
+def _r161_strip_js_comments(text):
+    """Replace // and /* */ comments with spaces, keeping line breaks so line numbers stay aligned."""
+    out = []
+    i, n, in_s, in_block = 0, len(text), None, False
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if in_block:
+            if ch == "*" and nxt == "/":
+                out.append("  "); i += 2; in_block = False; continue
+            out.append("\n" if ch == "\n" else " "); i += 1; continue
+        if in_s:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i + 1]); i += 2; continue
+            if ch == in_s:
+                in_s = None
+            i += 1; continue
+        if ch in ("'", '"', "`"):
+            in_s = ch; out.append(ch); i += 1; continue
+        if ch == "/" and nxt == "*":
+            in_block = True; out.append("  "); i += 2; continue
+        if ch == "/" and nxt == "/":
+            while i < n and text[i] != "\n":
+                out.append(" "); i += 1
+            continue
+        out.append(ch); i += 1
+    return "".join(out)
+
+
+def _r161_active_by_line(text, suffix):
+    """Map 1-based line numbers to uncommented source text on that line."""
+    import io, tokenize
+    lines = text.splitlines()
+    active = {i: "" for i in range(1, len(lines) + 1)}
+    if suffix == ".py":
+        try:
+            for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+                if tok.type == tokenize.COMMENT:
+                    continue
+                if tok.type in (tokenize.NL, tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT,
+                                tokenize.ENCODING, tokenize.ENDMARKER):
+                    continue
+                for ln in range(tok.start[0], tok.end[0] + 1):
+                    if ln in active:
+                        active[ln] += tok.string + " "
+        except (tokenize.TokenError, IndentationError):
+            for i, line in enumerate(lines, 1):
+                active[i] = "" if line.lstrip().startswith("#") else re.sub(r"#.*$", "", line)
+        return active
+    if suffix in {".js", ".mjs", ".cjs", ".ts"}:
+        text = _r161_strip_js_comments(text)
+        for i, line in enumerate(text.splitlines(), 1):
+            active[i] = line
+        return active
+    # Markdown and other text: full-line # or <!-- --> ignored; otherwise the line is active.
+    for i, line in enumerate(lines, 1):
+        s = line.strip()
+        if s.startswith("#") or s.startswith("<!--"):
+            active[i] = ""
+        else:
+            active[i] = re.sub(r"<!--.*?-->", " ", line)
+    return active
+
+
+def r161_hits_in_text(text, path="sample.py"):
+    """Return problem strings for uncommented retired-label references in `text`. `path` is only for the message."""
+    suffix = _Path(path).suffix.lower() or ".py"
+    # Skip the marked R161 implementation block in style_rules.py (and any copy of those markers).
+    if R161_BLOCK_BEGIN in text and R161_BLOCK_END in text:
+        a = text.find(R161_BLOCK_BEGIN)
+        b = text.find(R161_BLOCK_END)
+        if 0 <= a < b:
+            # Keep line count: replace the block with blank lines.
+            head, mid, tail = text[:a], text[a:b], text[b:]
+            text = head + re.sub(r"[^\n]", " ", mid) + tail
+    hits = []
+    for ln, active in _r161_active_by_line(text, suffix).items():
+        if not active.strip():
+            continue
+        for rx in R161_LABEL_RES:
+            m = rx.search(active)
+            if m:
+                hits.append(f"R161: {path}:{ln}: active code references retired Gmail label {m.group(0)!r}")
+    return hits
+
+
+def _r161_scan_repo(repo):
+    root = _Path(repo)
+    hits = []
+    for folder in R161_SCAN_ROOTS:
+        base = root / folder
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob("*")):
+            if not p.is_file():
+                continue
+            rel = p.relative_to(root).as_posix()
+            if rel in R161_ALLOW_RELPATHS:
+                continue
+            if p.suffix.lower() in R161_SKIP_SUFFIXES:
+                continue
+            if any(part in R161_SKIP_PARTS for part in p.parts):
+                continue
+            try:
+                text = p.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            hits.extend(r161_hits_in_text(text, rel))
+    return hits
+
+
+def gmail_label_intake_retired_problems(repo):
+    """R161 guard: the written rule is present, and no uncommented code references retired Gmail labels."""
+    hits = []
+    rule = _r161_rule_text(repo)
+    if not rule:
+        hits.append("R161: STYLE-RULES.md has no R161 row")
+    else:
+        for phrase in R161_REQUIRED_PHRASES:
+            if phrase not in rule:
+                hits.append(f"R161: STYLE-RULES.md R161 row is missing {phrase!r}")
+    hits.extend(_r161_scan_repo(repo))
+    return hits
+# --- R161 end ---
