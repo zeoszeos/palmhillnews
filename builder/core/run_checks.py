@@ -252,7 +252,7 @@ if getattr(C, "ALL_EVENTS_PAGE", False):
     _CALU = "https://www.palmhillcountryclub.net/calendar-1/"; _xs = dict(getattr(C, "EVENT_EXTRA_SRC", {}))
     _wanted = {n: u for n, u in _xs.items() if any(n == x[1] for x in _got)}
     for _o in ("date", "name", "location"):
-        _h = (_RPg / f"{C.ISSUE}-all-events-by-{_o}.html").read_text(encoding="utf-8")
+        _h = (_RPg / f"{C.ISSUE}-all-events-by-{_o}.html").read_text(encoding="utf-8").split('<section class="ph-far-future"', 1)[0]  # R163: the Save the Date block is not a calendar row
         _rows = []   # each row is prefixed with its group heading (the By Name page carries the name in the heading only)
         for _g in re.split(r'(?=<h2 class="gx-h">)', _h.split('class="ph-activities"', 1)[1]):
             _hd = (re.match(r'<h2 class="gx-h">(.*?)<span', _g) or [None, ""])[1]
@@ -654,7 +654,7 @@ if C.ISSUE >= _sr83.R140_FROM:
     for _n140, _x140 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p140 = _sr83.reference_trash_problems(_x140)
         L.ok("R140", not _p140, f"{_n140}: Reference Guide trash entry is the minimal bullet list" + (f" {_p140}" if _p140 else ""))
-if C.ISSUE >= _sr83.R141_FROM:
+if _sr83.R141_FROM <= C.ISSUE <= _sr83.R141_UNTIL:
     _rp141 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
     _pf141 = _rp141 / "pages" / _sr83.VALET_NOTICE_PAGE
     _pg141 = _pf141.read_text(encoding="utf-8") if _pf141.exists() else ""
@@ -812,6 +812,16 @@ if C.ISSUE >= _sr83.R155_FROM:
     for _n155, _x155 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p155 = _sr83.dec6_notices_keep_problems(C.ISSUE, _x155, label=_n155)
         L.ok("R155", not _p155, f"{_n155}: Community Notices are the approved keep-list; expired and volunteer notices stay off" + (f" {_p155}" if _p155 else ""))
+
+# R163 (Steven Dec 3 2026 12:42 PM ET, voice): far-future flyer events live on the All Events List pages (text + image), not on the main page.
+if C.ISSUE >= _sr83.R163_FROM and getattr(C, "FAR_FUTURE_EVENTS", None):
+    _main163 = {"preview": page}
+    if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists(): _main163["SEND"] = (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8")
+    _rp163 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)) / "pages"
+    _list163 = {f"All Events by {_o}": (_rp163 / f"{C.ISSUE}-all-events-by-{_o}.html").read_text(encoding="utf-8") for _o in ("date", "name", "location") if (_rp163 / f"{C.ISSUE}-all-events-by-{_o}.html").exists()}
+    _p163 = _sr83.far_future_problems(C.ISSUE, C.FAR_FUTURE_EVENTS, _main163, _list163, C.WINDOWS["MEETINGS"][1])
+    if len(_list163) != 3: _p163.append("R163: the three All Events pages were not all found")
+    L.ok("R163", not _p163, "far-future flyer events are on the All Events List pages (text + image), not on the main page" + (f" {_p163}" if _p163 else ""))
 
 # R156 (Steven Dec 1 2026 11:05 PM ET, voice): the Dec 6 main page shows Henry Klain's Oct 10 President's Message as a summary;
 # its three links resolve to the October 2026 archive entry and the teaser is verbatim from the archived message.
