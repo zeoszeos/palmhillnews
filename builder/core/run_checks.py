@@ -823,6 +823,11 @@ if C.ISSUE >= _sr83.R156_FROM and getattr(C, "PRESIDENT", None):
         else:
             L.ok("R156", not _p156, f"{_n156}: President's Message summary links the October 2026 archive entry; teaser verbatim from the archived message" + (f" {_p156}" if _p156 else ""))
 
+# R158 (Steven Dec 2 2026 ~11:43–11:44 PM ET, voice): intake scans both inboxes (gotwicz is the public-list primary news
+# source; palmhillblast is the Communications Committee / blast address); Community Story contributor emails are flagged for Steven.
+_p158 = _sr83.intake_routing_problems(_repo_arch)
+L.ok("R158", not _p158, "intake scans gotwicz (public list, primary news) and palmhillblast (committee list); Community Story contributor emails are flagged for Steven, never auto-published" + (f" {_p158}" if _p158 else ""))
+
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
 for r in res:
