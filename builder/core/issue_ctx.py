@@ -8,7 +8,7 @@ CORE = Path(__file__).resolve().parent
 ISSUES_DIR = CORE.parent / "issues"
 FULL = ("January","February","March","April","May","June","July","August","September","October","November","December")
 REQUIRED = ("ISSUE", "VOL_NO", "SHORT", "DEFAULT_REPO", "DEFAULT_WORK", "STORY", "NOTICES_DROPPED", "R60C_ICE_NOTICE",
-            "DRYRUN_OK", "STORY_OMIT_DRYRUN_NOTE", "LOCKED")
+            "DRYRUN_OK", "STORY_OMIT_DRYRUN_NOTE", "LOCKED")  # STORY_OMIT_DRYRUN_NOTE stays required so older issue files still load; R159 no longer uses it as a gate
 # Batch 5 (Steven Oct 24 2026 10:26 PM "Don't wait"): every per-issue item (events text, meetings overrides, notices, chair reports,
 # reports, Did You Know, archive rows) lives in the content file. Content files may use these shared names (pre-set before they load):
 PRESEED = {"BASE": "https://palmhillnews.vercel.app/pages/", "CAL": "https://www.palmhillcountryclub.net/calendar-1/",

@@ -76,9 +76,12 @@ def check_email(page):
     got = [t for _, t in _headings(page)]
     expect = SECTION_ORDER if THIS_WEEK_EXPECTED else SECTION_ORDER_NO_THIS_WEEK
     L.ok("L03", got == expect, f"section order {got}")
-    # L03b replaced by R45 (Steven, Oct 18 12:07 AM): the Oct 11 omission was never approved; a story row is required
+    # L03b / R45 / R159 (Steven, Dec 2 2026 11:49 PM ET): a story, when present, must pass the R45 row checks;
+    # when STORY is empty the section must be fully hidden (no written OK required).
     import sys as _s; _s.path.insert(0, __import__("os").path.join(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO), "scripts")); import style_rules as _sr45
-    L.ok("L03b", not _sr45.community_stories_violations(page), f"R45 Community Stories section {_sr45.community_stories_violations(page) or 'present'}")
+    _story_on = bool(getattr(C, "STORY", None))
+    _p45 = _sr45.community_stories_problems(page, _story_on)
+    L.ok("L03b", not _p45, ("R45 Community Stories row checks" if _story_on else "R159 Community Stories hidden (no story this week)") + (f" {_p45}" if _p45 else ""))
     # L04 hard exclusions
     for bad in ("Block Captain", "Test Meeting", "Private Event", "Message from Board President Henry Klain",
                 "Real Estate Committee Report", "Rules and Regulations Committee Report"):

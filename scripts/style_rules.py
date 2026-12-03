@@ -307,10 +307,12 @@ def assert_source_credits(s, name):
     return s
 
 
-# STYLE-RULES R45 (Steven, Oct 18 12:07 AM): every issue carries a Community Stories section with at least one story row
-# (title, date line, teaser, More → to the story page, Listen to its listen page). Leaving it out needs Steven's approval,
-# recorded in the builder (COMMUNITY_STORIES_OMIT_APPROVED = "<who/when>"); without it the build stops.
+# STYLE-RULES R45 (Steven, Oct 18 12:07 AM) + R159 (Steven, Dec 2 2026 11:49 PM ET, voice):
+# When a story is present, the Community Stories section carries at least one story row (title, date line, teaser,
+# More → to the story page, Listen to its listen page). When there is no story, R159 hides the whole section
+# (header and rows, no placeholder). A written OK to omit is no longer required.
 def community_stories_violations(s):
+    """R45 row-quality checks for a page that is supposed to SHOW a Community Stories section."""
     import re as _re
     h = s.find(">Community Stories</span>")
     if h < 0: return ["no Community Stories section"]
@@ -321,12 +323,27 @@ def community_stories_violations(s):
     if not _re.search(r'href="[^"]*listen[^"]*"', sec): bad.append("Community Stories row has no Listen link")
     if not _re.search(r'>(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, [A-Z][a-z]{2} \d{1,2}, \d{4}<', sec): bad.append("Community Stories row has no date line")
     return bad
-def assert_community_stories(s, name, omit_approved=None):
-    if omit_approved:
-        if ">Community Stories</span>" in s: raise SystemExit(f"R45: {name}: omission approved ({omit_approved}) but the section is present")
-        return s
-    bad = community_stories_violations(s)
-    if bad: raise SystemExit(f"R45: {name}: " + "; ".join(bad) + " (an issue without a story needs Steven's approval: COMMUNITY_STORIES_OMIT_APPROVED)")
+
+def community_stories_problems(html, story_present=True):
+    """R45/R159 guard: when a story is present the section must exist and pass the R45 row checks;
+    when there is no story the section must be fully absent (no header, no placeholder)."""
+    has = (html or "").count(">Community Stories</span>")
+    if not story_present:
+        hits = []
+        if has:
+            hits.append("R159: Community Stories must be fully hidden when there is no story (no header, no placeholder)")
+        return hits
+    if has > 1:
+        return ["Community Stories section appears more than once"]
+    return community_stories_violations(html or "")
+
+def assert_community_stories(s, name, omit_approved=None, story_present=None):
+    """R159: `omit_approved` is accepted for older callers but is no longer a gate."""
+    if story_present is None:
+        story_present = not omit_approved
+    bad = community_stories_problems(s, story_present)
+    if bad:
+        raise SystemExit(f"R45/R159: {name}: " + "; ".join(bad))
     return s
 
 
@@ -2695,3 +2712,13 @@ def dec6_president_reprint_problems(issue, html, cfg, repo=None, label=""):
     except Exception as e:
         hits.append(f"R157: archive cross-link could not be checked ({e}){where}")
     return hits
+
+
+# R160 (Steven, Dec 2 2026 11:49 PM ET, voice): Friday Community Story candidate scan never writes STORY or an issue file.
+R160_GUARD = "story_candidate_write_problems"
+
+
+def story_candidate_write_problems(output_text="", written_paths=None):
+    """R160 guard: the candidate scan must not assign STORY or write builder/issues/*.py."""
+    import story_candidates as _sc160
+    return _sc160.story_candidate_write_problems(output_text, written_paths)
