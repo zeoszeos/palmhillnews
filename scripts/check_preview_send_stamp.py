@@ -10,7 +10,7 @@ R115b (Steven Nov 12 2026): the November 1 live preview still had those relative
 check() only looked at the issue passed to it (November 8). check() now scans every dated live preview from
 2026-11-01 on, and fails if a relative page/archive href remains or an absolute /pages/ target is missing on disk.
 Usage: python scripts/check_preview_send_stamp.py --issue 2026-10-25 [--root DIR] [--repo DIR]"""
-import argparse, re, shutil, sys
+import argparse, json, re, shutil, sys
 from pathlib import Path
 CAL = re.compile(r'<p class="ph-cal-check"[^>]*>([^<]*)</p>')
 MAST = re.compile(r'white-space:nowrap;">(\d{1,2}:\d{2} [AP]M)</span>')
@@ -61,16 +61,26 @@ def _rel_to_repo(path, repo):
     except ValueError:
         return str(path)
 
+def _redirect_served_paths(repo):
+    """Paths under /pages/ that vercel.json serves through an exact-source redirect (R15/R29: the big Link PDFs are hosted outside the
+    deploy tree, e.g. /pages/archive/link/Link-2026-12.pdf -> jsDelivr / the link-pdfs release). R157 links the December Link this way."""
+    try:
+        vj = json.loads((Path(repo) / "vercel.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {r["source"][len("/pages/"):] for r in vj.get("redirects", []) if r.get("source", "").startswith("/pages/") and ":" not in r["source"] and "*" not in r["source"]}
+
 def missing_page_targets(html, repo):
-    """Absolute PAGE hrefs whose path (query/fragment stripped) is not a file under repo/pages/."""
+    """Absolute PAGE hrefs whose path (query/fragment stripped) is neither a file under repo/pages/ nor an exact vercel.json redirect source."""
     missing, seen = [], set()
+    served = _redirect_served_paths(repo)
     for part in _outside_script(html):
         for url in re.findall(r'href="' + re.escape(PAGE) + r'([^"]+)"', part):
             path = url.split("?", 1)[0].split("#", 1)[0]
             if path in seen:
                 continue
             seen.add(path)
-            if not (Path(repo) / "pages" / path).is_file():
+            if not (Path(repo) / "pages" / path).is_file() and path not in served:
                 missing.append(url)
     return missing
 

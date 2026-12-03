@@ -2449,6 +2449,8 @@ def r156_teaser(cfg):
 def apply_president_summary(html, cfg):
     """R156: put the approved teaser on the President's Message row and use the R131 48px Listen icon (the seed row still
     has the old 512px icon). Row, date line, links, Source stay exactly as the Oct 25 / Nov 1 issues rendered them."""
+    if cfg.get("reprint"):
+        return apply_president_reprint(html, cfg)  # R157: flagged full-text reprint instead of the R156 teaser
     span = _r156_section(html)
     if not span:
         raise SystemExit("R156: From the Board President section is not on the page (is 'president' still in HIDE_SECTIONS?)")
@@ -2468,6 +2470,8 @@ def dec6_president_summary_problems(issue, html, cfg, repo=None, label=""):
     teaser's fragments are verbatim in the archived message; no new message page was made."""
     if not issue or issue < R156_FROM or not cfg:
         return []
+    if cfg.get("reprint"):
+        return dec6_president_reprint_problems(issue, html, cfg, repo, label)  # R157 replaces the teaser checks for a flagged reprint
     where = f" in {label}" if label else ""
     hits = []
     repo = _repo_root(repo)
@@ -2500,6 +2504,8 @@ def dec6_president_summary_problems(issue, html, cfg, repo=None, label=""):
             hits.append(f"R156: archive-items.json has no single presidents-message entry for {cfg['page']} with Listen {cfg['listen']} dated {cfg['date_iso']}{where}")
     except Exception as e:  # fail closed
         hits.append(f"R156: archive-items.json president entry could not be read ({e}){where}")
+    if cfg.get("_common_only"):
+        return hits
     # teaser: exact text, fragments verbatim in the archived message, length cap, no invented text
     m = re.search(r'<div style="font-size:15px;color:#333333;margin-top:3px;">(.*?)</div>', sec, re.S)
     teaser = _r156_norm(m.group(1)) if m else ""
@@ -2513,4 +2519,179 @@ def dec6_president_summary_problems(issue, html, cfg, repo=None, label=""):
     for frag in cfg["teaser_fragments"]:
         if _r156_norm(frag) not in msg_t:
             hits.append(f"R156: teaser fragment {frag!r} is not verbatim in the archived message pages/{cfg['page']}{where}")
+    return hits
+
+
+# R157 (Steven, Dec 2 2026, voice -- counts as his decision): a President's Message REPRINT may show its full text on the main page.
+# Allowed only when the issue content file flags it (PRESIDENT["reprint"] = dict(...) with an `approved` note). The flagged item is
+# exempt from the R18 3-line summary cap and replaces the R156 teaser. The text is the archived message page, word for word (no new
+# copy); a small quiet italic "Reprint" note (not a heading, banner or pill) sits at the top of the item, above the grey date line, and
+# credits the Link in the R83 "First published in the Palm Hill Link, <Month YYYY>" phrasing family, but accurately: "Also published
+# in the Palm Hill Link, December 2026" (Henry's Oct 10 email came first). The Link is only linked and credited, never taken apart.
+R157_GUARD = "dec6_president_reprint_problems"
+R157_LABEL = "Reprint"
+R157_NOTE_STYLE = "font-size:14px;font-style:italic;color:#666666;margin-top:2px;"  # same 14px #666666 as the R19 grey date line
+R157_BODY_STYLE = "font-size:15px;color:#333333;margin-top:3px;"                      # same 15px #333333 as every item summary
+R157_LEAD = "Also published in the "
+R157_LINK_TEXT = "Palm Hill Link, December 2026"
+R157_LINK_URL = "https://palmhillnews.vercel.app/pages/archive/link/Link-2026-12.pdf"   # absolute (R115); the Link archive's own href
+R157_LINK_COLOR = "#3A6B1A"
+R157_MIN_PX, R157_MAX_PX = 13, 15      # small, but never below the smallest text the main page already uses (13px Source line)
+R157_MIN_CONTRAST = 4.5
+
+
+def _r157_lum(hexc):
+    c = [int(hexc.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def r157_contrast(fg, bg="#FFFFFF"):
+    a, b = sorted((_r157_lum(fg), _r157_lum(bg)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+
+
+def r157_note_html(cfg):
+    rp = cfg["reprint"]
+    return (f'<div class="ph-reprint-note" style="{R157_NOTE_STYLE}">{_h.escape(rp.get("label", R157_LABEL), quote=False)} &middot; '
+            f'{R157_LEAD}<a href="{rp["link_url"]}" style="color:{R157_LINK_COLOR};">{_h.escape(rp["link_text"], quote=False)}</a></div>')
+
+
+def _r157_article(cfg, repo=None):
+    f = _repo_root(repo) / "pages" / cfg["page"]
+    t = f.read_text(encoding="utf-8")
+    a, b = t.index("<article>") + len("<article>"), t.index("</article>")
+    return t[a:b]
+
+
+def r157_body_html(cfg, repo=None):
+    """The archived message page's article, converted to email-safe inline-styled blocks. Text is untouched."""
+    t = _r157_article(cfg, repo).strip()
+    t = re.sub(r"<h2>(.*?)</h2>", r'<p style="font-weight:bold;margin:10px 0 6px 0;">\1</p>', t, flags=re.S)
+    t = t.replace("<ul>", '<ul style="margin:0 0 8px 0;padding-left:22px;">').replace("<li>", '<li style="margin:0 0 3px 0;">')
+    t = t.replace("<p>", '<p style="margin:0 0 8px 0;">')
+    t = re.sub(r"\n\s*", "", t)
+    return t
+
+
+def apply_president_reprint(html, cfg, repo=None):
+    """R157: replace the President's Message teaser with the full archived text and put the small Reprint note above the date line.
+    Row, date line, Read Full Message, Listen (R131 icon), Archives link and Source line stay as the Oct 25 / Nov 1 issues rendered them."""
+    span = _r156_section(html)
+    if not span:
+        raise SystemExit("R157: From the Board President section is not on the page (is 'president' still in HIDE_SECTIONS?)")
+    a, b = span
+    sec = html[a:b]
+    m = re.search(r'(<div style="font-size:15px;color:#333333;margin-top:3px;">)(.*?)(</div>)', sec, re.S)
+    if not m:
+        raise SystemExit("R157: President's Message summary line not found in the seed row")
+    sec = sec[:m.start()] + f'<div class="ph-reprint-body" style="{R157_BODY_STYLE}">' + r157_body_html(cfg, repo) + "</div>" + sec[m.end():]
+    d = re.search(r'<div style="font-size:14px;color:#666666;margin-top:2px;">[^<]*20\d\d</div>', sec)
+    if not d:
+        raise SystemExit("R157: grey date line not found in the seed row")
+    sec = sec[:d.start()] + r157_note_html(cfg) + sec[d.start():]
+    sec = re.sub(r'(<img src=")[^"]*speaker-read-aloud-green-gold-[^"]*(")', lambda x: x.group(1) + LISTEN_ICON_URL + x.group(2), sec)
+    return html[:a] + sec + html[b:]
+
+
+def _r157_tokens(t):
+    return len(_r156_norm(t).split())
+
+
+def dec6_president_reprint_problems(issue, html, cfg, repo=None, label=""):
+    """R157 guard: a flagged President's Message reprint on the Dec 6 main page.
+    (1) flag present with an approval note; (2) full archived text, word for word (heading, six bullets, three names, sign-off);
+    (3) small quiet Reprint note: italic, 13-15px, #666666 at >=4.5:1, not an h-tag/banner/pill/uppercase/bold, above the date line, once;
+    (4) the Link credit is an absolute link to the December 2026 Link archive entry (and that entry exists in the repo);
+    (5) date, Read Full Message, Listen (48px icon), Archives and Source line as in prior issues (R156 common checks)."""
+    if not issue or issue < R156_FROM or not cfg:
+        return []
+    rp = cfg.get("reprint")
+    if not rp:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    repo = _repo_root(repo)
+    if not (rp.get("approved") or "").strip():
+        hits.append(f"R157: reprint flag has no `approved` note (Steven's decision must be recorded in the issue file){where}")
+    hits += dec6_president_summary_problems(issue, html, dict(cfg, reprint=None, _common_only=True), repo, label)
+    span = _r156_section(html or "")
+    if not span:
+        return hits + [f"R157: the From the Board President section is missing{where}"]
+    sec = html[span[0]:span[1]]
+    # (2) full text
+    m = re.search(r'<div class="ph-reprint-body" style="[^"]*">(.*?)</div>', sec, re.S)
+    body = m.group(1) if m else ""
+    if not m:
+        hits.append(f"R157: the full-text reprint body (ph-reprint-body) is not on the main page{where}")
+    want = _r156_norm(_r157_article(cfg, repo))
+    if m and _r156_norm(body) != want:
+        hits.append(f"R157: reprint text on the page ({_r157_tokens(body)} words) is not the archived message word for word ({_r157_tokens(want)} words){where}")
+    for need in ("I understand there have been questions", "Motion to Establish a Land Advisory Team", "Dave Kohli", "Craig Mayer",
+                 "Greg Lockwood", "Respectfully,", "Henry Klain", "President, HOPH Inc"):
+        if m and _r156_norm(need) not in _r156_norm(body):
+            hits.append(f"R157: reprint text is missing {need!r}{where}")
+    if m and len(re.findall(r"<li\b", body)) != 9:
+        hits.append(f"R157: reprint text must keep all 9 list items (6 evaluation bullets + 3 team members){where}")
+    if m and "ph-reprint-body" in sec and sec.count("ph-reprint-body") != 1:
+        hits.append(f"R157: reprint body appears more than once{where}")
+    # (3) the small quiet note
+    notes = re.findall(r'<div class="ph-reprint-note" style="([^"]*)">(.*?)</div>', sec, re.S)
+    if len(notes) != 1:
+        hits.append(f"R157: the section must hold exactly one Reprint note, found {len(notes)}{where}")
+    else:
+        st, inner = notes[0]
+        txt = _r156_norm(inner)
+        mpx = re.search(r"font-size:(\d+)px", st)
+        px = int(mpx.group(1)) if mpx else 0
+        if not (R157_MIN_PX <= px <= R157_MAX_PX):
+            hits.append(f"R157: Reprint note font-size is {px}px, must be small text {R157_MIN_PX}-{R157_MAX_PX}px{where}")
+        if "font-style:italic" not in st:
+            hits.append(f"R157: Reprint note must be italic{where}")
+        mc = re.search(r"(?<![-\w])color:(#[0-9A-Fa-f]{6})", st)
+        if not mc or r157_contrast(mc.group(1)) < R157_MIN_CONTRAST:
+            hits.append(f"R157: Reprint note colour must be a hex colour with contrast >= {R157_MIN_CONTRAST}:1 on white{where}")
+        elif mc.group(1).upper() != "#666666":
+            hits.append(f"R157: Reprint note uses {mc.group(1)}; the builder's grey for small meta lines is #666666{where}")
+        if re.search(r"background|border|text-transform|font-weight|padding|border-radius|display:inline-block", st, re.I):
+            hits.append(f"R157: Reprint note must not be a banner, pill, bold or uppercase label (no background, border, padding, bold, text-transform){where}")
+        if not txt.startswith(R157_LABEL + " "):
+            hits.append(f"R157: Reprint note must start with the word {R157_LABEL!r}{where}")
+        if txt != _r156_norm(f"{rp.get('label', R157_LABEL)} \u00b7 {R157_LEAD}{rp['link_text']}"):
+            hits.append(f"R157: Reprint note wording is {txt!r}{where}")
+    if re.search(r"<h[1-6]\b", sec, re.I):
+        hits.append(f"R157: the President's Message item must not contain a heading tag (the Reprint note is not a heading){where}")
+    # order: note, then date line, then text
+    i_note, i_date = sec.find('class="ph-reprint-note"'), sec.find("Saturday, Oct 10, 2026")
+    i_body = sec.find('class="ph-reprint-body"')
+    if not (0 < i_note < i_date < i_body):
+        hits.append(f"R157: order must be Reprint note, grey date line (Saturday, Oct 10, 2026), full text{where}")
+    # (4) the Link credit
+    if rp.get("link_url") != R157_LINK_URL or rp.get("link_text") != R157_LINK_TEXT:
+        hits.append(f"R157: reprint link must be {R157_LINK_URL} labelled {R157_LINK_TEXT!r}{where}")
+    if not re.search(r'<a href="' + re.escape(R157_LINK_URL) + r'"[^>]*>' + re.escape(R157_LINK_TEXT) + "</a>", sec):
+        hits.append(f"R157: the Reprint note must link {R157_LINK_TEXT!r} to the absolute {R157_LINK_URL}{where}")
+    try:
+        li = _json.loads((repo / "data/link-issues.json").read_text(encoding="utf-8"))["issues"]
+        if not [i for i in li if i.get("month") == "2026-12" and i.get("pdf") == "Link-2026-12.pdf"]:
+            hits.append(f"R157: data/link-issues.json has no December 2026 Link entry{where}")
+    except Exception as e:
+        hits.append(f"R157: data/link-issues.json could not be read ({e}){where}")
+    arch = repo / "pages/archive/palm-hill-link.html"
+    if not arch.is_file() or 'href="link/Link-2026-12.pdf"' not in arch.read_text(encoding="utf-8"):
+        hits.append(f"R157: the Palm Hill Link archive page has no link/Link-2026-12.pdf entry for the URL to resolve to{where}")
+    # archive entry cross-link (builder-made): archive-items.json also_in + the generated President's Message archive page
+    try:
+        items = _json.loads((repo / "archive/archive-items.json").read_text(encoding="utf-8"))["sections"]["presidents-message"]["items"]
+        ent = [i for i in items if i.get("page") == cfg["page"]]
+        ai = (ent[0].get("also_in") or {}) if ent else {}
+        if ai.get("url") != R157_LINK_URL or ai.get("label") != R157_LINK_TEXT:
+            hits.append(f"R157: archive-items.json entry for {cfg['page']} needs also_in = {{label: {R157_LINK_TEXT!r}, url: {R157_LINK_URL}}}{where}")
+        if ent and "Email from Henry Klain, Oct 10, 2026" not in (ent[0].get("source") or ""):
+            hits.append(f"R157: the archive entry must keep its source 'Email from Henry Klain, Oct 10, 2026' (the Link is not the original){where}")
+        at = (repo / cfg["archive"]).read_text(encoding="utf-8")
+        if not re.search(r"Source: Email from Henry Klain, Oct 10, 2026(?:&nbsp;|\s){2,}" + re.escape(R157_LEAD) + r'<a href="' + re.escape(R157_LINK_URL) + r'">' + re.escape(R157_LINK_TEXT) + "</a>", at):
+            hits.append(f"R157: {cfg['archive']} must show 'Source: Email from Henry Klain, Oct 10, 2026' then '{R157_LEAD}{R157_LINK_TEXT}' linked to {R157_LINK_URL}{where}")
+    except Exception as e:
+        hits.append(f"R157: archive cross-link could not be checked ({e}){where}")
     return hits

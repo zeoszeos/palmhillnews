@@ -199,6 +199,11 @@ for (const it of S['manager-reports'].items) if (/weekly/i.test(it.title || ''))
 for (const it of S['weekly-manager-updates'].items) if (!/weekly/i.test(it.title || '')) throw new Error(`weekly-manager-updates lists a non-weekly item: ${it.title}`);
 const sorted = (k) => [...S[k].items].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 const issueDates = ITEMS.issues.map((i) => i.date).sort().reverse();
+// STYLE-RULES R157 (Steven, Dec 2 2026, voice): an item may carry `also_in: {label, url}` (a reprint elsewhere, e.g. the December 2026
+// Palm Hill Link). It is shown on the Source line AFTER the original source, in the same small meta style, with the same two-space gap the
+// Calendar / Webmaster double source uses, e.g. "Source: Email from Henry Klain, Oct 10, 2026   Also published in the Palm Hill Link,
+// December 2026" (linked). The original source stays first; the reprint is never shown as the origin. Absolute URL (R115).
+const alsoIn = (it) => (it.also_in && it.also_in.url && it.also_in.label) ? `&nbsp;&nbsp; Also published in the <a href="${esc(it.also_in.url)}">${esc(it.also_in.label)}</a>` : '';
 const issueLink = (date) => ITEMS.issues.some((i) => i.date === date) ? `<a href="issues/${date}.html">${shortDate(date)}</a>` : shortDate(date);
 // Steven, Oct 9: pages/archive/index.html is the PHNL issues page ONLY. pages/archive/main.html is the Main Archive
 // Page (every archive, issues included). Section pages and detail strips go up to the Main Archive Page.
@@ -268,7 +273,7 @@ function sectionPage(k) {
     out += `<div class="ph-row-meta">${[top.byline ? esc(top.byline) : null, when].filter(Boolean).join(' · ')}</div>\n`;
     if (top.summary) out += `<p class="ph-detail">${esc(top.summary)}</p>\n`;
     if (links) out += `<nav class="ph-links">${links}</nav>\n`;
-    if (top.source && !sec.plain_rows) out += `<div class="ph-row-meta">Source: ${esc(top.source)}</div>\n`;
+    if (top.source && !sec.plain_rows) out += `<div class="ph-row-meta">Source: ${esc(top.source)}${alsoIn(top)}</div>\n`;
     if (!sec.plain_rows && top.issues && top.issues.length) out += `<div class="ph-row-meta">In the newsletter: ${top.issues.slice().sort().map(issueLink).join(', ')}</div>\n`;
     out += `</section>\n`;
     if (rows.length) out += `<h2 class="ph-subhead ph-prev-head" id="previous">${esc(sec.feature_rest || 'Previous')}</h2>\n`;
@@ -299,7 +304,7 @@ function sectionPage(k) {
     if (it.text) out += `<div class="ph-detail">${esc(it.text)}</div>\n`;
     if (it.summary) out += `<div class="ph-detail">${esc(it.summary)}</div>\n`;
     if (it.external) out += `<nav class="ph-links"><a href="${esc(it.external)}">${esc(it.external_label || 'Open →')}</a></nav>\n`;
-    if (it.source && !sec.plain_rows) out += `<div class="ph-row-meta">Source: ${esc(it.source)}</div>\n`;
+    if (it.source && !sec.plain_rows) out += `<div class="ph-row-meta">Source: ${esc(it.source)}${alsoIn(it)}</div>\n`;
     const inNl = (!sec.plain_rows && it.issues && it.issues.length) ? `In the newsletter: ${it.issues.slice().sort().map(issueLink).join(', ')}` : '';
     // STYLE-RULES R32 (Steven, Oct 17): an archive-only chair report (issues: []) keeps the R28 bottom line, labelled "Archive only"
     const inNlFoot = inNl || ((sec.listen_bottom || sec.listen_title) && it.listen && !sec.plain_rows && Array.isArray(it.issues) && !it.issues.length ? 'In the newsletter: Archive only' : '');

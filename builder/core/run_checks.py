@@ -818,7 +818,10 @@ if C.ISSUE >= _sr83.R155_FROM:
 if C.ISSUE >= _sr83.R156_FROM and getattr(C, "PRESIDENT", None):
     for _n156, _x156 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p156 = _sr83.dec6_president_summary_problems(C.ISSUE, _x156, C.PRESIDENT, _repo_arch, label=_n156)
-        L.ok("R156", not _p156, f"{_n156}: President's Message summary links the October 2026 archive entry; teaser verbatim from the archived message" + (f" {_p156}" if _p156 else ""))
+        if C.PRESIDENT.get("reprint"):  # R157: flagged full-text reprint (the guard also runs the R156 link / archive-entry checks)
+            L.ok("R157", not _p156, f"{_n156}: President's Message full-text reprint (small italic Reprint note, December 2026 Link credit, date and links); exempt from R18" + (f" {_p156}" if _p156 else ""))
+        else:
+            L.ok("R156", not _p156, f"{_n156}: President's Message summary links the October 2026 archive entry; teaser verbatim from the archived message" + (f" {_p156}" if _p156 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
