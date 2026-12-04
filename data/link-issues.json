@@ -1,79 +1,18 @@
-{
-  "_about": "Palm Hill Link (club monthly magazine) issues. Steven OK'd hosting Oct 16, 2026 7:21 PM ET; moved out of the Vercel deployment Oct 17, 2026 (Deployment Storage). Each PDF lives on branch link-pdf-store (served by jsDelivr as application/pdf, 'url') and as an asset of GitHub release link-pdfs; /pages/archive/link/<pdf> redirects to 'url' (vercel.json via scripts/link_store.py). Current issue also at monthly-media NID=121.",
-  "current_hub": "https://monthly-media.com/mmnewsletter.php?NID=121",
-  "current_download": "https://monthly-media.com/newsletter_download.php?t=2b5b2dd2ab7bbfe9c96c757fddd4cd49&type=newsletter",
-  "_current_download": "R81 (Steven Oct 24/26 2026): the current monthly issue link at the top of palm-hill-link.html; was Helpful Webpages 'Palm Hill Link Monthly'. Refresh with locked_checks.resolve_latest_link_download() when a new Link comes out.",
-  "issues": [
-    {
-      "month": "2026-12",
-      "pdf": "Link-2026-12.pdf",
-      "bytes": 9838857,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@69bf32d52cc97787e0660b4d2358309a3215d34d/Link-2026-12.pdf",
-      "story": {
-        "title": "Story of the Month: Carolyn Hooper, Still Serving",
-        "page": "2026-12-carolyn-hooper-still-serving.html"
-      }
-    },
-    {
-      "month": "2026-11",
-      "pdf": "Link-2026-11.pdf",
-      "bytes": 9950334,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@4b8fc3402daa3654834369589f75704a74fce40c/Link-2026-11.pdf"
-    },
-    {
-      "month": "2026-10",
-      "pdf": "Link-2026-10.pdf",
-      "pages": 60,
-      "story": {
-        "title": "97½ and Still Chasing Birdies Instead of Birthdays",
-        "page": "2026-10-04-mary-leslie-chasing-birdies.html"
-      },
-      "bytes": 11318158,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-10.pdf"
-    },
-    {
-      "month": "2026-09",
-      "pdf": "Link-2026-09.pdf",
-      "story": {
-        "title": "For the Love of the Game: Marge Taylor",
-        "page": "2026-09-marge-taylor-love-of-the-game.html"
-      },
-      "bytes": 10292774,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-09.pdf"
-    },
-    {
-      "month": "2026-08",
-      "pdf": "Link-2026-08.pdf",
-      "bytes": 10744418,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-08.pdf"
-    },
-    {
-      "month": "2026-05",
-      "pdf": "Link-2026-05.pdf",
-      "bytes": 12043321,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-05.pdf"
-    },
-    {
-      "month": "2026-03",
-      "pdf": "Link-2026-03.pdf",
-      "bytes": 10763734,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-03.pdf"
-    },
-    {
-      "month": "2026-02",
-      "pdf": "Link-2026-02.pdf",
-      "bytes": 10615133,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-02.pdf"
-    },
-    {
-      "month": "2026-01",
-      "pdf": "Link-2026-01.pdf",
-      "story": {
-        "title": "Going Strong: Couples Golf Celebrates 17 Years",
-        "page": "2026-01-couples-golf-17-years.html"
-      },
-      "bytes": 10083978,
-      "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-01.pdf"
-    }
-  ]
-}
+{"_about": "Palm Hill Link (club monthly magazine) issues. Steven OK'd hosting Oct 16, 2026 7:21 PM ET; moved out of the Vercel deployment Oct 17, 2026 (Deployment Storage). Each PDF lives on branch link-pdf-store (served by jsDelivr as application/pdf, 'url') and as an asset of GitHub release link-pdfs; /pages/archive/link/<pdf> redirects to 'url' (vercel.json via scripts/link_store.py). Current issue also at monthly-media NID=121.",
+ "current_hub": "https://monthly-media.com/mmnewsletter.php?NID=121",
+ "current_download": "https://monthly-media.com/newsletter_download.php?t=2b5b2dd2ab7bbfe9c96c757fddd4cd49&type=newsletter",
+ "_current_download": "R81 (Steven Oct 24/26 2026): the current monthly issue link at the top of palm-hill-link.html; was Helpful Webpages 'Palm Hill Link Monthly'. Refresh with locked_checks.resolve_latest_link_download() when a new Link comes out.",
+ "issues": [
+  {"month": "2026-12", "pdf": "Link-2026-12.pdf", "bytes": 9838857, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@69bf32d52cc97787e0660b4d2358309a3215d34d/Link-2026-12.pdf", "story": {"title": "Story of the Month: Carolyn Hooper, Still Serving", "page": "2026-12-carolyn-hooper-still-serving.html"}},
+  {"month": "2026-11", "pdf": "Link-2026-11.pdf", "bytes": 9950334, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@4b8fc3402daa3654834369589f75704a74fce40c/Link-2026-11.pdf"},
+  {"month": "2026-10", "pdf": "Link-2026-10.pdf", "pages": 60, "story": {"title": "97½ and Still Chasing Birdies Instead of Birthdays", "page": "2026-10-04-mary-leslie-chasing-birdies.html"}, "bytes": 11318158, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-10.pdf"},
+  {"month": "2026-09", "pdf": "Link-2026-09.pdf", "story": {"title": "For the Love of the Game: Marge Taylor", "page": "2026-09-marge-taylor-love-of-the-game.html"}, "bytes": 10292774, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-09.pdf"},
+  {"month": "2026-08", "pdf": "Link-2026-08.pdf", "bytes": 10744418, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-08.pdf"},
+  {"month": "2026-07", "pdf": "Link-2026-07.pdf", "bytes": 5049564, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@e44a7c87b0c27348ad5e32effeec907b221636e4/Link-2026-07.pdf"},
+  {"month": "2026-06", "pdf": "Link-2026-06.pdf", "bytes": 5113536, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@e44a7c87b0c27348ad5e32effeec907b221636e4/Link-2026-06.pdf"},
+  {"month": "2026-05", "pdf": "Link-2026-05.pdf", "bytes": 12043321, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-05.pdf"},
+  {"month": "2026-04", "pdf": "Link-2026-04.pdf", "bytes": 5997256, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@e44a7c87b0c27348ad5e32effeec907b221636e4/Link-2026-04.pdf"},
+  {"month": "2026-03", "pdf": "Link-2026-03.pdf", "bytes": 10763734, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-03.pdf"},
+  {"month": "2026-02", "pdf": "Link-2026-02.pdf", "bytes": 10615133, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-02.pdf"},
+  {"month": "2026-01", "pdf": "Link-2026-01.pdf", "story": {"title": "Going Strong: Couples Golf Celebrates 17 Years", "page": "2026-01-couples-golf-17-years.html"}, "bytes": 10083978, "url": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-01.pdf"}
+ ]}
