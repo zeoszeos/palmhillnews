@@ -31,6 +31,8 @@ L_FAMILY = {  # locked checks (run_checks.py / locked_checks.py), by number
 FIX = {  # R-rules with a specific fix line (others: rule title from STYLE-RULES.md)
     "R156": "fix PRESIDENT in builder/issues/2026-12-06.py (page, listen, archive, teaser_fragments verbatim from the archived message page, <= 135 characters) and rebuild; never hand-edit the HTML",
     "R157": "fix PRESIDENT[\"reprint\"] in builder/issues/2026-12-06.py (label, link_text, link_url, approved), the archive-items.json also_in entry, then rebuild with scripts/build_archive.js and builder/build_issue.py; never hand-edit the HTML",
+    "R161": "comment out (do not delete) any code that reads or applies PH Newsletter Gmail labels and add the R161 retirement comment; emails are identified by sender per R158; do not change issue content or HTML; the gotwicz exclusion folder is a separate open item the builder does not check",
+
     "R159": "when STORY is empty the Community Stories section must be fully hidden (no header, no placeholder); when STORY is set, the section must show a row with More →, Listen and a date line. Do not use STORY_OMIT_APPROVED as a gate. Never hand-edit the HTML",
     "R160": "run scripts/story_candidates.py for the Friday candidate list; it must not write STORY or any issue file. Present the list to Steven; only his pick goes into the content file",
 
