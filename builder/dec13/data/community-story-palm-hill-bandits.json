@@ -1,0 +1,33 @@
+{
+  "id": "2026-06-palm-hill-bandits-by-dawns-early-light",
+  "title": "Palm Hill Bandits, By Dawn’s Early Light",
+  "title_print": "PALM HILL BANDITS, BY DAWN’S EARLY LIGHT",
+  "live_page_planned": "2026-06-palm-hill-bandits-by-dawns-early-light.html",
+  "listen_page": "2026-06-listen-palm-hill-bandits-by-dawns-early-light.html",
+  "date_line": "Jun 1, 2026",
+  "date_long": "June 1, 2026",
+  "date_iso": "2026-06-01",
+  "credit_line": "First published in the Palm Hill Link, June 2026",
+  "byline": "By Susan Kerr",
+  "kicker": "Cover Photo",
+  "cover_line": "PALM HILL BANDITS, BY DAWN’S EARLY LIGHT",
+  "teaser_candidate": "Since the early 1970s, the Bandits have played golf at Palm Hill Country Club. Their passions are golf, friendship and camaraderie – and maintaining the same set of rules, practices and scoring system developed more than five decades ago.",
+  "approved_add": "Steven Leonowicz, Dec 4, 2026, voice (call-aae5ad90): prepare the Community Stories section for the Dec 13, 2026 issue (Vol. 1, No. 22) using the June 2026 Link story 'Palm Hill Bandits, By Dawn's Early Light' by Susan Kerr (pp. 2 and 4). Do not merge or publish.",
+  "source": "Palm Hill Link, June 2026, Issue 4, 50th Year, cover plus pages 2 and 4. By Susan Kerr. Cover photos by Gary Kerr/Jeff Wesolowski. Verbatim from pdftotext -layout of Link-2026-06.pdf (sha256 a060bae4ffdb192a306319593b873a8dc544a9a7e53c1c296a99636e2c41840c; builder/dec13/data/link-2026-06-p2-p4-raw.txt). Line-break hyphenation rejoined (end-of-year); drop cap and the 'continued on page 4' jump line dropped; page footers and the Editor Needed / Attention Submitters boxes are not part of the story. The lowercase 'bandits' in paragraph 3 is as printed. Date line is 1 June 2026, the first of the Link issue month (R83); the story's event date is April 6 (year not printed). PDF is in the link-pdfs GitHub release; archive-page entry is in draft PR #192, not yet on main.",
+  "link_pdf": "https://github.com/zeoszeos/palmhillnews/releases/download/link-pdfs/Link-2026-06.pdf",
+  "photo": {
+    "src": "https://palmhillnews.vercel.app/assets/images/phnews/2026-06/palm-hill-bandits-cover-clean-june-2026.jpg",
+    "w": 619,
+    "h": 325,
+    "alt": "A large group of Palm Hill Bandits golfers gathered at dawn on the Palm Hill golf course, standing and kneeling in front of the rain shelter, with trees and a pale sky behind them.",
+    "caption": "PALM HILL BANDITS, BY DAWN’S EARLY LIGHT. Photos by Gary Kerr/Jeff Wesolowski",
+    "note": "From the June 2026 Link cover, which is one flattened 700x850 embedded JPEG (builder/dec13/data/link-2026-06-cover-embedded.jpg). The photograph was cropped from that file at box (40, 366, 659, 691), dropping the masthead, yellow title band and green footer (R84: flat frame bands may be cropped). Two print overlays that sat in the photo pixels were removed by filling those areas from nearby sky and grass: '(See Story Inside. Page 2)' in the sky and 'Photos by Gary Kerr/Jeff Wesolowski' on the grass. The uncleaned crop is builder/dec13/data/palm-hill-bandits-cover-crop-with-print-june-2026.jpg. Page 2 carries the same group photo as a separate 309x161 embedded JPEG with no overlays (builder/dec13/data/link-2026-06-p2-photo-embedded.jpg); it was not used on the page because the cover crop is larger. Not placed on the main-page card (R84 text-only teaser unless Steven picks a photo under R145)."
+  },
+  "paragraphs": [
+    "On the Cover: Many Palm Hill Bandits are pictured on the LINK cover as they gathered April 6 for their traditional annual last hurrah round of golf and end-of-year awards party before their snowbird members headed north. The Bandits who stay at Palm Hill will continue through the late spring, summer and fall, gathering as a group at dawn’s early light to play golf together. They invite all to join them.",
+    "Since the early 1970s, the Bandits have played golf at Palm Hill Country Club. Their passions are golf, friendship and camaraderie – and maintaining the same set of rules, practices and scoring system developed more than five decades ago.",
+    "Beyond golf, their code as a group and their longtime standards demonstrate a deep commitment to serve and care for Palm Hill as a community, for the Golf Course and for each other. The longer they are members, some of them say, the more they understand the dedication and responsibility this group fosters in Palm Hill. Many bandits are longtime residents and shareholders whose experiences and perspectives are invaluable to the community.",
+    "Across the years, the Bandits have been a consistent and reliable part of the platoon of volunteers at Palm Hill. They lead and serve on Palm Hill committees and on Palm Hill’s Board of Directors. One has offered free group golf lessons for more than 18 years. Some work on projects on the golf course and other Palm Hill infrastructure projects, including tracking and handling water, piping and irrigation problems. They sponsor and help out at events; they fix homeowners’ toilets. As with many other Palm Hill volunteers, much of their work is done behind the scenes.",
+    "Thank you, Bandits – past, present and future – for your contributions and your long and continuing traditions at Palm Hill."
+  ]
+}
