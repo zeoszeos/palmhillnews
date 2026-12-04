@@ -2817,6 +2817,8 @@ def intake_routing_problems(repo=None):
         for phrase in R158_REQUIRED_PHRASES:
             if phrase not in rule:
                 hits.append(f"R158: STYLE-RULES.md R158 must include {phrase!r}")
+    return hits
+
 
 # R163 (Steven, Dec 3 2026 12:42 PM ET, voice): far-future events announced by a flyer / image-only notice go on the
 # All Events List pages now, with the flyer's text extracted verbatim plus the image, and not on the main page.
