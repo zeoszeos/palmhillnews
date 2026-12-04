@@ -19,10 +19,14 @@ SECTIONS=[
  ('Rules & Regulations Committee',('rules-and-regulations','')),
  ('Real Estate Committee',('real-estate','')),
  ('Palm Hill Management Resource Team Town Hall Meeting Video',('special-meetings','PHMRT Town Hall')),
+ ('Palm Hill Management Resource Team Town Hall Meeting Videos',('special-meetings','PHMRT Town Hall')),
  ('Cable Broker Videos',('special-meetings','Cable Broker')),
+ ('Cable Broker Videos 2023 & 2025',('special-meetings','Cable Broker')),
  ('Strategic Planning Presentation Videos',('special-meetings','Strategic Planning')),
  ('Town Hall “Land Purchase Initiative” Meeting Video',('special-meetings','Land Purchase Initiative Town Hall')),
+ ('Town Hall “Land Purchase Initiative” Meeting Videos',('special-meetings','Land Purchase Initiative Town Hall')),
  ('Training Videos','STOP'),
+ ('Fireside Chat Video',('fireside-chat','Fireside Chat')),
 ]
 def txt(s): return ' '.join(html.unescape(re.sub(r'<[^>]+>',' ',s)).replace('\xa0',' ').split())
 def fetch():
@@ -53,7 +57,11 @@ def parse(s):
     label=txt(m.group(2)); d=re.match(r'(\d\d)/(\d\d)/(\d{4})\s*(.*)',label)
     if not d: continue
     url=html.unescape(m.group(1)); g,meeting=cur
-    items.append(dict(group=g,meeting=meeting,date=f'{d[3]}-{d[1]}-{d[2]}',label=label,note=d[4].strip(' .-'),url=url))
+    note=d[4].strip(' .-')
+    # Club video lists also include dated "minutes" PDF/DOCX files; those are not recordings.
+    if re.search(r'\bminutes\b', note, re.I): continue
+    if re.search(r'\.(pdf|docx?)($|\?)', url, re.I) or 'editor_upload' in url: continue
+    items.append(dict(group=g,meeting=meeting,date=f'{d[3]}-{d[1]}-{d[2]}',label=label,note=note,url=url))
   return items
 def main():
   s=fetch(); items=parse(s)
