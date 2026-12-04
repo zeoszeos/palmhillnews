@@ -6,6 +6,7 @@
 - listen_fix(html): Listen link one line, right cell 14px inset.
 """
 import re, html as _h
+from datetime import date as _date
 MON3 = ("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec")
 FULL = ("January","February","March","April","May","June","July","August","September","October","November","December")
 _ABBR = {**{m: FULL[i] for i, m in enumerate(MON3)}, "Sept": "September"}
@@ -1616,6 +1617,7 @@ def reference_trash_problems(html):
 # Community Notice on the Nov 22 issue, in the source's own wording. Sources: RPM email Nov 17 2026
 # 3:48 PM ET (gotwicz 1a1eb44bde4f4eee) and Bob Newport Webmaster note Nov 18 (1a1f09b8bf98e63b).
 R141_FROM = "2026-11-22"
+R141_UNTIL = "2026-11-29"   # R162: the valet notice ran Nov 22 and Nov 29; dropped from Dec 6 (Steven Dec 3 12:30 PM ET, "6 y")
 VALET_NOTICE_TITLE = "New Valet Trash Service"
 VALET_NOTICE_PAGE = "2026-11-17-new-valet-trash-service-notice.html"
 VALET_NOTICE_REQUIRED = (
@@ -2211,4 +2213,529 @@ def calendar_location_problems(html, events, overrides=None, venue_map=None, tit
                 f"R150: {title!r} on {date_iso or 'undated'} shows {loc!r}, "
                 f"but the {source} wording is {expected!r}{where}"
             )
+    return hits
+
+
+# R151 (Steven, Nov 30 2026 ~6:55 AM ET, voice: fix the Recurring year so the label
+# reads January 4, 2027). A section window that spans two calendar years must carry
+# the end date's year, not a hardcoded start year.
+R151_FROM = "2026-12-06"
+R151_GUARD = "window_range_year_problems"
+R151_SECTION = "Recurring Meetings & Events"
+
+
+def window_through_label(start_iso, end_iso, months=MON3):
+    """Short window label used in the builder before enforce_title_months (R151)."""
+    a, b = _date.fromisoformat(start_iso), _date.fromisoformat(end_iso)
+    return f"{months[a.month - 1]} {a.day} through {months[b.month - 1]} {b.day}, {b.year}"
+
+
+def window_range_year_problems(html, start_iso, end_iso, section=None, label=""):
+    """R151: the section's 'through' range must use the end date's year."""
+    if not html or not start_iso or not end_iso:
+        return []
+    a, b = _date.fromisoformat(start_iso), _date.fromisoformat(end_iso)
+    section = section or R151_SECTION
+    where = f" in {label}" if label else ""
+    start = -1
+    for n in (section, section.replace("&", "&amp;"), section.replace("&amp;", "&")):
+        i = html.find(">" + n + "</span>")
+        if i >= 0:
+            start = i
+            break
+    if start < 0:
+        return []
+    end = len(html)
+    for stop in ("Community Notices", "Committee Chair Reports", "Weekly Manager Update",
+                 "Community Stories", "All Events"):
+        j = html.find(">" + stop + "</span>", start + 1)
+        if 0 < j < end:
+            end = j
+    text = _h.unescape(re.sub(r"<[^>]+>", " ", html[start:end]))
+    text = re.sub(r"\s+", " ", text)
+    mon_full, mon3 = FULL[b.month - 1], MON3[b.month - 1]
+    right = re.compile(rf"through\s+(?:{mon_full}|{mon3})\.?\s+{b.day},\s+{b.year}\b")
+    hits = []
+    if not right.search(text):
+        hits.append(
+            f"R151: {section} range must end with {mon_full} {b.day}, {b.year}{where}"
+        )
+    if a.year != b.year:
+        wrong = re.compile(rf"through\s+(?:{mon_full}|{mon3})\.?\s+{b.day},\s+{a.year}\b")
+        if wrong.search(text):
+            hits.append(
+                f"R151: {section} shows {mon_full} {b.day}, {a.year} but the window ends in {b.year}{where}"
+            )
+    return hits
+
+
+# R152 (Steven, Nov 30 2026 ~6:55 AM ET, voice: ear cleanings are still okay to put
+# in as an event). A Meetings-category calendar item that is not a committee/board
+# meeting stays off This Week / Next Week / All Events unless the content file
+# lists its exact calendar name in EVENTS_FROM_MEETINGS_CATEGORY. MasterPlan stays
+# on the standing allowlist.
+R152_FROM = "2026-12-06"
+R152_GUARD = "meetings_allowlist_problems"
+DEFAULT_MEETINGS_CAT_ALLOWED = frozenset({"Palm Hill MasterPlan Team"})
+R152_EVENT_SECTIONS = ("Events - This Week", "Events - Next Week", "Events - Upcoming")
+
+
+def meetings_cat_allowed(extra=None):
+    """Standing MasterPlan allowlist plus this issue's EVENTS_FROM_MEETINGS_CATEGORY."""
+    extra = extra or []
+    return set(DEFAULT_MEETINGS_CAT_ALLOWED) | {str(x).strip() for x in extra if str(x).strip()}
+
+
+def meetings_allowlist_problems(html, events, allowlist, this_week=None, next_week=None, label=""):
+    """R152: an allowlisted Meetings-category event in This Week or Next Week must appear there."""
+    if not html:
+        return []
+    names = meetings_cat_allowed(allowlist)
+    where = f" in {label}" if label else ""
+    shown = {(title, date_iso) for section, title, loc, date_iso in r150_calendar_rows_from_html(html)
+             if section in R152_EVENT_SECTIONS}
+    hits = []
+    for e in events or []:
+        name = (e.get("name") or "").strip()
+        if e.get("category") != "Meetings" or name not in names:
+            continue
+        if e.get("status") and e.get("status") != "CONFIRMED":
+            continue
+        d = (e.get("date") or "").strip()
+        window = None
+        if this_week and this_week[0] <= d <= this_week[1]:
+            window = "Events - This Week"
+        elif next_week and next_week[0] <= d <= next_week[1]:
+            window = "Events - Next Week"
+        if not window:
+            continue
+        if (name, d) not in shown:
+            hits.append(f"R152: {name!r} on {d} is allowlisted but missing from {window}{where}")
+    return hits
+
+
+# R153 (Steven, Nov 30 2026 ~6:55 AM ET, voice: pull Megan's November 13 report).
+# When HIDE_SECTIONS includes 'manager', the Weekly Manager Update header stays off
+# this issue (R104). Archive manager pages are not rewritten.
+R153_FROM = "2026-12-06"
+R153_GUARD = "hidden_manager_section_problems"
+
+
+def hidden_manager_section_problems(html, hide_sections=None, label=""):
+    """R153: HIDE_SECTIONS 'manager' means the Weekly Manager Update header is absent."""
+    if not hide_sections or "manager" not in hide_sections:
+        return []
+    if html and ">Weekly Manager Update</span>" in html:
+        where = f" in {label}" if label else ""
+        return [f"R153: Weekly Manager Update is hidden for this issue but the header is present{where}"]
+    return []
+
+
+# R154 (Steven, Nov 30 2026 ~6:55 AM ET, voice: leave in the November 10 chair report).
+# CHAIR_MAIN_OMIT drops named committee/date cards from the main page only. Full
+# report pages and archive rows stay.
+R154_FROM = "2026-12-06"
+R154_GUARD = "chair_main_omit_problems"
+
+
+def _r154_omit_keys(omit_list):
+    keys = set()
+    for item in omit_list or []:
+        if isinstance(item, (list, tuple)) and len(item) >= 2:
+            keys.add((str(item[0]), str(item[1])))
+        else:
+            keys.add((str(item), None))
+    return keys
+
+
+def chair_main_omit_problems(html, omit_list, label=""):
+    """R154: an omitted chair card's committee heading must not appear on the main page."""
+    if not html or not omit_list:
+        return []
+    h = html.find(">Committee Chair Reports</span>")
+    if h < 0:
+        return []
+    end = len(html)
+    for stop in ("Weekly Manager Update", "Community Stories", "Community Notices",
+                 "Recurring Meetings &amp; Events", "Recurring Meetings & Events"):
+        j = html.find(">" + stop + "</span>", h + 1)
+        if 0 < j < end:
+            end = j
+    sec = html[h:end]
+    where = f" in {label}" if label else ""
+    hits = []
+    for name, dt in _r154_omit_keys(omit_list):
+        if f">{name}</td>" in sec or f">{name}</span>" in sec:
+            hits.append(f"R154: {name}{(' ('+dt+')') if dt else ''} is on CHAIR_MAIN_OMIT but still on the main page{where}")
+    return hits
+
+
+# R155 (Steven, Nov 30 2026 7:52 AM ET, chat: "Four notices r ok" / "No volunteer notice").
+# The Dec 6 Community Notices section is exactly the approved R130 keep-list, in
+# this order. The four expired Nov 29 notices stay dropped. No South volunteer
+# notice is added. Pages and archive rows stay.
+R155_FROM = "2026-12-06"
+R155_GUARD = "dec6_notices_keep_problems"
+R155_DEC6_NOTICES = [
+    "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice"), newest first
+    "Palm Hill Annual Golf Cart Parade",
+    "Christmas Golf Cart Route",
+]
+R155_DEC6_DROPPED = [
+    "Spectrum Fiber Upgrade",   # R162: Steven Dec 3 12:30 PM ET, "6 y"
+    "New Valet Trash Service",  # R162
+    "South Coffee and Christmas Breakfast",
+    "Ladies Christmas Luncheon",
+    "Pianist Needed for Cantata Ensemble",
+    "2027 South Rec Club Seeking Officers",
+]
+R155_KEEP_LISTS = {"2026-12-06": R155_DEC6_NOTICES}
+R155_DROPPED_LISTS = {"2026-12-06": R155_DEC6_DROPPED}
+
+
+def dec6_notices_keep_problems(issue, html, expected=None, dropped=None, label=""):
+    """R155: Community Notices match the approved keep-list; expired and volunteer notices stay off."""
+    if not issue or issue < R155_FROM:
+        return []
+    if expected is None:
+        expected = R155_KEEP_LISTS.get(issue)
+    if dropped is None:
+        dropped = R155_DROPPED_LISTS.get(issue)
+    if expected is None:
+        return []
+    where = f" in {label}" if label else ""
+    titles = [t for t, _d in r143_notices_from_html(html)]
+    hits = []
+    if titles != list(expected):
+        hits.append(f"R155: Community Notices are {titles}, expected exactly {list(expected)}{where}")
+    for name in dropped or []:
+        if name in titles:
+            hits.append(f"R155: dropped notice {name!r} is still in Community Notices{where}")
+    return hits
+
+
+
+# R156 (Steven, Dec 1 2026 11:05 PM ET, voice): Henry Klain's Oct 10 land purchase message is shown again on the
+# Dec 6 main page, as a short summary that links the existing October 2026 archive entry, because the December Link
+# reprinted it. The issue content file's PRESIDENT dict holds the data (existing message page, Listen page, archive
+# page, teaser fragments in Henry's own words). No new message page is created. The teaser is the fragments joined by
+# " … " and every fragment must be a verbatim substring of the archived message page (whitespace and quotes
+# normalised). Max 3 lines at 390px (R18) = R66 character cap. R104 (hide) no longer applies on Dec 6.
+R156_FROM = "2026-12-06"
+R156_GUARD = "dec6_president_summary_problems"
+R156_BASE = "https://palmhillnews.vercel.app/pages/"
+R156_SECTION = "From the Board President"
+R156_MAX_CHARS = 135  # same 3-line phone cap as R66 (15px, ~45 chars a line at 390px, conservative)
+_R156_SEP = " \u2026 "
+
+
+def _r156_norm(t):
+    t = _h.unescape(re.sub(r"<[^>]+>", " ", t or ""))
+    t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _r156_section(html):
+    h = html.find(f">{R156_SECTION}</span>")
+    if h < 0:
+        return None
+    a = max(html.rfind('<div class="canonical-section"', 0, h), html.rfind('<div class="section04"', 0, h))  # SEND adds a style attr
+    nxt = [x for x in (html.find('<div class="canonical-section"', h), html.find('<div class="section04"', h)) if x > 0]
+    return max(a, 0), (min(nxt) if nxt else len(html))
+
+
+def r156_teaser(cfg):
+    return _R156_SEP.join(cfg["teaser_fragments"])
+
+
+def apply_president_summary(html, cfg):
+    """R156: put the approved teaser on the President's Message row and use the R131 48px Listen icon (the seed row still
+    has the old 512px icon). Row, date line, links, Source stay exactly as the Oct 25 / Nov 1 issues rendered them."""
+    if cfg.get("reprint"):
+        return apply_president_reprint(html, cfg)  # R157: flagged full-text reprint instead of the R156 teaser
+    span = _r156_section(html)
+    if not span:
+        raise SystemExit("R156: From the Board President section is not on the page (is 'president' still in HIDE_SECTIONS?)")
+    a, b = span
+    sec = html[a:b]
+    m = re.search(r'(<div style="font-size:15px;color:#333333;margin-top:3px;">)(.*?)(</div>)', sec, re.S)
+    if not m:
+        raise SystemExit("R156: President's Message teaser line not found in the seed row")
+    sec = sec[:m.start(2)] + _h.escape(r156_teaser(cfg), quote=False) + sec[m.end(2):]
+    sec = re.sub(r'(<img src=")[^"]*speaker-read-aloud-green-gold-[^"]*(")', lambda x: x.group(1) + LISTEN_ICON_URL + x.group(2), sec)
+    return html[:a] + sec + html[b:]
+
+
+def dec6_president_summary_problems(issue, html, cfg, repo=None, label=""):
+    """R156 guard: Dec 6 main page has the From the Board President section with ONE item, the existing October 2026
+    message; Read Full Message / Listen / archive links are absolute and resolve to the October 2026 archive entry; the
+    teaser's fragments are verbatim in the archived message; no new message page was made."""
+    if not issue or issue < R156_FROM or not cfg:
+        return []
+    if cfg.get("reprint"):
+        return dec6_president_reprint_problems(issue, html, cfg, repo, label)  # R157 replaces the teaser checks for a flagged reprint
+    where = f" in {label}" if label else ""
+    hits = []
+    repo = _repo_root(repo)
+    span = _r156_section(html or "")
+    if not span or (html or "").count(f">{R156_SECTION}</span>") != 1:
+        return [f"R156: the From the Board President section must be on the page exactly once{where}"]
+    sec = html[span[0]:span[1]]
+    page_url, listen_url = R156_BASE + cfg["page"], R156_BASE + cfg["listen"]
+    arch_url = "https://palmhillnews.vercel.app/" + cfg["archive"]
+    if sec.count("President&#x27;s Message</td>") + sec.count("President's Message</td>") != 1 or sec.count("Read Full Message \u2192</a>") != 1:
+        hits.append(f"R156: the section must hold exactly one President's Message item{where}")
+    if re.search(r"President(?:&#x27;|')s Message</td>", sec) and re.search(r"President(?:&#x27;|')s Message[^<]*(?:20\d\d|Oct|October)[^<]*</td>", sec):
+        hits.append(f"R156/R19: item title must not carry a date{where}")
+    for name, url, txt in (("Read Full Message", page_url, "Read Full Message \u2192"), ("Listen", listen_url, "Listen"),
+                           ("President's Message Archives", arch_url, "President's Message Archives \u2192")):
+        if not re.search(r'<a href="' + re.escape(url) + r'"[^>]*>(?:<img[^>]*>)?' + re.escape(txt) + "</a>", sec):
+            hits.append(f"R156: {name} link must be the absolute {url}{where}")
+    for rel in ("pages/" + cfg["page"], "pages/" + cfg["listen"], cfg["archive"]):
+        if not (repo / rel).is_file():
+            hits.append(f"R156: linked file {rel} does not exist in the repo{where}")
+    # the three links resolve to the October 2026 archive entry (archive page lists it with the same page + Listen)
+    arch_f = repo / cfg["archive"]
+    arch_t = arch_f.read_text(encoding="utf-8") if arch_f.is_file() else ""
+    if cfg["page"] not in arch_t or cfg["listen"] not in arch_t:
+        hits.append(f"R156: archive page {cfg['archive']} does not list the October 2026 entry (page + Listen){where}")
+    try:
+        items = _json.loads((repo / "archive/archive-items.json").read_text(encoding="utf-8"))["sections"]["presidents-message"]["items"]
+        ent = [i for i in items if i.get("page") == cfg["page"]]
+        if len(ent) != 1 or ent[0].get("listen") != cfg["listen"] or ent[0].get("date") != cfg["date_iso"]:
+            hits.append(f"R156: archive-items.json has no single presidents-message entry for {cfg['page']} with Listen {cfg['listen']} dated {cfg['date_iso']}{where}")
+    except Exception as e:  # fail closed
+        hits.append(f"R156: archive-items.json president entry could not be read ({e}){where}")
+    if cfg.get("_common_only"):
+        return hits
+    # teaser: exact text, fragments verbatim in the archived message, length cap, no invented text
+    m = re.search(r'<div style="font-size:15px;color:#333333;margin-top:3px;">(.*?)</div>', sec, re.S)
+    teaser = _r156_norm(m.group(1)) if m else ""
+    want = _r156_norm(r156_teaser(cfg))
+    if teaser != want:
+        hits.append(f"R156: teaser on the page is {teaser!r}, expected {want!r}{where}")
+    if len(want) > R156_MAX_CHARS:
+        hits.append(f"R156/R18: teaser is {len(want)} characters (max {R156_MAX_CHARS}, 3 lines at 390px){where}")
+    msg_f = repo / "pages" / cfg["page"]
+    msg_t = _r156_norm(msg_f.read_text(encoding="utf-8")) if msg_f.is_file() else ""
+    for frag in cfg["teaser_fragments"]:
+        if _r156_norm(frag) not in msg_t:
+            hits.append(f"R156: teaser fragment {frag!r} is not verbatim in the archived message pages/{cfg['page']}{where}")
+    return hits
+
+
+# R157 (Steven, Dec 2 2026, voice -- counts as his decision): a President's Message REPRINT may show its full text on the main page.
+# Allowed only when the issue content file flags it (PRESIDENT["reprint"] = dict(...) with an `approved` note). The flagged item is
+# exempt from the R18 3-line summary cap and replaces the R156 teaser. The text is the archived message page, word for word (no new
+# copy); a small quiet italic "Reprint" note (not a heading, banner or pill) sits at the top of the item, above the grey date line, and
+# credits the Link in the R83 "First published in the Palm Hill Link, <Month YYYY>" phrasing family, but accurately: "Also published
+# in the Palm Hill Link, December 2026" (Henry's Oct 10 email came first). The Link is only linked and credited, never taken apart.
+R157_GUARD = "dec6_president_reprint_problems"
+R157_LABEL = "Reprint"
+R157_NOTE_STYLE = "font-size:14px;font-style:italic;color:#666666;margin-top:2px;"  # same 14px #666666 as the R19 grey date line
+R157_BODY_STYLE = "font-size:15px;color:#333333;margin-top:3px;"                      # same 15px #333333 as every item summary
+R157_LEAD = "Also published in the "
+R157_LINK_TEXT = "Palm Hill Link, December 2026"
+R157_LINK_URL = "https://palmhillnews.vercel.app/pages/archive/link/Link-2026-12.pdf"   # absolute (R115); the Link archive's own href
+R157_LINK_COLOR = "#3A6B1A"
+R157_MIN_PX, R157_MAX_PX = 13, 15      # small, but never below the smallest text the main page already uses (13px Source line)
+R157_MIN_CONTRAST = 4.5
+
+
+def _r157_lum(hexc):
+    c = [int(hexc.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def r157_contrast(fg, bg="#FFFFFF"):
+    a, b = sorted((_r157_lum(fg), _r157_lum(bg)), reverse=True)
+    return (a + 0.05) / (b + 0.05)
+
+
+def r157_note_html(cfg):
+    rp = cfg["reprint"]
+    return (f'<div class="ph-reprint-note" style="{R157_NOTE_STYLE}">{_h.escape(rp.get("label", R157_LABEL), quote=False)} &middot; '
+            f'{R157_LEAD}<a href="{rp["link_url"]}" style="color:{R157_LINK_COLOR};">{_h.escape(rp["link_text"], quote=False)}</a></div>')
+
+
+def _r157_article(cfg, repo=None):
+    f = _repo_root(repo) / "pages" / cfg["page"]
+    t = f.read_text(encoding="utf-8")
+    a, b = t.index("<article>") + len("<article>"), t.index("</article>")
+    return t[a:b]
+
+
+def r157_body_html(cfg, repo=None):
+    """The archived message page's article, converted to email-safe inline-styled blocks. Text is untouched."""
+    t = _r157_article(cfg, repo).strip()
+    t = re.sub(r"<h2>(.*?)</h2>", r'<p style="font-weight:bold;margin:10px 0 6px 0;">\1</p>', t, flags=re.S)
+    t = t.replace("<ul>", '<ul style="margin:0 0 8px 0;padding-left:22px;">').replace("<li>", '<li style="margin:0 0 3px 0;">')
+    t = t.replace("<p>", '<p style="margin:0 0 8px 0;">')
+    t = re.sub(r"\n\s*", "", t)
+    return t
+
+
+def apply_president_reprint(html, cfg, repo=None):
+    """R157: replace the President's Message teaser with the full archived text and put the small Reprint note above the date line.
+    Row, date line, Read Full Message, Listen (R131 icon), Archives link and Source line stay as the Oct 25 / Nov 1 issues rendered them."""
+    span = _r156_section(html)
+    if not span:
+        raise SystemExit("R157: From the Board President section is not on the page (is 'president' still in HIDE_SECTIONS?)")
+    a, b = span
+    sec = html[a:b]
+    m = re.search(r'(<div style="font-size:15px;color:#333333;margin-top:3px;">)(.*?)(</div>)', sec, re.S)
+    if not m:
+        raise SystemExit("R157: President's Message summary line not found in the seed row")
+    sec = sec[:m.start()] + f'<div class="ph-reprint-body" style="{R157_BODY_STYLE}">' + r157_body_html(cfg, repo) + "</div>" + sec[m.end():]
+    d = re.search(r'<div style="font-size:14px;color:#666666;margin-top:2px;">[^<]*20\d\d</div>', sec)
+    if not d:
+        raise SystemExit("R157: grey date line not found in the seed row")
+    sec = sec[:d.start()] + r157_note_html(cfg) + sec[d.start():]
+    sec = re.sub(r'(<img src=")[^"]*speaker-read-aloud-green-gold-[^"]*(")', lambda x: x.group(1) + LISTEN_ICON_URL + x.group(2), sec)
+    return html[:a] + sec + html[b:]
+
+
+def _r157_tokens(t):
+    return len(_r156_norm(t).split())
+
+
+def dec6_president_reprint_problems(issue, html, cfg, repo=None, label=""):
+    """R157 guard: a flagged President's Message reprint on the Dec 6 main page.
+    (1) flag present with an approval note; (2) full archived text, word for word (heading, six bullets, three names, sign-off);
+    (3) small quiet Reprint note: italic, 13-15px, #666666 at >=4.5:1, not an h-tag/banner/pill/uppercase/bold, above the date line, once;
+    (4) the Link credit is an absolute link to the December 2026 Link archive entry (and that entry exists in the repo);
+    (5) date, Read Full Message, Listen (48px icon), Archives and Source line as in prior issues (R156 common checks)."""
+    if not issue or issue < R156_FROM or not cfg:
+        return []
+    rp = cfg.get("reprint")
+    if not rp:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    repo = _repo_root(repo)
+    if not (rp.get("approved") or "").strip():
+        hits.append(f"R157: reprint flag has no `approved` note (Steven's decision must be recorded in the issue file){where}")
+    hits += dec6_president_summary_problems(issue, html, dict(cfg, reprint=None, _common_only=True), repo, label)
+    span = _r156_section(html or "")
+    if not span:
+        return hits + [f"R157: the From the Board President section is missing{where}"]
+    sec = html[span[0]:span[1]]
+    # (2) full text
+    m = re.search(r'<div class="ph-reprint-body" style="[^"]*">(.*?)</div>', sec, re.S)
+    body = m.group(1) if m else ""
+    if not m:
+        hits.append(f"R157: the full-text reprint body (ph-reprint-body) is not on the main page{where}")
+    want = _r156_norm(_r157_article(cfg, repo))
+    if m and _r156_norm(body) != want:
+        hits.append(f"R157: reprint text on the page ({_r157_tokens(body)} words) is not the archived message word for word ({_r157_tokens(want)} words){where}")
+    for need in ("I understand there have been questions", "Motion to Establish a Land Advisory Team", "Dave Kohli", "Craig Mayer",
+                 "Greg Lockwood", "Respectfully,", "Henry Klain", "President, HOPH Inc"):
+        if m and _r156_norm(need) not in _r156_norm(body):
+            hits.append(f"R157: reprint text is missing {need!r}{where}")
+    if m and len(re.findall(r"<li\b", body)) != 9:
+        hits.append(f"R157: reprint text must keep all 9 list items (6 evaluation bullets + 3 team members){where}")
+    if m and "ph-reprint-body" in sec and sec.count("ph-reprint-body") != 1:
+        hits.append(f"R157: reprint body appears more than once{where}")
+    # (3) the small quiet note
+    notes = re.findall(r'<div class="ph-reprint-note" style="([^"]*)">(.*?)</div>', sec, re.S)
+    if len(notes) != 1:
+        hits.append(f"R157: the section must hold exactly one Reprint note, found {len(notes)}{where}")
+    else:
+        st, inner = notes[0]
+        txt = _r156_norm(inner)
+        mpx = re.search(r"font-size:(\d+)px", st)
+        px = int(mpx.group(1)) if mpx else 0
+        if not (R157_MIN_PX <= px <= R157_MAX_PX):
+            hits.append(f"R157: Reprint note font-size is {px}px, must be small text {R157_MIN_PX}-{R157_MAX_PX}px{where}")
+        if "font-style:italic" not in st:
+            hits.append(f"R157: Reprint note must be italic{where}")
+        mc = re.search(r"(?<![-\w])color:(#[0-9A-Fa-f]{6})", st)
+        if not mc or r157_contrast(mc.group(1)) < R157_MIN_CONTRAST:
+            hits.append(f"R157: Reprint note colour must be a hex colour with contrast >= {R157_MIN_CONTRAST}:1 on white{where}")
+        elif mc.group(1).upper() != "#666666":
+            hits.append(f"R157: Reprint note uses {mc.group(1)}; the builder's grey for small meta lines is #666666{where}")
+        if re.search(r"background|border|text-transform|font-weight|padding|border-radius|display:inline-block", st, re.I):
+            hits.append(f"R157: Reprint note must not be a banner, pill, bold or uppercase label (no background, border, padding, bold, text-transform){where}")
+        if not txt.startswith(R157_LABEL + " "):
+            hits.append(f"R157: Reprint note must start with the word {R157_LABEL!r}{where}")
+        if txt != _r156_norm(f"{rp.get('label', R157_LABEL)} \u00b7 {R157_LEAD}{rp['link_text']}"):
+            hits.append(f"R157: Reprint note wording is {txt!r}{where}")
+    if re.search(r"<h[1-6]\b", sec, re.I):
+        hits.append(f"R157: the President's Message item must not contain a heading tag (the Reprint note is not a heading){where}")
+    # order: note, then date line, then text
+    i_note, i_date = sec.find('class="ph-reprint-note"'), sec.find("Saturday, Oct 10, 2026")
+    i_body = sec.find('class="ph-reprint-body"')
+    if not (0 < i_note < i_date < i_body):
+        hits.append(f"R157: order must be Reprint note, grey date line (Saturday, Oct 10, 2026), full text{where}")
+    # (4) the Link credit
+    if rp.get("link_url") != R157_LINK_URL or rp.get("link_text") != R157_LINK_TEXT:
+        hits.append(f"R157: reprint link must be {R157_LINK_URL} labelled {R157_LINK_TEXT!r}{where}")
+    if not re.search(r'<a href="' + re.escape(R157_LINK_URL) + r'"[^>]*>' + re.escape(R157_LINK_TEXT) + "</a>", sec):
+        hits.append(f"R157: the Reprint note must link {R157_LINK_TEXT!r} to the absolute {R157_LINK_URL}{where}")
+    try:
+        li = _json.loads((repo / "data/link-issues.json").read_text(encoding="utf-8"))["issues"]
+        if not [i for i in li if i.get("month") == "2026-12" and i.get("pdf") == "Link-2026-12.pdf"]:
+            hits.append(f"R157: data/link-issues.json has no December 2026 Link entry{where}")
+    except Exception as e:
+        hits.append(f"R157: data/link-issues.json could not be read ({e}){where}")
+    arch = repo / "pages/archive/palm-hill-link.html"
+    if not arch.is_file() or 'href="link/Link-2026-12.pdf"' not in arch.read_text(encoding="utf-8"):
+        hits.append(f"R157: the Palm Hill Link archive page has no link/Link-2026-12.pdf entry for the URL to resolve to{where}")
+    # archive entry cross-link (builder-made): archive-items.json also_in + the generated President's Message archive page
+    try:
+        items = _json.loads((repo / "archive/archive-items.json").read_text(encoding="utf-8"))["sections"]["presidents-message"]["items"]
+        ent = [i for i in items if i.get("page") == cfg["page"]]
+        ai = (ent[0].get("also_in") or {}) if ent else {}
+        if ai.get("url") != R157_LINK_URL or ai.get("label") != R157_LINK_TEXT:
+            hits.append(f"R157: archive-items.json entry for {cfg['page']} needs also_in = {{label: {R157_LINK_TEXT!r}, url: {R157_LINK_URL}}}{where}")
+        if ent and "Email from Henry Klain, Oct 10, 2026" not in (ent[0].get("source") or ""):
+            hits.append(f"R157: the archive entry must keep its source 'Email from Henry Klain, Oct 10, 2026' (the Link is not the original){where}")
+        at = (repo / cfg["archive"]).read_text(encoding="utf-8")
+        if not re.search(r"Source: Email from Henry Klain, Oct 10, 2026(?:&nbsp;|\s){2,}" + re.escape(R157_LEAD) + r'<a href="' + re.escape(R157_LINK_URL) + r'">' + re.escape(R157_LINK_TEXT) + "</a>", at):
+            hits.append(f"R157: {cfg['archive']} must show 'Source: Email from Henry Klain, Oct 10, 2026' then '{R157_LEAD}{R157_LINK_TEXT}' linked to {R157_LINK_URL}{where}")
+    except Exception as e:
+        hits.append(f"R157: archive cross-link could not be checked ({e}){where}")
+    return hits
+
+
+# R163 (Steven, Dec 3 2026 12:42 PM ET, voice): far-future events announced by a flyer / image-only notice go on the
+# All Events List pages now, with the flyer's text extracted verbatim plus the image, and not on the main page.
+# When the event enters the publish window (issue date through Meetings window end, issue + 30 days) the same text
+# and image move to the main page. First use: Golf Fore the Cause 2027 (Sat Feb 27, 2027) on the Dec 6 issue.
+R163_FROM = "2026-12-06"
+
+
+def far_future_problems(issue, items, main_pages, list_pages, window_end):
+    """R163: items = FAR_FUTURE_EVENTS (dicts with title, date, lines, paragraphs, image, source_page); main_pages and
+    list_pages = {label: html}. Fails when a far-future item is on the main page, an item lacks extracted text or an
+    image, an All Events page lacks the item's title, every text line, the image URL or its Source link, or the event is
+    already inside the publish window (its text and image belong on the main page then)."""
+    import html as _h
+    hits = []
+    for it in items or []:
+        t = it.get("title", "?")
+        text = list(it.get("lines") or []) + list(it.get("paragraphs") or [])
+        if not text:
+            hits.append(f"R163: {t!r} has no extracted flyer text")
+        if not it.get("image"):
+            hits.append(f"R163: {t!r} has no flyer image")
+        if str(it.get("date", "")) <= window_end:
+            hits.append(f"R163: {t!r} ({it.get('date')}) is inside the publish window (ends {window_end}); move its text and image to the main page")
+            continue
+        for label, html in (main_pages or {}).items():
+            plain = _h.unescape(re.sub(r"<[^>]+>", " ", html or ""))
+            if t in plain or (it.get("image") and it["image"] in (html or "")):
+                hits.append(f"R163: far-future item {t!r} is on the main page ({label})")
+        for label, html in (list_pages or {}).items():
+            plain = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", html or "")))
+            if t not in plain:
+                hits.append(f"R163: {label} lacks the title {t!r}")
+            for line in text:
+                if re.sub(r"\s+", " ", line) not in plain:
+                    hits.append(f"R163: {label} lacks flyer text {line[:50]!r}")
+            if it.get("image") and it["image"] not in (html or ""):
+                hits.append(f"R163: {label} lacks the flyer image for {t!r}")
+            if it.get("source_page") and it["source_page"] not in (html or ""):
+                hits.append(f"R163: {label} lacks the Source link for {t!r}")
     return hits

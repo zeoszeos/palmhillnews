@@ -10,7 +10,7 @@ R115b (Steven Nov 12 2026): the November 1 live preview still had those relative
 check() only looked at the issue passed to it (November 8). check() now scans every dated live preview from
 2026-11-01 on, and fails if a relative page/archive href remains or an absolute /pages/ target is missing on disk.
 Usage: python scripts/check_preview_send_stamp.py --issue 2026-10-25 [--root DIR] [--repo DIR]"""
-import argparse, re, shutil, sys
+import argparse, json, re, shutil, sys
 from pathlib import Path
 CAL = re.compile(r'<p class="ph-cal-check"[^>]*>([^<]*)</p>')
 MAST = re.compile(r'white-space:nowrap;">(\d{1,2}:\d{2} [AP]M)</span>')
@@ -61,16 +61,26 @@ def _rel_to_repo(path, repo):
     except ValueError:
         return str(path)
 
+def _redirect_served_paths(repo):
+    """Paths under /pages/ that vercel.json serves through an exact-source redirect (R15/R29: the big Link PDFs are hosted outside the
+    deploy tree, e.g. /pages/archive/link/Link-2026-12.pdf -> jsDelivr / the link-pdfs release). R157 links the December Link this way."""
+    try:
+        vj = json.loads((Path(repo) / "vercel.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return {r["source"][len("/pages/"):] for r in vj.get("redirects", []) if r.get("source", "").startswith("/pages/") and ":" not in r["source"] and "*" not in r["source"]}
+
 def missing_page_targets(html, repo):
-    """Absolute PAGE hrefs whose path (query/fragment stripped) is not a file under repo/pages/."""
+    """Absolute PAGE hrefs whose path (query/fragment stripped) is neither a file under repo/pages/ nor an exact vercel.json redirect source."""
     missing, seen = [], set()
+    served = _redirect_served_paths(repo)
     for part in _outside_script(html):
         for url in re.findall(r'href="' + re.escape(PAGE) + r'([^"]+)"', part):
             path = url.split("?", 1)[0].split("#", 1)[0]
             if path in seen:
                 continue
             seen.add(path)
-            if not (Path(repo) / "pages" / path).is_file():
+            if not (Path(repo) / "pages" / path).is_file() and path not in served:
                 missing.append(url)
     return missing
 
@@ -101,6 +111,20 @@ def stamps(html):
     assert len(c) == 1, f"R70: expected 1 Calendar check line, found {len(c)}"
     return c[0], (m[0] if m else None)
 
+def stamp_time(footer, issue):
+    """R70d: 'Calendar check - December 4, 9:57 AM' -> datetime (issue year), or None. Content stamp, not file mtime."""
+    from datetime import datetime
+    m = re.search(r"([A-Z][a-z]+ \d{1,2}), (\d{1,2}:\d{2} [AP]M)", footer or "")
+    if not m: return None
+    try: return datetime.strptime(f"{str(issue)[:4]} {m.group(1)} {m.group(2)}", "%Y %B %d %I:%M %p")
+    except ValueError: return None
+
+def send_is_older(issue, send_html, preview_html):
+    """R70d: True when the SEND's Calendar check stamp is strictly EARLIER than the preview's (the SEND is a leftover from
+    an earlier build, which the next publish_issue run replaces). Equal, newer, or unreadable stamps are not 'older'."""
+    a, b = stamp_time(stamps(send_html)[0], issue), stamp_time(stamps(preview_html)[0], issue)
+    return bool(a and b and a < b)
+
 def sync(local_preview, repo, issue):
     dst = Path(repo) / f"pages/previews/{issue}/PHNEWS-{issue}-preview.html"
     dst.parent.mkdir(parents=True, exist_ok=True)   # R70c: first build of a new issue
@@ -125,7 +149,12 @@ def stale_copy(issue, root, preview_html):
     if not dst.exists(): shutil.copy2(sd, dst)
     return dst
 
-def check(issue, root, repo):
+def check(issue, root, repo, build_phase=False):
+    """Strict by default (R70/R70b: preview and SEND carry the same stamps; run after publish_issue and in standalone run_checks).
+    build_phase=True (R70d) is for the builder's own in-build checks, which run BEFORE publish_issue can regenerate SEND:
+    a SEND whose Calendar check stamp is OLDER than this build's preview is the expected leftover, so it is not a failure
+    there (stale_copy() has already copied it aside and build_core prints the publish_issue step). A SEND that is newer than,
+    or differs from the preview in any other way, still fails in both phases."""
     pv = Path(repo) / f"pages/previews/{issue}/PHNEWS-{issue}-preview.html"; sd = Path(root) / f"PHNEWS-{issue}-SEND.html"
     # R70c (Nov 22 box-only test build, Nov 15 2026): the FIRST build of a new issue runs run_checks before sync() has ever written
     # pages/previews/<issue>/, so this used to crash (FileNotFoundError). Fall back to the work-tree preview this build just wrote
@@ -148,6 +177,7 @@ def check(issue, root, repo):
     if not sd.exists(): return fails, p
     st = sd.read_text(encoding="utf-8"); s = stamps(st)
     if "<script" in st.lower(): fails.append("R94/R76c: SEND copy contains <script>")
+    if build_phase and (p[0], p[1]) != (s[0], s[1]) and send_is_older(issue, st, pt): return fails, p  # R70d
     if p[0] != s[0]: fails.append(f"R70: preview footer '{p[0]}' != SEND footer '{s[0]}'")
     if p[1] != s[1]: fails.append(f"R70: preview masthead time '{p[1]}' != SEND masthead time '{s[1]}'")
     if fails and any(f.startswith("R70:") for f in fails): fails.append("R70b: " + STALE_HINT.format(i=issue, r=root))

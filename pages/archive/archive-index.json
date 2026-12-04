@@ -6,6 +6,17 @@
   "archive_main": "https://palmhillnews.vercel.app/pages/archive/main.html",
   "issues": [
     {
+      "date": "2026-11-29",
+      "volume": 1,
+      "number": 20,
+      "issue_number": "Vol. 1, No. 20",
+      "label": "Week of Nov 29, 2026",
+      "sent": "2026-11-28T20:57:00-05:00",
+      "file_dated": "2026-11-28T10:54:00-05:00",
+      "format": "Email newsletter",
+      "url": "https://palmhillnews.vercel.app/pages/archive/issues/2026-11-29.html"
+    },
+    {
       "date": "2026-11-22",
       "volume": 1,
       "number": 19,
@@ -222,6 +233,15 @@
       "email_link_label": "Story Archives →",
       "page_link_label": "Story Archives →",
       "items": [
+        {
+          "date": "2026-12-01",
+          "title": "Story of the Month: Carolyn Hooper, Still Serving",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-carolyn-hooper-still-serving.html",
+          "listen_url": "https://palmhillnews.vercel.app/pages/2026-12-listen-carolyn-hooper-still-serving.html",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
         {
           "date": "2026-11-01",
           "title": "Smiling @ the Ladies Luncheon",
@@ -1168,6 +1188,14 @@
       "page_link_label": "Notice Archives →",
       "items": [
         {
+          "date": "2026-12-06",
+          "title": "Holiday Guests and Overnight Parking",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-01-holiday-guests-and-overnight-parking-notice.html",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
           "date": "2026-11-22",
           "title": "Thanksgiving Holiday Schedule",
           "url": "https://palmhillnews.vercel.app/pages/2026-11-20-holiday-schedule-trash-sanitation-field-notice.html",
@@ -1592,6 +1620,14 @@
       "email_link_label": "Did You Know Archives →",
       "page_link_label": "Did You Know Archives →",
       "items": [
+        {
+          "date": "2026-12-06",
+          "title": "HOLIDAY DECORATIONS",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-06-did-you-know-holiday-decorations.html",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
         {
           "date": "2026-11-22",
           "title": "USE OF COMMON GROUNDS AND RECREATIONAL FACILITIES",

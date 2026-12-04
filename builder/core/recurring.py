@@ -93,7 +93,7 @@ if getattr(C, "ALL_EVENTS_PAGE", False):
     allev = sorted([e for e in events if e.get("status") == "CONFIRMED" and e.get("name") != "Private Event" and not reserved_only_name(e.get("name")) and "test" not in e["name"].lower()
                     and RECURRING[0] <= e["date"] <= RECURRING[1] and not e.get("recurring") and e["name"] not in AS_RECURRING
                     and not re.search(r"\bcommittee\b|\bboard of directors\b", e["name"], re.I) and e.get("category") != "CLOSURE" and not e.get("allDay")
-                    and (e.get("category") != "Meetings" or e["name"] == "Palm Hill MasterPlan Team")], key=k)
+                    and (e.get("category") != "Meetings" or e["name"] in ({"Palm Hill MasterPlan Team"} | {str(x).strip() for x in (getattr(C, "EVENTS_FROM_MEETINGS_CATEGORY", None) or []) if str(x).strip()}))], key=k)  # R152
     allev = sorted(collapse_multiday(allev, events), key=k)  # R124
     write_set(allev, "all-events", "All Events", C.ALL_EVENTS_NOTE, dict(getattr(C, "EVENT_EXTRA_SRC", {}))); print(f"all events {C.ISSUE}:", len(allev), "rows")
 print(f"recurring {C.ISSUE}:", len(rec), "rows", rec[0]["date"], "->", rec[-1]["date"])
