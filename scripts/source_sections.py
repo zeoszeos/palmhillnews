@@ -17,6 +17,10 @@ Usage: python3 scripts/source_sections.py ISSUE.html [...]   (exit 1 on any fail
 import re, sys, html as H
 BASE = "https://palmhillnews.vercel.app/pages/"
 SOURCES = {
+    # Dec 3 2026 12:30 PM ET (Steven "3 comm notice"): David Bates email note (palmhillblast 1a23160b072b712c); one email = one notice.
+    "2026-12-01-holiday-guests-and-overnight-parking-notice.html": dict(
+        subject="Holiday Guests and Overnight Parking", notice_title="Holiday Guests and Overnight Parking", use_existing_page=True,
+        sections=[dict(heading="Holiday guests: no overnight parking in front of the home", keys=["guests", "towed"])], approved_omit=[]),
     # Steven Nov 28 2026: Linda Keehl Webmaster blast (Coffee change reminder); one email = one notice.
     "2026-11-28-south-coffee-and-christmas-breakfast-notice.html": dict(
         subject="Coffee change reminder", notice_title="South Coffee and Christmas Breakfast", use_existing_page=True,

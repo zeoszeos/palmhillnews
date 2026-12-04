@@ -22,7 +22,18 @@ CSS = """.sx-sticky{position:sticky;top:0;z-index:5;background:#e8f2e0;border-bo
 .gx-h{margin:12px 0 0;padding:6px 8px;background:#e8f2e0;border-left:4px solid #2d5016;font:bold 16px/1.3 Arial,sans-serif;color:#2d5016}
 .gx-h .n{font-weight:normal;font-size:13px;color:#555;margin-left:6px}
 .ph-activities .ph-row .ph-row-title{font-weight:normal}"""
-def group_set(F, SRC, NOTE=None):
+def far_future_block(items):
+    """R163: Save the Date block(s) for far-future flyer events: heading, flyer text in source wording, the flyer image, linked Source."""
+    from html import escape as e
+    out = []
+    for i, it in enumerate(items):
+        src = (f'<div class="ph-row-src" style="font-size:13px;color:#666666;margin-top:6px;">Source: <a href="https://palmhillnews.vercel.app/pages/{e(it["source_page"])}" style="color:#3a6b1a;">{e(it["source_label"])}</a></div>')
+        out.append(f'<div class="ph-row{" ph-alt" if i % 2 else ""}"><div class="ph-row-line"><div class="ph-row-title">{e(it["title"])}</div></div>'
+                   f'<div class="ph-row-meta">{e(it["date_line"])}</div>'
+                   + "".join(f'<div class="ph-detail">{e(x)}</div>' for x in it["lines"] + it["paragraphs"])
+                   + f'<div class="ph-detail"><img src="{e(it["image"])}" alt="{e(it["image_alt"])}" style="max-width:100%;height:auto;display:block"></div>' + src + '</div>')
+    return (f'<section class="ph-far-future" aria-label="Save the Date"><h2 class="gx-h">{e(items[0]["kicker"])}<span class="n">({len(items)})</span></h2>\n' + "\n".join(out) + '</section>\n') if items else ""
+def group_set(F, SRC, NOTE=None, EXTRA=""):
     """Option B grouping for one By Date/Name/Location set (R20 Recurring; R79 All Events, same shell + sorts)."""
     for k in LAB:
         s = (SRC / (F % k)).read_text(encoding="utf-8")
@@ -45,6 +56,7 @@ def group_set(F, SRC, NOTE=None):
         a = s.index('<nav class="ph-links"'); b = s.index('<div class="ph-activities"')
         s = s[:a] + nav + s[b:]
         s = re.sub(r'(<div class="ph-activities"[^>]*>).*?(</div>\s*</main>)', lambda m: m.group(1) + "\n" + "\n".join(out) + "\n" + m.group(2), s, flags=re.S)
+        if EXTRA: s = s.replace("</main>", EXTRA + "</main>", 1)  # R163 Save the Date block after the event rows (All Events only)
         s = s.replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
         sys.path.insert(0, __import__("os").path.join(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO), "scripts")); import style_rules as _sr
         s = _sr.enforce_title_months(s)
@@ -56,4 +68,4 @@ def group_set(F, SRC, NOTE=None):
 group_set(F, SRC)
 if getattr(C, "ALL_EVENTS_PAGE", False):  # R79 (Steven Oct 26 2026 11:28 AM): same sorts/shell; Steven's note on all three pages
     from html import escape as _e
-    group_set(ISSUE + "-all-events-by-%s.html", SRC.parent / f"all-events-{C.SHORT}-orig", _e(C.ALL_EVENTS_NOTE))
+    group_set(ISSUE + "-all-events-by-%s.html", SRC.parent / f"all-events-{C.SHORT}-orig", _e(C.ALL_EVENTS_NOTE), far_future_block(list(getattr(C, "FAR_FUTURE_EVENTS", None) or [])))

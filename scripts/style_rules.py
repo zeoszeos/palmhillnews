@@ -307,10 +307,12 @@ def assert_source_credits(s, name):
     return s
 
 
-# STYLE-RULES R45 (Steven, Oct 18 12:07 AM): every issue carries a Community Stories section with at least one story row
-# (title, date line, teaser, More → to the story page, Listen to its listen page). Leaving it out needs Steven's approval,
-# recorded in the builder (COMMUNITY_STORIES_OMIT_APPROVED = "<who/when>"); without it the build stops.
+# STYLE-RULES R45 (Steven, Oct 18 12:07 AM) + R159 (Steven, Dec 2 2026 11:49 PM ET, voice):
+# When a story is present, the Community Stories section carries at least one story row (title, date line, teaser,
+# More → to the story page, Listen to its listen page). When there is no story, R159 hides the whole section
+# (header and rows, no placeholder). A written OK to omit is no longer required.
 def community_stories_violations(s):
+    """R45 row-quality checks for a page that is supposed to SHOW a Community Stories section."""
     import re as _re
     h = s.find(">Community Stories</span>")
     if h < 0: return ["no Community Stories section"]
@@ -321,12 +323,27 @@ def community_stories_violations(s):
     if not _re.search(r'href="[^"]*listen[^"]*"', sec): bad.append("Community Stories row has no Listen link")
     if not _re.search(r'>(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, [A-Z][a-z]{2} \d{1,2}, \d{4}<', sec): bad.append("Community Stories row has no date line")
     return bad
-def assert_community_stories(s, name, omit_approved=None):
-    if omit_approved:
-        if ">Community Stories</span>" in s: raise SystemExit(f"R45: {name}: omission approved ({omit_approved}) but the section is present")
-        return s
-    bad = community_stories_violations(s)
-    if bad: raise SystemExit(f"R45: {name}: " + "; ".join(bad) + " (an issue without a story needs Steven's approval: COMMUNITY_STORIES_OMIT_APPROVED)")
+
+def community_stories_problems(html, story_present=True):
+    """R45/R159 guard: when a story is present the section must exist and pass the R45 row checks;
+    when there is no story the section must be fully absent (no header, no placeholder)."""
+    has = (html or "").count(">Community Stories</span>")
+    if not story_present:
+        hits = []
+        if has:
+            hits.append("R159: Community Stories must be fully hidden when there is no story (no header, no placeholder)")
+        return hits
+    if has > 1:
+        return ["Community Stories section appears more than once"]
+    return community_stories_violations(html or "")
+
+def assert_community_stories(s, name, omit_approved=None, story_present=None):
+    """R159: `omit_approved` is accepted for older callers but is no longer a gate."""
+    if story_present is None:
+        story_present = not omit_approved
+    bad = community_stories_problems(s, story_present)
+    if bad:
+        raise SystemExit(f"R45/R159: {name}: " + "; ".join(bad))
     return s
 
 
@@ -1617,6 +1634,7 @@ def reference_trash_problems(html):
 # Community Notice on the Nov 22 issue, in the source's own wording. Sources: RPM email Nov 17 2026
 # 3:48 PM ET (gotwicz 1a1eb44bde4f4eee) and Bob Newport Webmaster note Nov 18 (1a1f09b8bf98e63b).
 R141_FROM = "2026-11-22"
+R141_UNTIL = "2026-11-29"   # R162: the valet notice ran Nov 22 and Nov 29; dropped from Dec 6 (Steven Dec 3 12:30 PM ET, "6 y")
 VALET_NOTICE_TITLE = "New Valet Trash Service"
 VALET_NOTICE_PAGE = "2026-11-17-new-valet-trash-service-notice.html"
 VALET_NOTICE_REQUIRED = (
@@ -2376,12 +2394,13 @@ def chair_main_omit_problems(html, omit_list, label=""):
 R155_FROM = "2026-12-06"
 R155_GUARD = "dec6_notices_keep_problems"
 R155_DEC6_NOTICES = [
-    "Spectrum Fiber Upgrade",
-    "New Valet Trash Service",
+    "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice"), newest first
     "Palm Hill Annual Golf Cart Parade",
     "Christmas Golf Cart Route",
 ]
 R155_DEC6_DROPPED = [
+    "Spectrum Fiber Upgrade",   # R162: Steven Dec 3 12:30 PM ET, "6 y"
+    "New Valet Trash Service",  # R162
     "South Coffee and Christmas Breakfast",
     "Ladies Christmas Luncheon",
     "Pianist Needed for Cantata Ensemble",
@@ -2695,6 +2714,179 @@ def dec6_president_reprint_problems(issue, html, cfg, repo=None, label=""):
     except Exception as e:
         hits.append(f"R157: archive cross-link could not be checked ({e}){where}")
     return hits
+
+
+# R160 (Steven, Dec 2 2026 11:49 PM ET, voice): Friday Community Story candidate scan never writes STORY or an issue file.
+R160_GUARD = "story_candidate_write_problems"
+
+
+def story_candidate_write_problems(output_text="", written_paths=None):
+    """R160 guard: the candidate scan must not assign STORY or write builder/issues/*.py."""
+    import story_candidates as _sc160
+    return _sc160.story_candidate_write_problems(output_text, written_paths)
+
+# R158 (Steven, Dec 2 2026 ~11:43–11:44 PM ET, voice -- counts as his decision): PHNEWS intake scans BOTH Gmail
+# inboxes. gotwicz@gmail.com is on the Palm Hill public distribution list (community-wide news, notices, In Memory
+# posts) and is the PRIMARY news source. palmhillblast@gmail.com is on the Communications Committee list (sending
+# the weekly blast and committee-specific mail); it is also scanned, but it is not the primary intake address.
+# Community Story contributors: Steven and Carolyn develop Community Stories together. Emails from the known
+# contributors listed in STORY_CONTRIBUTORS are Community Story material, flagged and routed to Steven for
+# collaboration, and never auto-published.
+R158_GUARD = "intake_routing_problems"
+R158_FROM = "2026-12-06"  # recorded from this issue on; the guard itself is not issue-content and always runs
+INTAKE_INBOXES = (
+    {"email": "gotwicz@gmail.com",
+     "role": "public_distribution",
+     "primary_news": True,
+     "scan": True,
+     "description": "Palm Hill public distribution list: community-wide emails including news, notices, and In Memory posts. Primary news source for PHNEWS intake."},
+    {"email": "palmhillblast@gmail.com",
+     "role": "communications_committee",
+     "primary_news": False,
+     "scan": True,
+     "description": "Communications Committee list: used for sending the weekly blast and committee-specific mail. Also scanned for intake; not the primary news source."},
+)
+# Addresses already recorded in this repo (build_core.py / issue files). Do not invent others.
+STORY_CONTRIBUTORS = (
+    {"name": "David Bates",
+     "also_known_as": (),
+     "emails": ("david.palmhill@gmail.com",),
+     "roles": ("Palm Hill Board Vice President", "newsletter contributor"),
+     "route": "community_story"},
+    {"name": "Carolyn Story",
+     "also_known_as": ("Carolyn Hooper",),  # appears this way in the December 2026 Link story; last-name confirmation pending
+     "emails": ("nystory11@gmail.com",),
+     "roles": ("Golf Committee", "longtime Palm Hill member",
+               "has held every board position; current board role unconfirmed"),
+     "route": "community_story"},
+)
+R158_REQUIRED_PHRASES = (
+    "gotwicz@gmail.com",
+    "palmhillblast@gmail.com",
+    "public distribution list",
+    "Communications Committee list",
+    "primary news source",
+    "Both addresses must be scanned",
+    "David Bates",
+    "Carolyn Story",
+    "never auto-published",
+    "Steven and Carolyn develop Community Stories together",
+)
+
+def intake_primary_inbox():
+    prim = [i for i in INTAKE_INBOXES if i.get("primary_news")]
+    return prim[0]["email"] if len(prim) == 1 else None
+
+
+def intake_inboxes_to_scan():
+    return tuple(i["email"] for i in INTAKE_INBOXES if i.get("scan"))
+
+
+def story_contributor_for(sender):
+    """Return the STORY_CONTRIBUTORS entry matching a From: address, or None. Match is case-insensitive on the email."""
+    addr = (sender or "").strip().lower()
+    if "<" in addr and ">" in addr:
+        addr = addr[addr.find("<") + 1:addr.find(">")].strip()
+    for c in STORY_CONTRIBUTORS:
+        if addr in {e.lower() for e in c["emails"]}:
+            return c
+    return None
+
+
+def intake_route(sender):
+    """How an incoming email from `sender` is handled: 'community_story' (flag for Steven; do not auto-publish) or None."""
+    c = story_contributor_for(sender)
+    return c["route"] if c else None
+
+
+def _r158_rule_text(repo=None):
+    p = _repo_root(repo) / "STYLE-RULES.md"
+    t = p.read_text(encoding="utf-8") if p.is_file() else ""
+    for line in t.splitlines():
+        if line.startswith("| R158 |"):
+            return line
+    return ""
+
+
+def intake_routing_problems(repo=None):
+    """R158 guard: the recorded intake inboxes, their roles, and the Community Story contributor list stay complete
+    and match the written rule. Does not change newsletter content."""
+    hits = []
+    emails = [i.get("email", "") for i in INTAKE_INBOXES]
+    if emails != ["gotwicz@gmail.com", "palmhillblast@gmail.com"]:
+        hits.append("R158: INTAKE_INBOXES must be gotwicz@gmail.com (first) then palmhillblast@gmail.com")
+    g, b = (INTAKE_INBOXES + ({}, {}))[:2]
+    if not g.get("primary_news") or g.get("role") != "public_distribution" or not g.get("scan"):
+        hits.append("R158: gotwicz@gmail.com is on the public distribution list, is the primary news source, and must be scanned")
+    if b.get("primary_news") or b.get("role") != "communications_committee" or not b.get("scan"):
+        hits.append("R158: palmhillblast@gmail.com is on the Communications Committee list, is not the primary news source, and must still be scanned")
+    if intake_inboxes_to_scan() != ("gotwicz@gmail.com", "palmhillblast@gmail.com"):
+        hits.append("R158: both gotwicz@gmail.com and palmhillblast@gmail.com must be scanned for intake")
+    if intake_primary_inbox() != "gotwicz@gmail.com":
+        hits.append("R158: the primary news source must be gotwicz@gmail.com (public distribution list)")
+    names = {c["name"] for c in STORY_CONTRIBUTORS}
+    if names != {"David Bates", "Carolyn Story"}:
+        hits.append("R158: STORY_CONTRIBUTORS must list David Bates and Carolyn Story")
+    for c in STORY_CONTRIBUTORS:
+        if c.get("route") != "community_story" or not c.get("emails"):
+            hits.append(f"R158: {c.get('name')!r} must be routed as community_story with at least one recorded email")
+    if not story_contributor_for("david.palmhill@gmail.com") or not story_contributor_for("Carolyn Story <nystory11@gmail.com>"):
+        hits.append("R158: known contributor emails (david.palmhill@gmail.com, nystory11@gmail.com) must match STORY_CONTRIBUTORS")
+    if intake_route("david.palmhill@gmail.com") != "community_story" or intake_route("nystory11@gmail.com") != "community_story":
+        hits.append("R158: emails from David Bates or Carolyn Story must be flagged as Community Story material and never auto-published")
+    if intake_route("noreply@palmhillcountryclub.net") is not None:
+        hits.append("R158: a non-contributor sender must not be routed as a Community Story contributor")
+    rule = _r158_rule_text(repo)
+    if not rule:
+        hits.append("R158: STYLE-RULES.md is missing the R158 written rule")
+    else:
+        for phrase in R158_REQUIRED_PHRASES:
+            if phrase not in rule:
+                hits.append(f"R158: STYLE-RULES.md R158 must include {phrase!r}")
+    return hits
+
+
+# R163 (Steven, Dec 3 2026 12:42 PM ET, voice): far-future events announced by a flyer / image-only notice go on the
+# All Events List pages now, with the flyer's text extracted verbatim plus the image, and not on the main page.
+# When the event enters the publish window (issue date through Meetings window end, issue + 30 days) the same text
+# and image move to the main page. First use: Golf Fore the Cause 2027 (Sat Feb 27, 2027) on the Dec 6 issue.
+R163_FROM = "2026-12-06"
+
+
+def far_future_problems(issue, items, main_pages, list_pages, window_end):
+    """R163: items = FAR_FUTURE_EVENTS (dicts with title, date, lines, paragraphs, image, source_page); main_pages and
+    list_pages = {label: html}. Fails when a far-future item is on the main page, an item lacks extracted text or an
+    image, an All Events page lacks the item's title, every text line, the image URL or its Source link, or the event is
+    already inside the publish window (its text and image belong on the main page then)."""
+    import html as _h
+    hits = []
+    for it in items or []:
+        t = it.get("title", "?")
+        text = list(it.get("lines") or []) + list(it.get("paragraphs") or [])
+        if not text:
+            hits.append(f"R163: {t!r} has no extracted flyer text")
+        if not it.get("image"):
+            hits.append(f"R163: {t!r} has no flyer image")
+        if str(it.get("date", "")) <= window_end:
+            hits.append(f"R163: {t!r} ({it.get('date')}) is inside the publish window (ends {window_end}); move its text and image to the main page")
+            continue
+        for label, html in (main_pages or {}).items():
+            plain = _h.unescape(re.sub(r"<[^>]+>", " ", html or ""))
+            if t in plain or (it.get("image") and it["image"] in (html or "")):
+                hits.append(f"R163: far-future item {t!r} is on the main page ({label})")
+        for label, html in (list_pages or {}).items():
+            plain = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", html or "")))
+            if t not in plain:
+                hits.append(f"R163: {label} lacks the title {t!r}")
+            for line in text:
+                if re.sub(r"\s+", " ", line) not in plain:
+                    hits.append(f"R163: {label} lacks flyer text {line[:50]!r}")
+            if it.get("image") and it["image"] not in (html or ""):
+                hits.append(f"R163: {label} lacks the flyer image for {t!r}")
+            if it.get("source_page") and it["source_page"] not in (html or ""):
+                hits.append(f"R163: {label} lacks the Source link for {t!r}")
+    return hits
+
 
 
 # --- R161 begin (retired Gmail label names may appear in this block) ---

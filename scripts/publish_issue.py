@@ -57,11 +57,11 @@ if I >= "2026-11-15":
     s = _sr.fix_masthead_single_paint(s)  # R132: only the wrapping masthead cell paints #2D5016
 s = _sr.assert_archive_labels(_sr.archive_labels(s), NAME)  # R41/R43
 s = _sr.assert_source_credits(s, NAME)
-# R45: an approved omit (STORY_OMIT_APPROVED in the issue content file) allows no Community Stories section.
+# R45/R159: a story present must pass the row checks; no story means the section is hidden (no written OK required).
 sys.path.insert(0, str(REPO / "builder/core")); import issue_ctx as _ix
 os.environ.setdefault("PHNEWS_ISSUE", I); os.environ.setdefault("PHNEWS_REPO", str(REPO)); os.environ.setdefault("PHNEWS_WORK", str(ROOT))
-_omit45 = getattr(_ix.load(I), "STORY_OMIT_APPROVED", None)
-s = _sr.assert_community_stories(s, NAME, _omit45)  # R45
+_story45 = bool(getattr(_ix.load(I), "STORY", None))
+s = _sr.assert_community_stories(s, NAME, story_present=_story45)
 _r42 = _ss.check_issue(s)
 if _r42: raise SystemExit("R42: " + "; ".join(_r42))
 _need = [p for p, src in _ss.SOURCES.items() if src.get("use_existing_page") and _ss.BASE + p in s]
