@@ -67,6 +67,8 @@ NOTICES_DROPPED = ["Library Closed starting the week of October 26th", "Info fro
                    "Pianist Needed for Cantata Ensemble",       # notice named a Sun Dec 6 cantata; Tony's calendar has
                                                                  # Nativity Pageant Dec 6 3:30 PM North Main Hall
                                                                  # "In place of the December Worship Service" and no cantata performance
+                                                                 # (Dec 4 9:57 AM ET re-pull: calendar NOW lists the cantata, Sun Dec 6 4:00 PM
+                                                                 # North Clubhouse, as an event row; this notice stays dropped per R155 unless Steven says otherwise)
                    "2027 South Rec Club Seeking Officers",     # flyer deadline Dec 2; Steven Nov 30 7:52 AM ET: "No volunteer notice"
                    # Dec 3 2026 12:30 PM ET batch (Steven, chat "6 y": drop the Spectrum and valet items). Pages and archive rows stay.
                    "Spectrum Fiber Upgrade",                    # install-by date Dec 1 passed (unupgraded accounts disconnected Dec 8: flagged for Steven)
@@ -145,6 +147,9 @@ EVENT_DETAIL = {
     "Hoss Collar": "New players arrive 6:00pm to learn the basics. Cost $1, bring exact amount. Wear closed toe shoes. All levels welcome.",
     # Same pull: one-off Fireside Chat (Wed Dec 2). Calendar info, verbatim.
     "Fireside Chat": "Informal Q&A as per webblast.",
+    # Dec 4 2026 9:57 AM ET calendar re-pull (cal-20261204-0957): NEW one-off Sun Dec 6, 4:00-6:00 PM, North Clubhouse (organizer
+    # Mollie Cardno, booking 120626-1600-NCH). Detail = the calendar info text, verbatim (no phone or address in it).
+    '"Love Came Down" - A Christmas Story (Cantata)': "An hour of music and narration, ending with Silent Night and a candle-lighting outside the Clubhouse. No tickets needed.",
 }
 EVENT_EXTRA_SRC = {"Halloween Golf Cart Parade": BASE + "2026-09-18-halloween-golf-cart-parade-notice.html",
                    "Halloween Dance Party": BASE + "2026-10-08-info-from-linda-notice.html",
@@ -189,7 +194,8 @@ INFO_COVERED = {"Holiday Cruise Bus Departure", "Halloween Golf Cart Parade", "S
                 "Hoss Collar Shuffle", "Bookclub Activity.  Lunch at a seafood restaurant TBA",
                 "Free Golf Lessons",
                 "Nativity Pageant",
-                "Hoss Collar", "Fireside Chat"}  # Nov 26 calendar re-pull: listing text only (phone left off Hoss Collar)
+                "Hoss Collar", "Fireside Chat",
+                '"Love Came Down" - A Christmas Story (Cantata)'}  # Nov 26 calendar re-pull: listing text only (phone left off Hoss Collar)
 TITLE = {"Bookclub:Foster by Claire Keegan": "Book Club: Foster by Claire Keegan", "Bookclub Lunch at Irish Pub": "Book Club Lunch at Irish Pub",
          "Bookclub activity.  Lunch at a Vietnamese Restaurant": "Book Club Lunch at a Vietnamese Restaurant", "December Bookclub": "December Book Club",
          "Bookclub Activity.  Lunch at a seafood restaurant TBA": "Book Club Lunch at a seafood restaurant TBA"}   # Nov 22; Jan 21 lunch from Nov 20 calendar re-pull
