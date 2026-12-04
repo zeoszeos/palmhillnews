@@ -19,6 +19,7 @@ GROUPS=[  # slug, label, matcher
  ('rules-and-regulations','Rules & Regulations Committee',lambda g:g.startswith('Rules')),
  ('real-estate','Real Estate Committee',lambda g:g.startswith('Real Estate')),
  ('special-meetings','Special Meetings & Town Halls',lambda g:g.startswith('Special')),
+ ('fireside-chat','Fireside Chat',lambda g:g.startswith('Fireside')),
 ]
 def slug_for(g):
   for s,l,m in GROUPS:
@@ -136,6 +137,14 @@ def update_latest(rows):
       top=max(rs,key=lambda r:r['date'])
       if top['date']>it['date']: it=dict(group=it['group'],date=top['date'],url=top['url'])
     new.append(it)
+  # R61 (Dec 4 2026): a new catalog group (Fireside Chat) joins Latest videos. special-meetings stays off this list.
+  have={lab.get(it['group']) for it in new}
+  for s,l,_ in GROUPS:
+    if s in have or s=='special-meetings': continue
+    rs=[r for r in rows if r['group']==s and r['link_status']=='ok' and 'drive.google' in r['host']]
+    if rs:
+      top=max(rs,key=lambda r:r['date'])
+      new.append(dict(group=l,date=top['date'],url=top['url']))
   new.sort(key=lambda v:v['date'],reverse=True)
   # rewrite only the videos items block, keeping the file's hand-curated one-line-per-item layout
   sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import archive_items as _aj  # R68: the one archive-items.json editor

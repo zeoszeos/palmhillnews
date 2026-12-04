@@ -30,7 +30,8 @@ def main(a):
   lat=json.load(open(os.path.join(ROOT,'archive/archive-items.json')))['sections']['videos']['items']
   slug={'Board Meeting':'board','Buildings & Grounds Committee':'buildings-and-grounds','Communications Committee':'communications',
     'Finance Committee':'finance','Golf Committee':'golf','Planning & Environmental Committee':'planning-and-environmental',
-    'Rules & Regulations Committee':'rules-and-regulations','Real Estate Committee':'real-estate'}
+    'Rules & Regulations Committee':'rules-and-regulations','Real Estate Committee':'real-estate',
+    'Fireside Chat':'fireside-chat'}
   for it in lat:
     rs=[r for r in data if r['group']==slug.get(it['group']) and r.get('link_status')=='ok' and 'drive.google' in r['host']]
     if rs and max(r['date'] for r in rs)>it['date']: fails.append(f"Latest videos: {it['group']} shows {it['date']}, newer {max(r['date'] for r in rs)} exists")
