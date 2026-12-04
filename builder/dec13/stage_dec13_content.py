@@ -8,7 +8,9 @@ merge or publish.
 Full length, verbatim from builder/dec13/data/community-story-palm-hill-bandits.json,
 checked against pdftotext -layout of Link-2026-06.pdf
 (link-2026-06-p2-p4-raw.txt). Cover photo from the PDF's embedded cover JPEG,
-cropped and with print overlays removed (R84). Story + listen pages from the
+cropped and with print overlays removed (R84). A separate small
+group photo is recorded in main_photo for the main-page card (R145;
+Steven, Dec 4, 2026 11:17 AM ET, voice). Story + listen pages from the
 Marge Taylor shell. Printed byline 'By Susan Kerr' and kicker 'Cover Photo'
 follow the Katra Peck (Nov 1) pattern.
 
@@ -57,6 +59,19 @@ def stage_story():
     assert story["byline"] == "By Susan Kerr"
     assert story["kicker"] == "Cover Photo"
     assert story["date_iso"] == "2026-06-01", "R83: date line is the 1st of the Link issue month"
+    assert story["teaser_candidate"].startswith("Since the early 1970s"), \
+        "Steven 11:17 AM ET: email intro is the page-4 opening, not On the Cover"
+    _mp = story.get("main_photo") or {}
+    assert _mp.get("src") and _mp.get("alt") and _mp.get("by") and _mp.get("tile") \
+        and int(_mp.get("w") or 0) > 0 and int(_mp.get("h") or 0) > 0, \
+        "R145: main_photo must record src, w, h, alt, which tile, and who/when"
+    assert _mp["src"].startswith("https://palmhillnews.vercel.app/assets/"), \
+        "R145: main_photo src must be an absolute palmhillnews URL"
+    assert _mp["src"] != story["photo"]["src"], \
+        "R145: the main-page card must use the small crop, not the full cover"
+    assert _mp["alt"] == story["title"], "R145: main-page alt text is the story headline"
+    _mpf = ROOT / "public" / _mp["src"].split("vercel.app/", 1)[1]
+    assert _mpf.exists(), f"R145: main_photo file is missing from public/: {_mpf.name}"
     LIVE, LST = story["live_page_planned"], story["listen_page"]
     _ph = story["photo"]
 
