@@ -1617,6 +1617,7 @@ def reference_trash_problems(html):
 # Community Notice on the Nov 22 issue, in the source's own wording. Sources: RPM email Nov 17 2026
 # 3:48 PM ET (gotwicz 1a1eb44bde4f4eee) and Bob Newport Webmaster note Nov 18 (1a1f09b8bf98e63b).
 R141_FROM = "2026-11-22"
+R141_UNTIL = "2026-11-29"   # R162: the valet notice ran Nov 22 and Nov 29; dropped from Dec 6 (Steven Dec 3 12:30 PM ET, "6 y")
 VALET_NOTICE_TITLE = "New Valet Trash Service"
 VALET_NOTICE_PAGE = "2026-11-17-new-valet-trash-service-notice.html"
 VALET_NOTICE_REQUIRED = (
@@ -2376,12 +2377,13 @@ def chair_main_omit_problems(html, omit_list, label=""):
 R155_FROM = "2026-12-06"
 R155_GUARD = "dec6_notices_keep_problems"
 R155_DEC6_NOTICES = [
-    "Spectrum Fiber Upgrade",
-    "New Valet Trash Service",
+    "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice"), newest first
     "Palm Hill Annual Golf Cart Parade",
     "Christmas Golf Cart Route",
 ]
 R155_DEC6_DROPPED = [
+    "Spectrum Fiber Upgrade",   # R162: Steven Dec 3 12:30 PM ET, "6 y"
+    "New Valet Trash Service",  # R162
     "South Coffee and Christmas Breakfast",
     "Ladies Christmas Luncheon",
     "Pianist Needed for Cantata Ensemble",
@@ -2815,4 +2817,44 @@ def intake_routing_problems(repo=None):
         for phrase in R158_REQUIRED_PHRASES:
             if phrase not in rule:
                 hits.append(f"R158: STYLE-RULES.md R158 must include {phrase!r}")
+
+# R163 (Steven, Dec 3 2026 12:42 PM ET, voice): far-future events announced by a flyer / image-only notice go on the
+# All Events List pages now, with the flyer's text extracted verbatim plus the image, and not on the main page.
+# When the event enters the publish window (issue date through Meetings window end, issue + 30 days) the same text
+# and image move to the main page. First use: Golf Fore the Cause 2027 (Sat Feb 27, 2027) on the Dec 6 issue.
+R163_FROM = "2026-12-06"
+
+
+def far_future_problems(issue, items, main_pages, list_pages, window_end):
+    """R163: items = FAR_FUTURE_EVENTS (dicts with title, date, lines, paragraphs, image, source_page); main_pages and
+    list_pages = {label: html}. Fails when a far-future item is on the main page, an item lacks extracted text or an
+    image, an All Events page lacks the item's title, every text line, the image URL or its Source link, or the event is
+    already inside the publish window (its text and image belong on the main page then)."""
+    import html as _h
+    hits = []
+    for it in items or []:
+        t = it.get("title", "?")
+        text = list(it.get("lines") or []) + list(it.get("paragraphs") or [])
+        if not text:
+            hits.append(f"R163: {t!r} has no extracted flyer text")
+        if not it.get("image"):
+            hits.append(f"R163: {t!r} has no flyer image")
+        if str(it.get("date", "")) <= window_end:
+            hits.append(f"R163: {t!r} ({it.get('date')}) is inside the publish window (ends {window_end}); move its text and image to the main page")
+            continue
+        for label, html in (main_pages or {}).items():
+            plain = _h.unescape(re.sub(r"<[^>]+>", " ", html or ""))
+            if t in plain or (it.get("image") and it["image"] in (html or "")):
+                hits.append(f"R163: far-future item {t!r} is on the main page ({label})")
+        for label, html in (list_pages or {}).items():
+            plain = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", html or "")))
+            if t not in plain:
+                hits.append(f"R163: {label} lacks the title {t!r}")
+            for line in text:
+                if re.sub(r"\s+", " ", line) not in plain:
+                    hits.append(f"R163: {label} lacks flyer text {line[:50]!r}")
+            if it.get("image") and it["image"] not in (html or ""):
+                hits.append(f"R163: {label} lacks the flyer image for {t!r}")
+            if it.get("source_page") and it["source_page"] not in (html or ""):
+                hits.append(f"R163: {label} lacks the Source link for {t!r}")
     return hits
