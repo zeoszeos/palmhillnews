@@ -43,8 +43,23 @@
       "permanent": false
     },
     {
+      "source": "/pages/archive/link/Link-2026-07.pdf",
+      "destination": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@e44a7c87b0c27348ad5e32effeec907b221636e4/Link-2026-07.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/pages/archive/link/Link-2026-06.pdf",
+      "destination": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@e44a7c87b0c27348ad5e32effeec907b221636e4/Link-2026-06.pdf",
+      "permanent": false
+    },
+    {
       "source": "/pages/archive/link/Link-2026-05.pdf",
       "destination": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@ac307a6a6c192be9f2860cba322a459e6497a596/Link-2026-05.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/pages/archive/link/Link-2026-04.pdf",
+      "destination": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@e44a7c87b0c27348ad5e32effeec907b221636e4/Link-2026-04.pdf",
       "permanent": false
     },
     {

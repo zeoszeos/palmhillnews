@@ -45,7 +45,7 @@ for i, it in enumerate(rest):
 {('<nav class="ph-links">' + story(it).replace('<span class="ph-dot"> · </span>', '', 1) + '</nav>') if it.get("story") else ''}
 </div>
 '''
-body += '''<p class="ph-source">Source: Palm Hill Link PDFs as published by monthly-media.com for Palm Hill. Issues not listed (April, June, July 2026 and earlier) are not on hand yet.</p>
+body += '''<p class="ph-source">Source: Palm Hill Link PDFs as published by monthly-media.com for Palm Hill. Issues earlier than January 2026 are not on hand yet.</p>
 </main>
 </div>
 </body>
