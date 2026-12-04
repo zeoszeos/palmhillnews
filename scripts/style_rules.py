@@ -2394,7 +2394,9 @@ def chair_main_omit_problems(html, omit_list, label=""):
 R155_FROM = "2026-12-06"
 R155_GUARD = "dec6_notices_keep_problems"
 R155_DEC6_NOTICES = [
-    "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice"), newest first
+    "Recycling",   # R164: Webmaster, Dec 4 2026 11:28 AM ET (Friday routine; pending Steven's review), newest first
+    "Election Inspectors",   # R164: RPM, Dec 4 2026 9:24 AM ET
+    "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice")
     "Palm Hill Annual Golf Cart Parade",
     "Christmas Golf Cart Route",
 ]

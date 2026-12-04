@@ -95,5 +95,7 @@ if getattr(C, "ALL_EVENTS_PAGE", False):
                     and not re.search(r"\bcommittee\b|\bboard of directors\b", e["name"], re.I) and e.get("category") != "CLOSURE" and not e.get("allDay")
                     and (e.get("category") != "Meetings" or e["name"] in ({"Palm Hill MasterPlan Team"} | {str(x).strip() for x in (getattr(C, "EVENTS_FROM_MEETINGS_CATEGORY", None) or []) if str(x).strip()}))], key=k)  # R152
     allev = sorted(collapse_multiday(allev, events), key=k)  # R124
-    write_set(allev, "all-events", "All Events", C.ALL_EVENTS_NOTE, dict(getattr(C, "EVENT_EXTRA_SRC", {}))); print(f"all events {C.ISSUE}:", len(allev), "rows")
+    _srcmap = dict(getattr(C, "EVENT_EXTRA_SRC", {}) or {})
+_srcmap.update(getattr(C, "EVENT_SOURCE_ONLY", {}) or {})  # R164: Webmaster second source, calendar wording kept
+write_set(allev, "all-events", "All Events", C.ALL_EVENTS_NOTE, _srcmap); print(f"all events {C.ISSUE}:", len(allev), "rows")
 print(f"recurring {C.ISSUE}:", len(rec), "rows", rec[0]["date"], "->", rec[-1]["date"])

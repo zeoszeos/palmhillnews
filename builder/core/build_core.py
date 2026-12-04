@@ -97,6 +97,11 @@ assert not any(re.search(r"\d{3}-\d{3}-\d{4}", v) for v in EVENT_DETAIL.values()
 # STYLE-RULES R56 (Steven Oct 21 2026 10:44 AM, "middle path"): an event matched to a Webmaster/resident email notice shows calendar
 # facts only; More → opens that notice page; no per-event page is generated or linked (already-published pages such as
 # 2026-10-31-halloween-dance.html stay live, just unlinked). Source line stays Calendar + Webmaster (the notice).
+# R164: EVENT_SOURCE_ONLY adds a linked Webmaster copy on the Source line and leaves the calendar
+# detail in place. It is not an R56 matched card (that path drops the calendar wording and adds More →).
+_SRC_ONLY = dict(globals().get("EVENT_SOURCE_ONLY") or {})
+_EVENT_WM = dict(EVENT_EXTRA_SRC)
+_EVENT_WM.update(_SRC_ONLY)
 MATCHED_NOTICE = dict(EVENT_EXTRA_SRC)
 for _n, _u in MATCHED_NOTICE.items():
     EVENT_DETAIL.pop(_n, None); EVENT_PAGE.pop(_n, None); EVENT_LINK[_n] = ("More →", _u); INFO_COVERED.add(_n)
@@ -214,7 +219,7 @@ def ev_rows(evs):
         out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:6px 8px;border-bottom:1px solid #ddd;"><table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td valign="top" align="left" style="font-size:15px;font-weight:bold;color:#333333;text-align:left;padding-right:10px;">{escape(TITLE.get(e["name"], e["name"]))}</td><td valign="top" align="right" style="font-size:14px;color:#666666;text-align:right;padding-top:1px;">{escape(loc)}</td></tr><tr><td valign="top" align="left" colspan="2" style="font-size:14px;color:#666666;text-align:left;padding-top:2px;padding-right:10px;">{pdate(e["date"])}<span style="white-space:nowrap;"> • {ptime(e["start"])}</span></td></tr></table>'
                    + (f'<div style="font-size:15px;color:#333333;margin-top:3px;">{escape(det)}</div>' if det else "")
                    + (f'<div style="font-size:14px;margin-top:4px;"><a href="{lk[1]}" style="color:{G};">{lk[0]}</a></div>' if lk else "")
-                   + f'<div style="font-size:13px;color:#666666;margin-top:5px;">{src_cal(EVENT_EXTRA_SRC.get(e["name"]))}</div></td></tr>')
+                   + f'<div style="font-size:13px;color:#666666;margin-top:5px;">{src_cal(_EVENT_WM.get(e["name"]))}</div></td></tr>')
     import urllib.request as _ur
     for e, row in zip(evs, out):  # R56 guard
         if e["name"] in MATCHED_NOTICE:

@@ -251,7 +251,8 @@ if C.ISSUE >= "2026-11-01":
 # plus the linked Webmaster notice for every event the content maps to one (EVENT_EXTRA_SRC, the R48/R56 map); none invented.
 if getattr(C, "ALL_EVENTS_PAGE", False):
     from html import escape as _esc
-    _CALU = "https://www.palmhillcountryclub.net/calendar-1/"; _xs = dict(getattr(C, "EVENT_EXTRA_SRC", {}))
+    _CALU = "https://www.palmhillcountryclub.net/calendar-1/"; _xs = dict(getattr(C, "EVENT_EXTRA_SRC", {}) or {})
+    _xs.update(getattr(C, "EVENT_SOURCE_ONLY", {}) or {})  # R164: same Webmaster source on All Events, calendar row wording unchanged
     _wanted = {n: u for n, u in _xs.items() if any(n == x[1] for x in _got)}
     for _o in ("date", "name", "location"):
         _h = (_RPg / f"{C.ISSUE}-all-events-by-{_o}.html").read_text(encoding="utf-8").split('<section class="ph-far-future"', 1)[0]  # R163: the Save the Date block is not a calendar row

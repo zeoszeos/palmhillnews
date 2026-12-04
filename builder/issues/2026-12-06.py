@@ -6,7 +6,13 @@ cal-20261130-0305.json, 3:05 AM ET, 584 events). Overlap with the Nov 28 6:29 PM
 the extended window after Jan 28). palmhillblast checked since Fri Nov 27 / Sat Nov 28: no new Megan
 weekly update (still dated Nov 13), no new agenda, and no new chair report. Nothing approved yet: every
 keep/omit below is a DRAFT for Steven. New week = copy the idea of this file, never a builder.
-Do not merge, send, email, or publish without Steven's OK."""
+Do not merge, send, email, or publish without Steven's OK.
+R164 (Friday routine, Dec 4 2026 6:18 PM ET; pending Steven's review): Planning and Environmental Dec 9 and
+Finance Dec 17 Agenda and Zoom from the Webmaster notices (calendar time and room kept; the P&E agenda
+says Main Hall Board Room, the calendar says Board Room South). New notices Election Inspectors (RPM)
+and Recycling (Webmaster). The Dec 6 cantata row gains the Webmaster email as a second source and keeps
+the calendar time, place and wording. Held for Steven: Golf Lessons (email 2:30 vs calendar 3:00 PM) and
+the Fireside Chat letter."""
 ISSUE = "2026-12-06"
 VOL_NO = 21
 SHORT = "dec6"
@@ -87,7 +93,9 @@ NOTICES_KEEP_FROM_PREVIOUS = ["Palm Hill Annual Golf Cart Parade",   # Sat Dec 1
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
-    "NOTICES_EXPECTED": [   # R130/R155/R162: keep-list (Steven Nov 30 7:52 AM ET) minus Spectrum and Valet (Dec 3 12:30 PM ET, "6 y"), plus David Bates's note ("3 comm notice")
+    "NOTICES_EXPECTED": [   # R130/R155/R162/R164: keep-list plus David Bates, plus Friday Dec 4 notices (newest first)
+        'Recycling',
+        'Election Inspectors',
         'Holiday Guests and Overnight Parking',
         'Palm Hill Annual Golf Cart Parade',
         'Christmas Golf Cart Route',
@@ -500,6 +508,37 @@ DAVID_SENT = "Tuesday, Dec 1, 2026, 6:32 AM ET"
 DAVID_BODY = "If you are having guests over the holidays please remember to not park a car in front of your home overnight to avoid being towed away."
 DAVID_NO_DATE_NOTE = "Dec 3 draft: David Bates's Dec 1 email gives no date (flagged for Steven)"
 
+# R164 (Friday routine, Dec 4 2026 6:18 PM ET; pending Steven's review). Words copied as sent.
+# Election Inspectors: RPM gotwicz 1a2417143bcc4176, Fri Dec 4 2026 9:24 AM ET. A volunteer call, not an event row.
+WM_COPY_INSPECT = "2026-12-04-election-inspectors-notice.html"
+INSPECT_TITLE = "Election Inspectors"
+INSPECT_SUBJECT = "[#XN9869090] Message from Home Owners of Palm Hill, Inc - Election Inspectors"
+INSPECT_SENT = "Friday, Dec 4, 2026, 9:24 AM ET"
+INSPECT_BODY = ("The list of election inspectors (aka ballot counters) is being compiled for Board approval at the December 30th meeting. "
+                "You will need to be available for an hour-long training meeting before the annual meeting day and from 10 am until approximately 3 pm on the day of the Annual meeting. "
+                "Inspectors must be impartial: they cannot be a current Board member, a candidate, or their spouse. "
+                "If you are interested in participating, please contact the office no later than December 18th.")
+INSPECT_SHORT = "The list of election inspectors (aka ballot counters) is being compiled for Board approval at the December 30th meeting."
+INSPECT_DATE = "Board approval: the December 30th meeting · Contact the office: no later than December 18th"
+# Recycling: Webmaster gotwicz 1a241e2cfebf3062, Fri Dec 4 2026 11:28 AM ET. Spelling and spacing kept.
+WM_COPY_RECYCLE = "2026-12-04-recycling-notice.html"
+RECYCLE_TITLE = "Recycling"
+RECYCLE_SENT = "Friday, Dec 4, 2026, 11:28 AM ET"
+RECYCLE_P1 = ("I hope this might be helpful.If we recycle correctly we can save and make money for the community.There is a trash compactor ( or garbage ) Please don't put recyclable items in the garbage bags.When the city picks up that compactor they charge us a pick up fee for the compactor plus the charge for the weight of the garbage. When they pick up the recycling compactor they only charge us for the pick up of the compactor but not any weight charges,so if we keep recycling material out of the garbage compactor we save money.")
+RECYCLE_P2 = ("There is a metal pile behind the garbage compactor and an aluminum trailer behind the recycling compactor.There is a construction dumpster in the white fenced in area, it is for wood products please don't put cardboard,metal,aluminum, electric wires ,any appliances or faucets in the construction dumpster.Also recliners with metal bases can be put by the metal pile and I will remove the metal.We save and  make money on all the items mentioned.Please keep aluminum cans in a separate bag from other recycling bags , also steel food cans should be kept separated, please rinse out the food cans.Items such as cooking pans can also be put on the table behind the recycling compactor as well as lamps and small appliances and faucets .")
+RECYCLE_P3 = ("We take the brass out of the faucets , brass and copper bring a nice price.There is a pile for decorative landscape blocks but if they are broke please put the broken pcs in the construction dumpster.Another thing that would help, when cabinets or drawers aren't flattened they take up alot of space.If you drop most of these cabinet and drawers on the corner they fall apart and you can save a lot of space.The fee to pick up that dumpster is quite a bit ,if we can make it so they only pick it up once a week instead of twice a week we can save money.Thank you to all who recycle correctly.")
+RECYCLE_SHORT = "I hope this might be helpful.If we recycle correctly we can save and make money for the community."
+RECYCLE_NO_DATE_NOTE = "Friday routine Dec 4 2026: the Webmaster email gives no date (flagged for Steven)"
+# Cantata: Webmaster gotwicz 1a23da6812c4ac00, Thu Dec 3 2026 3:43 PM ET. Second source on the calendar row only.
+WM_COPY_LOVE = "2026-12-03-love-came-down-a-christmas-story-notice.html"
+LOVE_SUBJECT = "\u201cLove Came Down\u201d - A Christmas Story"
+LOVE_SENT = "Thursday, Dec 3, 2026, 3:43 PM ET"
+LOVE_P1 = "Please join us this Sunday, December 6th at 4:00 p.m. in the North Clubhouse for an hour of music and narration depicting the Christmas story."
+LOVE_P2 = "Twenty-six of your neighbors and friends will be presenting a Cantata to begin this joyous season. The performance will conclude with everyone singing \"Silent Night\" together during a candle-lighting ceremony outside the Clubhouse."
+LOVE_P3 = ("We want to extend our heartfelt thanks to our wonderful vocalists: Terri Bach, Elroy Bontrager, Mickey Bontrager, Tom DuBay, Deane Fink, Judy Flanagan, Claudia Hartz, Chet Hudnall, Violet Hutton, Barb Jacobs, Christine Lanaway, Bud Larwood, Maureen Livers, Steve Livers, MaryAnn Malgieri, Terri MacGilvray, Judy Rudolph, Mariann Viel, and Jim Winegar; our brilliant pianist, Linda Bradburn; our Advent Candle lighters, Linda Keehl, Donna Renna, Michael Okash, and Bernadette Witkiewicz; and our audio tech, Stewart Ashton. Without their dedication and talents, this presentation would not be possible.")
+LOVE_P4 = "Tickets are not needed as we are honored to bring this celebration to our community. We hope you will be able to join us."
+EVENT_SOURCE_ONLY = {'"Love Came Down" - A Christmas Story (Cantata)': BASE + WM_COPY_LOVE}
+
 # Dec 3 2026 12:30 PM ET (Steven, voice, REVERSES the earlier "4 skip"): "Golf Fore The Cause" Save the Date flyer (Webmaster email to
 # gotwicz, Gmail 1a236deeb982cbc4, Wed Dec 2 2026 8:08 AM ET, subject "Golf Fore The Cause", image-only). Event is Sat Feb 27, 2027, far beyond
 # the publish window: NOT on the main page (R163); it goes on the All Events List pages (the "See the All Events List" target) as a
@@ -519,6 +558,22 @@ FAR_FUTURE_EVENTS = [dict(kicker="Save the Date", title=GOLFFORE_TITLE, date="20
                           source_label="Webmaster", source_page=WM_COPY_GOLFFORE)]
 
 WM_COPIES = [
+    # R164: Recycling (Dec 4 11:28 AM ET) then Election Inspectors (Dec 4 9:24 AM ET), newest first. Cantata email is a source page, not a notice.
+    (WM_COPY_RECYCLE, RECYCLE_TITLE, RECYCLE_SENT, [
+        ("p", RECYCLE_P1), ("p", RECYCLE_P2), ("p", RECYCLE_P3), ("p", "Elroy Bontrager")],
+        dict(title=RECYCLE_TITLE)),
+    (WM_COPY_INSPECT, INSPECT_SUBJECT, INSPECT_SENT, [
+        ("p", INSPECT_BODY),
+        ("p", "Sincerely,"),
+        ("p", "Resource Property Management, Inc. on behalf of Home Owners of Palm Hill, Inc"),
+        ("p", "(727) 581-2662 | www.resourcepropertymgmt.com")],
+        dict(source="Source: Resource Property Management message to residents, copied as sent.",
+             sender="Resource Property Management", title=INSPECT_TITLE)),
+    (WM_COPY_LOVE, LOVE_SUBJECT, LOVE_SENT, [
+        ("p", LOVE_P1), ("p", LOVE_P2), ("p", LOVE_P3), ("p", LOVE_P4),
+        ("p", "Bonnie Swanson \u2013 Narrator"),
+        ("p", "Mollie Cardno \u2013 Musical Director")],
+        dict(title=LOVE_SUBJECT)),
     # Dec 3 2026: Golf Fore the Cause flyer copy page (image + transcribed text, same pattern as the Nov 13 parade flyer).
     (WM_COPY_GOLFFORE, "Golf Fore The Cause", "Wednesday, Dec 2, 2026, 8:08 AM ET",
         [("img", (GOLFFORE_IMG, GOLFFORE_ALT)), ("p", "Save the Date"), ("p", GOLFFORE_TITLE), ("p", "Saturday, February 27, 2027")]
@@ -839,6 +894,9 @@ SOUTHREC_TEASER = "The South Recreation Club has positions available for the 202
 HOLIDAY_TITLE = "A convenient way to send holiday cards for Palm Hill residents"  # Steven correction Oct 24 11:39 AM: exact main-page title (R60b guard)
 HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community."  # flyer's own words, verbatim
 NOTICES = [
+    # R164 Friday Dec 4 2026: newest first (Recycling 11:28 AM ET, then Election Inspectors 9:24 AM ET).
+    (RECYCLE_TITLE, RECYCLE_P1, "Webmaster", BASE + WM_COPY_RECYCLE),
+    (INSPECT_TITLE, INSPECT_BODY, "RPM", BASE + WM_COPY_INSPECT),
     # Dec 3 2026 12:30 PM ET (Steven, "3 comm notice"): David Bates's holiday-guest towing note, newest first.
     (DAVID_TITLE, DAVID_BODY, DAVID_SOURCE_LABEL, BASE + WM_COPY_DAVID),
     # Steven Nov 28 2026: newest first — Dec 1 South Coffee / Christmas Breakfast (Linda Keehl blast).
@@ -945,6 +1003,7 @@ NOTICES = [
 # "<What>: <date>" in source wording only (two dates split with " · "), or an approved "No date". Titles carry no dates.
 NOTICE_DATES = True
 NOTICE_DATE_LINE = {
+    INSPECT_TITLE: INSPECT_DATE,  # R164: source dates only; the 10 am–3 pm range stays off this line (R148)
     COFFEE_XMAS_TITLE: COFFEE_XMAS_DATE,  # R148: start time only (Steven Nov 28 10:55 AM ET)
     HOLIDAY_SCHED_TITLE: HOLIDAY_SCHED_DATE,
     SPECTRUM_TITLE: SPECTRUM_DATE,
@@ -987,6 +1046,7 @@ NOTICE_EVENT_END_TIMES_APPROVED = set()
 LOCATION_CALENDAR_OVERRIDE_APPROVED = {}
 
 NOTICE_NO_DATE = {  # source gives no date; Steven Oct 30 2026 12:13 PM "yes to all": leave undated
+    RECYCLE_TITLE: RECYCLE_NO_DATE_NOTE,  # R164
     DAVID_TITLE: DAVID_NO_DATE_NOTE,
     SCAM_TITLE: "Nov 15 draft: the Webmaster email (Thu Nov 12) warns about a scam received that day; no event date (flagged for Steven)",
     ROUTE_TITLE: "Nov 15 draft: the route email is an image-only map with START and END labels and no printed date (flagged for Steven)",
@@ -1366,7 +1426,11 @@ R66C_SOURCE_JSON = "builder/oct18/data/dyk-traffic-rules-source.json"; R66C_ROW_
 R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators under 16", "motorcycles", "golf cart registration"]
 
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
-NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-12-06-holiday-guests-and-overnight-parking", title=DAVID_TITLE,
+NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-12-06-recycling", title=RECYCLE_TITLE,
+                     text=RECYCLE_SHORT, page=WM_COPY_RECYCLE, source="Palm Hill Webmaster notice, Dec 4", issues=["2026-12-06"]),
+                dict(date="2026-12-06", id="2026-12-06-election-inspectors", title=INSPECT_TITLE,
+                     text=INSPECT_SHORT, page=WM_COPY_INSPECT, source="Resource Property Management message, Dec 4", issues=["2026-12-06"]),
+                dict(date="2026-12-06", id="2026-12-06-holiday-guests-and-overnight-parking", title=DAVID_TITLE,
                      text=DAVID_BODY, page=WM_COPY_DAVID, source="Email note from David Bates, Dec 1", issues=["2026-12-06"]),
                 dict(date="2026-11-22", id="2026-11-22-holiday-schedule-trash-sanitation-field", title=HOLIDAY_SCHED_TITLE,
                      text=HOLIDAY_SCHED_BODY, page=WM_COPY_HOLIDAY_SCHED, source="Resource Property Management message, Nov 20", issues=["2026-11-22"]),
@@ -1453,7 +1517,7 @@ VOTE_BANNER = dict(heading="\u2605 Don't forget to vote on Tuesday, November 3!"
 TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
-FIRST_NOTICE = DAVID_TITLE  # R103: first of the approved Dec 6 keep-list (Steven Nov 30 7:52 AM ET, "Four notices r ok")
+FIRST_NOTICE = RECYCLE_TITLE  # R103/R164: newest Friday notice (Recycling, Dec 4 11:28 AM ET)
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.
