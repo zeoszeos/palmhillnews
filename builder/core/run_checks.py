@@ -35,6 +35,8 @@ ORDER = ["Committee &amp; Board Meeting Schedules", "Committee Chair Reports", "
          "From the Board President", "Did You Know?", "Residents Reference Guide"]
 _SK104 = {"president": "From the Board President", "story": "Community Stories", "chair": "Committee Chair Reports", "manager": "Weekly Manager Update", "shareholders": "Monthly Shareholders Report", "dyk": "Did You Know?"}
 _HID = {_SK104[k]: v for k, v in (getattr(C, "HIDE_SECTIONS", None) or {}).items()}   # R114 (Steven Nov 4 2026 8:50 PM): each EVENT_PAGE_TEL number is a tap-to-call link on its More → event page.
+if not getattr(C, "STORY", None):  # R159: empty Community Stories is hidden (same as other R104 sections)
+    _HID.setdefault("Community Stories", "no Community Story this week (R159)")
 for _lb114, _num114, _pg114 in getattr(C, "EVENT_PAGE_TEL", []):
     _pp114 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)) / "pages" / _pg114
     _x114 = _pp114.read_text(encoding="utf-8") if _pp114.exists() else ""
@@ -833,6 +835,12 @@ if C.ISSUE >= _sr83.R156_FROM and getattr(C, "PRESIDENT", None):
             L.ok("R157", not _p156, f"{_n156}: President's Message full-text reprint (small italic Reprint note, December 2026 Link credit, date and links); exempt from R18" + (f" {_p156}" if _p156 else ""))
         else:
             L.ok("R156", not _p156, f"{_n156}: President's Message summary links the October 2026 archive entry; teaser verbatim from the archived message" + (f" {_p156}" if _p156 else ""))
+
+# R159 (Steven Dec 2 2026 11:49 PM ET, voice): no story -> section fully hidden; a story present must pass R45 row checks.
+_story_on = bool(getattr(C, "STORY", None))
+for _n159, _x159 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+    _p159 = _sr83.community_stories_problems(_x159, _story_on)
+    L.ok("R159", not _p159, (f"{_n159}: Community Stories shown with R45 row checks (More, Listen, date line)" if _story_on else f"{_n159}: Community Stories hidden (no story this week, no placeholder)") + (f" {_p159}" if _p159 else ""))
 
 # R158 (Steven Dec 2 2026 ~11:43–11:44 PM ET, voice): intake scans both inboxes (gotwicz is the public-list primary news
 # source; palmhillblast is the Communications Committee / blast address); Community Story contributor emails are flagged for Steven.
