@@ -67,7 +67,12 @@ NOTICES_DROPPED = ["Library Closed starting the week of October 26th", "Info fro
                    "Pianist Needed for Cantata Ensemble",       # notice named a Sun Dec 6 cantata; Tony's calendar has
                                                                  # Nativity Pageant Dec 6 3:30 PM North Main Hall
                                                                  # "In place of the December Worship Service" and no cantata performance
-                   "2027 South Rec Club Seeking Officers"]      # flyer deadline Dec 2; Steven Nov 30 7:52 AM ET: "No volunteer notice"
+                                                                 # (Dec 4 9:57 AM ET re-pull: calendar NOW lists the cantata, Sun Dec 6 4:00 PM
+                                                                 # North Clubhouse, as an event row; this notice stays dropped per R155 unless Steven says otherwise)
+                   "2027 South Rec Club Seeking Officers",     # flyer deadline Dec 2; Steven Nov 30 7:52 AM ET: "No volunteer notice"
+                   # Dec 3 2026 12:30 PM ET batch (Steven, chat "6 y": drop the Spectrum and valet items). Pages and archive rows stay.
+                   "Spectrum Fiber Upgrade",                    # install-by date Dec 1 passed (unupgraded accounts disconnected Dec 8: flagged for Steven)
+                   "New Valet Trash Service"]                   # service started Dec 1; first recycling Dec 2
 # R130 / R155 (Steven, Nov 30, 2026 7:52 AM ET, chat: "Four notices r ok"): a notice that ran in the previous
 # sent issue (Nov 29, frozen at pages/archive/issues/2026-11-29.html) stays off this issue unless Steven keeps it
 # by name. Approved keep-list: Spectrum Fiber Upgrade, New Valet Trash Service, Palm Hill Annual Golf Cart Parade,
@@ -76,16 +81,14 @@ NOTICES_DROPPED = ["Library Closed starting the week of October 26th", "Info fro
 # Inbox since Fri Nov 27: no new Webmaster, RPM, Megan, committee agenda, or chair-report items to add after the Nov 29 send.
 NOTICES_KEEP_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:52 AM ET, chat: "Four notices r ok"'
 NOTICES_NO_VOLUNTEER_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:52 AM ET, chat: "No volunteer notice"'
-NOTICES_KEEP_FROM_PREVIOUS = ["Spectrum Fiber Upgrade",              # unupgraded accounts disconnected Dec 8
-                              "New Valet Trash Service",            # started Dec 1; ongoing new service
-                              "Palm Hill Annual Golf Cart Parade",   # Sat Dec 12
+# Dec 3 2026 12:30 PM ET (Steven, chat "6 y"): Spectrum and New Valet Trash Service leave the keep-list.
+NOTICES_KEEP_FROM_PREVIOUS = ["Palm Hill Annual Golf Cart Parade",   # Sat Dec 12
                               "Christmas Golf Cart Route"]           # pairs with the parade
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
-    "NOTICES_EXPECTED": [   # R130/R155: Nov 29 repeats dropped except the approved keep-list (Steven Nov 30 7:52 AM ET)
-        'Spectrum Fiber Upgrade',
-        'New Valet Trash Service',
+    "NOTICES_EXPECTED": [   # R130/R155/R162: keep-list (Steven Nov 30 7:52 AM ET) minus Spectrum and Valet (Dec 3 12:30 PM ET, "6 y"), plus David Bates's note ("3 comm notice")
+        'Holiday Guests and Overnight Parking',
         'Palm Hill Annual Golf Cart Parade',
         'Christmas Golf Cart Route',
     ],
@@ -105,6 +108,8 @@ LOCKED = {
 # ---------- Events (1): Upcoming/This Week event text, links and More → pages (R21/R23/R56) ----------
 # Event detail rewritten from the calendar "info" (no personal phone numbers or home addresses).
 EVENT_DETAIL = {
+    # Dec 3 2026 calendar re-pull (new Dec 7 listing, pulled by the live build): detail = the calendar info text, verbatim (no phone or address in it).
+    "Holiday Cruise Bus Departure": "Bus driver and stevedore tips covered. Conserve parking. Answer health questions on Royal Caribbean app the day before. Questions: Mickey Bontrager or Tony Ciaramitaro.",
     "Mount Dora Trip": "Bus loads at 8:00 AM for the arts and crafts festival, with an optional boat ride on the lake. $35 per seat, payable at coffee; the calendar shows about 12 seats left.",
     "Halloween Golf Cart Parade": "Line up at the North Clubhouse at 6:30 PM for the 7:00 PM parade to the South Clubhouse; it takes about 1½ hours. Charge golf-cart batteries fully.",
     "Halloween Dance Party": "Doors open at 6:15 PM with no assigned seating. The tickets are sold out as of now. Bring a treat to share for table-to-table trick-or-treating.",  # Steven Oct 17 10:29 PM: sold-out wording restored (Linda, Oct 8)
@@ -142,6 +147,9 @@ EVENT_DETAIL = {
     "Hoss Collar": "New players arrive 6:00pm to learn the basics. Cost $1, bring exact amount. Wear closed toe shoes. All levels welcome.",
     # Same pull: one-off Fireside Chat (Wed Dec 2). Calendar info, verbatim.
     "Fireside Chat": "Informal Q&A as per webblast.",
+    # Dec 4 2026 9:57 AM ET calendar re-pull (cal-20261204-0957): NEW one-off Sun Dec 6, 4:00-6:00 PM, North Clubhouse (organizer
+    # Mollie Cardno, booking 120626-1600-NCH). Detail = the calendar info text, verbatim (no phone or address in it).
+    '"Love Came Down" - A Christmas Story (Cantata)': "An hour of music and narration, ending with Silent Night and a candle-lighting outside the Clubhouse. No tickets needed.",
 }
 EVENT_EXTRA_SRC = {"Halloween Golf Cart Parade": BASE + "2026-09-18-halloween-golf-cart-parade-notice.html",
                    "Halloween Dance Party": BASE + "2026-10-08-info-from-linda-notice.html",
@@ -179,14 +187,15 @@ EVENT_PAGE = {"Bocce Party": ("2026-10-28-bocce-party.html",
     ["Music by Zone II (60s, 70s & 80s). Tickets $8 per person at coffee hours or call Mollie Cardno 269-317-6890; assigned seating when purchased."])}
 
 # ---------- Events (2): INFO_COVERED, TITLE + Oct 20/22 calendar re-pull additions (folded into data) ----------
-INFO_COVERED = {"Halloween Golf Cart Parade", "Senior Empowerment Luncheon", "North Clubhouse Craft Fair", "Pot Luck Supper", "Fall Festival",
+INFO_COVERED = {"Holiday Cruise Bus Departure", "Halloween Golf Cart Parade", "Senior Empowerment Luncheon", "North Clubhouse Craft Fair", "Pot Luck Supper", "Fall Festival",
                 "Veterans Day Program", "Bookclub:Foster by Claire Keegan",
                 "Bookclub Lunch at Irish Pub", "December Cruise Information Meeting", "Bridge Club",
                 "North Clubhouse Bazaar", "Bookclub activity.  Lunch at a Vietnamese Restaurant",
                 "Hoss Collar Shuffle", "Bookclub Activity.  Lunch at a seafood restaurant TBA",
                 "Free Golf Lessons",
                 "Nativity Pageant",
-                "Hoss Collar", "Fireside Chat"}  # Nov 26 calendar re-pull: listing text only (phone left off Hoss Collar)
+                "Hoss Collar", "Fireside Chat",
+                '"Love Came Down" - A Christmas Story (Cantata)'}  # Nov 26 calendar re-pull: listing text only (phone left off Hoss Collar)
 TITLE = {"Bookclub:Foster by Claire Keegan": "Book Club: Foster by Claire Keegan", "Bookclub Lunch at Irish Pub": "Book Club Lunch at Irish Pub",
          "Bookclub activity.  Lunch at a Vietnamese Restaurant": "Book Club Lunch at a Vietnamese Restaurant", "December Bookclub": "December Book Club",
          "Bookclub Activity.  Lunch at a seafood restaurant TBA": "Book Club Lunch at a seafood restaurant TBA"}   # Nov 22; Jan 21 lunch from Nov 20 calendar re-pull
@@ -305,6 +314,9 @@ SOURCE_TYPO_FIXES = [("Noeth", "North", "Steven Nov 15 2026, Game Night correcti
 # Parade + route emails are image-only flyers (club-site images); transcribed text is only what is clearly printed.
 WM_COPY_CANTATA = "2026-11-13-singing-ensemble-christmas-cantata-notice.html"   # gotwicz 1a1d72de67a369a3 Fri Nov 13 12:30 PM ET (Mollie Cardno)
 WM_COPY_PARADE = "2026-11-13-palm-hill-annual-golf-cart-parade-notice.html"     # gotwicz 1a1d63b9403c2f14 Fri Nov 13 10:36 AM ET (image-only flyer)
+# Dec 3 2026 (R163): Golf Fore the Cause flyer copy page and club-hosted image (details in the Dec 3 block above WM_COPIES)
+WM_COPY_GOLFFORE = "2026-12-02-golf-fore-the-cause-notice.html"
+GOLFFORE_IMG = "https://www.palmhillcountryclub.net/editor_upload/Image/GolffortheCause.png"
 WM_COPY_ROUTE = "2026-11-13-christmas-golf-cart-route-notice.html"              # gotwicz 1a1d6405a331ef88 Fri Nov 13 10:38 AM ET (image-only map)
 WM_COPY_SCAM = "2026-11-12-amazon-scam-email-notice.html"                       # gotwicz 1a1d214b00d8d6ce Thu Nov 12 1:29 PM ET (Bob Newport)
 CANTATA_TITLE = "Singing Ensemble for Christmas Cantata"
@@ -340,6 +352,8 @@ SOUTHREC_IMG = "https://www.palmhillcountryclub.net/editor_upload/Image/South_Re
 # issue whose copy was read off an image is listed here. handwritten=True needs ocr_approved_by_steven=True or run_checks R134
 # FAILS. Set True only after Steven confirms the text (record who/when in ocr_approved_note). Printed flyers: handwritten=False.
 OCR_ITEMS = [
+    dict(title="Golf Fore The Cause", page=WM_COPY_GOLFFORE, image=GOLFFORE_IMG, ocr_source=True, handwritten=False,
+         ocr_approved_by_steven=None, ocr_approved_note="Printed flyer (not handwritten); added to the All Events List at Steven's direction Dec 3 2026 12:42 PM ET (R163)"),
     dict(title=ROUTE_TITLE, page=WM_COPY_ROUTE, image=ROUTE_IMG, ocr_source=True, handwritten=True,
          ocr_approved_by_steven=True,
          ocr_approved_note="Steven approved corrected text Nov 15 11:34 AM ET by voice"),
@@ -475,7 +489,44 @@ PIANIST_BLOCKS = [
 CORNHOLE_REMINDER_BODY = "There are still a few openings for our first cornhole tournament on Saturday, November 28, 2026. Sign up sheets & details are located in both clubhouses. All levels welcome, let's fill this tournament up!"  # R18: Nov 16 source sentences
 CORNHOLE_REMINDER_DATE = "Tournament: Saturday, November 28, 2026 · Contact: 518-866-2079"
 
+# Dec 3 2026 12:30 PM ET (Steven, chat "3 comm notice"): David Bates's Dec 1 note to palmhillblast (Gmail 1a23160b072b712c,
+# Tue Dec 1 2026 6:32 AM ET, reply on the "Gentle reminder: Committee Reports..." thread) runs as a Community Notice in his exact wording.
+# PLACEHOLDER WORDING for Steven to confirm: title (the note has none) and the source label. Change them here only.
+WM_COPY_DAVID = "2026-12-01-holiday-guests-and-overnight-parking-notice.html"
+DAVID_TITLE = "Holiday Guests and Overnight Parking"       # chosen plain descriptive title (flagged)
+DAVID_SOURCE_LABEL = "David Bates email"                    # modeled on R60b "Bill Bender email" (flagged)
+DAVID_SUBJECT = DAVID_TITLE
+DAVID_SENT = "Tuesday, Dec 1, 2026, 6:32 AM ET"
+DAVID_BODY = "If you are having guests over the holidays please remember to not park a car in front of your home overnight to avoid being towed away."
+DAVID_NO_DATE_NOTE = "Dec 3 draft: David Bates's Dec 1 email gives no date (flagged for Steven)"
+
+# Dec 3 2026 12:30 PM ET (Steven, voice, REVERSES the earlier "4 skip"): "Golf Fore The Cause" Save the Date flyer (Webmaster email to
+# gotwicz, Gmail 1a236deeb982cbc4, Wed Dec 2 2026 8:08 AM ET, subject "Golf Fore The Cause", image-only). Event is Sat Feb 27, 2027, far beyond
+# the publish window: NOT on the main page (R163); it goes on the All Events List pages (the "See the All Events List" target) as a
+# Save the Date block with the flyer text in source wording plus the image. Flyer gives no time, place or price: none added.
+GOLFFORE_ALT = "Golf Fore the Cause 2027 Save the Date flyer: Saturday, February 27, 2027, benefiting Clothes To Kids, sponsored by the Palm Hill Ladies Golf Association."
+GOLFFORE_TITLE = "Golf Fore the Cause 2027"
+GOLFFORE_LINES = ["Benefiting Clothes To Kids\u00ae", "Sponsored by the Palm Hill Ladies Golf Association"]
+GOLFFORE_PARAS = [
+    "All Palm Hill residents are invited! Join us for a day of golf, dinner with neighbors, and our annual basket raffle. Come out to the course, join us for dinner, or do both. You don't have to play golf to take part.",
+    "Help local kids walk into school feeling ready and confident. Clothes To Kids gives children whose families are facing financial hardship or a crisis a welcoming place to choose clothes that fit and that they feel good wearing. Each child can receive a week's worth of school clothing at no cost, including shoes, new socks, and new underwear.",
+    "Want to help with the basket raffle? Put together a basket to donate. We'd love to include it!",
+    "Questions or Basket Donations: Karen Simon \u00b7 506-640-1172 \u00b7 Bonnie Swanson \u00b7 716-870-3208",
+]
+# R163: far-future events announced by flyer / image-only notices. Shown only on the All Events List pages (By Date, By Name, By Location).
+FAR_FUTURE_EVENTS = [dict(kicker="Save the Date", title=GOLFFORE_TITLE, date="2027-02-27", date_line="Saturday, February 27, 2027",
+                          lines=GOLFFORE_LINES, paragraphs=GOLFFORE_PARAS, image=GOLFFORE_IMG, image_alt=GOLFFORE_ALT,
+                          source_label="Webmaster", source_page=WM_COPY_GOLFFORE)]
+
 WM_COPIES = [
+    # Dec 3 2026: Golf Fore the Cause flyer copy page (image + transcribed text, same pattern as the Nov 13 parade flyer).
+    (WM_COPY_GOLFFORE, "Golf Fore The Cause", "Wednesday, Dec 2, 2026, 8:08 AM ET",
+        [("img", (GOLFFORE_IMG, GOLFFORE_ALT)), ("p", "Save the Date"), ("p", GOLFFORE_TITLE), ("p", "Saturday, February 27, 2027")]
+        + [("p", x) for x in GOLFFORE_LINES] + [("p", x) for x in GOLFFORE_PARAS],
+        dict(title="Golf Fore The Cause")),
+    # Dec 3 2026: David Bates's note, newest first (Dec 1, 6:32 AM ET).
+    (WM_COPY_DAVID, DAVID_SUBJECT, DAVID_SENT, [("p", DAVID_BODY)],
+        dict(source="Source: email note from David Bates, Dec 1, 2026; wording copied as sent.", sender="David Bates", title=DAVID_TITLE)),
     # Steven Nov 28 2026: newest first (coffee/Christmas Breakfast 5:03 AM, then Nov 20 items).
     (WM_COPY_COFFEE_XMAS, COFFEE_XMAS_SUBJECT, COFFEE_XMAS_SENT, COFFEE_XMAS_BLOCKS,
         dict(title=COFFEE_XMAS_TITLE)),  # default source/sender (L27/L29: never "Palm Hill Webmaster" or "Linda Keehl," on the Source line)
@@ -788,6 +839,8 @@ SOUTHREC_TEASER = "The South Recreation Club has positions available for the 202
 HOLIDAY_TITLE = "A convenient way to send holiday cards for Palm Hill residents"  # Steven correction Oct 24 11:39 AM: exact main-page title (R60b guard)
 HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community."  # flyer's own words, verbatim
 NOTICES = [
+    # Dec 3 2026 12:30 PM ET (Steven, "3 comm notice"): David Bates's holiday-guest towing note, newest first.
+    (DAVID_TITLE, DAVID_BODY, DAVID_SOURCE_LABEL, BASE + WM_COPY_DAVID),
     # Steven Nov 28 2026: newest first — Dec 1 South Coffee / Christmas Breakfast (Linda Keehl blast).
     (COFFEE_XMAS_TITLE, COFFEE_XMAS_TEASER, "Webmaster", BASE + WM_COPY_COFFEE_XMAS),
     # Steven Nov 20 2026 6:33 PM ET: newest first, ahead of the valet notice and the keep-list.
@@ -934,6 +987,7 @@ NOTICE_EVENT_END_TIMES_APPROVED = set()
 LOCATION_CALENDAR_OVERRIDE_APPROVED = {}
 
 NOTICE_NO_DATE = {  # source gives no date; Steven Oct 30 2026 12:13 PM "yes to all": leave undated
+    DAVID_TITLE: DAVID_NO_DATE_NOTE,
     SCAM_TITLE: "Nov 15 draft: the Webmaster email (Thu Nov 12) warns about a scam received that day; no event date (flagged for Steven)",
     ROUTE_TITLE: "Nov 15 draft: the route email is an image-only map with START and END labels and no printed date (flagged for Steven)",
     IRRIGATION_TITLE: "Nov 15 draft: the RPM email (Thu Nov 12) gives no date or end date (flagged for Steven)",
@@ -1312,7 +1366,9 @@ R66C_SOURCE_JSON = "builder/oct18/data/dyk-traffic-rules-source.json"; R66C_ROW_
 R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators under 16", "motorcycles", "golf cart registration"]
 
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
-NOTICE_ARCHIVE_ROWS = [dict(date="2026-11-22", id="2026-11-22-holiday-schedule-trash-sanitation-field", title=HOLIDAY_SCHED_TITLE,
+NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-12-06-holiday-guests-and-overnight-parking", title=DAVID_TITLE,
+                     text=DAVID_BODY, page=WM_COPY_DAVID, source="Email note from David Bates, Dec 1", issues=["2026-12-06"]),
+                dict(date="2026-11-22", id="2026-11-22-holiday-schedule-trash-sanitation-field", title=HOLIDAY_SCHED_TITLE,
                      text=HOLIDAY_SCHED_BODY, page=WM_COPY_HOLIDAY_SCHED, source="Resource Property Management message, Nov 20", issues=["2026-11-22"]),
                 dict(date="2026-11-22", id="2026-11-22-spectrum-fiber-upgrade", title=SPECTRUM_TITLE,
                      text=SPECTRUM_BODY, page=WM_COPY_SPECTRUM, source="Resource Property Management message, Nov 20", issues=["2026-11-22"]),
@@ -1387,8 +1443,7 @@ TONY_FB_NOTICE = False
 # R99 (Steven Oct 31 2026, "Put it in its own banner, and add some tasteful clock icons"): DST banner, wording verbatim.
 # R102 (Steven Oct 31 2026 7:33 PM, voice): flyer phone numbers Steven OKs are printed verbatim and must be tap-to-call
 # in the NL row (preview + SEND) and on the copy page. (label, number as printed, page file)
-REQUIRED_TEL = [("Spectrum Fiber Upgrade", "855-326-5115", WM_COPY_SPECTRUM),
-                 ("Christmas Golf Cart Route", "(727) 581-8729", WM_COPY_ROUTE)]  # R133 (Steven Nov 15 2026): official office number; only notices on this issue's approved keep-list
+REQUIRED_TEL = [("Christmas Golf Cart Route", "(727) 581-8729", WM_COPY_ROUTE)]  # R133 (Steven Nov 15 2026): official office number; only notices on this issue's approved keep-list
 _NOV1_TOP_BANNER = dict(heading="\u23f0 Did you set your clocks back one hour?",
                   body="Daylight Saving Time ended at 2 a.m. on Sunday, November 1. Enjoy the extra hour!")
 # R101 (Steven Oct 31 2026 7:34 PM, voice: "don't forget to vote on Tuesday" / "you can vote here in the park"): second small
@@ -1398,7 +1453,7 @@ VOTE_BANNER = dict(heading="\u2605 Don't forget to vote on Tuesday, November 3!"
 TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
-FIRST_NOTICE = SPECTRUM_TITLE  # R103: first of the approved Dec 6 keep-list (Steven Nov 30 7:52 AM ET, "Four notices r ok")
+FIRST_NOTICE = DAVID_TITLE  # R103: first of the approved Dec 6 keep-list (Steven Nov 30 7:52 AM ET, "Four notices r ok")
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.

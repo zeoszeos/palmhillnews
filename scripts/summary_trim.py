@@ -9,6 +9,8 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # Dec 3 2026 (Steven "3 comm notice"): David Bates's holiday-guest parking note, his exact sentence; More -> its own page
+ ("If you are having guests over the holidays", "If you are having guests over the holidays please remember to not park a car in front of your home overnight to avoid being towed away.", B + "2026-12-01-holiday-guests-and-overnight-parking-notice.html"),
  # Steven Nov 28 2026: Dec 1 South Coffee / Christmas Breakfast (Linda Keehl blast); first source sentence; More → = the copied email
  ("I need to remind everyone that our Wed. Coffee on Dec. 2", "I need to remind everyone that our Wed. Coffee on Dec. 2 will have to be moved to Tues. Dec. 1.", B + "2026-11-28-south-coffee-and-christmas-breakfast-notice.html"),
  # Steven Nov 20 2026 6:33 PM ET: Thanksgiving / Spectrum / pianist notices; teasers are source sentences, cut never reworded; More → = the copied email
