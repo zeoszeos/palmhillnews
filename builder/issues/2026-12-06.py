@@ -11,12 +11,17 @@ R164 (Friday routine, Dec 4 2026 6:18 PM ET; pending Steven's review): Planning 
 Finance Dec 17 Agenda and Zoom from the Webmaster notices (calendar time and room kept; the P&E agenda
 says Main Hall Board Room, the calendar says Board Room South). New notices Election Inspectors (RPM)
 and Recycling (Webmaster). The Dec 6 cantata row gains the Webmaster email as a second source and keeps
-the calendar time, place and wording. Held for Steven: Golf Lessons (email 2:30 vs calendar 3:00 PM) and
-the Fireside Chat letter.
+the calendar time, place and wording. Held for Steven: Golf Lessons (email 2:30 vs calendar 3:00 PM).
+R167: Elroy's Fireside Chat letter (gotwicz 1a241fafa8a83097, Fri Dec 4 11:54 AM ET) is approved for this issue.
 R165 (Steven, Dec 4 2026, chat: "Yes, add Bill's Holiday Greeting notice to the PR #194
 preview as a draft"): Bill Bender's Holiday Greeting close reminder (gotwicz
 1a2439a5969ba8a2, Fri Dec 4 2026 7:28 PM ET) is a new Community Notice in this preview only.
-Not merged, sent, or published. Words copied as sent; the email gives no how-to or contact details."""
+Not merged, sent, or published. Words copied as sent; the email gives no how-to or contact details.
+R166 (Steven, Dec 4 2026, voice): the Oct 19 Webmaster holiday card blast is the first Community Notice,
+titled exactly 'Must drop off your holiday cards by Friday, December 18th'; both deadlines read
+'Friday, December 18th.'; Bill's Christmas Greeting Reminder stays second, unchanged.
+R167/R168 (Steven, Dec 4 2026 9:42 PM ET, voice): Fireside Chat letter goes in the Letters section
+immediately before the Residents Reference Guide; email-sourced detail pages use clean paragraphs."""
 ISSUE = "2026-12-06"
 VOL_NO = 21
 SHORT = "dec6"
@@ -97,7 +102,8 @@ NOTICES_KEEP_FROM_PREVIOUS = ["Palm Hill Annual Golf Cart Parade",   # Sat Dec 1
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
-    "NOTICES_EXPECTED": [   # R130/R155/R162/R164/R165: keep-list plus David Bates, plus Friday Dec 4 notices (newest first)
+    "NOTICES_EXPECTED": [   # R130/R155/R162/R164/R165/R166: holiday card lead, then Friday Dec 4 notices
+        'Must drop off your holiday cards by Friday, December 18th',
         'Christmas Greeting Reminder',
         'Recycling',
         'Election Inspectors',
@@ -544,6 +550,44 @@ GREET_SENT = "Friday, Dec 4, 2026, 7:28 PM ET"
 GREET_P1 = "Please include in your weekly newsletter, That the Holiday Greeting program will close 12/18 in order to to facilitate sorting & distribution before Christmas ....."
 GREET_SHORT = "The Holiday Greeting program will close 12/18 in order to to facilitate sorting & distribution before Christmas"
 GREET_DATE = "will close: 12/18"
+# R166 (Steven, Dec 4 2026, voice): reprint of the Oct 19 Webmaster blast (gotwicz 1a154e910b23db84,
+# Mon Oct 19 2026 11:44 AM ET, subject "Send holiday cards to neighbors, no stamps needed").
+# Wording as sent except both deadline lines now read Friday, December 18th (Steven). Unsubscribe dropped.
+# Title is Steven's exact wording, including Friday, (approved R93 exception).
+WM_COPY_CARD = "2026-10-19-holiday-card-notice.html"
+CARD_TITLE = "Must drop off your holiday cards by Friday, December 18th"
+CARD_SUBJECT = "Send holiday cards to neighbors, no stamps needed"
+CARD_SENT = "Monday, Oct 19, 2026, 11:44 AM ET"
+CARD_OPEN = ("A few of your Palm Hill neighbors have an idea. They think a lot of us would send more holiday cards to friends here in the park if it didn't cost a stamp each, so they've volunteered to collect and hand-deliver them this Hanukkah and Christmas. This is a resident volunteer effort, not a club program. Here's how to take part.")
+CARD_HOW = "How it works:"
+CARD_UL = [
+    "Address your card like a regular letter: your neighbor's name and Palm Hill address. Write HANUKKAH on the envelope of Hanukkah cards.",
+    "Drop it in the Holiday Card box in either clubhouse, any time the box is out. Leaving for a while? Drop cards off before you go.",
+    "Neighbors deliver it in time for each holiday.",
+]
+CARD_DEADLINES = "Hanukkah cards by Friday, December 18th. Christmas cards by Friday, December 18th."
+CARD_HUNDRED = ("Send one card or a hundred. It's free, and it's open to every resident. Cards for the office staff and the maintenance crew are welcome too. If you're up north or in Canada, contact Bill and he'll tell you how to get your cards to him. Good to know: Amazon and Walmart have online card offerings now, too.")
+CARD_CONTACT = "Want to help sort or deliver, or have a question? Contact Bill Bender at BBenderfla@outlook.com or 315-520-0263."
+CARD_CLOSE = "That's all it is: friends greeting friends, and neighbors staying connected over the holidays."
+CARD_SIG = "Bill Bender, Kate Wesolowski and Mike Okash"
+CARD_SHORT = CARD_DEADLINES  # R18: source wording; summary names the Dec 18 drop-off
+CARD_DATE = "Hanukkah cards by: Friday, December 18th · Christmas cards by: Friday, December 18th"
+CARD_SOURCE = "Source: Palm Hill webmaster notice, Oct 19, 2026, copied as sent, with the card drop-off date updated to Friday, December 18th (Steven, Dec 4 2026). Only the per-recipient unsubscribe link was left out."
+# R167 (Steven, Dec 4 2026 9:42 PM ET): Elroy Bontrager Fireside Chat letter, wording and spelling as sent.
+WM_COPY_FIRE = "2026-12-04-fireside-chat-letter.html"
+FIRE_TITLE = "Fireside Chat"
+FIRE_SUBJECT = "Fireside Chat"
+FIRE_SENT = "Friday, Dec 4, 2026, 11:54 AM ET"
+FIRE_P1 = ("First I want thank Henry Klain,Carolyn Story and Greg Lockwood for initiating this meeting last evening.I also want to thank all the persons on the committees and the board for volunteering of their personal time working to improve our community.I mean volunteering a lot of hours and not getting paid.I personally believe the decisions made based on recommendations by the committees are made with the interest of the whole community not for personal gain.We are all human beings and aren't perfect and do make mistakes at times.I would encourage anybody that thinks they can do a better job to get involved either on a committee or put your name on for the board.that way you can put in the hours and get yelled at all the open meetings.")
+FIRE_P2 = ("As for the land purchase initiative.We can have a set amount toward the loan for 25 years and then that amount would go away and the land would belong to us as share holders.Instead of seeing the rent go up by 3% annually and every 15 years go up 50 or 60%.In 25 years we could be paying the Taylor family $700.00 or more each month per household.For the life of me I don't understand the few ,very vocal persons objecting to this plan.If these persons would consider logic for the best of this community and get on board and convince their followers also, we could easily get the 75% needed to proceed.")
+FIRE_P3 = "By the way these are just my opinions and I am an imperfect human being and do make mistakes.My wife and I do volunteer a lot of time also because we love this community."
+FIRE_P4 = "This is a great community , but we can make it even better if we work together without complaining and bickering."
+FIRE_P5 = "God bless you all in this Christmas season."
+FIRE_P6 = "Love to all   Elroy Bontrager"
+FIRE_SHORT = "First I want thank Henry Klain,Carolyn Story and Greg Lockwood for initiating this meeting last evening."
+FIRE_DATE = "Friday, Dec 4, 2026"
+FIRE_SOURCE = "Source: Palm Hill webmaster notice, Dec 4, 2026, copied as sent. Only the per-recipient unsubscribe link was left out."
+FIRE_BLOCKS = [("p", FIRE_P1), ("p", FIRE_P2), ("p", FIRE_P3), ("p", FIRE_P4), ("p", FIRE_P5), ("p", FIRE_P6)]
 # Cantata: Webmaster gotwicz 1a23da6812c4ac00, Thu Dec 3 2026 3:43 PM ET. Second source on the calendar row only.
 WM_COPY_LOVE = "2026-12-03-love-came-down-a-christmas-story-notice.html"
 LOVE_SUBJECT = "\u201cLove Came Down\u201d - A Christmas Story"
@@ -573,7 +617,21 @@ FAR_FUTURE_EVENTS = [dict(kicker="Save the Date", title=GOLFFORE_TITLE, date="20
                           source_label="Webmaster", source_page=WM_COPY_GOLFFORE)]
 
 WM_COPIES = [
-    # R165: Christmas Greeting Reminder (Dec 4 7:28 PM ET), then R164 Recycling (11:28 AM ET) and Election Inspectors (9:24 AM ET), newest first.
+    # R166: Oct 19 holiday card reprint (page + notice). Then R165 greeting, R164 Recycling / Election Inspectors.
+    (WM_COPY_CARD, CARD_SUBJECT, CARD_SENT, [
+        ("p", CARD_OPEN),
+        ("h", CARD_HOW),
+        ("ul", CARD_UL),
+        ("p", CARD_DEADLINES),
+        ("p", CARD_HUNDRED),
+        ("p", CARD_CONTACT),
+        ("p", CARD_CLOSE),
+        ("p", CARD_SIG)],
+        dict(source=CARD_SOURCE, title=CARD_TITLE)),
+    # R167: Fireside Chat letter page (not a Community Notice).
+    (WM_COPY_FIRE, FIRE_SUBJECT, FIRE_SENT, FIRE_BLOCKS,
+        dict(source=FIRE_SOURCE, title=FIRE_TITLE)),
+    # R165: Christmas Greeting Reminder (Dec 4 7:28 PM ET), then R164 Recycling (11:28 AM ET) and Election Inspectors (9:24 AM ET).
     (WM_COPY_GREET, GREET_SUBJECT, GREET_SENT, [
         ("p", "Steve,"),
         ("p", GREET_P1),
@@ -917,7 +975,9 @@ SOUTHREC_TEASER = "The South Recreation Club has positions available for the 202
 HOLIDAY_TITLE = "A convenient way to send holiday cards for Palm Hill residents"  # Steven correction Oct 24 11:39 AM: exact main-page title (R60b guard)
 HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community."  # flyer's own words, verbatim
 NOTICES = [
-    # R165: Christmas Greeting Reminder (Dec 4 7:28 PM ET), then R164 (Recycling 11:28 AM ET, Election Inspectors 9:24 AM ET), newest first.
+    # R166: holiday card reprint leads; R165 Christmas Greeting Reminder is second.
+    (CARD_TITLE, CARD_SHORT, "Webmaster", BASE + WM_COPY_CARD),
+    # R165: Christmas Greeting Reminder (Dec 4 7:28 PM ET), then R164 (Recycling 11:28 AM ET, Election Inspectors 9:24 AM ET).
     (GREET_TITLE, GREET_SHORT, "Bill Bender email", BASE + WM_COPY_GREET),
     # R164 Friday Dec 4 2026: Recycling 11:28 AM ET, then Election Inspectors 9:24 AM ET.
     (RECYCLE_TITLE, RECYCLE_P1, "Webmaster", BASE + WM_COPY_RECYCLE),
@@ -1027,7 +1087,12 @@ NOTICES = [
 # R93 (Steven Oct 30 2026 11:58 AM; approved 12:13 PM "yes to all"): every notice shows a brief date line directly under its title,
 # "<What>: <date>" in source wording only (two dates split with " · "), or an approved "No date". Titles carry no dates.
 NOTICE_DATES = True
+# R166: Steven required this exact title, which includes Friday, December 18th (R93 exemption for this notice only).
+NOTICE_TITLE_DATE_APPROVED = {
+    CARD_TITLE: 'Steven, Dec 4 2026, voice: title must be exactly "Must drop off your holiday cards by Friday, December 18th"',
+}
 NOTICE_DATE_LINE = {
+    CARD_TITLE: CARD_DATE,  # R166: both deadlines Friday, December 18th
     GREET_TITLE: GREET_DATE,  # R165: close date in the email's own words (12/18)
     INSPECT_TITLE: INSPECT_DATE,  # R164: source dates only; the 10 am–3 pm range stays off this line (R148)
     COFFEE_XMAS_TITLE: COFFEE_XMAS_DATE,  # R148: start time only (Steven Nov 28 10:55 AM ET)
@@ -1452,7 +1517,9 @@ R66C_SOURCE_JSON = "builder/oct18/data/dyk-traffic-rules-source.json"; R66C_ROW_
 R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators under 16", "motorcycles", "golf cart registration"]
 
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
-NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-12-06-christmas-greeting-reminder", title=GREET_TITLE,
+NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-10-19-holiday-card", title=CARD_TITLE,
+                     text=CARD_SHORT, page=WM_COPY_CARD, source="Palm Hill Webmaster notice, Oct 19 (drop-off date updated Dec 4)", issues=["2026-12-06"]),
+                dict(date="2026-12-06", id="2026-12-06-christmas-greeting-reminder", title=GREET_TITLE,
                      text=GREET_SHORT, page=WM_COPY_GREET, source="Email from Bill Bender, Dec 4", issues=["2026-12-06"]),
                 dict(date="2026-12-06", id="2026-12-06-recycling", title=RECYCLE_TITLE,
                      text=RECYCLE_SHORT, page=WM_COPY_RECYCLE, source="Palm Hill Webmaster notice, Dec 4", issues=["2026-12-06"]),
@@ -1545,7 +1612,10 @@ VOTE_BANNER = dict(heading="\u2605 Don't forget to vote on Tuesday, November 3!"
 TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
-FIRST_NOTICE = GREET_TITLE  # R103/R165: newest Friday notice (Christmas Greeting Reminder, Dec 4 7:28 PM ET)
+FIRST_NOTICE = CARD_TITLE  # R103/R166: Oct 19 holiday card reprint leads; greeting reminder is second
+# R167: letters/opinion section, immediately before the Residents Reference Guide.
+LETTERS = [dict(title=FIRE_TITLE, date_line=FIRE_DATE, teaser=FIRE_SHORT,
+                source_label="Webmaster", page=WM_COPY_FIRE, sent=FIRE_SENT)]
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.

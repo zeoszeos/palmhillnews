@@ -18,7 +18,7 @@ WHITE = '-webkit-text-fill-color:#FFFFFF;">'
 SECTION_ORDER = [  # L03 (Events - This Week omitted when empty per L07, Oct 11 ~1:00 PM ET)
     "Committee &amp; Board Meeting Schedules", "Committee Chair Reports", "Events - This Week",
     "Recurring Meetings &amp; Events", "Community Notices", "Events - Upcoming",
-    "Community Stories", "From the Board President", "Did You Know?", "Residents Reference Guide"]
+    "Community Stories", "From the Board President", "Did You Know?", "Letters", "Residents Reference Guide"]
 SECTION_ORDER_NO_THIS_WEEK = [h for h in SECTION_ORDER if h != "Events - This Week"]
 MEETINGS_EXPECTED = []  # Oct 18: run_checks.py fills Meetings / This Week / Upcoming from build-audit-oct18.json (calendar pull)
 THIS_WEEK_EXPECTED = []  # L07 (Oct 11 ~10:09 AM ET, Steven item 13: Karaoke Obi-Time moved to Recurring -> This Week empty for Oct 11)

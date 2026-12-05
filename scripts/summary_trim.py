@@ -9,6 +9,10 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # R166 (Steven, Dec 4 2026): holiday card reprint teaser is the updated deadline line, source wording
+ ("Hanukkah cards by Friday, December 18th.", "Hanukkah cards by Friday, December 18th. Christmas cards by Friday, December 18th.", B + "2026-10-19-holiday-card-notice.html"),
+ # R167 (Steven, Dec 4 2026): Fireside Chat letter teaser = opening sentence, wording as sent
+ ("First I want thank Henry Klain,Carolyn Story and Greg Lockwood", "First I want thank Henry Klain,Carolyn Story and Greg Lockwood for initiating this meeting last evening.", B + "2026-12-04-fireside-chat-letter.html"),
  # R165 (Steven, Dec 4 2026): Bill Bender Holiday Greeting close reminder, source wording, cut never reworded
  ("The Holiday Greeting program will close 12/18", "The Holiday Greeting program will close 12/18 in order to to facilitate sorting & distribution before Christmas", B + "2026-12-04-christmas-greeting-reminder-notice.html"),
  # R164 (Friday routine, Dec 4 2026 6:18 PM ET): Recycling and Election Inspectors, source wording, cut never reworded

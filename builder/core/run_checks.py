@@ -32,11 +32,13 @@ L.ok("L02", page.count(f">Sunday, {C.ISSUE_LONG}</span>") == 1 and page.count("m
 # L03 section order (Oct 25 approved order)
 ORDER = ["Committee &amp; Board Meeting Schedules", "Committee Chair Reports", "Events - This Week", "Recurring Meetings &amp; Events",
          "Community Notices", "Monthly Shareholders Report", "Weekly Manager Update", "Events - Upcoming", "Community Stories",
-         "From the Board President", "Did You Know?", "Residents Reference Guide"]
+         "From the Board President", "Did You Know?", "Letters", "Residents Reference Guide"]
 _SK104 = {"president": "From the Board President", "story": "Community Stories", "chair": "Committee Chair Reports", "manager": "Weekly Manager Update", "shareholders": "Monthly Shareholders Report", "dyk": "Did You Know?"}
 _HID = {_SK104[k]: v for k, v in (getattr(C, "HIDE_SECTIONS", None) or {}).items()}   # R114 (Steven Nov 4 2026 8:50 PM): each EVENT_PAGE_TEL number is a tap-to-call link on its More → event page.
 if not getattr(C, "STORY", None):  # R159: empty Community Stories is hidden (same as other R104 sections)
     _HID.setdefault("Community Stories", "no Community Story this week (R159)")
+if not getattr(C, "LETTERS", None):  # R167: no letters this week -> hide the section
+    _HID.setdefault("Letters", "no letters this week (R167)")
 for _lb114, _num114, _pg114 in getattr(C, "EVENT_PAGE_TEL", []):
     _pp114 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)) / "pages" / _pg114
     _x114 = _pp114.read_text(encoding="utf-8") if _pp114.exists() else ""
@@ -101,7 +103,8 @@ if getattr(C, "NOTICE_DATES", False):
     _TOK = re.compile(_MON + r"\s+\d{1,2}(st|nd|rd|th)?(,\s*\d{4})?|\b\d{1,2}(:\d\d)?\s*(AM|PM)\b|month of \w+|\d+ week before [A-Za-z ]+?(?= ·|$)|before you depart", re.I)
     _items = [(t, h) for t, _x, _s, h in C.NOTICES if t in titles(cn)]
     for _t in titles(cn):
-        L.ok("R93", not _DT.search(_t) and " — " not in _t, f"notice title has no date: {_t}")
+        _title_date_ok = set(getattr(C, "NOTICE_TITLE_DATE_APPROVED", {}) or {})
+        L.ok("R93", (not _DT.search(_t) and " — " not in _t) or _t in _title_date_ok, f"notice title has no date: {_t}")
         _dl = C.NOTICE_DATE_LINE.get(_t)
         L.ok("R93", bool(_dl) != (_t in C.NOTICE_NO_DATE), f"{_t}: date line or approved No date (not both)")
         if _dl:
@@ -852,6 +855,48 @@ for _n159, _x159 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-
 # source; palmhillblast is the Communications Committee / blast address); Community Story contributor emails are flagged for Steven.
 _p158 = _sr83.intake_routing_problems(_repo_arch)
 L.ok("R158", not _p158, "intake scans gotwicz (public list, primary news) and palmhillblast (committee list); Community Story contributor emails are flagged for Steven, never auto-published" + (f" {_p158}" if _p158 else ""))
+
+# R166 (Steven, Dec 4 2026, voice): holiday card reprint leads Community Notices.
+if C.ISSUE >= _sr83.R166_FROM:
+    _rp166 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _pf166 = _rp166 / "pages" / _sr83.R166_PAGE
+    _pg166 = _pf166.read_text(encoding="utf-8") if _pf166.exists() else ""
+    for _n166, _x166 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p166 = _sr83.holiday_card_lead_problems(C.ISSUE, _x166, _pg166, label=_n166)
+        L.ok("R166", not _p166, f"{_n166}: holiday card notice leads Community Notices with the Friday, December 18th deadline" + (f" {_p166}" if _p166 else ""))
+
+# R167 (Steven, Dec 4 2026 9:42 PM ET): letters sit immediately before the Residents Reference Guide.
+if C.ISSUE >= _sr83.R167_FROM:
+    _letters167 = getattr(C, "LETTERS", None) or []
+    if _letters167:
+        for _n167, _x167 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+            _p167 = _sr83.letters_placement_problems(C.ISSUE, _x167, _letters167, label=_n167)
+            L.ok("R167", not _p167, f"{_n167}: letters sit after the main sections and immediately before the Residents Reference Guide" + (f" {_p167}" if _p167 else ""))
+
+# R168 (Steven, Dec 4 2026 9:42 PM ET): newly built email-sourced detail pages have clean paragraph separation.
+if C.ISSUE >= _sr83.R168_FROM:
+    _rp168 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _pages168 = []
+    # This issue's newly built email-sourced copy pages: WM_COPIES entries whose page is generated this issue,
+    # plus any LETTERS pages.
+    _new168 = set()
+    for _w168 in getattr(C, "WM_COPIES", []) or []:
+        _new168.add(_w168[0])
+    for _ltr168 in getattr(C, "LETTERS", None) or []:
+        if isinstance(_ltr168, dict) and _ltr168.get("page"):
+            _new168.add(_ltr168["page"])
+    # Count source body blocks (p/h/ul items; images ignored) for each
+    _src_n168 = {}
+    for _w168 in getattr(C, "WM_COPIES", []) or []:
+        _name, _subj, _sent, _blocks = _w168[0], _w168[1], _w168[2], _w168[3]
+        _src_n168[_name] = sum(1 for k, _v in _blocks if k in ("p", "h", "ul"))
+    for _name168 in sorted(_new168):
+        _pf168 = _rp168 / "pages" / _name168
+        if not _pf168.exists():
+            continue
+        _pages168.append((_name168, _pf168.read_text(encoding="utf-8"), _src_n168.get(_name168, 0) or 2))
+    _p168 = _sr83.email_page_paragraph_problems(_pages168, label="this issue")
+    L.ok("R168", not _p168, "newly built email-sourced detail pages use clean paragraph separation" + (f" {_p168}" if _p168 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
