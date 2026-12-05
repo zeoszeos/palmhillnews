@@ -1,0 +1,45 @@
+{
+  "proof_send": {
+    "filter": "Steve L",
+    "alternate_email": true,
+    "allowed_recipients": [
+      "palmhillblast@gmail.com"
+    ],
+    "allowed_filter_primary": [
+      "gotwicz@gmail.com"
+    ],
+    "max_count": 2,
+    "from_name": "WebMaster",
+    "from_email": "noreply@palmhillcountryclub.net",
+    "subject": "Palm Hill Weekly Newsletter",
+    "publisher_path": "/admin2/adminfiles/emailpublisher.php",
+    "forbidden_lists": [
+      "Active All Users"
+    ]
+  },
+  "proof_forward": {
+    "from": "palmhillblast@gmail.com",
+    "method": "gmail_forward",
+    "to": [
+      "susantfisher11@aol.com"
+    ],
+    "cc": [
+      "tonysee99@outlook.com",
+      "chassilcox@gmail.com",
+      "stjmarie73@gmail.com",
+      "gstott811@gmail.com",
+      "lisasoslow@gmail.com",
+      "teri.tranquility@yahoo.com"
+    ],
+    "requires_explicit_steven_ok": true,
+    "show_recipients_and_note_before_send": true,
+    "opening_note": "Susan, please review this week's Palm Hill newsletter. Let me know if you see any issues. Thank you!",
+    "forbidden_address_patterns": [
+      "@palmhillcountryclub.net",
+      "committee"
+    ],
+    "forbidden_role_addresses": [
+      "calendarpalmhill@gmail.com"
+    ]
+  }
+}

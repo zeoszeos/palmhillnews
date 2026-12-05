@@ -3862,3 +3862,224 @@ R183_GUARD = "reference_trash_problems"
 R184_FROM = "2026-12-06"
 R184_GUARD = "reference_trash_problems"
 
+
+# R185 (Steven, Dec 5 2026, voice, option two; amended ~12:16 PM ET to add Gail, Lisa and Teri and update the opening note):
+# proofs go through MyNetWire to palmhillblast only; Clark forwards from palmhillblast Gmail to the proofers only when Steven explicitly says to.
+R185_GUARD = "proof_send_target_problems"
+R185_FROM = "2026-12-06"  # recorded from this issue on; the guard itself is not issue-content and always runs
+PROOF_SEND_CONFIG_REL = "config/proof_send.json"
+R185_ALLOWED_RECIPIENT = "palmhillblast@gmail.com"
+R185_FILTER_PRIMARY = "gotwicz@gmail.com"
+R185_MAX_COUNT = 2
+R185_FILTER = "Steve L"
+R185_FROM_NAME = "WebMaster"
+R185_FROM_EMAIL = "noreply@palmhillcountryclub.net"
+R185_SUBJECT = "Palm Hill Weekly Newsletter"
+R185_FORBIDDEN_LIST = "Active All Users"
+R185_FORWARD_FROM = "palmhillblast@gmail.com"
+R185_FORWARD_METHOD = "gmail_forward"
+R185_FORWARD_TO = ("susantfisher11@aol.com",)
+R185_FORWARD_CC = ("tonysee99@outlook.com", "chassilcox@gmail.com", "stjmarie73@gmail.com", "gstott811@gmail.com", "lisasoslow@gmail.com", "teri.tranquility@yahoo.com")
+R185_OPENING_NOTE = "Susan, please review this week's Palm Hill newsletter. Let me know if you see any issues. Thank you!"
+R185_PROOFER_EMAILS = frozenset(R185_FORWARD_TO + R185_FORWARD_CC)
+R185_FORBIDDEN_ADDRESS_PATTERNS = ("@palmhillcountryclub.net", "committee")
+R185_FORBIDDEN_ROLE_ADDRESSES = ("calendarpalmhill@gmail.com",)
+R185_OLD_OPENING_NOTE = "Susan, please review the latest, this week's Palm Hill newsletter. Let me know if you see any issues."
+R185_REQUIRED_PHRASES = (
+    "MyNetWire",
+    "Email Publisher",
+    "Steve L",
+    "Alternate Email",
+    "palmhillblast@gmail.com",
+    "Active All Users",
+    "WebMaster",
+    "noreply@palmhillcountryclub.net",
+    "Palm Hill Weekly Newsletter",
+    "R123",
+    "susantfisher11@aol.com",
+    "tonysee99@outlook.com",
+    "chassilcox@gmail.com",
+    "stjmarie73@gmail.com",
+    "gstott811@gmail.com",
+    "lisasoslow@gmail.com",
+    "teri.tranquility@yahoo.com",
+    "calendarpalmhill@gmail.com",
+    R185_OPENING_NOTE,
+    "Gmail forward",
+    "explicitly",
+    "Gail Stott",
+    "Lisa Bria",
+    "Teri Bach",
+)
+
+
+def _norm_email(value):
+    return " ".join(str(value or "").strip().lower().split())
+
+
+def _email_list(value):
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [_norm_email(value)] if value.strip() else []
+    return [_norm_email(v) for v in value if str(v).strip()]
+
+
+def load_proof_send_config(repo=None):
+    p = _repo_root(repo) / PROOF_SEND_CONFIG_REL
+    if not p.is_file():
+        return None
+    return _json.loads(p.read_text(encoding="utf-8"))
+
+
+def _r185_rule_text(repo=None):
+    p = _repo_root(repo) / "STYLE-RULES.md"
+    if not p.is_file():
+        return ""
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.startswith("| R185 |"):
+            return line
+    return ""
+
+
+def _r185_forbidden_address(addr):
+    a = _norm_email(addr)
+    if a in {_norm_email(x) for x in R185_FORBIDDEN_ROLE_ADDRESSES}:
+        return True
+    for pat in R185_FORBIDDEN_ADDRESS_PATTERNS:
+        if pat.lower() in a:
+            return True
+    return False
+
+
+def _proof_send_stage_problems(send):
+    """Check the MyNetWire proof_send stage (recorded config or a proposed send)."""
+    hits = []
+    if not isinstance(send, dict):
+        return ["R185: proof_send config is missing"]
+    recips = _email_list(send.get("allowed_recipients") if "allowed_recipients" in send else send.get("recipients"))
+    if recips != [R185_ALLOWED_RECIPIENT]:
+        hits.append("R185: proof_send allowed recipients must be only palmhillblast@gmail.com")
+    for addr in recips:
+        if addr in R185_PROOFER_EMAILS:
+            hits.append(f"R185: proofer address {addr} must not appear in the MyNetWire proof_send stage")
+        if addr == R185_FILTER_PRIMARY:
+            hits.append("R185: gotwicz@gmail.com is allowed only as the Steve L filter's unavoidable primary, not as an allowed_recipients entry")
+        if _r185_forbidden_address(addr):
+            hits.append(f"R185: proof_send recipient {addr} is a committee or role address")
+    primary = _email_list(send.get("allowed_filter_primary") or send.get("filter_primary"))
+    if primary and primary != [R185_FILTER_PRIMARY]:
+        hits.append("R185: the only allowed Steve L filter primary is gotwicz@gmail.com")
+    try:
+        max_count = int(send.get("max_count"))
+    except (TypeError, ValueError):
+        max_count = None
+        hits.append("R185: proof_send max_count must be 1 or 2")
+    if max_count is not None and (max_count < 1 or max_count > R185_MAX_COUNT):
+        hits.append("R185: proof_send max_count must be 1 or 2 (never greater than 2)")
+    if str(send.get("filter") or "").strip() != R185_FILTER:
+        hits.append("R185: proof_send filter must be 'Steve L'")
+    if send.get("alternate_email") is not True:
+        hits.append("R185: proof_send Alternate Email must be checked (true)")
+    if str(send.get("from_name") or "").strip() != R185_FROM_NAME:
+        hits.append("R185: proof_send From Name must be WebMaster")
+    if _norm_email(send.get("from_email")) != R185_FROM_EMAIL:
+        hits.append("R185: proof_send From Email must be noreply@palmhillcountryclub.net")
+    if str(send.get("subject") or "").strip() != R185_SUBJECT:
+        hits.append('R185: proof_send Subject must be "Palm Hill Weekly Newsletter"')
+    lists = [str(x).strip() for x in (send.get("forbidden_lists") or [])]
+    send_to = str(send.get("send_to") or send.get("list") or "").strip()
+    if R185_FORBIDDEN_LIST not in lists and send_to != R185_FORBIDDEN_LIST:
+        # recorded config must name the forbidden list; a proposed send using it still fails below
+        if "forbidden_lists" in send or send_to == "":
+            if R185_FORBIDDEN_LIST not in lists:
+                hits.append("R185: proof_send forbidden_lists must include 'Active All Users'")
+    if send_to == R185_FORBIDDEN_LIST or _norm_email(send_to) == _norm_email(R185_FORBIDDEN_LIST):
+        hits.append("R185: never send a proof to Active All Users or any other list")
+    if send_to and send_to != R185_FILTER and send_to != R185_FORBIDDEN_LIST:
+        hits.append("R185: proof_send Send To must be the Steve L filter, never another list")
+    return hits
+
+
+def _proof_forward_stage_problems(fwd):
+    """Check the Gmail proof_forward stage (recorded config or a proposed forward)."""
+    hits = []
+    if not isinstance(fwd, dict):
+        return ["R185: proof_forward config is missing"]
+    if _norm_email(fwd.get("from") or fwd.get("from_email")) != R185_FORWARD_FROM:
+        hits.append("R185: proof_forward must be sent from palmhillblast@gmail.com")
+    method = str(fwd.get("method") or "").strip().lower()
+    if method and method != R185_FORWARD_METHOD:
+        hits.append("R185: proof_forward must be a Gmail forward of the MyNetWire message")
+    to = _email_list(fwd.get("to"))
+    cc = _email_list(fwd.get("cc"))
+    if to != list(R185_FORWARD_TO):
+        hits.append("R185: proof_forward To must be exactly Susan Fisher (susantfisher11@aol.com), addressed first")
+    if cc != list(R185_FORWARD_CC):
+        hits.append("R185: proof_forward Cc must be exactly Tony Ciaramitaro, Chuck Silcox, Jean Stjernstrom, Gail Stott, Lisa Bria and Teri Bach at their personal emails")
+    # missing / extra proofer, or Susan not in To
+    if R185_FORWARD_TO[0] not in to:
+        hits.append("R185: Susan Fisher (susantfisher11@aol.com) must be in To")
+    got = set(to + cc)
+    need = set(R185_PROOFER_EMAILS)
+    missing = need - got
+    extra = got - need
+    if missing:
+        hits.append("R185: proof_forward is missing proofer(s): " + ", ".join(sorted(missing)))
+    if extra:
+        hits.append("R185: proof_forward has extra recipient(s): " + ", ".join(sorted(extra)))
+    note = str(fwd.get("opening_note") or fwd.get("note") or "")
+    if note != R185_OPENING_NOTE:
+        hits.append("R185: proof_forward opening note must be exactly the approved wording")
+    if fwd.get("requires_explicit_steven_ok") is not True:
+        hits.append("R185: proof_forward requires Steven's explicit OK before it is sent")
+    if "show_recipients_and_note_before_send" in fwd and fwd.get("show_recipients_and_note_before_send") is not True:
+        hits.append("R185: Clark must show Steven the recipients and the note before the forward goes out")
+    for addr in to + cc + _email_list(fwd.get("bcc")):
+        if _r185_forbidden_address(addr):
+            hits.append(f"R185: proof_forward recipient {addr} is a committee or role address")
+        if addr in (R185_ALLOWED_RECIPIENT, R185_FILTER_PRIMARY) and addr not in R185_PROOFER_EMAILS:
+            hits.append(f"R185: proof_forward must not include {addr}")
+    role_addrs = [_norm_email(x) for x in (fwd.get("forbidden_role_addresses") or [])]
+    if "forbidden_role_addresses" in fwd or role_addrs:
+        if _norm_email("calendarpalmhill@gmail.com") not in role_addrs:
+            hits.append("R185: proof_forward forbidden_role_addresses must include calendarpalmhill@gmail.com")
+    elif fwd is not None and "to" in fwd and "cc" in fwd and "opening_note" in fwd and "from" in fwd:
+        # recorded config should name the role address; a bare proposed payload may omit the key
+        pass
+    return hits
+
+
+def proof_send_target_problems(repo=None, cfg=None, send=None, forward=None):
+    """R185 guard: MyNetWire proofs target palmhillblast only; the Gmail forward to proofers
+    matches the recorded To/Cc, opening note, and explicit-OK requirement."""
+    hits = []
+    if cfg is None:
+        cfg = load_proof_send_config(repo)
+    if not isinstance(cfg, dict):
+        hits.append("R185: config/proof_send.json is missing or invalid")
+        cfg = {}
+    send_cfg = send if send is not None else cfg.get("proof_send")
+    fwd_cfg = forward if forward is not None else cfg.get("proof_forward")
+    hits.extend(_proof_send_stage_problems(send_cfg))
+    hits.extend(_proof_forward_stage_problems(fwd_cfg))
+    # A proposed or recorded send stage must not list proofer addresses anywhere in that object
+    if isinstance(send_cfg, dict):
+        blob = _json.dumps(send_cfg).lower()
+        for addr in R185_PROOFER_EMAILS:
+            if addr in blob:
+                hits.append(f"R185: proofer address {addr} must not appear in the MyNetWire proof_send stage")
+    rule = _r185_rule_text(repo)
+    if not rule:
+        hits.append("R185: STYLE-RULES.md is missing the R185 written rule")
+    else:
+        for phrase in R185_REQUIRED_PHRASES:
+            if phrase not in rule:
+                hits.append(f"R185: STYLE-RULES.md R185 must include {phrase!r}")
+    # unique while keeping order
+    out, seen = [], set()
+    for h in hits:
+        if h not in seen:
+            out.append(h)
+            seen.add(h)
+    return out
