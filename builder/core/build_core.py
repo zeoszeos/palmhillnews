@@ -284,6 +284,12 @@ if ISSUE >= "2026-11-15":
     print("R130 notices dropped as previous-issue repeats:", sorted(_repeat130 & {n[0] for n in C.NOTICES}))
     _kept130 = [n[0] for n in NOTICES if n[0] in _keep130]
     print("R130 kept from previous issue:", _kept130)
+# R177: Fireside Chat items are the last Community Notices (never a Letters or standalone section).
+if ISSUE >= "2026-12-06":
+    _fc177 = [n for n in NOTICES if n[0] == "Fireside Chat" or str(n[0]).startswith("Fireside Chat")]
+    if _fc177:
+        NOTICES = [n for n in NOTICES if n not in _fc177] + _fc177
+        print("R177 Fireside Chat moved to the end of Community Notices:", [n[0] for n in _fc177])
 def notice_rows():
     # R100: content flag TONY_FB_NOTICE (default True = Oct 25 and earlier). False drops the Facebook notice row from the main page
     # only; its page/Listen URL stays published (existing URLs stay valid).
@@ -478,7 +484,8 @@ if C.STORY:   # content file STORY = dict(json=<story data json>, listen=<listen
     STORY = dict(title=_JC["title"], date=_JC["date_iso"], teaser=_R18_CUT(_JC["teaser_candidate"], C.STORY["teaser_sentences"]),
                  page=_JC["live_page_planned"], listen=C.STORY["listen"],   # Steven Oct 20 4:33 PM: live page (written by stage script), never the undeployed preview URL
                  source=None, archive_title=_JC["title"],
-                 main_photo=_JC.get("main_photo"))  # R145: optional Steven-picked single photo on the main-page card
+                 main_photo=_JC.get("main_photo"),  # R145: optional Steven-picked single photo on the main-page card
+                 thumbnail=C.STORY.get("thumbnail") or _JC.get("thumbnail"))  # R178: Story of the Month small main-page photo
 # R159 (Steven, Dec 2 2026 11:49 PM ET, voice): an empty Community Stories section is hidden (R104),
 # with no placeholder and no written-OK requirement. Older issue files may still set STORY_OMIT_* so they keep loading.
 COMMUNITY_STORIES_OMIT_APPROVED = None  # no longer a gate (R159); kept as a name so older comments/callers do not break
@@ -487,9 +494,22 @@ if STORY: assert STORY["teaser"].replace("'", "\u2019") in _story_page or STORY[
 if STORY: assert (PAGES / STORY["listen"]).exists(), "R45: story listen page missing"
 if STORY:
     _d = date.fromisoformat(STORY["date"])
-    _mp = STORY.get("main_photo") or {}
+    _mp = STORY.get("thumbnail") or STORY.get("main_photo") or {}
     _mp_html = ""
-    if _mp:
+    if STORY.get("thumbnail"):
+        # R178: one small email-safe thumbnail (90-110px) on the Story of the Month main-page card.
+        _disp_w = int(_mp.get("display_w") or 100)
+        _nat_w, _nat_h = int(_mp.get("w") or _disp_w), int(_mp.get("h") or _disp_w)
+        _disp_h = max(1, int(round(_disp_w * _nat_h / _nat_w))) if _nat_w else _disp_w
+        _mp_html = (
+            f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;">'
+            f'<tr><td style="padding:0;">'
+            f'<a href="{BASE + STORY["page"]}" style="text-decoration:none;">'
+            f'<img src="{_mp["src"]}" width="{_disp_w}" height="{_disp_h}" alt="{escape(_mp["alt"])}" '
+            f'style="display:block;width:{_disp_w}px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">'
+            f'</a></td></tr></table>'
+        )
+    elif _mp:
         # R145: Steven-picked single photo on the main-page card (email-safe). Story page keeps the full cover (R84).
         # Portrait photos are height-capped so they don't stretch full-width and run tall; landscape may use a wider cap.
         _nat_w, _nat_h = int(_mp["w"]), int(_mp["h"])

@@ -2435,6 +2435,7 @@ R155_DEC6_NOTICES = [
     "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice")
     "Palm Hill Annual Golf Cart Parade",
     "Christmas Golf Cart Route",
+    "Fireside Chat",  # R177: last Community Notice (Steven, Dec 5 2026 ~12:43 AM ET)
 ]
 R155_DEC6_DROPPED = [
     "Spectrum Fiber Upgrade",   # R162: Steven Dec 3 12:30 PM ET, "6 y"
@@ -2646,7 +2647,9 @@ def apply_president_reprint(html, cfg, repo=None):
     d = re.search(r'<div style="font-size:14px;color:#666666;margin-top:2px;">[^<]*20\d\d</div>', sec)
     if not d:
         raise SystemExit("R157: grey date line not found in the seed row")
-    sec = sec[:d.start()] + r157_note_html(cfg) + sec[d.start():]
+    _rp176 = cfg.get("reprint") or {}
+    _note176 = r176_headline_html(cfg) if _rp176.get("headline") else r157_note_html(cfg)
+    sec = sec[:d.start()] + _note176 + sec[d.start():]
     sec = re.sub(r'(<img src=")[^"]*speaker-read-aloud-green-gold-[^"]*(")', lambda x: x.group(1) + LISTEN_ICON_URL + x.group(2), sec)
     return html[:a] + sec + html[b:]
 
@@ -3504,4 +3507,151 @@ def golf_lessons_time_problems(issue, html, label=""):
             hits.append(f"R175: {R175_TITLE} {R175_DATE_TEXT} does not show {R175_TIME}{where}")
         if R175_DROPPED in seg:
             hits.append(f"R175: {R175_TITLE} still shows the dropped {R175_DROPPED} time{where}")
+    return hits
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# R176 (Steven, Dec 5 2026 ~12:43 AM ET, voice): the Dec 6 President's Message reprint line is replaced by a bold headline.
+R176_FROM = "2026-12-06"
+R176_GUARD = "dec6_president_headline_problems"
+R176_HEADLINE = "Palm Hill\u2019s Land Purchase Initiative"  # typographic apostrophe, title case, matching the message text
+R176_HEADLINE_STYLE = "font-size:15px;line-height:18px;font-weight:bold;color:#333333;margin-top:2px;text-align:left;"
+R176_FORBIDDEN = ("Reprint", "Also published in the")
+
+
+def r176_headline_text(cfg=None):
+    rp = (cfg or {}).get("reprint") or {}
+    t = rp.get("headline")
+    if t and t is not True:
+        return t
+    return R176_HEADLINE
+
+
+def r176_headline_html(cfg=None):
+    """R176: email-safe bold headline that replaces the R157 Reprint note on the main page."""
+    return f'<div class="ph-president-headline" style="{R176_HEADLINE_STYLE}">{_h.escape(r176_headline_text(cfg), quote=False)}</div>'
+
+
+def _r176_is_bold(tag):
+    st = re.search(r'style="([^"]*)"', tag or "")
+    style = (st.group(1) if st else "").lower().replace(" ", "")
+    if "font-weight:bold" in style or "font-weight:700" in style:
+        return True
+    if re.search(r"<(?:b|strong)\b", tag or "", re.I):
+        return True
+    return False
+
+
+def dec6_president_headline_problems(issue, html, cfg=None, label=""):
+    """R176: the From the Board President section has the bold headline and no Reprint / Link credit line."""
+    if not issue or issue < R176_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    span = _r156_section(html or "")
+    if not span:
+        return [f"R176: the From the Board President section is missing{where}"]
+    sec = html[span[0]:span[1]]
+    want = r176_headline_text(cfg)
+    m = re.search(r'<div class="ph-president-headline"([^>]*)>(.*?)</div>', sec, re.S)
+    if not m:
+        hits.append(f"R176: the bold headline {want!r} is missing{where}")
+        return hits
+    got = _r156_norm(m.group(2))
+    if got != _r156_norm(want):
+        hits.append(f"R176: headline text is {got!r}, expected {want!r}{where}")
+    if not _r176_is_bold("<div class='ph-president-headline'" + m.group(1) + ">" + m.group(2)):
+        hits.append(f"R176: the headline must be bold (font-weight:bold){where}")
+    if 'class="ph-reprint-note"' in sec or any(x in sec for x in R176_FORBIDDEN):
+        hits.append(f"R176: the Reprint / Also published in the Palm Hill Link line must not appear{where}")
+    return hits
+
+
+# R177 (Steven, Dec 5 2026 ~12:43 AM ET, voice): Fireside Chat items go at the end of Community Notices,
+# never as their own section and never under Letters.
+R177_FROM = "2026-12-06"
+R177_GUARD = "fireside_chat_notice_problems"
+R177_TITLE = "Fireside Chat"
+R177_PAGE = "2026-12-04-fireside-chat-letter.html"
+R177_URL = "https://palmhillnews.vercel.app/pages/" + R177_PAGE
+
+
+def fireside_chat_notice_problems(issue, html, label=""):
+    """R177: Fireside Chat is the last Community Notice; no Letters section; no standalone Fireside section; URL + ?listen=1 stay."""
+    if not issue or issue < R177_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    notices = r143_notices_from_html(html or "")
+    titles = [t for t, _d in notices]
+    if R177_TITLE not in titles:
+        hits.append(f"R177: {R177_TITLE!r} is not in Community Notices{where}")
+    elif titles[-1] != R177_TITLE:
+        hits.append(f"R177: {R177_TITLE!r} must be the last Community Notice, not {titles[-1]!r}{where}")
+    if re.search(r">Letters</span>", html or ""):
+        hits.append(f"R177: the Letters section must not appear when the only letter is a Fireside Chat{where}")
+    # A standalone section uses the green section-title bar, not the item title inside Community Notices.
+    if re.search(r'class="section-title"[^>]*>[^<]*<span[^>]*>\s*Fireside Chat\s*</span>', html or ""):
+        hits.append(f"R177: Fireside Chat must not be its own section{where}")
+    if R177_URL not in (html or ""):
+        hits.append(f"R177: the Fireside Chat page URL {R177_URL} must stay on the main page{where}")
+    listen = R177_URL + "?listen=1"
+    if listen not in (html or ""):
+        hits.append(f"R177: the Fireside Chat Listen link must be {listen}{where}")
+    return hits
+
+
+# R178 (Steven, Dec 5 2026 ~12:43 AM ET, voice): Story of the Month gets one small photo on the main page;
+# all photos go on the article page.
+R178_FROM = "2026-12-06"
+R178_GUARD = "story_of_the_month_thumbnail_problems"
+R178_MIN_W, R178_MAX_W = 90, 110
+R178_THUMB_SRC = "https://palmhillnews.vercel.app/assets/images/phnews/2026-12/carolyn-hooper-wheel-of-fortune-december-2026.jpg"
+R178_BATON_SRC = "https://palmhillnews.vercel.app/assets/images/phnews/2026-12/carolyn-hooper-baton-twirler-december-2026.jpg"
+R178_PAGE = "2026-12-carolyn-hooper-still-serving.html"
+
+
+def _r178_img_width(tag):
+    m = re.search(r'\bwidth="(\d+)"', tag or "")
+    return int(m.group(1)) if m else 0
+
+
+def story_of_the_month_thumbnail_problems(issue, html, story_page_html=None, thumbnail=None, label=""):
+    """R178: the main-page Story of the Month card has one small absolute-URL thumbnail; the article page has all photos."""
+    if not issue or issue < R178_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    rec = thumbnail or {}
+    src = (rec.get("src") or R178_THUMB_SRC).strip()
+    alt = (rec.get("alt") or "").strip()
+    sec = r145_community_stories_section(html) or html or ""
+    imgs = list(re.finditer(r"<img\b[^>]*>", sec, re.I))
+    # Ignore the Listen speaker icon.
+    story_imgs = [m.group(0) for m in imgs if "speaker-read-aloud" not in m.group(0) and "section-title" not in m.group(0)]
+    # The section heading may include a 36px icon; skip those too.
+    story_imgs = [t for t in story_imgs if 'width="36"' not in t and "speaker-read-aloud" not in t]
+    thumb = [t for t in story_imgs if src in t]
+    if not thumb:
+        hits.append(f"R178: the Story of the Month main-page card is missing the small photo {src}{where}")
+    else:
+        tag = thumb[0]
+        if not src.startswith("https://palmhillnews.vercel.app/"):
+            hits.append(f"R178: thumbnail src must be an absolute palmhillnews.vercel.app URL{where}")
+        w = _r178_img_width(tag)
+        if not (R178_MIN_W <= w <= R178_MAX_W):
+            hits.append(f"R178: thumbnail width is {w or 'missing'}px, must be {R178_MIN_W}-{R178_MAX_W}px{where}")
+        if alt and f'alt="{alt}"' not in tag and f"alt='{alt}'" not in tag:
+            # allow HTML-escaped alt
+            esc = _h.escape(alt, quote=True)
+            if f'alt="{esc}"' not in tag:
+                hits.append(f"R178: thumbnail is missing its alt text{where}")
+        elif 'alt="' not in tag and "alt='" not in tag:
+            hits.append(f"R178: thumbnail is missing alt text{where}")
+    if R178_BATON_SRC in sec and re.search(r'<img\b[^>]*' + re.escape(R178_BATON_SRC), sec):
+        hits.append(f"R178: the main-page card must show only the one small photo, not the baton-twirler photo{where}")
+    if story_page_html is not None:
+        for need, name in ((R178_BATON_SRC, "baton twirler"), (R178_THUMB_SRC, "Wheel of Fortune")):
+            if need not in story_page_html or not re.search(r"<img\b[^>]*" + re.escape(need), story_page_html):
+                hits.append(f"R178: the story page must show the {name} photo{where}")
     return hits

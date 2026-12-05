@@ -39,6 +39,12 @@ STORY = dict(
     json="builder/dec6/data/community-story-carolyn-hooper.json",
     listen="2026-12-listen-carolyn-hooper-still-serving.html",
     teaser_sentences=1,
+    # R178: small Wheel of Fortune thumbnail on the main-page Story of the Month card.
+    thumbnail=dict(
+        src="https://palmhillnews.vercel.app/assets/images/phnews/2026-12/carolyn-hooper-wheel-of-fortune-december-2026.jpg",
+        w=168, h=259, display_w=100,
+        alt="Carolyn Hooper standing beside a Wheel of Fortune backdrop in a yellow floral dress and a sash.",
+    ),
 )
 STORY_PICK_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:28 AM ET, chat: "Yes please"'
 STORY_OMIT_DRYRUN_NOTE = None         # Dec 6 has a story (Carolyn Hooper); the 6:58 AM ET omit was replaced
@@ -113,6 +119,7 @@ LOCKED = {
         'Holiday Guests and Overnight Parking',
         'Palm Hill Annual Golf Cart Parade',
         'Christmas Golf Cart Route',
+        'Fireside Chat',  # R177: last Community Notice
     ],
     # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, voice: "you can leave in the November 10th one"):
     # main-page Chair Reports keeps only Golf Advisory Nov 10. Communications Nov 9 stays in the
@@ -1085,6 +1092,9 @@ NOTICES = [
     ("October Mowing Date",
      "Reminder: BrightView's next tentative resident mowing date is Tuesday, Oct 27. The schedule may change.",
      "RPM", BASE + "2026-09-29-mowing-dates-notice.html"),
+    # R177 (Steven, Dec 5 2026 ~12:43 AM ET): Elroy's Fireside Chat letter is the last Community Notice
+    # (no longer in Letters; no standalone section). Page and wording unchanged.
+    (FIRE_TITLE, FIRE_SHORT, "Webmaster", BASE + WM_COPY_FIRE),
 ]
 # R93 (Steven Oct 30 2026 11:58 AM; approved 12:13 PM "yes to all"): every notice shows a brief date line directly under its title,
 # "<What>: <date>" in source wording only (two dates split with " · "), or an approved "No date". Titles carry no dates.
@@ -1095,6 +1105,7 @@ NOTICE_TITLE_DATE_APPROVED = {
 }
 NOTICE_TITLE_ONLY = {CARD_TITLE}  # R170: title + More → only; no date line, no teaser
 NOTICE_DATE_LINE = {
+    FIRE_TITLE: "Sent: Friday, Dec 4, 2026, 11:54 AM ET",  # R177/R93: labeled date line, words from the source Sent line
     GREET_TITLE: GREET_DATE,  # kept for the live page; the reminder is off this issue (R171)
     INSPECT_TITLE: INSPECT_DATE,  # R164: source dates only; the 10 am–3 pm range stays off this line (R148)
     COFFEE_XMAS_TITLE: COFFEE_XMAS_DATE,  # R148: start time only (Steven Nov 28 10:55 AM ET)
@@ -1615,9 +1626,8 @@ TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
 FIRST_NOTICE = CARD_TITLE  # R103/R166/R170: Oct 19 holiday card reprint leads (title + More only)
-# R167: letters/opinion section, immediately before the Residents Reference Guide.
-LETTERS = [dict(title=FIRE_TITLE, date_line=FIRE_DATE, teaser=FIRE_SHORT,
-                source_label="Webmaster", page=WM_COPY_FIRE, sent=FIRE_SENT)]
+# R167 Letters section is empty this week (R177): Fireside Chat moved to the end of Community Notices.
+LETTERS = []
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.
@@ -1648,6 +1658,7 @@ PRESIDENT = dict(
         link_url="https://palmhillnews.vercel.app/pages/archive/link/Link-2026-12.pdf",
         approved='Steven Leonowicz, Dec 2, 2026 ~11:15 PM ET, voice: show the full land purchase message as a reprint on the Dec 6 main page with a small Reprint note; Dec 2 ~11:20 PM ET: cross-link the December 2026 Link. Updated Dec 4 2026 ~10:45 PM ET, voice: main page shows only the first paragraph, then Read Full Message and Archives (R172).',
         lead_only=True,  # R172
+        headline="Palm Hill\u2019s Land Purchase Initiative",  # R176 bold headline (typographic apostrophe, title case)
     ),
 )
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.

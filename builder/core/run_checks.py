@@ -940,6 +940,28 @@ if getattr(_sr83, "R175_FROM", "2026-12-06") <= C.ISSUE <= "2026-12-06":
         _p175 = _sr83.golf_lessons_time_problems(C.ISSUE, _x175, label=_n175)
         L.ok("R175", not _p175, f"{_n175}: Free Golf Lessons Sun Dec 6 shows 2:30 PM, not 3:00 PM" + (f" {_p175}" if _p175 else ""))
 
+# R176 (Steven, Dec 5 2026 ~12:43 AM ET): President's Message headline is bold "Palm Hill's Land Purchase Initiative".
+if C.ISSUE >= getattr(_sr83, "R176_FROM", "2026-12-06") and getattr(C, "PRESIDENT", None) and (getattr(C, "PRESIDENT") or {}).get("reprint", {}).get("headline"):
+    for _n176, _x176 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p176 = _sr83.dec6_president_headline_problems(C.ISSUE, _x176, C.PRESIDENT, label=_n176)
+        L.ok("R176", not _p176, f"{_n176}: President's Message has the bold headline {getattr(_sr83, 'R176_HEADLINE', '')!r}" + (f" {_p176}" if _p176 else ""))
+
+# R177 (Steven, Dec 5 2026 ~12:43 AM ET): Fireside Chat is the last Community Notice, not a Letters or standalone section.
+if C.ISSUE >= getattr(_sr83, "R177_FROM", "2026-12-06"):
+    for _n177, _x177 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p177 = _sr83.fireside_chat_notice_problems(C.ISSUE, _x177, label=_n177)
+        L.ok("R177", not _p177, f"{_n177}: Fireside Chat is the last Community Notice (no Letters / standalone section)" + (f" {_p177}" if _p177 else ""))
+
+# R178 (Steven, Dec 5 2026 ~12:43 AM ET): Story of the Month small thumbnail on the main page; all photos on the article page.
+if C.ISSUE >= getattr(_sr83, "R178_FROM", "2026-12-06") and getattr(C, "STORY", None) and (getattr(C, "STORY") or {}).get("thumbnail"):
+    _rp178 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _thumb178 = (C.STORY or {}).get("thumbnail") or {}
+    _pg178 = _thumb178.get("page") or getattr(_sr83, "R178_PAGE", "2026-12-carolyn-hooper-still-serving.html")
+    _story178 = (_rp178 / "pages" / _pg178).read_text(encoding="utf-8") if (_rp178 / "pages" / _pg178).exists() else ""
+    for _n178, _x178 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p178 = _sr83.story_of_the_month_thumbnail_problems(C.ISSUE, _x178, story_page_html=_story178, thumbnail=_thumb178, label=_n178)
+        L.ok("R178", not _p178, f"{_n178}: Story of the Month has a small main-page photo; the article page has both photos" + (f" {_p178}" if _p178 else ""))
+
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
 for r in res:
