@@ -54,6 +54,14 @@ assert all(globals()[k] == v for k, v in _ix.PRESEED.items()), "R71: core BASE/C
 _CONTENT = _ix.content_data(C); globals().update(_CONTENT)
 
 cal = json.load(open(CALF)); events = cal["events"]
+# R175 (Steven, Dec 5 2026): a start time Steven chose over the calendar's, from the issue file's EVENT_TIME_OVERRIDE. The conflict is printed.
+for (_en, _ed), _st in (globals().get("EVENT_TIME_OVERRIDE") or {}).items():
+    _hit = [e for e in events if e["name"] == _en and e["date"] == _ed]
+    if not _hit: raise SystemExit(f"R175: time override for {_en!r} on {_ed} matches no calendar event")
+    for e in _hit:
+        if e.get("start") != _st:
+            print(f"R175: {_en} {_ed} calendar start {e.get('start')} -> {_st} (Steven's decision wins)")
+            e["start"] = _st
 def pdate(iso): d = date.fromisoformat(iso); return f"{d:%A}, {MON3[d.month-1]} {d.day}, {d.year}"
 def md(iso): d = date.fromisoformat(iso); return f"{MON3[d.month-1]} {d.day}"
 def ptime(v):
@@ -232,6 +240,7 @@ def ev_rows(evs):
 # R1 (Steven Oct 24 12:18 PM): every Listen button sits ~14px in from its row's right edge (shared, not per-page)
 LISTEN_INSET = "margin-right:14px;"
 def listen(href, size=15):
+    if ISSUE >= _sr121.R174_FROM: href = _sr121.listen_href(href)  # R174: the article's own page with ?listen=1
     return (f'<a href="{href}" style="color:{G};white-space:nowrap;font-size:14px;display:inline-block;{LISTEN_INSET}"><img src="{SPK}" width="24" height="24" alt="" '
             f'style="display:inline-block;width:24px;height:24px;vertical-align:middle;border:0;outline:none;text-decoration:none;margin:-3px 4px -3px 0;">Listen</a>')  # R131: icon file changed only; margins keep the approved row height
 def title_row(title, right):
@@ -862,6 +871,7 @@ s = _st.trim(s)
 # R156 (Steven, Dec 1 2026 11:05 PM ET, voice): the content file's PRESIDENT dict = the From the Board President item shown again as a summary
 # of the existing October message (teaser in Henry's words, R131 icon). Applied after the saved trims; a guard stops the build on any miss.
 if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in (globals().get("HIDE_SECTIONS") or {}):
+    if ISSUE >= _sr.R174_FROM: s, _ = _sr.apply_listen_links(s)  # R174: the seed row's Listen link gets ?listen=1 before the R156/R157 guard reads it
     s = _sr.apply_president_summary(s, PRESIDENT)
     _p156 = _sr.dec6_president_summary_problems(ISSUE, s, PRESIDENT, REPO, "build")
     if _p156: raise SystemExit("R156/R157: " + "; ".join(_p156))
@@ -912,6 +922,11 @@ def _r1_inset(m):
     return re.sub(r'^<a ([^>]*?)style="([^"]*)"', lambda k: f'<a {k.group(1)}style="{k.group(2).rstrip(";")};white-space:nowrap;display:inline-block;{LISTEN_INSET}"', a, count=1)
 s = re.sub(r'<a [^>]*>(?:<img[^>]*>)?\s*Listen\s*</a>', _r1_inset, s)
 assert all(LISTEN_INSET in m.group(0) for m in re.finditer(r'<a [^>]*>(?:<img[^>]*>)?\s*Listen\s*</a>', s)), "R1 Listen inset missing"
+# R174 (Steven, Dec 5 2026 12:14 AM ET, voice): EVERY Listen link (notices, chair reports, president message, stories, carried sections) opens the
+# article's own page with ?listen=1 -- iPhones block speech that starts after a background load; that page's "Tap to listen" bar starts it on the tap.
+if ISSUE >= _sr.R174_FROM:
+    s, _n174 = _sr.apply_listen_links(s)
+    print(f"R174: {_n174} Listen link(s) given ?listen=1; {len(_sr.listen_links(s))} Listen links on the page")
 # STYLE-RULES R85 (Steven Oct 27 2026 12:25 AM): from TEL_FROM on, every printed phone number is a tel: link (preview -> SEND).
 sys.path.insert(0, SCRIPTS); import tel_links as _tel
 if _tel.applies(ISSUE):

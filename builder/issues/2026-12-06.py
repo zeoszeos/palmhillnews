@@ -1653,3 +1653,9 @@ PRESIDENT = dict(
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
 # Golf Advisory Committee minutes (meeting Nov 10, Carolyn Story, Tue Nov 24 9:11 PM ET) stay on the main page.
 # Communications Committee Nov 9 stays in the archive only (R154).
+
+
+# R175 (Steven, Dec 5 2026 12:14 AM ET, voice): Free Golf Lessons start at 2:30 PM (the early time); the 3:00 option is dropped.
+# Tony's calendar feed says 15:00. Steven's decision wins for this issue; the build prints the conflict. Start time only; the date,
+# place and the rest of the wording stay as the calendar has them.
+EVENT_TIME_OVERRIDE = {("Free Golf Lessons", "2026-12-06"): "14:30"}

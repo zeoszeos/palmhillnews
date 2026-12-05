@@ -339,7 +339,10 @@ if _tel.applies(C.ISSUE):
     _v2lost = []
     for _u in _sp85.run(["git", "-C", str(_rp85), "grep", "-l", 'data-ph-listen-v="2"', "HEAD", "--", "pages/"], capture_output=True, text=True).stdout.split():
         _u = _u.split(":", 1)[1]
-        if (_rp85 / _u).exists() and 'data-ph-listen-v="2"' not in (_rp85 / _u).read_text(encoding="utf-8"): _v2lost.append(_u)
+        if not (_rp85 / _u).exists(): continue
+        _tx85 = (_rp85 / _u).read_text(encoding="utf-8")
+        # R174 (Dec 5 2026): the website in-place block became the navigation-only v3 block, so a page that had the old in-place v2 block keeps its Listen by carrying v3
+        if 'data-ph-listen-v="2"' not in _tx85 and not ('data-ph-listen-v="3"' in _tx85 and "<!-- ph-inplace-listen:start -->" in _tx85): _v2lost.append(_u)
     L.ok("R85d", not _v2lost, f"published pages keep their v2 Listen block (vs git HEAD) {_v2lost}")
     L.ok("R85d", not _lost85, f"published pages keep their tel: links (vs git HEAD) {_lost85}")
 # R86 (Steven Oct 27 2026 1:25 PM): Tony's Palm Hill calendar is the single source of truth for meeting dates/times; the
@@ -507,9 +510,9 @@ if _pl94.v2_for(C.ISSUE):
     L.ok("R94", "<script" not in page.lower(), "NL output (preview -> SEND/email) has no <script>")
     _sd94 = ROOT / f"PHNEWS-{C.ISSUE}-SEND.html"
     if _sd94.exists(): L.ok("R94", "<script" not in _sd94.read_text(encoding="utf-8").lower(), "SEND copy has no <script>")
-    _src116 = (Path(__file__).resolve().parents[2] / "scripts" / "listen_inplace.html").read_text(encoding="utf-8")
-    L.ok("R116", "classList.contains('ph-playing')" in _src116 and "(Listen|Stop)" in _src116 and "a === cur" in _src116 and "phLabel" in _src116,
-         "in-place Listen treats Stop as the same control (dedicated listen-*.html chair links stay on the page)")
+    _src174 = (Path(__file__).resolve().parents[2] / "scripts" / "listen_inplace.html").read_text(encoding="utf-8")
+    _p174 = _sr83.listen_nav_source_problems(_src174)
+    L.ok("R174", not _p174, "website Listen block has no hidden-iframe / background-load / speech path (R116 in-place Stop retired)" + (f" {_p174}" if _p174 else ""))
     _why119 = _sr83.listen_iphone_tree_problems(Path(__file__).resolve().parents[2])
     L.ok("R119", not _why119, "iPhone listen page shows Tap to listen and the first Listen tap starts unless speech has begun" + (f" ({_why119[0]})" if _why119 else ""))
 # R97 (Steven Oct 30 2026 10:11 PM): SEND/email copy has no pure-white table/tr/td backgrounds (Gmail iOS dark mode -> black
@@ -924,6 +927,18 @@ if C.ISSUE >= getattr(_sr83, "R173_FROM", "2026-12-06"):
     for _n173, _x173 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p173 = _sr83.reference_trash_problems(_x173, C.ISSUE)
         L.ok("R173", not _p173, f"{_n173}: Reference Guide uses the New trash collection schedule wording" + (f" {_p173}" if _p173 else ""))
+
+# R174 (Steven, Dec 5 2026 12:14 AM ET): every Listen link on the main page opens the article's own page with ?listen=1.
+if C.ISSUE >= getattr(_sr83, "R174_FROM", "2026-12-06"):
+    for _n174, _x174 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p174 = _sr83.listen_link_problems(C.ISSUE, _x174, label=_n174)
+        L.ok("R174", not _p174, f"{_n174}: all {len(_sr83.listen_links(_x174))} Listen links open the article page with ?listen=1" + (f" {_p174}" if _p174 else ""))
+
+# R175 (Steven, Dec 5 2026 12:14 AM ET): Free Golf Lessons on Dec 6 start at 2:30 PM; 3:00 PM is dropped.
+if getattr(_sr83, "R175_FROM", "2026-12-06") <= C.ISSUE <= "2026-12-06":
+    for _n175, _x175 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p175 = _sr83.golf_lessons_time_problems(C.ISSUE, _x175, label=_n175)
+        L.ok("R175", not _p175, f"{_n175}: Free Golf Lessons Sun Dec 6 shows 2:30 PM, not 3:00 PM" + (f" {_p175}" if _p175 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)

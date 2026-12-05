@@ -2542,7 +2542,7 @@ def dec6_president_summary_problems(issue, html, cfg, repo=None, label=""):
         hits.append(f"R156: the section must hold exactly one President's Message item{where}")
     if re.search(r"President(?:&#x27;|')s Message</td>", sec) and re.search(r"President(?:&#x27;|')s Message[^<]*(?:20\d\d|Oct|October)[^<]*</td>", sec):
         hits.append(f"R156/R19: item title must not carry a date{where}")
-    for name, url, txt in (("Read Full Message", page_url, "Read Full Message \u2192"), ("Listen", listen_url, "Listen"),
+    for name, url, txt in (("Read Full Message", page_url, "Read Full Message \u2192"), ("Listen", listen_url + ("?listen=1" if issue >= R174_FROM else ""), "Listen"),
                            ("President's Message Archives", arch_url, "President's Message Archives \u2192")):
         if not re.search(r'<a href="' + re.escape(url) + r'"[^>]*>(?:<img[^>]*>)?' + re.escape(txt) + "</a>", sec):
             hits.append(f"R156: {name} link must be the absolute {url}{where}")
@@ -3406,3 +3406,102 @@ def dec6_president_lead_problems(issue, html, cfg, repo=None, label=""):
         hits.append(f"R172: missing President's Message Archives link{where}")
     return hits
 
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# R174 (Steven, Dec 5 2026 12:14 AM ET, voice): every Listen control opens the article's OWN page with ?listen=1.
+# iOS blocks speechSynthesis.speak() once a hidden-iframe / background article load has finished, so the website in-place reader
+# (hidden iframe + speak) is retired. On the target page the "Tap to listen" bar starts speech inside the tap (R119 / page_listen_v2).
+R174_FROM = "2026-12-06"
+R174_BAD_SOURCE = ("iframe", "speechSynthesis", "SpeechSynthesisUtterance", "phParts", "createElement")
+_R174_LINK = re.compile(r'<a\b([^>]*)>((?:(?!</a>).)*?)</a>', re.S)
+
+
+def listen_href(href):
+    """R174: the href with ?listen=1 (or &listen=1) added when missing; any #fragment kept at the end."""
+    if re.search(r"[?&]listen=1(?:&|#|$)", href):
+        return href
+    base, frag = (href.split("#", 1) + [""])[:2]
+    out = base + ("&" if "?" in base else "?") + "listen=1"
+    return out + ("#" + frag if frag else "")
+
+
+def listen_links(html):
+    """R174: [(href, tag_attrs)] of every anchor whose visible text is the word Listen (icon image allowed)."""
+    found = []
+    for m in _R174_LINK.finditer(html or ""):
+        txt = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        if txt not in ("Listen", "Stop"):
+            continue
+        h = re.search(r'href="([^"]*)"', m.group(1))
+        found.append((h.group(1) if h else "", m.group(1)))
+    return found
+
+
+def apply_listen_links(html):
+    """R174 (builder pass): add ?listen=1 to every Listen anchor that lacks it. Returns (html, number changed)."""
+    n = [0]
+    def fix(m):
+        txt = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        if txt not in ("Listen", "Stop"):
+            return m.group(0)
+        def sub(h):
+            new = listen_href(h.group(1))
+            if new != h.group(1): n[0] += 1
+            return 'href="' + new + '"'
+        attrs = re.sub(r'href="([^"]*)"', sub, m.group(1), count=1)
+        return "<a" + attrs + ">" + m.group(2) + "</a>"
+    return _R174_LINK.sub(fix, html or ""), n[0]
+
+
+def listen_nav_source_problems(src):
+    """R174: the shared in-place block (scripts/listen_inplace.html) may only make links carry ?listen=1; no hidden iframe, no speech."""
+    bad = [w for w in R174_BAD_SOURCE if w.lower() in (src or "").lower()]
+    return [f"R174: scripts/listen_inplace.html still has the background-load / speech path ({', '.join(bad)})"] if bad else []
+
+
+def listen_link_problems(issue, html, label="", repo=None):
+    """R174: every Listen link on the main page (preview + SEND) has ?listen=1; the website block loads nothing in the background."""
+    if not issue or issue < R174_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    links = listen_links(html)
+    if not links:
+        return [f"R174: no Listen links found{where}"]
+    for href, _a in links:
+        if not href.startswith("https://") or not re.search(r"[?&]listen=1(?:&|#|$)", href):
+            hits.append(f"R174: Listen link without ?listen=1 (or not an absolute article-page URL){where}: {href[:110]}")
+    m = re.search(r"<!-- ph-inplace-listen:start -->.*?<!-- ph-inplace-listen:end -->", html or "", re.S)
+    if m:
+        hits += [h + where for h in listen_nav_source_problems(m.group(0))]
+    return hits[:6]
+
+
+# R175 (Steven, Dec 5 2026 12:14 AM ET, voice): Free Golf Lessons on Sun Dec 6 start at 2:30 PM (the early time); 3:00 is dropped.
+R175_FROM = "2026-12-06"
+R175_TITLE = "Free Golf Lessons"
+R175_DATE_TEXT = "Sunday, Dec 6, 2026"
+R175_TIME = "2:30 PM"
+R175_DROPPED = "3:00 PM"
+
+
+def golf_lessons_time_problems(issue, html, label=""):
+    """R175: the Free Golf Lessons row on the Dec 6 main page shows 2:30 PM and never 3:00 PM."""
+    if not issue or issue < R175_FROM or issue > "2026-12-06":
+        return []
+    where = f" in {label}" if label else ""
+    rows = [m.start() for m in re.finditer(r">" + re.escape(R175_TITLE) + r"</td>", html or "")]
+    if not rows:
+        return [f"R175: the {R175_TITLE} row is missing{where}"]
+    hits = []
+    for i in rows:
+        seg = html[i:i + 900]
+        seg = seg.split("</table>", 1)[0]
+        if R175_DATE_TEXT not in seg:
+            continue
+        if R175_TIME not in seg:
+            hits.append(f"R175: {R175_TITLE} {R175_DATE_TEXT} does not show {R175_TIME}{where}")
+        if R175_DROPPED in seg:
+            hits.append(f"R175: {R175_TITLE} still shows the dropped {R175_DROPPED} time{where}")
+    return hits

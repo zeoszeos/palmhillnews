@@ -39,6 +39,8 @@ FIX = {  # R-rules with a specific fix line (others: rule title from STYLE-RULES
     "R171": "remove Christmas Greeting Reminder from NOTICES / NOTICES_EXPECTED; leave its Vercel page file in place; rebuild",
     "R172": "set PRESIDENT reprint lead_only so the main page shows the first archived paragraph plus Read Full Message and Archives; rebuild",
     "R173": "set R173_BULLETS and the New trash collection schedule heading in apply_reference_trash; drop Starting December 1st and conflicting Sanitation hours; rebuild",
+    "R174": "every Listen link must be the article's own page URL with ?listen=1 (apply_listen_links in build_core); scripts/listen_inplace.html must not load an iframe or speak; rebuild, never hand-edit HTML",
+    "R175": "set EVENT_TIME_OVERRIDE for Free Golf Lessons 2026-12-06 to 14:30 in builder/issues/2026-12-06.py; rebuild",
 "R161": "comment out (do not delete) any code that reads or applies PH Newsletter Gmail labels and add the R161 retirement comment; emails are identified by sender per R158; do not change issue content or HTML; the gotwicz exclusion folder is a separate open item the builder does not check",
 
     "R159": "when STORY is empty the Community Stories section must be fully hidden (no header, no placeholder); when STORY is set, the section must show a row with More →, Listen and a date line. Do not use STORY_OMIT_APPROVED as a gate. Never hand-edit the HTML",
