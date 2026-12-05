@@ -659,7 +659,7 @@ if C.ISSUE >= _sr83.R134_FROM:
 if C.ISSUE >= _sr83.R140_FROM:
     _rp140 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
     for _n140, _x140 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
-        _p140 = _sr83.reference_trash_problems(_x140)
+        _p140 = _sr83.reference_trash_problems(_x140, C.ISSUE)
         L.ok("R140", not _p140, f"{_n140}: Reference Guide trash entry is the minimal bullet list" + (f" {_p140}" if _p140 else ""))
 if _sr83.R141_FROM <= C.ISSUE <= _sr83.R141_UNTIL:
     _rp141 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
@@ -897,6 +897,33 @@ if C.ISSUE >= _sr83.R168_FROM:
         _pages168.append((_name168, _pf168.read_text(encoding="utf-8"), _src_n168.get(_name168, 0) or 2))
     _p168 = _sr83.email_page_paragraph_problems(_pages168, label="this issue")
     L.ok("R168", not _p168, "newly built email-sourced detail pages use clean paragraph separation" + (f" {_p168}" if _p168 else ""))
+
+
+# R169 (Steven, Dec 4 2026 ~10:45 PM ET): chair-report summaries use the shared 15px body size.
+if C.ISSUE >= getattr(_sr83, "R169_FROM", "2026-12-06"):
+    for _n169, _x169 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p169 = _sr83.chair_report_type_problems(C.ISSUE, _x169, label=_n169)
+        L.ok("R169", not _p169, f"{_n169}: chair-report item text uses the shared 15px body size" + (f" {_p169}" if _p169 else ""))
+
+# R171 (Steven, Dec 4 2026 ~10:45 PM ET): Bender reminder removed from the Dec 6 issue; page stays.
+if C.ISSUE >= getattr(_sr83, "R171_FROM", "2026-12-06"):
+    _rp171 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    for _n171, _x171 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p171 = _sr83.bender_reminder_removed_problems(C.ISSUE, _x171, repo=_rp171, label=_n171)
+        L.ok("R171", not _p171, f"{_n171}: Christmas Greeting Reminder is off the issue; its page stays" + (f" {_p171}" if _p171 else ""))
+
+# R172 (Steven, Dec 4 2026 ~10:45 PM ET): President's Message is the first archived paragraph only.
+if C.ISSUE >= getattr(_sr83, "R172_FROM", "2026-12-06") and getattr(C, "PRESIDENT", None) and (getattr(C, "PRESIDENT") or {}).get("reprint", {}).get("lead_only"):
+    _rp172 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    for _n172, _x172 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p172 = _sr83.dec6_president_lead_problems(C.ISSUE, _x172, C.PRESIDENT, repo=_rp172, label=_n172)
+        L.ok("R172", not _p172, f"{_n172}: President's Message shows only the first archived paragraph" + (f" {_p172}" if _p172 else ""))
+
+# R173 (Steven, Dec 4 2026 ~10:45 PM ET): New trash collection schedule wording in the Reference Guide.
+if C.ISSUE >= getattr(_sr83, "R173_FROM", "2026-12-06"):
+    for _n173, _x173 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p173 = _sr83.reference_trash_problems(_x173, C.ISSUE)
+        L.ok("R173", not _p173, f"{_n173}: Reference Guide uses the New trash collection schedule wording" + (f" {_p173}" if _p173 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
