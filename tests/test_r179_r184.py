@@ -1,4 +1,4 @@
-"""R179 chair archives-only, R180 president placement, R181-R184 trash box and Helpful Webpages."""
+"""R179 chair section is heading + Archives only, R180 president placement, R181-R184 trash box and Helpful Webpages."""
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,20 +13,28 @@ TRASH_PAGE = sr.R181_TRASH_URL
 def _sec(heading, body=""):
     return f'<div class="canonical-section"><span>{heading}</span>{body}</div>'
 
-def test_r179_archive_only_passes():
+def test_r179_archives_only_passes():
     html = (
-        _sec(CHAIR,
-             f'<div style="font-weight:bold;color:#333333;text-align:left;padding-right:8px;">Golf Advisory Committee</div>'
-             f'<a href="{ARCH}">Committee Report Archives →</a>')
+        _sec(CHAIR, f'<a href="{ARCH}">Committee Report Archives →</a>')
         + _sec(PRES)
     )
     assert sr.chair_archive_only_problems("2026-12-06", html, repo=str(ROOT)) == []
+
+def test_r179_title_line_fails():
+    html = (
+        _sec(CHAIR,
+             '<div style="font-weight:bold;color:#333333;text-align:left;padding-right:8px;">Golf Advisory Committee</div>'
+             f'<a href="{ARCH}">Committee Report Archives →</a>')
+        + _sec(PRES)
+    )
+    hits = sr.chair_archive_only_problems("2026-12-06", html, repo=str(ROOT))
+    assert hits and any("chair-name" in h or "Golf Advisory" in h or "title row" in h for h in hits)
 
 def test_r179_body_fails():
     html = _sec(CHAIR, "Golf Advisory Committee During winter play, use the cart path. "
                 f'<a href="{ARCH}">Committee Report Archives →</a> Read Full Report →')
     hits = sr.chair_archive_only_problems("2026-12-06", html, repo=str(ROOT))
-    assert hits and any("body" in h or "Read Full Report" in h for h in hits)
+    assert hits and any("chair-name" in h or "body" in h or "Read Full Report" in h for h in hits)
 
 def test_r179_report_page_stays():
     assert (ROOT / "pages" / "2026-11-10-golf-advisory-committee-report.html").is_file()

@@ -704,17 +704,28 @@ def listen_iphone_tree_problems(repo):
 # R104b (Steven, Nov 12 2026): an empty Chair Reports section keeps its heading and one placeholder line.
 CHAIR_NO_REPORTS = "No reports this week."
 
-def chair_empty_section_problem(html, has_current_reports):
+def chair_empty_section_problem(html, has_current_reports, archives_only=False):
     """R104b. '' when the Chair Reports section matches the rule; else why it fails.
     has_current_reports True: reports are in the 30-day window, so the placeholder must be absent.
     has_current_reports False: the heading, the placeholder line, and the archives link must be present,
-    and no Read Full Report card."""
+    and no Read Full Report card.
+    archives_only True (R179, Dec 5 2:48 AM ET): heading + Archives link only; no placeholder and no report card."""
     if not html:
         return "no html"
     has_heading = ">Committee Chair Reports</span>" in html
     has_placeholder = CHAIR_NO_REPORTS in html
     has_full = ">Read Full Report →</a>" in html
     has_arch = ">Committee Report Archives →</a>" in html
+    if archives_only:
+        if not has_heading:
+            return "Committee Chair Reports heading is missing (the archives-only section was hidden)"
+        if has_placeholder:
+            return "archives-only Chair Reports section must not show 'No reports this week.'"
+        if has_full:
+            return "archives-only Chair Reports section still has a Read Full Report card"
+        if not has_arch:
+            return "Committee Report Archives → link is missing from the archives-only Chair Reports section"
+        return ""
     if has_current_reports:
         if has_placeholder:
             return "placeholder shown while a current chair report is in the 30-day window"
@@ -3705,10 +3716,11 @@ def story_of_the_month_thumbnail_problems(issue, html, story_page_html=None, thu
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
-# R179 (Steven, Dec 5 2026 ~1:26 AM ET, voice): the Golf Advisory Committee card on the Dec 6 main page keeps its
-# title and the Committee Chair Reports heading, but drops the report body, Listen, date and Read Full Report.
-# A single "Committee Report Archives →" link takes their place (the section already had this footer; do not show two).
-# The report page stays published (existing URLs stay valid).
+# R179 (Steven, Dec 5 2026 ~1:26 AM ET, voice; updated Dec 5 ~2:48 AM ET, voice): the Committee Chair Reports
+# section on the Dec 6 main page keeps its heading and one "Committee Report Archives →" link, and no committee
+# title line (the earlier title-only Golf Advisory card is now off the main page). The report body, Listen, date
+# and Read Full Report stay off the main page. The report page stays published (existing URLs stay valid); the
+# committee-reports archive page is not edited by this rule.
 R179_FROM = "2026-12-06"
 R179_GUARD = "chair_archive_only_problems"
 R179_TITLE = "Golf Advisory Committee"
@@ -3716,6 +3728,19 @@ R179_ARCHIVES = "Committee Report Archives →"
 R179_ARCH_URL = "https://palmhillnews.vercel.app/pages/archive/committee-reports.html"
 R179_BODY = "During winter play"
 R179_PAGE = "2026-11-10-golf-advisory-committee-report.html"
+R179_CHAIR_NAMES = (
+    "Golf Advisory Committee",
+    "Communications Committee",
+    "Planning and Environmental Committee",
+    "Planning & Environmental Committee",
+    "Buildings and Grounds Committee",
+    "Building & Grounds Committee",
+    "Finance Committee",
+    "Compliance Committee",
+    "Rules and Regulations Committee",
+    "Real Estate Committee",
+)
+R179_TITLE_MARK = "font-weight:bold;color:#333333;text-align:left;padding-right"
 
 
 def _chair_section(html):
@@ -3731,7 +3756,7 @@ def _chair_section(html):
 
 
 def chair_archive_only_problems(issue, html, repo=None, label=""):
-    """R179: Golf Advisory title stays; body/Listen/More are off the main page; one Archives link; page file stays."""
+    """R179: Chair Reports is the heading + one Archives link only; no chair-name lines; report page stays."""
     if not issue or issue < R179_FROM:
         return []
     where = f" in {label}" if label else ""
@@ -3739,16 +3764,19 @@ def chair_archive_only_problems(issue, html, repo=None, label=""):
     sec = _chair_section(html)
     if ">Committee Chair Reports</span>" not in (html or ""):
         return [f"R179: the Committee Chair Reports heading is missing{where}"]
-    if R179_TITLE not in sec:
-        hits.append(f"R179: the {R179_TITLE} title line is missing{where}")
+    for name in R179_CHAIR_NAMES:
+        if name in sec:
+            hits.append(f"R179: chair-name line {name!r} must not appear in Committee Chair Reports{where}")
+    if R179_TITLE_MARK in sec:
+        hits.append(f"R179: Committee Chair Reports must not have a report title row{where}")
     if R179_BODY in sec:
         hits.append(f"R179: the Golf Advisory report body must not appear on the main page{where}")
-    if "2026-11-29-listen-golf-advisory" in sec or (">Listen</a>" in sec and R179_TITLE in sec):
-        # Listen on this card only; other future cards could have Listen
-        if re.search(r"listen-golf-advisory-committee-report", sec):
-            hits.append(f"R179: the Golf Advisory Listen link must not be on the main-page card{where}")
+    if re.search(r"listen-golf-advisory-committee-report", sec) or (">Listen</a>" in sec):
+        hits.append(f"R179: Listen must not appear in the Committee Chair Reports section{where}")
     if "Read Full Report" in sec:
-        hits.append(f"R179: Read Full Report must not appear on the Golf Advisory card{where}")
+        hits.append(f"R179: Read Full Report must not appear in the Committee Chair Reports section{where}")
+    if "No reports this week." in sec:
+        hits.append(f"R179: the 'No reports this week.' placeholder must not appear{where}")
     n = sec.count(R179_ARCHIVES)
     if n != 1:
         hits.append(f"R179: Committee Report Archives → must appear exactly once in the section (found {n}){where}")

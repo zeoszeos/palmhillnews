@@ -137,10 +137,12 @@ if "Committee Chair Reports" in _HID and C.ISSUE < "2026-11-15":   # R104 (pre-R
 else:
   ch = lc._section(page, "Committee Chair Reports") if ">Committee Chair Reports</span>" in page else ""
   _empty_chair = not lc.CHAIR_EXPECTED
+  _archives_only = _empty_chair and bool(getattr(C, "CHAIR_ARCHIVE_ONLY", None))
   if C.ISSUE >= "2026-11-15":
     for _n104b, _x104b in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
-      L.ok("R104b", _sr83.chair_empty_section_problem(_x104b, not _empty_chair) == "",
-           f"{_n104b}: " + (_sr83.chair_empty_section_problem(_x104b, not _empty_chair) or "Chair Reports heading stays with placeholder when empty, or shows current reports"))
+      _p104b = _sr83.chair_empty_section_problem(_x104b, not _empty_chair, archives_only=_archives_only)
+      L.ok("R104b", _p104b == "",
+           f"{_n104b}: " + (_p104b or ("Chair Reports heading and Archives link only, no placeholder (R179)" if _archives_only else "Chair Reports heading stays with placeholder when empty, or shows current reports")))
   if _empty_chair and C.ISSUE >= "2026-11-15":
     L.ok("L13", titles(ch) == [] and not lc.CHAIR_EXPECTED, f"empty chair section has no report title rows {titles(ch)}")
     L.ok("L16", ">Read Full Report →</a>" not in ch and ">Committee Report Archives →</a>" in ch, "empty chair section: no report cards, archives link stays")
@@ -971,12 +973,12 @@ if C.ISSUE >= getattr(_sr83, "R178_FROM", "2026-12-06") and getattr(C, "STORY", 
         L.ok("R178", not _p178, f"{_n178}: Story of the Month has a small main-page photo; the article page has both photos" + (f" {_p178}" if _p178 else ""))
 
 
-# R179 (Steven, Dec 5 2026 ~1:26 AM ET): Golf Advisory body off the main page; title and one Archives link stay.
+# R179 (Steven, Dec 5 2026 ~2:48 AM ET): Chair Reports is the heading + one Archives link; no chair-name line.
 if C.ISSUE >= getattr(_sr83, "R179_FROM", "2026-12-06"):
     _rp179 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
     for _n179, _x179 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p179 = _sr83.chair_archive_only_problems(C.ISSUE, _x179, _rp179, label=_n179)
-        L.ok("R179", not _p179, f"{_n179}: Golf Advisory card is title + Committee Report Archives only" + (f" {_p179}" if _p179 else ""))
+        L.ok("R179", not _p179, f"{_n179}: Committee Chair Reports is the heading + Archives link only, with no chair-name line" + (f" {_p179}" if _p179 else ""))
 
 # R180 (Steven, Dec 5 2026 ~1:28 AM ET): From the Board President sits directly under Committee Chair Reports.
 if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06"):
