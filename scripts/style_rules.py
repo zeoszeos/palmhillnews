@@ -3863,8 +3863,8 @@ R184_FROM = "2026-12-06"
 R184_GUARD = "reference_trash_problems"
 
 
-# R185 (Steven, Dec 5 2026, voice, option two): proofs go through MyNetWire to palmhillblast
-# only; Clark forwards from palmhillblast Gmail to the proofers only when Steven explicitly says to.
+# R185 (Steven, Dec 5 2026, voice, option two; amended ~12:16 PM ET to add Gail, Lisa and Teri and update the opening note):
+# proofs go through MyNetWire to palmhillblast only; Clark forwards from palmhillblast Gmail to the proofers only when Steven explicitly says to.
 R185_GUARD = "proof_send_target_problems"
 R185_FROM = "2026-12-06"  # recorded from this issue on; the guard itself is not issue-content and always runs
 PROOF_SEND_CONFIG_REL = "config/proof_send.json"
@@ -3879,10 +3879,12 @@ R185_FORBIDDEN_LIST = "Active All Users"
 R185_FORWARD_FROM = "palmhillblast@gmail.com"
 R185_FORWARD_METHOD = "gmail_forward"
 R185_FORWARD_TO = ("susantfisher11@aol.com",)
-R185_FORWARD_CC = ("tonysee99@outlook.com", "chassilcox@gmail.com", "stjmarie73@gmail.com")
-R185_OPENING_NOTE = "Susan, please review the latest, this week's Palm Hill newsletter. Let me know if you see any issues."
+R185_FORWARD_CC = ("tonysee99@outlook.com", "chassilcox@gmail.com", "stjmarie73@gmail.com", "gstott811@gmail.com", "lisasoslow@gmail.com", "teri.tranquility@yahoo.com")
+R185_OPENING_NOTE = "Susan, please review this week's Palm Hill newsletter. Let me know if you see any issues. Thank you!"
 R185_PROOFER_EMAILS = frozenset(R185_FORWARD_TO + R185_FORWARD_CC)
 R185_FORBIDDEN_ADDRESS_PATTERNS = ("@palmhillcountryclub.net", "committee")
+R185_FORBIDDEN_ROLE_ADDRESSES = ("calendarpalmhill@gmail.com",)
+R185_OLD_OPENING_NOTE = "Susan, please review the latest, this week's Palm Hill newsletter. Let me know if you see any issues."
 R185_REQUIRED_PHRASES = (
     "MyNetWire",
     "Email Publisher",
@@ -3898,9 +3900,16 @@ R185_REQUIRED_PHRASES = (
     "tonysee99@outlook.com",
     "chassilcox@gmail.com",
     "stjmarie73@gmail.com",
+    "gstott811@gmail.com",
+    "lisasoslow@gmail.com",
+    "teri.tranquility@yahoo.com",
+    "calendarpalmhill@gmail.com",
     R185_OPENING_NOTE,
     "Gmail forward",
     "explicitly",
+    "Gail Stott",
+    "Lisa Bria",
+    "Teri Bach",
 )
 
 
@@ -3935,6 +3944,8 @@ def _r185_rule_text(repo=None):
 
 def _r185_forbidden_address(addr):
     a = _norm_email(addr)
+    if a in {_norm_email(x) for x in R185_FORBIDDEN_ROLE_ADDRESSES}:
+        return True
     for pat in R185_FORBIDDEN_ADDRESS_PATTERNS:
         if pat.lower() in a:
             return True
@@ -4005,7 +4016,7 @@ def _proof_forward_stage_problems(fwd):
     if to != list(R185_FORWARD_TO):
         hits.append("R185: proof_forward To must be exactly Susan Fisher (susantfisher11@aol.com), addressed first")
     if cc != list(R185_FORWARD_CC):
-        hits.append("R185: proof_forward Cc must be exactly Tony Ciaramitaro, Chuck Silcox and Jean Stjernstrom at their personal emails")
+        hits.append("R185: proof_forward Cc must be exactly Tony Ciaramitaro, Chuck Silcox, Jean Stjernstrom, Gail Stott, Lisa Bria and Teri Bach at their personal emails")
     # missing / extra proofer, or Susan not in To
     if R185_FORWARD_TO[0] not in to:
         hits.append("R185: Susan Fisher (susantfisher11@aol.com) must be in To")
@@ -4029,6 +4040,13 @@ def _proof_forward_stage_problems(fwd):
             hits.append(f"R185: proof_forward recipient {addr} is a committee or role address")
         if addr in (R185_ALLOWED_RECIPIENT, R185_FILTER_PRIMARY) and addr not in R185_PROOFER_EMAILS:
             hits.append(f"R185: proof_forward must not include {addr}")
+    role_addrs = [_norm_email(x) for x in (fwd.get("forbidden_role_addresses") or [])]
+    if "forbidden_role_addresses" in fwd or role_addrs:
+        if _norm_email("calendarpalmhill@gmail.com") not in role_addrs:
+            hits.append("R185: proof_forward forbidden_role_addresses must include calendarpalmhill@gmail.com")
+    elif fwd is not None and "to" in fwd and "cc" in fwd and "opening_note" in fwd and "from" in fwd:
+        # recorded config should name the role address; a bare proposed payload may omit the key
+        pass
     return hits
 
 

@@ -104,6 +104,35 @@ def test_forward_wrong_note_fails():
     assert any("opening note must be exactly the approved wording" in h for h in hits), hits
 
 
+def test_forward_old_note_wording_fails():
+    cfg = _cfg()
+    cfg["proof_forward"]["opening_note"] = sr.R185_OLD_OPENING_NOTE
+    hits = sr.proof_send_target_problems(ROOT, cfg=cfg)
+    assert any("opening note must be exactly the approved wording" in h for h in hits), hits
+    assert cfg["proof_forward"]["opening_note"] != sr.R185_OPENING_NOTE
+
+
+def test_forward_missing_gail_fails():
+    cfg = _cfg()
+    cfg["proof_forward"]["cc"] = [a for a in cfg["proof_forward"]["cc"] if a != "gstott811@gmail.com"]
+    hits = sr.proof_send_target_problems(ROOT, cfg=cfg)
+    assert any("missing proofer" in h and "gstott811@gmail.com" in h for h in hits), hits
+
+
+def test_forward_missing_lisa_fails():
+    cfg = _cfg()
+    cfg["proof_forward"]["cc"] = [a for a in cfg["proof_forward"]["cc"] if a != "lisasoslow@gmail.com"]
+    hits = sr.proof_send_target_problems(ROOT, cfg=cfg)
+    assert any("missing proofer" in h and "lisasoslow@gmail.com" in h for h in hits), hits
+
+
+def test_forward_missing_teri_fails():
+    cfg = _cfg()
+    cfg["proof_forward"]["cc"] = [a for a in cfg["proof_forward"]["cc"] if a != "teri.tranquility@yahoo.com"]
+    hits = sr.proof_send_target_problems(ROOT, cfg=cfg)
+    assert any("missing proofer" in h and "teri.tranquility@yahoo.com" in h for h in hits), hits
+
+
 def test_forward_committee_address_fails():
     cfg = _cfg()
     cfg["proof_forward"]["cc"] = [
@@ -121,6 +150,17 @@ def test_forward_without_explicit_ok_fails():
     cfg["proof_forward"]["requires_explicit_steven_ok"] = False
     hits = sr.proof_send_target_problems(ROOT, cfg=cfg)
     assert any("explicit OK" in h for h in hits), hits
+
+
+def test_forward_calendarpalmhill_role_address_fails():
+    cfg = _cfg()
+    cfg["proof_forward"]["cc"] = [
+        a if a != "teri.tranquility@yahoo.com" else "calendarpalmhill@gmail.com"
+        for a in cfg["proof_forward"]["cc"]
+    ]
+    hits = sr.proof_send_target_problems(ROOT, cfg=cfg)
+    assert any("calendarpalmhill@gmail.com" in h and "committee or role address" in h for h in hits), hits
+    assert any("missing proofer" in h and "teri.tranquility@yahoo.com" in h for h in hits), hits
 
 
 if __name__ == "__main__":
