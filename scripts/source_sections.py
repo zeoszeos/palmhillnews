@@ -17,6 +17,10 @@ Usage: python3 scripts/source_sections.py ISSUE.html [...]   (exit 1 on any fail
 import re, sys, html as H
 BASE = "https://palmhillnews.vercel.app/pages/"
 SOURCES = {
+    # R165 (Steven, Dec 4 2026): Bill Bender Holiday Greeting close reminder; one email = one notice.
+    "2026-12-04-christmas-greeting-reminder-notice.html": dict(
+        subject="Christmas Greeting Reminder", notice_title="Christmas Greeting Reminder", use_existing_page=True,
+        sections=[dict(heading="Holiday Greeting program closes 12/18", keys=["Holiday Greeting", "12/18"])], approved_omit=[]),
     # R164 (Friday routine, Dec 4 2026 6:18 PM ET): one email = one notice. Recycling is Webmaster; Election Inspectors is RPM.
     "2026-12-04-recycling-notice.html": dict(
         subject="Recycling", notice_title="Recycling", use_existing_page=True,

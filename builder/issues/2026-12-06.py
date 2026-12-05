@@ -12,7 +12,11 @@ Finance Dec 17 Agenda and Zoom from the Webmaster notices (calendar time and roo
 says Main Hall Board Room, the calendar says Board Room South). New notices Election Inspectors (RPM)
 and Recycling (Webmaster). The Dec 6 cantata row gains the Webmaster email as a second source and keeps
 the calendar time, place and wording. Held for Steven: Golf Lessons (email 2:30 vs calendar 3:00 PM) and
-the Fireside Chat letter."""
+the Fireside Chat letter.
+R165 (Steven, Dec 4 2026, chat: "Yes, add Bill's Holiday Greeting notice to the PR #194
+preview as a draft"): Bill Bender's Holiday Greeting close reminder (gotwicz
+1a2439a5969ba8a2, Fri Dec 4 2026 7:28 PM ET) is a new Community Notice in this preview only.
+Not merged, sent, or published. Words copied as sent; the email gives no how-to or contact details."""
 ISSUE = "2026-12-06"
 VOL_NO = 21
 SHORT = "dec6"
@@ -93,7 +97,8 @@ NOTICES_KEEP_FROM_PREVIOUS = ["Palm Hill Annual Golf Cart Parade",   # Sat Dec 1
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
-    "NOTICES_EXPECTED": [   # R130/R155/R162/R164: keep-list plus David Bates, plus Friday Dec 4 notices (newest first)
+    "NOTICES_EXPECTED": [   # R130/R155/R162/R164/R165: keep-list plus David Bates, plus Friday Dec 4 notices (newest first)
+        'Christmas Greeting Reminder',
         'Recycling',
         'Election Inspectors',
         'Holiday Guests and Overnight Parking',
@@ -529,6 +534,16 @@ RECYCLE_P2 = ("There is a metal pile behind the garbage compactor and an aluminu
 RECYCLE_P3 = ("We take the brass out of the faucets , brass and copper bring a nice price.There is a pile for decorative landscape blocks but if they are broke please put the broken pcs in the construction dumpster.Another thing that would help, when cabinets or drawers aren't flattened they take up alot of space.If you drop most of these cabinet and drawers on the corner they fall apart and you can save a lot of space.The fee to pick up that dumpster is quite a bit ,if we can make it so they only pick it up once a week instead of twice a week we can save money.Thank you to all who recycle correctly.")
 RECYCLE_SHORT = "I hope this might be helpful.If we recycle correctly we can save and make money for the community."
 RECYCLE_NO_DATE_NOTE = "Friday routine Dec 4 2026: the Webmaster email gives no date (flagged for Steven)"
+# R165 (Steven, Dec 4 2026, chat: "Yes, add Bill's Holiday Greeting notice to the PR #194 preview as a draft").
+# Bill Bender to gotwicz 1a2439a5969ba8a2, Fri Dec 4 2026 7:28 PM ET, subject "Christmas Greeting Reminder".
+# Words copied as sent, including "to to". The email states the close date and why; it gives no how-to or contact details.
+WM_COPY_GREET = "2026-12-04-christmas-greeting-reminder-notice.html"
+GREET_TITLE = "Christmas Greeting Reminder"
+GREET_SUBJECT = "Christmas Greeting Reminder"
+GREET_SENT = "Friday, Dec 4, 2026, 7:28 PM ET"
+GREET_P1 = "Please include in your weekly newsletter, That the Holiday Greeting program will close 12/18 in order to to facilitate sorting & distribution before Christmas ....."
+GREET_SHORT = "The Holiday Greeting program will close 12/18 in order to to facilitate sorting & distribution before Christmas"
+GREET_DATE = "will close: 12/18"
 # Cantata: Webmaster gotwicz 1a23da6812c4ac00, Thu Dec 3 2026 3:43 PM ET. Second source on the calendar row only.
 WM_COPY_LOVE = "2026-12-03-love-came-down-a-christmas-story-notice.html"
 LOVE_SUBJECT = "\u201cLove Came Down\u201d - A Christmas Story"
@@ -558,7 +573,15 @@ FAR_FUTURE_EVENTS = [dict(kicker="Save the Date", title=GOLFFORE_TITLE, date="20
                           source_label="Webmaster", source_page=WM_COPY_GOLFFORE)]
 
 WM_COPIES = [
-    # R164: Recycling (Dec 4 11:28 AM ET) then Election Inspectors (Dec 4 9:24 AM ET), newest first. Cantata email is a source page, not a notice.
+    # R165: Christmas Greeting Reminder (Dec 4 7:28 PM ET), then R164 Recycling (11:28 AM ET) and Election Inspectors (9:24 AM ET), newest first.
+    (WM_COPY_GREET, GREET_SUBJECT, GREET_SENT, [
+        ("p", "Steve,"),
+        ("p", GREET_P1),
+        ("p", "Thanks"),
+        ("p", "Bill Bender")],
+        dict(source="Source: email from Bill Bender, Dec 4, 2026; wording copied as sent.",
+             sender="Bill Bender", title=GREET_TITLE)),
+    # R164: Recycling (Dec 4 11:28 AM ET) then Election Inspectors (Dec 4 9:24 AM ET). Cantata email is a source page, not a notice.
     (WM_COPY_RECYCLE, RECYCLE_TITLE, RECYCLE_SENT, [
         ("p", RECYCLE_P1), ("p", RECYCLE_P2), ("p", RECYCLE_P3), ("p", "Elroy Bontrager")],
         dict(title=RECYCLE_TITLE)),
@@ -894,7 +917,9 @@ SOUTHREC_TEASER = "The South Recreation Club has positions available for the 202
 HOLIDAY_TITLE = "A convenient way to send holiday cards for Palm Hill residents"  # Steven correction Oct 24 11:39 AM: exact main-page title (R60b guard)
 HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community."  # flyer's own words, verbatim
 NOTICES = [
-    # R164 Friday Dec 4 2026: newest first (Recycling 11:28 AM ET, then Election Inspectors 9:24 AM ET).
+    # R165: Christmas Greeting Reminder (Dec 4 7:28 PM ET), then R164 (Recycling 11:28 AM ET, Election Inspectors 9:24 AM ET), newest first.
+    (GREET_TITLE, GREET_SHORT, "Bill Bender email", BASE + WM_COPY_GREET),
+    # R164 Friday Dec 4 2026: Recycling 11:28 AM ET, then Election Inspectors 9:24 AM ET.
     (RECYCLE_TITLE, RECYCLE_P1, "Webmaster", BASE + WM_COPY_RECYCLE),
     (INSPECT_TITLE, INSPECT_BODY, "RPM", BASE + WM_COPY_INSPECT),
     # Dec 3 2026 12:30 PM ET (Steven, "3 comm notice"): David Bates's holiday-guest towing note, newest first.
@@ -1003,6 +1028,7 @@ NOTICES = [
 # "<What>: <date>" in source wording only (two dates split with " · "), or an approved "No date". Titles carry no dates.
 NOTICE_DATES = True
 NOTICE_DATE_LINE = {
+    GREET_TITLE: GREET_DATE,  # R165: close date in the email's own words (12/18)
     INSPECT_TITLE: INSPECT_DATE,  # R164: source dates only; the 10 am–3 pm range stays off this line (R148)
     COFFEE_XMAS_TITLE: COFFEE_XMAS_DATE,  # R148: start time only (Steven Nov 28 10:55 AM ET)
     HOLIDAY_SCHED_TITLE: HOLIDAY_SCHED_DATE,
@@ -1426,7 +1452,9 @@ R66C_SOURCE_JSON = "builder/oct18/data/dyk-traffic-rules-source.json"; R66C_ROW_
 R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators under 16", "motorcycles", "golf cart registration"]
 
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
-NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-12-06-recycling", title=RECYCLE_TITLE,
+NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-12-06-christmas-greeting-reminder", title=GREET_TITLE,
+                     text=GREET_SHORT, page=WM_COPY_GREET, source="Email from Bill Bender, Dec 4", issues=["2026-12-06"]),
+                dict(date="2026-12-06", id="2026-12-06-recycling", title=RECYCLE_TITLE,
                      text=RECYCLE_SHORT, page=WM_COPY_RECYCLE, source="Palm Hill Webmaster notice, Dec 4", issues=["2026-12-06"]),
                 dict(date="2026-12-06", id="2026-12-06-election-inspectors", title=INSPECT_TITLE,
                      text=INSPECT_SHORT, page=WM_COPY_INSPECT, source="Resource Property Management message, Dec 4", issues=["2026-12-06"]),
@@ -1517,7 +1545,7 @@ VOTE_BANNER = dict(heading="\u2605 Don't forget to vote on Tuesday, November 3!"
 TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
-FIRST_NOTICE = RECYCLE_TITLE  # R103/R164: newest Friday notice (Recycling, Dec 4 11:28 AM ET)
+FIRST_NOTICE = GREET_TITLE  # R103/R165: newest Friday notice (Christmas Greeting Reminder, Dec 4 7:28 PM ET)
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.

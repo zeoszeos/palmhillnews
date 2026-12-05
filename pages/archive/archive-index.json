@@ -1189,6 +1189,14 @@
       "items": [
         {
           "date": "2026-12-06",
+          "title": "Christmas Greeting Reminder",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-04-christmas-greeting-reminder-notice.html",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-12-06",
           "title": "Recycling",
           "url": "https://palmhillnews.vercel.app/pages/2026-12-04-recycling-notice.html",
           "issues": [
