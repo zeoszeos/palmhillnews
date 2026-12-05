@@ -1006,6 +1006,11 @@ if C.ISSUE >= getattr(_sr83, "R183_FROM", "2026-12-06"):
         L.ok("R184", not _hours and "Collection hours are from 8 AM to 4 PM." in _x183 and "581-8729" in _x183 and "Bags out by 8" not in _x183,
              f"{_n183}: collection hours sentence once, debris/brush number kept" + (f" {_hours}" if _hours else ""))
 
+# R185 (Steven, Dec 5 2026, voice, option two): MyNetWire proofs go to palmhillblast only;
+# Clark forwards from palmhillblast Gmail to the proofers only when Steven explicitly says to.
+_p185 = _sr83.proof_send_target_problems(_repo_arch)
+L.ok("R185", not _p185, "proofs are sent through MyNetWire to palmhillblast only; Gmail forward to proofers only with Steven's explicit OK" + (f" {_p185}" if _p185 else ""))
+
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
 for r in res:
