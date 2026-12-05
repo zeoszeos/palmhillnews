@@ -39,6 +39,12 @@ STORY = dict(
     json="builder/dec6/data/community-story-carolyn-hooper.json",
     listen="2026-12-listen-carolyn-hooper-still-serving.html",
     teaser_sentences=1,
+    # R178: small Wheel of Fortune thumbnail on the main-page Story of the Month card.
+    thumbnail=dict(
+        src="https://palmhillnews.vercel.app/assets/images/phnews/2026-12/carolyn-hooper-wheel-of-fortune-december-2026.jpg",
+        w=168, h=259, display_w=100,
+        alt="Carolyn Hooper standing beside a Wheel of Fortune backdrop in a yellow floral dress and a sash.",
+    ),
 )
 STORY_PICK_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:28 AM ET, chat: "Yes please"'
 STORY_OMIT_DRYRUN_NOTE = None         # Dec 6 has a story (Carolyn Hooper); the 6:58 AM ET omit was replaced
@@ -113,10 +119,11 @@ LOCKED = {
         'Holiday Guests and Overnight Parking',
         'Palm Hill Annual Golf Cart Parade',
         'Christmas Golf Cart Route',
+        'Fireside Chat',  # R177: last Community Notice
     ],
     # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, voice: "you can leave in the November 10th one"):
-    # main-page Chair Reports keeps only Golf Advisory Nov 10. Communications Nov 9 stays in the
-    # archive and on its report page (R154 CHAIR_MAIN_OMIT).
+    # main-page Chair Reports keeps the Golf Advisory title; the Nov 10 body is archives-only (R179).
+    # Communications Nov 9 stays in the archive and on its report page (R154 CHAIR_MAIN_OMIT).
     "CHAIR_EXPECTED": {
         'Golf Advisory Committee': 'During winter play, use the cart path to allow grass to grow. The 90-degree rule is enforced.',
     },
@@ -1085,6 +1092,9 @@ NOTICES = [
     ("October Mowing Date",
      "Reminder: BrightView's next tentative resident mowing date is Tuesday, Oct 27. The schedule may change.",
      "RPM", BASE + "2026-09-29-mowing-dates-notice.html"),
+    # R177 (Steven, Dec 5 2026 ~12:43 AM ET): Elroy's Fireside Chat letter is the last Community Notice
+    # (no longer in Letters; no standalone section). Page and wording unchanged.
+    (FIRE_TITLE, FIRE_SHORT, "Webmaster", BASE + WM_COPY_FIRE),
 ]
 # R93 (Steven Oct 30 2026 11:58 AM; approved 12:13 PM "yes to all"): every notice shows a brief date line directly under its title,
 # "<What>: <date>" in source wording only (two dates split with " · "), or an approved "No date". Titles carry no dates.
@@ -1095,6 +1105,7 @@ NOTICE_TITLE_DATE_APPROVED = {
 }
 NOTICE_TITLE_ONLY = {CARD_TITLE}  # R170: title + More → only; no date line, no teaser
 NOTICE_DATE_LINE = {
+    FIRE_TITLE: "Sent: Friday, Dec 4, 2026, 11:54 AM ET",  # R177/R93: labeled date line, words from the source Sent line
     GREET_TITLE: GREET_DATE,  # kept for the live page; the reminder is off this issue (R171)
     INSPECT_TITLE: INSPECT_DATE,  # R164: source dates only; the 10 am–3 pm range stays off this line (R148)
     COFFEE_XMAS_TITLE: COFFEE_XMAS_DATE,  # R148: start time only (Steven Nov 28 10:55 AM ET)
@@ -1593,11 +1604,15 @@ ICE_SOURCE_LABEL = "Oct P&E Committee Report"         # R60c linked Source wordi
 # R92 (Steven Oct 30 2026 11:40 AM): Events - Next Week (Nov 8-14) directly under This Week; label derived from ISSUE (L08).
 NEXT_WEEK_SECTION = True
 UPCOMING_LABEL_EXPECTED = None   # unused with NEXT_WEEK_SECTION (was stale Oct 25 carry-over "November 1 through November 22")
-CHAIR_DATES_EXPECTED = ["Tuesday, Nov 10, 2026"]   # L14 chair report dates (Golf Advisory only)
-CHAIR_DATES_LABEL = "chair dates Golf Advisory Nov 10 (3-letter months)"
+CHAIR_DATES_EXPECTED = []   # R179: archive-only Golf Advisory card has no date line
+CHAIR_DATES_LABEL = "archive-only Golf Advisory: no date on the card (R179)"
 RECURRING_CHECK_LABEL = "Recurring: Dec 6 through January 4, 2027, By Date/Name/Location pages"
 # R154: Communications Nov 9 off the main page only; report page and archive row stay.
 CHAIR_MAIN_OMIT = [("Communications Committee", "2026-11-09")]
+# R179 (Steven, Dec 5 2026 ~1:26 AM ET, voice): Golf Advisory keeps its title on the main page but the
+# report body, date, Listen and Read Full Report come off; one Committee Report Archives → link stays.
+# The Nov 10 report page and its listen page stay published (R10).
+CHAIR_ARCHIVE_ONLY = ["Golf Advisory Committee"]
 
 # R100 (Steven Oct 31 2026 6:07 PM "Drop community notice"): Tony's Facebook group notice off the main page; Did You Know item kept.
 TONY_FB_NOTICE = False
@@ -1615,9 +1630,8 @@ TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
 FIRST_NOTICE = CARD_TITLE  # R103/R166/R170: Oct 19 holiday card reprint leads (title + More only)
-# R167: letters/opinion section, immediately before the Residents Reference Guide.
-LETTERS = [dict(title=FIRE_TITLE, date_line=FIRE_DATE, teaser=FIRE_SHORT,
-                source_label="Webmaster", page=WM_COPY_FIRE, sent=FIRE_SENT)]
+# R167 Letters section is empty this week (R177): Fireside Chat moved to the end of Community Notices.
+LETTERS = []
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.
@@ -1648,8 +1662,15 @@ PRESIDENT = dict(
         link_url="https://palmhillnews.vercel.app/pages/archive/link/Link-2026-12.pdf",
         approved='Steven Leonowicz, Dec 2, 2026 ~11:15 PM ET, voice: show the full land purchase message as a reprint on the Dec 6 main page with a small Reprint note; Dec 2 ~11:20 PM ET: cross-link the December 2026 Link. Updated Dec 4 2026 ~10:45 PM ET, voice: main page shows only the first paragraph, then Read Full Message and Archives (R172).',
         lead_only=True,  # R172
+        headline="Palm Hill\u2019s Land Purchase Initiative",  # R176 bold headline (typographic apostrophe, title case)
     ),
 )
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
-# Golf Advisory Committee minutes (meeting Nov 10, Carolyn Story, Tue Nov 24 9:11 PM ET) stay on the main page.
+# R179: Golf Advisory Committee title stays on the main page; the Nov 10 body is in the archives only.
 # Communications Committee Nov 9 stays in the archive only (R154).
+
+
+# R175 (Steven, Dec 5 2026 12:14 AM ET, voice): Free Golf Lessons start at 2:30 PM (the early time); the 3:00 option is dropped.
+# Tony's calendar feed says 15:00. Steven's decision wins for this issue; the build prints the conflict. Start time only; the date,
+# place and the rest of the wording stay as the calendar has them.
+EVENT_TIME_OVERRIDE = {("Free Golf Lessons", "2026-12-06"): "14:30"}

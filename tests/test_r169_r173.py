@@ -36,7 +36,7 @@ def test_r173_schedule():
         "Starting December 1st: Trash Mondays and Thursdays, entire community"
         "<div>• Recycling Wednesdays, entire community (clear bags required)</div>"
         "<div>• Bags out by 8:00 a.m. on collection days</div>"
-        "<div>• Debris/brush: call</div>"
+        '<div>• Debris/brush: call <a href="tel:+17275818729">(727) 581-8729</a></div>'
         "<div>• Sanitation: Mon–Fri 9:00 AM – 3:00 PM</div>"
         "</td>"
     )
@@ -46,14 +46,27 @@ def test_r173_schedule():
     assert sr.reference_trash_problems(fixed, "2026-12-06") == []
     assert "New trash collection schedule" in fixed
     assert "Starting December 1st" not in fixed
-    assert "Collection is from 8 to 4" in fixed
+    assert "Collection hours are from 8 AM to 4 PM." in fixed
+    assert "clear bags required" not in fixed.lower()
+    assert "Bags out by 8" not in fixed
+    assert "Collection is from 8 to 4" not in fixed
     assert "8 AM" in fixed
+    assert "581-8729" in fixed or "Debris/brush" in fixed
     assert "Sanitation:" not in fixed
     assert "Debris/brush" in fixed
     # pre-Dec 6 wording still applies when issue is omitted / earlier
     earlier = sr.apply_reference_trash(html)
     assert sr.reference_trash_problems(earlier) == []
     assert "Starting December 1st" in earlier
+
+def test_r169_archive_only_passes():
+    html = (
+        "Committee Chair Reports"
+        '<div style="font-size:16px;line-height:20px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">Golf Advisory Committee</div>'
+        '<a href="https://palmhillnews.vercel.app/pages/archive/committee-reports.html">Committee Report Archives →</a>'
+        'canonical-section'
+    )
+    assert sr.chair_report_type_problems("2026-12-06", html) == []
 
 if __name__ == "__main__":
     for n, f in list(globals().items()):

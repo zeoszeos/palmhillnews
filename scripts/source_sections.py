@@ -30,7 +30,8 @@ SOURCES = {
     "2026-12-04-fireside-chat-letter.html": dict(
         subject="Fireside Chat", notice_title="Fireside Chat", use_existing_page=True,
         sections=[dict(heading="Fireside Chat letter", keys=["Fireside Chat", "Elroy Bontrager", "land purchase"])],
-        approved_omit=[]),
+        # R177: main-page teaser is the opening sentence (as in Letters); the rest stays on the full-email page.
+        approved_omit=["Fireside Chat letter"]),
     # R165 (Steven, Dec 4 2026): Bill Bender Holiday Greeting close reminder; one email = one notice.
     "2026-12-04-christmas-greeting-reminder-notice.html": dict(
         subject="Christmas Greeting Reminder", notice_title="Christmas Greeting Reminder", use_existing_page=True,

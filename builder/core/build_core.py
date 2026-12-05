@@ -54,6 +54,14 @@ assert all(globals()[k] == v for k, v in _ix.PRESEED.items()), "R71: core BASE/C
 _CONTENT = _ix.content_data(C); globals().update(_CONTENT)
 
 cal = json.load(open(CALF)); events = cal["events"]
+# R175 (Steven, Dec 5 2026): a start time Steven chose over the calendar's, from the issue file's EVENT_TIME_OVERRIDE. The conflict is printed.
+for (_en, _ed), _st in (globals().get("EVENT_TIME_OVERRIDE") or {}).items():
+    _hit = [e for e in events if e["name"] == _en and e["date"] == _ed]
+    if not _hit: raise SystemExit(f"R175: time override for {_en!r} on {_ed} matches no calendar event")
+    for e in _hit:
+        if e.get("start") != _st:
+            print(f"R175: {_en} {_ed} calendar start {e.get('start')} -> {_st} (Steven's decision wins)")
+            e["start"] = _st
 def pdate(iso): d = date.fromisoformat(iso); return f"{d:%A}, {MON3[d.month-1]} {d.day}, {d.year}"
 def md(iso): d = date.fromisoformat(iso); return f"{MON3[d.month-1]} {d.day}"
 def ptime(v):
@@ -232,6 +240,7 @@ def ev_rows(evs):
 # R1 (Steven Oct 24 12:18 PM): every Listen button sits ~14px in from its row's right edge (shared, not per-page)
 LISTEN_INSET = "margin-right:14px;"
 def listen(href, size=15):
+    if ISSUE >= _sr121.R174_FROM: href = _sr121.listen_href(href)  # R174: the article's own page with ?listen=1
     return (f'<a href="{href}" style="color:{G};white-space:nowrap;font-size:14px;display:inline-block;{LISTEN_INSET}"><img src="{SPK}" width="24" height="24" alt="" '
             f'style="display:inline-block;width:24px;height:24px;vertical-align:middle;border:0;outline:none;text-decoration:none;margin:-3px 4px -3px 0;">Listen</a>')  # R131: icon file changed only; margins keep the approved row height
 def title_row(title, right):
@@ -275,6 +284,12 @@ if ISSUE >= "2026-11-15":
     print("R130 notices dropped as previous-issue repeats:", sorted(_repeat130 & {n[0] for n in C.NOTICES}))
     _kept130 = [n[0] for n in NOTICES if n[0] in _keep130]
     print("R130 kept from previous issue:", _kept130)
+# R177: Fireside Chat items are the last Community Notices (never a Letters or standalone section).
+if ISSUE >= "2026-12-06":
+    _fc177 = [n for n in NOTICES if n[0] == "Fireside Chat" or str(n[0]).startswith("Fireside Chat")]
+    if _fc177:
+        NOTICES = [n for n in NOTICES if n not in _fc177] + _fc177
+        print("R177 Fireside Chat moved to the end of Community Notices:", [n[0] for n in _fc177])
 def notice_rows():
     # R100: content flag TONY_FB_NOTICE (default True = Oct 25 and earlier). False drops the Facebook notice row from the main page
     # only; its page/Listen URL stays published (existing URLs stay valid).
@@ -340,7 +355,15 @@ def chair_cards():
     if not shown:   # R104b (Steven, Nov 12 2026): keep the heading; body is the one placeholder line
         out.append(f'<tr style="background:{bg(0)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;">'
                    f'<div style="font-size:15px;color:#333333;">No reports this week.</div></td></tr>')
+    _archive_only = set(globals().get("CHAIR_ARCHIVE_ONLY") or [])
     for i, (t, d, s, full, lis) in enumerate(sorted(shown, key=lambda c: c[1], reverse=True)):
+        if t in _archive_only:
+            # R179: keep the committee title; drop body, date, Listen and Read Full Report.
+            # The section footer still adds one Committee Report Archives → link.
+            out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;{LEFTBAR}">'
+                       f'<div style="font-size:16px;line-height:20px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{escape(t)}</div>'
+                       f'</td></tr>')
+            continue
         out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;{LEFTBAR}">'
                    # R63 (Steven Oct 24 2026): Listen on the card's TITLE line, right-justified (like the other sections), not beside Read Full Report
                    f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr><td valign="top" align="left" style="font-size:16px;line-height:20px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{escape(t)}</td>'
@@ -469,7 +492,8 @@ if C.STORY:   # content file STORY = dict(json=<story data json>, listen=<listen
     STORY = dict(title=_JC["title"], date=_JC["date_iso"], teaser=_R18_CUT(_JC["teaser_candidate"], C.STORY["teaser_sentences"]),
                  page=_JC["live_page_planned"], listen=C.STORY["listen"],   # Steven Oct 20 4:33 PM: live page (written by stage script), never the undeployed preview URL
                  source=None, archive_title=_JC["title"],
-                 main_photo=_JC.get("main_photo"))  # R145: optional Steven-picked single photo on the main-page card
+                 main_photo=_JC.get("main_photo"),  # R145: optional Steven-picked single photo on the main-page card
+                 thumbnail=C.STORY.get("thumbnail") or _JC.get("thumbnail"))  # R178: Story of the Month small main-page photo
 # R159 (Steven, Dec 2 2026 11:49 PM ET, voice): an empty Community Stories section is hidden (R104),
 # with no placeholder and no written-OK requirement. Older issue files may still set STORY_OMIT_* so they keep loading.
 COMMUNITY_STORIES_OMIT_APPROVED = None  # no longer a gate (R159); kept as a name so older comments/callers do not break
@@ -478,9 +502,22 @@ if STORY: assert STORY["teaser"].replace("'", "\u2019") in _story_page or STORY[
 if STORY: assert (PAGES / STORY["listen"]).exists(), "R45: story listen page missing"
 if STORY:
     _d = date.fromisoformat(STORY["date"])
-    _mp = STORY.get("main_photo") or {}
+    _mp = STORY.get("thumbnail") or STORY.get("main_photo") or {}
     _mp_html = ""
-    if _mp:
+    if STORY.get("thumbnail"):
+        # R178: one small email-safe thumbnail (90-110px) on the Story of the Month main-page card.
+        _disp_w = int(_mp.get("display_w") or 100)
+        _nat_w, _nat_h = int(_mp.get("w") or _disp_w), int(_mp.get("h") or _disp_w)
+        _disp_h = max(1, int(round(_disp_w * _nat_h / _nat_w))) if _nat_w else _disp_w
+        _mp_html = (
+            f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;">'
+            f'<tr><td style="padding:0;">'
+            f'<a href="{BASE + STORY["page"]}" style="text-decoration:none;">'
+            f'<img src="{_mp["src"]}" width="{_disp_w}" height="{_disp_h}" alt="{escape(_mp["alt"])}" '
+            f'style="display:block;width:{_disp_w}px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">'
+            f'</a></td></tr></table>'
+        )
+    elif _mp:
         # R145: Steven-picked single photo on the main-page card (email-safe). Story page keeps the full cover (R84).
         # Portrait photos are height-capped so they don't stretch full-width and run tall; landscape may use a wider cap.
         _nat_w, _nat_h = int(_mp["w"]), int(_mp["h"])
@@ -772,6 +809,13 @@ if globals().get("LINKS_SEVEN", False):
     assert _n81 == 1, "R81: Link Monthly + Link Archives bullets not found"
     _hw = s[s.index("Helpful Webpages</div>"):]; _hw = _hw[:_hw.index("</td>")]
     assert _hw.count("<div>• ") == 7 and "newsletter_download" not in _hw and "Videos - Latest" not in _hw, "R81/R25: Helpful Webpages must have the 7 approved links"
+    if ISSUE >= _sr.R182_FROM:
+        # R182: Palm Hill Trash/Recycling is the trash-box title link (R181), not a Helpful Webpages entry.
+        _tb182 = f'<div>• <a href="{BASE}information/palm-hill-trash-recycling.html" style="color:{G};">Palm Hill Trash/Recycling</a></div>'
+        assert _tb182 in _hw, "R182: Palm Hill Trash/Recycling bullet not found in Helpful Webpages"
+        s = s.replace(_tb182, "", 1)
+        _hw = s[s.index("Helpful Webpages</div>"):]; _hw = _hw[:_hw.index("</td>")]
+        assert _hw.count("<div>• ") == 6 and "Palm Hill Trash/Recycling" not in _hw and "palm-hill-trash-recycling.html" not in _hw, "R182: Helpful Webpages must have 6 links and no trash/recycling bullet"
 import title_dates as _td; s = _td.fix(s)  # STYLE-RULES.md R19 no dates in titles above a date line  # STYLE-RULES.md R14 Helpful Webpages
 # R104 (Steven Nov 1 2026 11:55 AM): a section with no current item shows no header -- the content file's HIDE_SECTIONS
 # {heading: reason} removes the whole section (header + rows) from the main page; archive pages and their URLs are untouched.
@@ -862,6 +906,7 @@ s = _st.trim(s)
 # R156 (Steven, Dec 1 2026 11:05 PM ET, voice): the content file's PRESIDENT dict = the From the Board President item shown again as a summary
 # of the existing October message (teaser in Henry's words, R131 icon). Applied after the saved trims; a guard stops the build on any miss.
 if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in (globals().get("HIDE_SECTIONS") or {}):
+    if ISSUE >= _sr.R174_FROM: s, _ = _sr.apply_listen_links(s)  # R174: the seed row's Listen link gets ?listen=1 before the R156/R157 guard reads it
     s = _sr.apply_president_summary(s, PRESIDENT)
     _p156 = _sr.dec6_president_summary_problems(ISSUE, s, PRESIDENT, REPO, "build")
     if _p156: raise SystemExit("R156/R157: " + "; ".join(_p156))
@@ -870,6 +915,17 @@ if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in 
         print("R172 President's Message first-paragraph only (R157 reprint flag, lead_only):", _sr.r172_lead_text(PRESIDENT, REPO))
     else:
         print("R157 President's Message FULL-TEXT REPRINT (flagged in the issue file):" if _rp else "R156 President's Message summary:", ("%d words" % len(_sr._r156_norm(_sr.r157_body_html(PRESIDENT, REPO)).split())) if _rp else _sr.r156_teaser(PRESIDENT))
+    if ISSUE >= _sr.R180_FROM:
+        # R180: From the Board President sits immediately after Committee Chair Reports
+        # (not merely above Community Stories). Community Stories stays after Notices.
+        s = _sr.move_section_after(s, "From the Board President", "Committee Chair Reports", section_span)
+        _p180 = _sr.president_after_chair_problems(ISSUE, s, "build")
+        if _p180:
+            raise SystemExit("R180: " + "; ".join(_p180))
+        print("R180: From the Board President placed directly under Committee Chair Reports")
+    _p179 = _sr.chair_archive_only_problems(ISSUE, s, REPO, "build")
+    if _p179:
+        raise SystemExit("R179: " + "; ".join(_p179))
 import check_notices as _cn; _cnf = _cn.static(s)
 if _cnf: raise SystemExit("R60: " + "; ".join(_cnf))
 # STYLE-RULES R42: one source email = one Community Notice (source-to-sections map; split / missing section fails the build)
@@ -912,6 +968,11 @@ def _r1_inset(m):
     return re.sub(r'^<a ([^>]*?)style="([^"]*)"', lambda k: f'<a {k.group(1)}style="{k.group(2).rstrip(";")};white-space:nowrap;display:inline-block;{LISTEN_INSET}"', a, count=1)
 s = re.sub(r'<a [^>]*>(?:<img[^>]*>)?\s*Listen\s*</a>', _r1_inset, s)
 assert all(LISTEN_INSET in m.group(0) for m in re.finditer(r'<a [^>]*>(?:<img[^>]*>)?\s*Listen\s*</a>', s)), "R1 Listen inset missing"
+# R174 (Steven, Dec 5 2026 12:14 AM ET, voice): EVERY Listen link (notices, chair reports, president message, stories, carried sections) opens the
+# article's own page with ?listen=1 -- iPhones block speech that starts after a background load; that page's "Tap to listen" bar starts it on the tap.
+if ISSUE >= _sr.R174_FROM:
+    s, _n174 = _sr.apply_listen_links(s)
+    print(f"R174: {_n174} Listen link(s) given ?listen=1; {len(_sr.listen_links(s))} Listen links on the page")
 # STYLE-RULES R85 (Steven Oct 27 2026 12:25 AM): from TEL_FROM on, every printed phone number is a tel: link (preview -> SEND).
 sys.path.insert(0, SCRIPTS); import tel_links as _tel
 if _tel.applies(ISSUE):

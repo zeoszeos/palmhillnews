@@ -50,6 +50,10 @@ _NWS = getattr(C, "NEXT_WEEK_SECTION", False)   # R92 (Steven Oct 30 2026 11:40 
 UPH = "Events - Next Week" if _NWS else "Events - Upcoming"
 if _NWS:
     ORDER.remove("Events - Upcoming"); ORDER.insert(ORDER.index("Events - This Week") + 1, "Events - Next Week")
+# R180: From the Board President sits directly under Committee Chair Reports (from Dec 6).
+if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in ORDER and "Committee Chair Reports" in ORDER:
+    ORDER.remove("From the Board President")
+    ORDER.insert(ORDER.index("Committee Chair Reports") + 1, "From the Board President")
 L.ok("L03", got == ORDER, f"section order {got}")
 for bad in ("Block Captain", "Test Meeting", "Private Event", "Real Estate Committee Report", "Rules and Regulations Committee Report"):
     L.ok("L04", bad not in page, f'"{bad}" absent')
@@ -141,13 +145,17 @@ else:
     L.ok("L13", titles(ch) == [] and not lc.CHAIR_EXPECTED, f"empty chair section has no report title rows {titles(ch)}")
     L.ok("L16", ">Read Full Report →</a>" not in ch and ">Committee Report Archives →</a>" in ch, "empty chair section: no report cards, archives link stays")
   else:
+    _arch_only = set(getattr(C, "CHAIR_ARCHIVE_ONLY", None) or [])
     L.ok("L13", titles(ch) == list(lc.CHAIR_EXPECTED), f"chair rows {titles(ch)}")
     for t, intro in lc.CHAIR_EXPECTED.items():
-      L.ok("L13b", intro.replace("&", "&amp;") in ch or intro in ch, f"intro: {t}")
+      if t in _arch_only:
+        L.ok("L13b", intro not in ch, f"archive-only (no intro): {t}")
+      else:
+        L.ok("L13b", intro.replace("&", "&amp;") in ch or intro in ch, f"intro: {t}")
     L.ok("L14", all(d in ch for d in C.CHAIR_DATES_EXPECTED), C.CHAIR_DATES_LABEL)
-    n = len(lc.CHAIR_EXPECTED)
-    L.ok("L15", len(re.findall(r">\s*Listen\s*</a>", ch)) == n and "Listen to the Chair Report" not in ch, "one Listen per chair report")
-    L.ok("L16", ch.count(">Read Full Report →</a>") == n and ">Committee Report Archives →</a>" in ch, "Read Full Report → each + archives link")
+    n = len([t for t in lc.CHAIR_EXPECTED if t not in _arch_only])
+    L.ok("L15", len(re.findall(r">\s*Listen\s*</a>", ch)) == n and "Listen to the Chair Report" not in ch, "one Listen per full chair report (none on archive-only cards)")
+    L.ok("L16", ch.count(">Read Full Report →</a>") == n and ch.count(">Committee Report Archives →</a>") == 1, "Read Full Report → each full card; Archives link once")
 # L17 Recurring
 rc = lc._section(page, "Recurring Meetings &amp; Events")
 _ry = __import__("datetime").date.fromisoformat(C.WINDOWS["RECURRING"][1]).year  # R151: use the window end year
@@ -272,9 +280,9 @@ if getattr(C, "ALL_EVENTS_PAGE", False):
 if getattr(C, "LINKS_SEVEN", False):
     _hw = page[page.index("Helpful Webpages</div>"):]; _hw = _hw[:_hw.index("</td>")]
     _lb = re.findall(r'<div>• <a href="([^"]+)"[^>]*>([^<]+)</a></div>', _hw)
-    L.ok("R81", len(_lb) == 7 and (lc.BASE + "archive/videos.html", "Committee Meeting Videos") in _lb and (lc.BASE + "archive/palm-hill-link.html", "Palm Hill Link") in _lb
+    L.ok("R81", len(_lb) == (6 if C.ISSUE >= getattr(_sr83, "R182_FROM", "2026-12-06") else 7) and (lc.BASE + "archive/videos.html", "Committee Meeting Videos") in _lb and (lc.BASE + "archive/palm-hill-link.html", "Palm Hill Link") in _lb
          and not any(t in ("Committee Meeting Videos - Latest", "Committee Meeting Video Archives", "Palm Hill Link Monthly", "Palm Hill Link Archives") for _, t in _lb),
-         f"Helpful Webpages = 7 links {[t for _, t in _lb]}")
+         f"Helpful Webpages = {len(_lb)} links {[t for _, t in _lb]}")
     _RA = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)) / "pages" / "archive"
     _vh = (_RA / "videos.html").read_text(encoding="utf-8"); _lh = (_RA / "palm-hill-link.html").read_text(encoding="utf-8")
     L.ok("R81", _vh.count("Committee Meeting Video Archives →</a>") == 1 and "meeting-videos.html" in _vh, "videos.html links Committee Meeting Video Archives")
@@ -339,7 +347,10 @@ if _tel.applies(C.ISSUE):
     _v2lost = []
     for _u in _sp85.run(["git", "-C", str(_rp85), "grep", "-l", 'data-ph-listen-v="2"', "HEAD", "--", "pages/"], capture_output=True, text=True).stdout.split():
         _u = _u.split(":", 1)[1]
-        if (_rp85 / _u).exists() and 'data-ph-listen-v="2"' not in (_rp85 / _u).read_text(encoding="utf-8"): _v2lost.append(_u)
+        if not (_rp85 / _u).exists(): continue
+        _tx85 = (_rp85 / _u).read_text(encoding="utf-8")
+        # R174 (Dec 5 2026): the website in-place block became the navigation-only v3 block, so a page that had the old in-place v2 block keeps its Listen by carrying v3
+        if 'data-ph-listen-v="2"' not in _tx85 and not ('data-ph-listen-v="3"' in _tx85 and "<!-- ph-inplace-listen:start -->" in _tx85): _v2lost.append(_u)
     L.ok("R85d", not _v2lost, f"published pages keep their v2 Listen block (vs git HEAD) {_v2lost}")
     L.ok("R85d", not _lost85, f"published pages keep their tel: links (vs git HEAD) {_lost85}")
 # R86 (Steven Oct 27 2026 1:25 PM): Tony's Palm Hill calendar is the single source of truth for meeting dates/times; the
@@ -507,9 +518,9 @@ if _pl94.v2_for(C.ISSUE):
     L.ok("R94", "<script" not in page.lower(), "NL output (preview -> SEND/email) has no <script>")
     _sd94 = ROOT / f"PHNEWS-{C.ISSUE}-SEND.html"
     if _sd94.exists(): L.ok("R94", "<script" not in _sd94.read_text(encoding="utf-8").lower(), "SEND copy has no <script>")
-    _src116 = (Path(__file__).resolve().parents[2] / "scripts" / "listen_inplace.html").read_text(encoding="utf-8")
-    L.ok("R116", "classList.contains('ph-playing')" in _src116 and "(Listen|Stop)" in _src116 and "a === cur" in _src116 and "phLabel" in _src116,
-         "in-place Listen treats Stop as the same control (dedicated listen-*.html chair links stay on the page)")
+    _src174 = (Path(__file__).resolve().parents[2] / "scripts" / "listen_inplace.html").read_text(encoding="utf-8")
+    _p174 = _sr83.listen_nav_source_problems(_src174)
+    L.ok("R174", not _p174, "website Listen block has no hidden-iframe / background-load / speech path (R116 in-place Stop retired)" + (f" {_p174}" if _p174 else ""))
     _why119 = _sr83.listen_iphone_tree_problems(Path(__file__).resolve().parents[2])
     L.ok("R119", not _why119, "iPhone listen page shows Tap to listen and the first Listen tap starts unless speech has begun" + (f" ({_why119[0]})" if _why119 else ""))
 # R97 (Steven Oct 30 2026 10:11 PM): SEND/email copy has no pure-white table/tr/td backgrounds (Gmail iOS dark mode -> black
@@ -924,6 +935,76 @@ if C.ISSUE >= getattr(_sr83, "R173_FROM", "2026-12-06"):
     for _n173, _x173 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p173 = _sr83.reference_trash_problems(_x173, C.ISSUE)
         L.ok("R173", not _p173, f"{_n173}: Reference Guide uses the New trash collection schedule wording" + (f" {_p173}" if _p173 else ""))
+
+# R174 (Steven, Dec 5 2026 12:14 AM ET): every Listen link on the main page opens the article's own page with ?listen=1.
+if C.ISSUE >= getattr(_sr83, "R174_FROM", "2026-12-06"):
+    for _n174, _x174 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p174 = _sr83.listen_link_problems(C.ISSUE, _x174, label=_n174)
+        L.ok("R174", not _p174, f"{_n174}: all {len(_sr83.listen_links(_x174))} Listen links open the article page with ?listen=1" + (f" {_p174}" if _p174 else ""))
+
+# R175 (Steven, Dec 5 2026 12:14 AM ET): Free Golf Lessons on Dec 6 start at 2:30 PM; 3:00 PM is dropped.
+if getattr(_sr83, "R175_FROM", "2026-12-06") <= C.ISSUE <= "2026-12-06":
+    for _n175, _x175 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p175 = _sr83.golf_lessons_time_problems(C.ISSUE, _x175, label=_n175)
+        L.ok("R175", not _p175, f"{_n175}: Free Golf Lessons Sun Dec 6 shows 2:30 PM, not 3:00 PM" + (f" {_p175}" if _p175 else ""))
+
+# R176 (Steven, Dec 5 2026 ~12:43 AM ET): President's Message headline is bold "Palm Hill's Land Purchase Initiative".
+if C.ISSUE >= getattr(_sr83, "R176_FROM", "2026-12-06") and getattr(C, "PRESIDENT", None) and (getattr(C, "PRESIDENT") or {}).get("reprint", {}).get("headline"):
+    for _n176, _x176 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p176 = _sr83.dec6_president_headline_problems(C.ISSUE, _x176, C.PRESIDENT, label=_n176)
+        L.ok("R176", not _p176, f"{_n176}: President's Message has the bold headline {getattr(_sr83, 'R176_HEADLINE', '')!r}" + (f" {_p176}" if _p176 else ""))
+
+# R177 (Steven, Dec 5 2026 ~12:43 AM ET): Fireside Chat is the last Community Notice, not a Letters or standalone section.
+if C.ISSUE >= getattr(_sr83, "R177_FROM", "2026-12-06"):
+    for _n177, _x177 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p177 = _sr83.fireside_chat_notice_problems(C.ISSUE, _x177, label=_n177)
+        L.ok("R177", not _p177, f"{_n177}: Fireside Chat is the last Community Notice (no Letters / standalone section)" + (f" {_p177}" if _p177 else ""))
+
+# R178 (Steven, Dec 5 2026 ~12:43 AM ET): Story of the Month small thumbnail on the main page; all photos on the article page.
+if C.ISSUE >= getattr(_sr83, "R178_FROM", "2026-12-06") and getattr(C, "STORY", None) and (getattr(C, "STORY") or {}).get("thumbnail"):
+    _rp178 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _thumb178 = (C.STORY or {}).get("thumbnail") or {}
+    _pg178 = _thumb178.get("page") or getattr(_sr83, "R178_PAGE", "2026-12-carolyn-hooper-still-serving.html")
+    _story178 = (_rp178 / "pages" / _pg178).read_text(encoding="utf-8") if (_rp178 / "pages" / _pg178).exists() else ""
+    for _n178, _x178 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p178 = _sr83.story_of_the_month_thumbnail_problems(C.ISSUE, _x178, story_page_html=_story178, thumbnail=_thumb178, label=_n178)
+        L.ok("R178", not _p178, f"{_n178}: Story of the Month has a small main-page photo; the article page has both photos" + (f" {_p178}" if _p178 else ""))
+
+
+# R179 (Steven, Dec 5 2026 ~1:26 AM ET): Golf Advisory body off the main page; title and one Archives link stay.
+if C.ISSUE >= getattr(_sr83, "R179_FROM", "2026-12-06"):
+    _rp179 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    for _n179, _x179 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p179 = _sr83.chair_archive_only_problems(C.ISSUE, _x179, _rp179, label=_n179)
+        L.ok("R179", not _p179, f"{_n179}: Golf Advisory card is title + Committee Report Archives only" + (f" {_p179}" if _p179 else ""))
+
+# R180 (Steven, Dec 5 2026 ~1:28 AM ET): From the Board President sits directly under Committee Chair Reports.
+if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06"):
+    for _n180, _x180 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p180 = _sr83.president_after_chair_problems(C.ISSUE, _x180, label=_n180)
+        L.ok("R180", not _p180, f"{_n180}: From the Board President is directly under Committee Chair Reports" + (f" {_p180}" if _p180 else ""))
+
+# R181 (Steven, Dec 5 2026 ~1:29 AM ET): trash box title links to the trash/recycling page.
+if C.ISSUE >= getattr(_sr83, "R181_FROM", "2026-12-06"):
+    for _n181, _x181 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p181 = _sr83.trash_title_link_problems(C.ISSUE, _x181, label=_n181)
+        L.ok("R181", not _p181, f"{_n181}: trash box title links to the trash/recycling page" + (f" {_p181}" if _p181 else ""))
+
+# R182 (Steven, Dec 5 2026 ~1:29 AM ET): Palm Hill Trash/Recycling is not listed in Helpful Webpages.
+if C.ISSUE >= getattr(_sr83, "R182_FROM", "2026-12-06"):
+    for _n182, _x182 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p182 = _sr83.helpful_trash_removed_problems(C.ISSUE, _x182, label=_n182)
+        L.ok("R182", not _p182, f"{_n182}: Helpful Webpages does not list Palm Hill Trash/Recycling" + (f" {_p182}" if _p182 else ""))
+
+# R183 / R184 (Steven, Dec 5 2026 ~1:30 AM ET): no "clear bags required"; exact collection-hours sentence; debris/brush kept.
+if C.ISSUE >= getattr(_sr83, "R183_FROM", "2026-12-06"):
+    for _n183, _x183 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p183 = _sr83.reference_trash_problems(_x183, C.ISSUE)
+        _clear = [p for p in _p183 if "clear bags" in p.lower() or p.startswith("R183")]
+        _hours = [p for p in _p183 if p.startswith("R184") or "Debris/brush" in p or "bags-out" in p.lower()]
+        L.ok("R183", not _clear and "clear bags required" not in _x183.lower(), f"{_n183}: trash box has no 'clear bags required'" + (f" {_clear}" if _clear else ""))
+        L.ok("R184", not _hours and "Collection hours are from 8 AM to 4 PM." in _x183 and "581-8729" in _x183 and "Bags out by 8" not in _x183,
+             f"{_n183}: collection hours sentence once, debris/brush number kept" + (f" {_hours}" if _hours else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)

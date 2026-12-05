@@ -17,7 +17,7 @@ B = sr.R156_BASE
 def _page(read=None, arch=None):
     return ('<div class="canonical-section"><div><span>' + sr.R156_SECTION + '</span></div><table><tr><td>'
             '<table><tr><td style="font-weight:bold">President&#x27;s Message</td><td>'
-            f'<a href="{B + CFG["listen"]}" style="x"><img src="https://palmhillnews.vercel.app/assets/images/phnews/2026-10-04/speaker-read-aloud-green-gold-512-v3.png" width="24">Listen</a></td></tr></table>'
+            f'<a href="{B + CFG["listen"]}?listen=1" style="x"><img src="https://palmhillnews.vercel.app/assets/images/phnews/2026-10-04/speaker-read-aloud-green-gold-512-v3.png" width="24">Listen</a></td></tr></table>'
             '<div style="font-size:14px;color:#666666;margin-top:2px;">Saturday, Oct 10, 2026</div>'
             '<div style="font-size:15px;color:#333333;margin-top:3px;">seed teaser</div>'
             f'<div><a href="{read or B + CFG["page"]}" style="x">Read Full Message \u2192</a> <a href="{arch or "https://palmhillnews.vercel.app/" + CFG["archive"]}" style="x">President\'s Message Archives \u2192</a></div>'
