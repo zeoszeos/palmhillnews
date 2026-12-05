@@ -355,7 +355,15 @@ def chair_cards():
     if not shown:   # R104b (Steven, Nov 12 2026): keep the heading; body is the one placeholder line
         out.append(f'<tr style="background:{bg(0)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;">'
                    f'<div style="font-size:15px;color:#333333;">No reports this week.</div></td></tr>')
+    _archive_only = set(globals().get("CHAIR_ARCHIVE_ONLY") or [])
     for i, (t, d, s, full, lis) in enumerate(sorted(shown, key=lambda c: c[1], reverse=True)):
+        if t in _archive_only:
+            # R179: keep the committee title; drop body, date, Listen and Read Full Report.
+            # The section footer still adds one Committee Report Archives → link.
+            out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;{LEFTBAR}">'
+                       f'<div style="font-size:16px;line-height:20px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{escape(t)}</div>'
+                       f'</td></tr>')
+            continue
         out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;{LEFTBAR}">'
                    # R63 (Steven Oct 24 2026): Listen on the card's TITLE line, right-justified (like the other sections), not beside Read Full Report
                    f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr><td valign="top" align="left" style="font-size:16px;line-height:20px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{escape(t)}</td>'
@@ -801,6 +809,13 @@ if globals().get("LINKS_SEVEN", False):
     assert _n81 == 1, "R81: Link Monthly + Link Archives bullets not found"
     _hw = s[s.index("Helpful Webpages</div>"):]; _hw = _hw[:_hw.index("</td>")]
     assert _hw.count("<div>• ") == 7 and "newsletter_download" not in _hw and "Videos - Latest" not in _hw, "R81/R25: Helpful Webpages must have the 7 approved links"
+    if ISSUE >= _sr.R182_FROM:
+        # R182: Palm Hill Trash/Recycling is the trash-box title link (R181), not a Helpful Webpages entry.
+        _tb182 = f'<div>• <a href="{BASE}information/palm-hill-trash-recycling.html" style="color:{G};">Palm Hill Trash/Recycling</a></div>'
+        assert _tb182 in _hw, "R182: Palm Hill Trash/Recycling bullet not found in Helpful Webpages"
+        s = s.replace(_tb182, "", 1)
+        _hw = s[s.index("Helpful Webpages</div>"):]; _hw = _hw[:_hw.index("</td>")]
+        assert _hw.count("<div>• ") == 6 and "Palm Hill Trash/Recycling" not in _hw and "palm-hill-trash-recycling.html" not in _hw, "R182: Helpful Webpages must have 6 links and no trash/recycling bullet"
 import title_dates as _td; s = _td.fix(s)  # STYLE-RULES.md R19 no dates in titles above a date line  # STYLE-RULES.md R14 Helpful Webpages
 # R104 (Steven Nov 1 2026 11:55 AM): a section with no current item shows no header -- the content file's HIDE_SECTIONS
 # {heading: reason} removes the whole section (header + rows) from the main page; archive pages and their URLs are untouched.
@@ -900,6 +915,17 @@ if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in 
         print("R172 President's Message first-paragraph only (R157 reprint flag, lead_only):", _sr.r172_lead_text(PRESIDENT, REPO))
     else:
         print("R157 President's Message FULL-TEXT REPRINT (flagged in the issue file):" if _rp else "R156 President's Message summary:", ("%d words" % len(_sr._r156_norm(_sr.r157_body_html(PRESIDENT, REPO)).split())) if _rp else _sr.r156_teaser(PRESIDENT))
+    if ISSUE >= _sr.R180_FROM:
+        # R180: From the Board President sits immediately after Committee Chair Reports
+        # (not merely above Community Stories). Community Stories stays after Notices.
+        s = _sr.move_section_after(s, "From the Board President", "Committee Chair Reports", section_span)
+        _p180 = _sr.president_after_chair_problems(ISSUE, s, "build")
+        if _p180:
+            raise SystemExit("R180: " + "; ".join(_p180))
+        print("R180: From the Board President placed directly under Committee Chair Reports")
+    _p179 = _sr.chair_archive_only_problems(ISSUE, s, REPO, "build")
+    if _p179:
+        raise SystemExit("R179: " + "; ".join(_p179))
 import check_notices as _cn; _cnf = _cn.static(s)
 if _cnf: raise SystemExit("R60: " + "; ".join(_cnf))
 # STYLE-RULES R42: one source email = one Community Notice (source-to-sections map; split / missing section fails the build)

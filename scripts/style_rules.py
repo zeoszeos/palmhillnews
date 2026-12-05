@@ -1578,11 +1578,11 @@ R173_GUARD = "reference_trash_problems"
 R173_HEADING = "New trash collection schedule"
 R173_BULLETS = [
     "Trash Mondays and Thursdays, entire community",
-    "Recycling Wednesdays, entire community (clear bags required)",
-    "Bags out by 8 AM on collection days",
-    "Collection is from 8 to 4",
+    "Recycling Wednesdays, entire community",  # R183: no clear bags required
+    "Collection hours are from 8 AM to 4 PM.",  # R184: exact collection-hours sentence
 ]
-R173_FORBIDDEN_TIME = ("Starting December 1st", "8:00 a.m.", "Sanitation:")
+R173_FORBIDDEN_TIME = ("Starting December 1st", "8:00 a.m.", "Sanitation:", "clear bags required",
+                       "Bags out by 8", "Collection is from 8 to 4")
 _R140_HEAD = "Trash, Recycling &amp; Sanitation</div>"
 _R140_OLD = ("North Area:", "Palm Forest:", "South Area:", "Mon (trash)", "Thu (recycling)", "Tue (trash)", "Fri (recycling)")
 _R140_MOVED = (
@@ -1600,14 +1600,51 @@ def _r140_section(html):
     j = html.find("</td>", i)
     return html[i:j] if j > i else html[i:]
 
+R181_TRASH_URL = "https://palmhillnews.vercel.app/pages/information/palm-hill-trash-recycling.html"
+R181_TITLE = "Trash, Recycling &amp; Sanitation"
+R184_HOURS = "Collection hours are from 8 AM to 4 PM."
+R184_DEBRIS = "Debris/brush: call"
+R184_PHONE = "581-8729"
+
+def _trash_title_end(html):
+    """Index just after the trash box title div, whether or not the title is already a link."""
+    if not html:
+        return -1
+    for marker in ("Trash, Recycling &amp; Sanitation</a></div>", "Trash, Recycling &amp; Sanitation</div>"):
+        i = html.find(marker)
+        if i >= 0:
+            return i + len(marker)
+    return -1
+
+def apply_trash_title_link(html):
+    """R181: wrap the Reference Guide trash box title in a link to the trash/recycling page. Idempotent."""
+    if not html:
+        return html
+    already = re.compile(
+        r'<a href="' + re.escape(R181_TRASH_URL) + r'"[^>]*>Trash, Recycling &amp; Sanitation</a>'
+    )
+    if already.search(html):
+        return html
+    pat = re.compile(
+        r'(<div style="font-weight:bold;color:#2D5016;margin-bottom:4px;">)(<img [^>]+>)(\s*)'
+        r'Trash, Recycling &amp; Sanitation(</div>)'
+    )
+    def _wrap(m):
+        return (
+            f'{m.group(1)}{m.group(2)}{m.group(3)}'
+            f'<a href="{R181_TRASH_URL}" style="color:#2D5016;font-weight:bold;text-decoration:none;">'
+            f'Trash, Recycling &amp; Sanitation</a>{m.group(4)}'
+        )
+    return pat.sub(_wrap, html, count=1)
+
 def apply_reference_trash(html, issue=None):
     """Replace the area-by-area (or earlier long-form) trash/recycling bullets in the Residents
     Reference Guide with the R140 minimal list, or the R173 schedule from Dec 6 on.
     R140 leaves Debris/brush and Sanitation hours; R173 keeps Debris/brush and drops Sanitation hours
     (conflicting collection times). Idempotent. `issue=None` keeps R140 wording (existing tests)."""
-    if not html or _R140_HEAD not in html:
+    start = _trash_title_end(html)
+    if start < 0:
         return html
-    start = html.find(_R140_HEAD) + len(_R140_HEAD)
     end = html.find("</td>", start)
     if end < 0:
         return html
@@ -1619,8 +1656,10 @@ def apply_reference_trash(html, issue=None):
     bullets = R173_BULLETS if r173 else REFERENCE_TRASH_BULLETS
     head = (f'<div class="ph-trash-sched-head" style="font-weight:bold;color:#2D5016;margin:4px 0;">{R173_HEADING}</div>'
             if r173 else "")
-    new = head + "".join(f"<div>• {__import__('html').escape(b, quote=False)}</div>" for b in bullets) + "".join(kept)
-    return html[:start] + new + html[end:]
+    out = html[:start] + head + "".join(f"<div>• {__import__('html').escape(b, quote=False)}</div>" for b in bullets) + "".join(kept) + html[end:]
+    if r173:
+        out = apply_trash_title_link(out)
+    return out
 
 def reference_trash_problems(html, issue=None):
     """R140 (before Dec 6) or R173 (Dec 6+): the Reference Guide trash section is the approved
@@ -1645,8 +1684,14 @@ def reference_trash_problems(html, issue=None):
             hits.append("R173: use '8 AM', not '8:00 a.m.'")
         if "Sanitation:" in text:
             hits.append("R173: drop Sanitation field hours (conflicts with collection 8 to 4)")
-        if "Debris/brush" not in text:
-            hits.append("R173: kept line missing: Debris/brush")
+        if "Debris/brush" not in text or "581-8729" not in text:
+            hits.append("R173: kept line missing: Debris/brush call number")
+        if "clear bags required" in text.lower():
+            hits.append("R183: 'clear bags required' must not appear in the trash box")
+        if "Bags out by 8" in text:
+            hits.append("R184: drop the bags-out-by-8 line")
+        if text.count("Collection hours are from 8 AM to 4 PM.") != 1:
+            hits.append("R184: the exact sentence 'Collection hours are from 8 AM to 4 PM.' must appear once")
     else:
         if "Starting December 1st" not in text:
             hits.append("R140: Reference Guide trash entry must start with 'Starting December 1st'")
@@ -3327,7 +3372,9 @@ def chair_report_type_problems(issue, html, label=""):
     if R169_FORBIDDEN in sec:
         hits.append(f"R169: chair-report item still uses 17px with line-height 1.45{where}")
     if R169_BODY not in sec and "No reports this week" not in sec:
-        hits.append(f"R169: chair-report summary is not the shared 15px body size{where}")
+        # R179 archive-only cards have a title and the Archives link, and no summary body to size.
+        if "Committee Report Archives" not in sec:
+            hits.append(f"R169: chair-report summary is not the shared 15px body size{where}")
     return hits
 
 
@@ -3655,3 +3702,163 @@ def story_of_the_month_thumbnail_problems(issue, html, story_page_html=None, thu
             if need not in story_page_html or not re.search(r"<img\b[^>]*" + re.escape(need), story_page_html):
                 hits.append(f"R178: the story page must show the {name} photo{where}")
     return hits
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# R179 (Steven, Dec 5 2026 ~1:26 AM ET, voice): the Golf Advisory Committee card on the Dec 6 main page keeps its
+# title and the Committee Chair Reports heading, but drops the report body, Listen, date and Read Full Report.
+# A single "Committee Report Archives →" link takes their place (the section already had this footer; do not show two).
+# The report page stays published (existing URLs stay valid).
+R179_FROM = "2026-12-06"
+R179_GUARD = "chair_archive_only_problems"
+R179_TITLE = "Golf Advisory Committee"
+R179_ARCHIVES = "Committee Report Archives →"
+R179_ARCH_URL = "https://palmhillnews.vercel.app/pages/archive/committee-reports.html"
+R179_BODY = "During winter play"
+R179_PAGE = "2026-11-10-golf-advisory-committee-report.html"
+
+
+def _chair_section(html):
+    if not html:
+        return ""
+    h = html.find(">Committee Chair Reports</span>")
+    if h < 0:
+        return ""
+    nxt = [x for x in (html.find(">From the Board President</span>", h + 1),
+                       html.find(">Events - This Week</span>", h + 1),
+                       html.find('class="canonical-section">', h + 40)) if x > 0]
+    return html[h:min(nxt)] if nxt else html[h:]
+
+
+def chair_archive_only_problems(issue, html, repo=None, label=""):
+    """R179: Golf Advisory title stays; body/Listen/More are off the main page; one Archives link; page file stays."""
+    if not issue or issue < R179_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    sec = _chair_section(html)
+    if ">Committee Chair Reports</span>" not in (html or ""):
+        return [f"R179: the Committee Chair Reports heading is missing{where}"]
+    if R179_TITLE not in sec:
+        hits.append(f"R179: the {R179_TITLE} title line is missing{where}")
+    if R179_BODY in sec:
+        hits.append(f"R179: the Golf Advisory report body must not appear on the main page{where}")
+    if "2026-11-29-listen-golf-advisory" in sec or (">Listen</a>" in sec and R179_TITLE in sec):
+        # Listen on this card only; other future cards could have Listen
+        if re.search(r"listen-golf-advisory-committee-report", sec):
+            hits.append(f"R179: the Golf Advisory Listen link must not be on the main-page card{where}")
+    if "Read Full Report" in sec:
+        hits.append(f"R179: Read Full Report must not appear on the Golf Advisory card{where}")
+    n = sec.count(R179_ARCHIVES)
+    if n != 1:
+        hits.append(f"R179: Committee Report Archives → must appear exactly once in the section (found {n}){where}")
+    if R179_ARCH_URL not in sec:
+        hits.append(f"R179: the Archives link must be {R179_ARCH_URL}{where}")
+    if repo is not None:
+        from pathlib import Path as _P
+        if not (_P(repo) / "pages" / R179_PAGE).is_file():
+            hits.append(f"R179: the report page pages/{R179_PAGE} must stay in the repo{where}")
+    return hits
+
+
+# R180 (Steven, Dec 5 2026 ~1:28 AM ET, voice; supersedes the earlier "above Community Stories" request):
+# the From the Board President section sits immediately after Committee Chair Reports.
+# The Meetings name-then-location sort requested the same night is HELD and is not this rule.
+R180_FROM = "2026-12-06"
+R180_GUARD = "president_after_chair_problems"
+R180_HEADS = (
+    "Committee & Board Meeting Schedules", "Committee Chair Reports", "From the Board President",
+    "Events - This Week", "Events - Next Week", "Events - Upcoming",
+    "Recurring Meetings & Events", "Community Notices", "Community Stories",
+    "Did You Know?", "Letters", "Residents Reference Guide",
+    "Weekly Manager Update", "Monthly Shareholders Report",
+)
+
+
+def main_page_heads(html):
+    """Section headings on a preview or SEND, in page order."""
+    heads = []
+    for m in re.finditer(r">([^<]+)</span>", html or ""):
+        t = m.group(1).replace("&amp;", "&")
+        if t in R180_HEADS and t not in heads:
+            heads.append(t)
+    return heads
+
+
+def president_after_chair_problems(issue, html, label=""):
+    """R180: From the Board President is the very next section after Committee Chair Reports."""
+    if not issue or issue < R180_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    heads = main_page_heads(html)
+    if "Committee Chair Reports" not in heads:
+        return [f"R180: Committee Chair Reports is missing{where}"]
+    if "From the Board President" not in heads:
+        return [f"R180: From the Board President is missing{where}"]
+    i = heads.index("Committee Chair Reports")
+    j = heads.index("From the Board President")
+    if j != i + 1:
+        return [f"R180: From the Board President must sit directly under Committee Chair Reports (order: {heads}){where}"]
+    return []
+
+
+def move_section_after(html, moving, after, span_fn):
+    """Move the canonical section `moving` to immediately after `after`. span_fn(html, heading) -> (start, end)."""
+    a, b = span_fn(html, moving)
+    block = html[a:b]
+    html = html[:a] + html[b:]
+    _c, d = span_fn(html, after)
+    return html[:d] + block + html[d:]
+
+
+# R181 (Steven, Dec 5 2026 ~1:29 AM ET): the trash box title is a link to the existing trash/recycling page.
+R181_FROM = "2026-12-06"
+R181_GUARD = "trash_title_link_problems"
+
+
+def trash_title_link_problems(issue, html, label=""):
+    """R181: the Reference Guide trash box title is an absolute link to the trash/recycling page, same text style."""
+    if not issue or issue < R181_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    # _r140_section starts at the title text, which is inside the <a>; search a wider window.
+    i = (html or "").find("Trash, Recycling")
+    blob = (html[max(0, i - 400):html.find("</td>", i)] if i >= 0 else html) or ""
+    if not re.search(r'<a href="' + re.escape(R181_TRASH_URL) + r'"[^>]*>Trash, Recycling &amp; Sanitation</a>', blob):
+        return [f"R181: the trash box title must link to {R181_TRASH_URL}{where}"]
+    return []
+
+
+# R182 (Steven, Dec 5 2026 ~1:29 AM ET): Palm Hill Trash/Recycling is not listed in Helpful Webpages;
+# it appears only as the R181 title link.
+R182_FROM = "2026-12-06"
+R182_GUARD = "helpful_trash_removed_problems"
+R182_LABEL = "Palm Hill Trash/Recycling"
+
+
+def _helpful_box(html):
+    if not html or "Helpful Webpages</div>" not in html:
+        return ""
+    a = html.index("Helpful Webpages</div>")
+    b = html.find("</td>", a)
+    return html[a:b if b > a else a + 4000]
+
+
+def helpful_trash_removed_problems(issue, html, label=""):
+    """R182: Helpful Webpages no longer lists Palm Hill Trash/Recycling; the title link (R181) is the only mention."""
+    if not issue or issue < R182_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    box = _helpful_box(html)
+    if R182_LABEL in box or (R181_TRASH_URL in box and "Helpful Webpages" in box):
+        hits.append(f"R182: {R182_LABEL!r} must not appear in Helpful Webpages{where}")
+    return hits
+
+
+# R183 / R184 are also enforced inside reference_trash_problems (clear bags; hours sentence; bags-out; debris).
+R183_FROM = "2026-12-06"
+R183_GUARD = "reference_trash_problems"
+R184_FROM = "2026-12-06"
+R184_GUARD = "reference_trash_problems"
+

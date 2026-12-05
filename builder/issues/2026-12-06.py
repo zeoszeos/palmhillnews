@@ -122,8 +122,8 @@ LOCKED = {
         'Fireside Chat',  # R177: last Community Notice
     ],
     # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, voice: "you can leave in the November 10th one"):
-    # main-page Chair Reports keeps only Golf Advisory Nov 10. Communications Nov 9 stays in the
-    # archive and on its report page (R154 CHAIR_MAIN_OMIT).
+    # main-page Chair Reports keeps the Golf Advisory title; the Nov 10 body is archives-only (R179).
+    # Communications Nov 9 stays in the archive and on its report page (R154 CHAIR_MAIN_OMIT).
     "CHAIR_EXPECTED": {
         'Golf Advisory Committee': 'During winter play, use the cart path to allow grass to grow. The 90-degree rule is enforced.',
     },
@@ -1604,11 +1604,15 @@ ICE_SOURCE_LABEL = "Oct P&E Committee Report"         # R60c linked Source wordi
 # R92 (Steven Oct 30 2026 11:40 AM): Events - Next Week (Nov 8-14) directly under This Week; label derived from ISSUE (L08).
 NEXT_WEEK_SECTION = True
 UPCOMING_LABEL_EXPECTED = None   # unused with NEXT_WEEK_SECTION (was stale Oct 25 carry-over "November 1 through November 22")
-CHAIR_DATES_EXPECTED = ["Tuesday, Nov 10, 2026"]   # L14 chair report dates (Golf Advisory only)
-CHAIR_DATES_LABEL = "chair dates Golf Advisory Nov 10 (3-letter months)"
+CHAIR_DATES_EXPECTED = []   # R179: archive-only Golf Advisory card has no date line
+CHAIR_DATES_LABEL = "archive-only Golf Advisory: no date on the card (R179)"
 RECURRING_CHECK_LABEL = "Recurring: Dec 6 through January 4, 2027, By Date/Name/Location pages"
 # R154: Communications Nov 9 off the main page only; report page and archive row stay.
 CHAIR_MAIN_OMIT = [("Communications Committee", "2026-11-09")]
+# R179 (Steven, Dec 5 2026 ~1:26 AM ET, voice): Golf Advisory keeps its title on the main page but the
+# report body, date, Listen and Read Full Report come off; one Committee Report Archives → link stays.
+# The Nov 10 report page and its listen page stay published (R10).
+CHAIR_ARCHIVE_ONLY = ["Golf Advisory Committee"]
 
 # R100 (Steven Oct 31 2026 6:07 PM "Drop community notice"): Tony's Facebook group notice off the main page; Did You Know item kept.
 TONY_FB_NOTICE = False
@@ -1662,7 +1666,7 @@ PRESIDENT = dict(
     ),
 )
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
-# Golf Advisory Committee minutes (meeting Nov 10, Carolyn Story, Tue Nov 24 9:11 PM ET) stay on the main page.
+# R179: Golf Advisory Committee title stays on the main page; the Nov 10 body is in the archives only.
 # Communications Committee Nov 9 stays in the archive only (R154).
 
 
