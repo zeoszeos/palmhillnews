@@ -9,6 +9,15 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # R166 (Steven, Dec 4 2026): holiday card reprint teaser is the updated deadline line, source wording
+ ("Hanukkah cards by Friday, December 18th.", "Hanukkah cards by Friday, December 18th. Christmas cards by Friday, December 18th.", B + "2026-10-19-holiday-card-notice.html"),
+ # R167 (Steven, Dec 4 2026): Fireside Chat letter teaser = opening sentence, wording as sent
+ ("First I want thank Henry Klain,Carolyn Story and Greg Lockwood", "First I want thank Henry Klain,Carolyn Story and Greg Lockwood for initiating this meeting last evening.", B + "2026-12-04-fireside-chat-letter.html"),
+ # R165 (Steven, Dec 4 2026): Bill Bender Holiday Greeting close reminder, source wording, cut never reworded
+ ("The Holiday Greeting program will close 12/18", "The Holiday Greeting program will close 12/18 in order to to facilitate sorting & distribution before Christmas", B + "2026-12-04-christmas-greeting-reminder-notice.html"),
+ # R164 (Friday routine, Dec 4 2026 6:18 PM ET): Recycling and Election Inspectors, source wording, cut never reworded
+ ("I hope this might be helpful.If we recycle correctly", "I hope this might be helpful.If we recycle correctly we can save and make money for the community.", B + "2026-12-04-recycling-notice.html"),
+ ("The list of election inspectors (aka ballot counters)", "The list of election inspectors (aka ballot counters) is being compiled for Board approval at the December 30th meeting.", B + "2026-12-04-election-inspectors-notice.html"),
  # Dec 3 2026 (Steven "3 comm notice"): David Bates's holiday-guest parking note, his exact sentence; More -> its own page
  ("If you are having guests over the holidays", "If you are having guests over the holidays please remember to not park a car in front of your home overnight to avoid being towed away.", B + "2026-12-01-holiday-guests-and-overnight-parking-notice.html"),
  # Steven Nov 28 2026: Dec 1 South Coffee / Christmas Breakfast (Linda Keehl blast); first source sentence; More → = the copied email

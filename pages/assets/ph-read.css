@@ -52,6 +52,9 @@ body.ph-rd-shell main { max-width: 640px; }
 body.ph-rd-shell .ph-detail, body.ph-rd-shell .ph-body p, body.ph-rd-shell main p, body.ph-rd-shell .content-card {
   font-size: 18px; line-height: 1.6; }
 body.ph-rd-shell .ph-detail { margin-top: 6px; }
+/* R168 (Steven, Dec 4 2026): email-sourced detail pages — visible space between body paragraphs, never one clump. */
+body.ph-rd-shell .ph-row .ph-detail { margin-top: 0; margin-bottom: 14px; }
+body.ph-rd-shell .ph-row .ph-detail:last-child { margin-bottom: 0; }
 body.ph-rd-shell .ph-row-title { font-size: 19px; line-height: 1.35; }
 body.ph-rd-shell .ph-meta, body.ph-rd-shell .ph-row-meta, body.ph-rd-shell .ph-source, body.ph-rd-shell p.source {
   font-size: 16px; color: #555; }

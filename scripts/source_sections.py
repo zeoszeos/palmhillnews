@@ -17,6 +17,30 @@ Usage: python3 scripts/source_sections.py ISSUE.html [...]   (exit 1 on any fail
 import re, sys, html as H
 BASE = "https://palmhillnews.vercel.app/pages/"
 SOURCES = {
+    # R166 (Steven, Dec 4 2026): Oct 19 holiday card reprint; one email = one notice; deadlines updated to Friday, December 18th.
+    "2026-10-19-holiday-card-notice.html": dict(
+        subject="Send holiday cards to neighbors, no stamps needed",
+        notice_title="Must drop off your holiday cards by Friday, December 18th",
+        use_existing_page=True,
+        sections=[dict(heading="Holiday Card box and Friday, December 18th drop-off",
+                       keys=["Holiday Card box", "Friday, December 18th", "hand-deliver", "Bill Bender, Kate Wesolowski and Mike Okash"])],
+        approved_omit=[]),
+    # R167 (Steven, Dec 4 2026): Fireside Chat letter; wording as sent.
+    "2026-12-04-fireside-chat-letter.html": dict(
+        subject="Fireside Chat", notice_title="Fireside Chat", use_existing_page=True,
+        sections=[dict(heading="Fireside Chat letter", keys=["Fireside Chat", "Elroy Bontrager", "land purchase"])],
+        approved_omit=[]),
+    # R165 (Steven, Dec 4 2026): Bill Bender Holiday Greeting close reminder; one email = one notice.
+    "2026-12-04-christmas-greeting-reminder-notice.html": dict(
+        subject="Christmas Greeting Reminder", notice_title="Christmas Greeting Reminder", use_existing_page=True,
+        sections=[dict(heading="Holiday Greeting program closes 12/18", keys=["Holiday Greeting", "12/18"])], approved_omit=[]),
+    # R164 (Friday routine, Dec 4 2026 6:18 PM ET): one email = one notice. Recycling is Webmaster; Election Inspectors is RPM.
+    "2026-12-04-recycling-notice.html": dict(
+        subject="Recycling", notice_title="Recycling", use_existing_page=True,
+        sections=[dict(heading="Recycling saves the community money", keys=["recycle"])], approved_omit=[]),
+    "2026-12-04-election-inspectors-notice.html": dict(
+        subject="[#XN9869090] Message from Home Owners of Palm Hill, Inc - Election Inspectors", notice_title="Election Inspectors", use_existing_page=True,
+        sections=[dict(heading="Election inspectors for the December 30th meeting", keys=["election inspectors"])], approved_omit=[]),
     # Dec 3 2026 12:30 PM ET (Steven "3 comm notice"): David Bates email note (palmhillblast 1a23160b072b712c); one email = one notice.
     "2026-12-01-holiday-guests-and-overnight-parking-notice.html": dict(
         subject="Holiday Guests and Overnight Parking", notice_title="Holiday Guests and Overnight Parking", use_existing_page=True,

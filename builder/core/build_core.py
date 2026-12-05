@@ -97,6 +97,11 @@ assert not any(re.search(r"\d{3}-\d{3}-\d{4}", v) for v in EVENT_DETAIL.values()
 # STYLE-RULES R56 (Steven Oct 21 2026 10:44 AM, "middle path"): an event matched to a Webmaster/resident email notice shows calendar
 # facts only; More → opens that notice page; no per-event page is generated or linked (already-published pages such as
 # 2026-10-31-halloween-dance.html stay live, just unlinked). Source line stays Calendar + Webmaster (the notice).
+# R164: EVENT_SOURCE_ONLY adds a linked Webmaster copy on the Source line and leaves the calendar
+# detail in place. It is not an R56 matched card (that path drops the calendar wording and adds More →).
+_SRC_ONLY = dict(globals().get("EVENT_SOURCE_ONLY") or {})
+_EVENT_WM = dict(EVENT_EXTRA_SRC)
+_EVENT_WM.update(_SRC_ONLY)
 MATCHED_NOTICE = dict(EVENT_EXTRA_SRC)
 for _n, _u in MATCHED_NOTICE.items():
     EVENT_DETAIL.pop(_n, None); EVENT_PAGE.pop(_n, None); EVENT_LINK[_n] = ("More →", _u); INFO_COVERED.add(_n)
@@ -214,7 +219,7 @@ def ev_rows(evs):
         out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:6px 8px;border-bottom:1px solid #ddd;"><table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td valign="top" align="left" style="font-size:15px;font-weight:bold;color:#333333;text-align:left;padding-right:10px;">{escape(TITLE.get(e["name"], e["name"]))}</td><td valign="top" align="right" style="font-size:14px;color:#666666;text-align:right;padding-top:1px;">{escape(loc)}</td></tr><tr><td valign="top" align="left" colspan="2" style="font-size:14px;color:#666666;text-align:left;padding-top:2px;padding-right:10px;">{pdate(e["date"])}<span style="white-space:nowrap;"> • {ptime(e["start"])}</span></td></tr></table>'
                    + (f'<div style="font-size:15px;color:#333333;margin-top:3px;">{escape(det)}</div>' if det else "")
                    + (f'<div style="font-size:14px;margin-top:4px;"><a href="{lk[1]}" style="color:{G};">{lk[0]}</a></div>' if lk else "")
-                   + f'<div style="font-size:13px;color:#666666;margin-top:5px;">{src_cal(EVENT_EXTRA_SRC.get(e["name"]))}</div></td></tr>')
+                   + f'<div style="font-size:13px;color:#666666;margin-top:5px;">{src_cal(_EVENT_WM.get(e["name"]))}</div></td></tr>')
     import urllib.request as _ur
     for e, row in zip(evs, out):  # R56 guard
         if e["name"] in MATCHED_NOTICE:
@@ -782,6 +787,39 @@ for _k104 in HIDE_SECTIONS:
     _a104, _b104 = section_span(s, _h104); s = s[:_a104] + s[_b104:]
     assert f">{_h104}</span>" not in s, f"R104: {_h104} still on the page"
     print(f"R104 hidden section: {_h104} ({HIDE_SECTIONS[_k104]})")
+# R167 (Steven, Dec 4 2026 9:42 PM ET): letters/opinion pieces go after the other main sections,
+# immediately before the Residents Reference Guide. Not a Community Notice.
+_LETTERS = list(getattr(C, "LETTERS", None) or [])
+if _LETTERS:
+    _lrows = []
+    for _iL, _L in enumerate(_LETTERS):
+        _lt = _L["title"]; _ld = _L.get("date_line") or ""; _tx = _L["teaser"]
+        _sl = _L.get("source_label") or "Webmaster"; _sh = BASE + _L["page"]
+        _lh = _sh + "?listen=1"
+        _src = f'Source: <a href="{_sh}" style="color:{G};">{escape(_sl)}</a>'
+        _lrows.append(
+            f'<tr style="background:{bg(_iL)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:6px 8px;border-bottom:1px solid #ddd;">'
+            + title_row(escape(_lt), listen(_lh))
+            + (f'<div class="ph-notice-date" style="font-size:14px;color:#666666;text-align:left;padding-top:2px;">{escape(_ld)}</div>' if _ld else "")
+            + f'<div style="font-size:15px;color:#333333;margin-top:3px;">{_tx if "<a " in _tx else escape(_tx)}</div>'
+            + f'<div style="font-size:13px;color:#666666;margin-top:5px;">{_src}</div></td></tr>'
+        )
+    # Trim adds More → from summary_trim when a SHORT prefix matches.
+    _lsec = (
+        '<div class="canonical-section"><div class="section-title" data-heading-variant="standard" align="center" '
+        'style="background:#2D5016;color:#FFFFFF;padding:8px 12px;margin:0 0 6px 0;border-radius:3px;font-size:19px;font-weight:bold">'
+        '<span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;">Letters</span></div>'
+        '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">'
+        + "".join(_lrows) + "</table></div>"
+    )
+    _rg = s.find(">Residents Reference Guide</span>")
+    assert _rg > 0, "R167: Residents Reference Guide not found"
+    _aL = max(s.rfind('<div class="canonical-section">', 0, _rg),
+              s.rfind('<div class="section04">', 0, _rg),
+              s.rfind('<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">', 0, _rg))
+    s = s[:_aL] + _lsec + s[_aL:]
+    print(f"R167 Letters section inserted ({len(_LETTERS)} letter(s)) immediately before the Residents Reference Guide")
+
 # STYLE-RULES R40 (Steven, Oct 17 7:23 PM; replaces R22): NO review/test stamp on any copy (previews and test copies included).
 _ct = datetime.fromtimestamp(os.path.getmtime(CALF), ZoneInfo("America/New_York"))
 s = re.sub(r"<!-- ph-review-stamp:start -->.*?<!-- ph-review-stamp:end -->", "", s, flags=re.S)

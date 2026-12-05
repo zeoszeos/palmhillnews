@@ -2394,7 +2394,11 @@ def chair_main_omit_problems(html, omit_list, label=""):
 R155_FROM = "2026-12-06"
 R155_GUARD = "dec6_notices_keep_problems"
 R155_DEC6_NOTICES = [
-    "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice"), newest first
+    "Must drop off your holiday cards by Friday, December 18th",  # R166: Oct 19 reprint, lead notice
+    "Christmas Greeting Reminder",   # R165: Bill Bender email, Dec 4 2026 7:28 PM ET, second
+    "Recycling",   # R164: Webmaster, Dec 4 2026 11:28 AM ET (Friday routine; pending Steven's review)
+    "Election Inspectors",   # R164: RPM, Dec 4 2026 9:24 AM ET
+    "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice")
     "Palm Hill Annual Golf Cart Parade",
     "Christmas Golf Cart Route",
 ]
@@ -3070,3 +3074,175 @@ def gmail_label_intake_retired_problems(repo):
     hits.extend(_r161_scan_repo(repo))
     return hits
 # --- R161 end ---
+
+
+# R166 (Steven, Dec 4 2026, voice): the Oct 19 holiday card reprint leads Community Notices.
+R166_FROM = "2026-12-06"
+R166_GUARD = "holiday_card_lead_problems"
+R166_TITLE = "Must drop off your holiday cards by Friday, December 18th"
+R166_SECOND = "Christmas Greeting Reminder"
+R166_PAGE = "2026-10-19-holiday-card-notice.html"
+R166_HANUKKAH = "Hanukkah cards by Friday, December 18th."
+R166_CHRISTMAS = "Christmas cards by Friday, December 18th."
+R166_FORBIDDEN_TITLE = "Holiday Card Drop-off"
+
+
+def holiday_card_lead_problems(issue, html, page_html="", label=""):
+    """R166: holiday card notice is first, exact title, both Friday Dec 18 deadlines, reminder is second."""
+    if not issue or issue < R166_FROM:
+        return []
+    from html import unescape as _ue
+    import re as _re
+    where = f" in {label}" if label else ""
+    hits = []
+    titles = [t for t, _d in r143_notices_from_html(html)]
+    if not titles:
+        hits.append(f"R166: no Community Notices found{where}")
+        return hits
+    if titles[0] != R166_TITLE:
+        hits.append(f"R166: first Community Notice is {titles[0]!r}, expected {R166_TITLE!r}{where}")
+    if R166_FORBIDDEN_TITLE in html or R166_FORBIDDEN_TITLE in (page_html or ""):
+        hits.append(f"R166: forbidden wording {R166_FORBIDDEN_TITLE!r} is present{where}")
+    if len(titles) < 2 or titles[1] != R166_SECOND:
+        second = titles[1] if len(titles) > 1 else None
+        hits.append(f"R166: second Community Notice is {second!r}, expected {R166_SECOND!r}{where}")
+    blob = _ue(_re.sub(r"<[^>]+>", " ", (page_html or html)))
+    if R166_HANUKKAH not in blob:
+        hits.append(f"R166: missing {R166_HANUKKAH!r}{where}")
+    if R166_CHRISTMAS not in blob:
+        hits.append(f"R166: missing {R166_CHRISTMAS!r}{where}")
+    if "Holiday Card box in either clubhouse" not in blob:
+        hits.append(f"R166: missing Holiday Card box in either clubhouse{where}")
+    if "volunteered to collect and hand-deliver" not in blob:
+        hits.append(f"R166: missing volunteer collect and hand-deliver wording{where}")
+    if "Bill Bender, Kate Wesolowski and Mike Okash" not in blob:
+        hits.append(f"R166: missing the three signatories{where}")
+    return hits
+
+
+# R167 (Steven, Dec 4 2026 9:42 PM ET, voice): letters go after main sections, before the Reference Guide.
+R167_FROM = "2026-12-06"
+R167_GUARD = "letters_placement_problems"
+R167_SECTION = "Letters"
+R167_BEFORE = "Residents Reference Guide"
+R167_AFTER = "Did You Know?"
+
+
+def letters_placement_problems(issue, html, letters=None, label=""):
+    """R167: Letters section sits after Did You Know? and immediately before the Residents Reference Guide."""
+    if not issue or issue < R167_FROM:
+        return []
+    if not letters:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    # Headings as they appear in the built page
+    heads = []
+    import re as _re
+    for m in _re.finditer(r">([^<]+)</span>", html):
+        t = m.group(1).replace("&amp;", "&")
+        if t in {
+            "Committee & Board Meeting Schedules", "Committee Chair Reports",
+            "Events - This Week", "Events - Next Week", "Events - Upcoming",
+            "Recurring Meetings & Events", "Community Notices",
+            "Community Stories", "From the Board President", "Did You Know?",
+            "Letters", "Residents Reference Guide", "Weekly Manager Update",
+            "Monthly Shareholders Report",
+        }:
+            if t not in heads:
+                heads.append(t)
+    if R167_SECTION not in heads:
+        hits.append(f"R167: {R167_SECTION!r} section is missing{where}")
+        return hits
+    if R167_BEFORE not in heads:
+        hits.append(f"R167: {R167_BEFORE!r} not found, cannot check placement{where}")
+        return hits
+    i = heads.index(R167_SECTION)
+    j = heads.index(R167_BEFORE)
+    if i != j - 1:
+        hits.append(f"R167: {R167_SECTION} is not immediately before {R167_BEFORE} (order: {heads}){where}")
+    if R167_AFTER in heads and heads.index(R167_AFTER) > i:
+        hits.append(f"R167: {R167_SECTION} appears before {R167_AFTER}{where}")
+    # Fireside Chat card present
+    for item in letters:
+        title = item.get("title") if isinstance(item, dict) else item[0]
+        if title and title not in html:
+            hits.append(f"R167: letter {title!r} is not on the page{where}")
+    # Must not appear as a Community Notice
+    notices = [t for t, _d in r143_notices_from_html(html)]
+    for item in letters:
+        title = item.get("title") if isinstance(item, dict) else item[0]
+        if title in notices:
+            hits.append(f"R167: letter {title!r} was placed in Community Notices{where}")
+    return hits
+
+
+# R168 (Steven, Dec 4 2026 9:42 PM ET, voice): email-sourced detail pages use clean paragraph separation.
+R168_FROM = "2026-12-06"
+R168_GUARD = "email_page_paragraph_problems"
+
+
+def email_body_blocks(html):
+    """Body .ph-detail blocks on a notice/letter copy page, excluding the Subject/From/Sent row."""
+    import re as _re
+    from html import unescape as _ue
+    blocks = []
+    # The subject row is in a ph-row ph-alt; body is the following ph-row.
+    body = html
+    # Drop the subject/from/sent row if present
+    body = _re.sub(
+        r'<div class="ph-row ph-alt">.*?</div>\s*</div>',
+        "",
+        body,
+        count=1,
+        flags=_re.S,
+    )
+    for m in _re.finditer(r'<div class="ph-detail">(.*?)</div>', body, flags=_re.S):
+        text = _ue(_re.sub(r"<[^>]+>", " ", m.group(1)))
+        text = " ".join(text.split())
+        if not text:
+            continue
+        if text.startswith("Subject:"):
+            continue
+        blocks.append(text)
+    return blocks
+
+
+def email_page_paragraph_problems(pages, label=""):
+    """R168: a newly built email-sourced detail page must not render as one clumped paragraph when the source has multiple paragraphs.
+
+    pages: iterable of (name, html, source_para_count).
+    source_para_count is the number of body paragraphs in the builder source (signature counts).
+    """
+    where = f" in {label}" if label else ""
+    hits = []
+    for name, html, src_n in pages:
+        blocks = email_body_blocks(html)
+        if src_n >= 2 and len(blocks) < 2:
+            hits.append(
+                f"R168: {name} has {len(blocks)} body paragraph(s) but the source has {src_n}{where}"
+            )
+        # A single .ph-detail that contains the entire body when src_n >= 2 is a clump
+        if src_n >= 2 and len(blocks) == 1:
+            hits.append(f"R168: {name} renders as one clumped paragraph{where}")
+    return hits
+
+
+def existing_email_pages_paragraph_report(repo_pages, current_names):
+    """Scan existing email-sourced detail pages; return names that would fail R168 (do not rewrite them)."""
+    from pathlib import Path as _P
+    fails = []
+    for p in sorted(_P(repo_pages).glob("*.html")):
+        if p.name in current_names:
+            continue
+        text = p.read_text(encoding="utf-8")
+        # Heuristic: a source-copy page generated by notice_page.py
+        if "Generated by scripts/notice_page.py" not in text and "ph-archive-nav:none (community notice source copy" not in text:
+            continue
+        blocks = email_body_blocks(text)
+        # Would fail if the page looks like a long single clump (one body block with multiple sentences)
+        if len(blocks) <= 1:
+            blob = blocks[0] if blocks else ""
+            if blob.count(".") >= 3 or blob.count("!") + blob.count("?") >= 2:
+                fails.append(p.name)
+    return fails
