@@ -289,8 +289,11 @@ def notice_rows():
         rows.append(f'<tr style="background:{rowbg};page-break-inside:avoid;break-inside:avoid;"><td style="padding:6px 8px;border-bottom:1px solid #ddd;{"border:2px dashed #B8860B;" if ph else ""}">'
                     + title_row(escape(t), right)
                     + (f'<div class="ph-notice-date" style="font-size:14px;color:#666666;text-align:left;padding-top:2px;">{escape(NOTICE_DATE_LINE[t])}</div>'
-                       if globals().get("NOTICE_DATES") and t in NOTICE_DATE_LINE else "")   # R93 date line under the title (event-row grey)
-                    + f'<div style="font-size:15px;color:#333333;margin-top:3px;">{txt if "<a " in txt else escape(txt)}</div>'
+                       if (not (t in set(globals().get("NOTICE_TITLE_ONLY") or [])))
+                       and globals().get("NOTICE_DATES") and t in NOTICE_DATE_LINE else "")   # R93 date line under the title (event-row grey)
+                    + (f'<div style="font-size:15px;color:#333333;margin-top:3px;"><a href="{sh}" style="color:{G};white-space:nowrap;">More →</a></div>'
+                       if t in set(globals().get("NOTICE_TITLE_ONLY") or []) and sh
+                       else f'<div style="font-size:15px;color:#333333;margin-top:3px;">{txt if "<a " in txt else escape(txt)}</div>')
                     + f'<div style="font-size:13px;color:#666666;margin-top:5px;">{src}</div></td></tr>')
     return "".join(rows)
 
@@ -336,14 +339,14 @@ def chair_cards():
     # President's Message + weekly/monthly Manager reports: stay until replaced by a newer one or Steven overrides (no age cutoff)
     if not shown:   # R104b (Steven, Nov 12 2026): keep the heading; body is the one placeholder line
         out.append(f'<tr style="background:{bg(0)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;">'
-                   f'<div style="font-size:17px;line-height:1.45;color:#333333;">No reports this week.</div></td></tr>')
+                   f'<div style="font-size:15px;color:#333333;">No reports this week.</div></td></tr>')
     for i, (t, d, s, full, lis) in enumerate(sorted(shown, key=lambda c: c[1], reverse=True)):
         out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;{LEFTBAR}">'
                    # R63 (Steven Oct 24 2026): Listen on the card's TITLE line, right-justified (like the other sections), not beside Read Full Report
                    f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr><td valign="top" align="left" style="font-size:16px;line-height:20px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{escape(t)}</td>'
                    f'<td valign="top" align="right" style="font-size:15px;line-height:20px;text-align:right;white-space:nowrap;width:1%;">{listen(lis)}</td></tr></table>'
                    f'<div style="font-size:14px;color:#666666;margin-top:2px;">{pdate(d)}</div>'
-                   f'<div style="font-size:17px;line-height:1.45;color:#333333;margin-top:5px;">{escape(s)}</div>'
+                   f'<div style="font-size:15px;color:#333333;margin-top:5px;">{escape(s)}</div>'
                    f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:8px;"><tr><td align="left" style="font-size:15px;text-align:left;"><a href="{full}" style="color:{G};white-space:nowrap;">Read Full Report →</a></td></tr></table></td></tr>')
     # R63 guard: every chair card's Listen sits on its title line (before the date line); none beside Read Full Report
     for _r in out:
@@ -835,8 +838,8 @@ s = _conf.sub(lambda m: CALCHECK_P, s)
 assert "All Newsletter Archives →" not in s and "always confirm event times" not in s and s.count('class="ph-cal-check"') == 1, "R25 footer"
 # R140 (Steven Nov 20 2026 5:03 PM ET): Reference Guide trash/recycling is the minimal Starting December 1st list.
 if ISSUE >= _sr.R140_FROM:
-    s = _sr.apply_reference_trash(s)
-    _p140 = _sr.reference_trash_problems(s)
+    s = _sr.apply_reference_trash(s, ISSUE)
+    _p140 = _sr.reference_trash_problems(s, ISSUE)
     if _p140: raise SystemExit("R140: " + "; ".join(_p140))
 s = _sr.service_box_fit(s)  # STYLE-RULES R27: footer service-request lines on one line at desktop width
 (REPO / "builder/calendar-pull").mkdir(exist_ok=True)
@@ -862,7 +865,11 @@ if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in 
     s = _sr.apply_president_summary(s, PRESIDENT)
     _p156 = _sr.dec6_president_summary_problems(ISSUE, s, PRESIDENT, REPO, "build")
     if _p156: raise SystemExit("R156/R157: " + "; ".join(_p156))
-    print("R157 President's Message FULL-TEXT REPRINT (flagged in the issue file):" if PRESIDENT.get("reprint") else "R156 President's Message summary:", ("%d words" % len(_sr._r156_norm(_sr.r157_body_html(PRESIDENT, REPO)).split())) if PRESIDENT.get("reprint") else _sr.r156_teaser(PRESIDENT))
+    _rp = PRESIDENT.get("reprint") or {}
+    if _rp.get("lead_only"):
+        print("R172 President's Message first-paragraph only (R157 reprint flag, lead_only):", _sr.r172_lead_text(PRESIDENT, REPO))
+    else:
+        print("R157 President's Message FULL-TEXT REPRINT (flagged in the issue file):" if _rp else "R156 President's Message summary:", ("%d words" % len(_sr._r156_norm(_sr.r157_body_html(PRESIDENT, REPO)).split())) if _rp else _sr.r156_teaser(PRESIDENT))
 import check_notices as _cn; _cnf = _cn.static(s)
 if _cnf: raise SystemExit("R60: " + "; ".join(_cnf))
 # STYLE-RULES R42: one source email = one Community Notice (source-to-sections map; split / missing section fails the build)

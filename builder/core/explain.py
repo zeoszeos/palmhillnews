@@ -31,9 +31,14 @@ L_FAMILY = {  # locked checks (run_checks.py / locked_checks.py), by number
 FIX = {  # R-rules with a specific fix line (others: rule title from STYLE-RULES.md)
     "R156": "fix PRESIDENT in builder/issues/2026-12-06.py (page, listen, archive, teaser_fragments verbatim from the archived message page, <= 135 characters) and rebuild; never hand-edit the HTML",
     "R157": "fix PRESIDENT[\"reprint\"] in builder/issues/2026-12-06.py (label, link_text, link_url, approved), the archive-items.json also_in entry, then rebuild with scripts/build_archive.js and builder/build_issue.py; never hand-edit the HTML",
-    "R166": "put the Oct 19 holiday card reprint first in Community Notices with title 'Must drop off your holiday cards by Friday, December 18th' and both deadlines Friday, December 18th; keep Bill\'s reminder second; rebuild, never hand-edit HTML",
+    "R166": "put the Oct 19 holiday card reprint first in Community Notices with title 'Must drop off your holiday cards by Friday, December 18th' and both deadlines Friday, December 18th; Recycling is second (Bender reminder removed, R171); card is title + More only (R170); rebuild, never hand-edit HTML",
 "R167": "add the letter in the issue content file LETTERS and rebuild so the Letters section sits immediately before the Residents Reference Guide; do not put it in Community Notices",
 "R168": "split the email body into one builder block per source paragraph (notice_page.py); do not hand-edit HTML; archived pages stay as sent",
+    "R169": "in chair_cards() use font-size:15px like other item bodies, not 17px/1.45; rebuild, never hand-edit HTML",
+    "R170": "set NOTICE_TITLE_ONLY for the holiday card notice so the card is title + More only; keep the full page body; rebuild",
+    "R171": "remove Christmas Greeting Reminder from NOTICES / NOTICES_EXPECTED; leave its Vercel page file in place; rebuild",
+    "R172": "set PRESIDENT reprint lead_only so the main page shows the first archived paragraph plus Read Full Message and Archives; rebuild",
+    "R173": "set R173_BULLETS and the New trash collection schedule heading in apply_reference_trash; drop Starting December 1st and conflicting Sanitation hours; rebuild",
 "R161": "comment out (do not delete) any code that reads or applies PH Newsletter Gmail labels and add the R161 retirement comment; emails are identified by sender per R158; do not change issue content or HTML; the gotwicz exclusion folder is a separate open item the builder does not check",
 
     "R159": "when STORY is empty the Community Stories section must be fully hidden (no header, no placeholder); when STORY is set, the section must show a row with More →, Listen and a date line. Do not use STORY_OMIT_APPROVED as a gate. Never hand-edit the HTML",

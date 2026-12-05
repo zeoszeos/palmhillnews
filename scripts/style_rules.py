@@ -1572,6 +1572,17 @@ REFERENCE_TRASH_BULLETS = [
     "Bags out by 8:00 a.m. on collection days",
 ]
 REFERENCE_TRASH_REQUIRED = tuple(REFERENCE_TRASH_BULLETS)
+# R173 (Steven, Dec 4 2026 ~10:45 PM ET): Dec 6+ heading and schedule wording; supersedes R140's December 1st line.
+R173_FROM = "2026-12-06"
+R173_GUARD = "reference_trash_problems"
+R173_HEADING = "New trash collection schedule"
+R173_BULLETS = [
+    "Trash Mondays and Thursdays, entire community",
+    "Recycling Wednesdays, entire community (clear bags required)",
+    "Bags out by 8 AM on collection days",
+    "Collection is from 8 to 4",
+]
+R173_FORBIDDEN_TIME = ("Starting December 1st", "8:00 a.m.", "Sanitation:")
 _R140_HEAD = "Trash, Recycling &amp; Sanitation</div>"
 _R140_OLD = ("North Area:", "Palm Forest:", "South Area:", "Mon (trash)", "Thu (recycling)", "Tue (trash)", "Fri (recycling)")
 _R140_MOVED = (
@@ -1589,10 +1600,11 @@ def _r140_section(html):
     j = html.find("</td>", i)
     return html[i:j] if j > i else html[i:]
 
-def apply_reference_trash(html):
+def apply_reference_trash(html, issue=None):
     """Replace the area-by-area (or earlier long-form) trash/recycling bullets in the Residents
-    Reference Guide with the R140 minimal list. Leaves the heading, Debris/brush, and Sanitation
-    hours in place. Idempotent."""
+    Reference Guide with the R140 minimal list, or the R173 schedule from Dec 6 on.
+    R140 leaves Debris/brush and Sanitation hours; R173 keeps Debris/brush and drops Sanitation hours
+    (conflicting collection times). Idempotent. `issue=None` keeps R140 wording (existing tests)."""
     if not html or _R140_HEAD not in html:
         return html
     start = html.find(_R140_HEAD) + len(_R140_HEAD)
@@ -1600,34 +1612,56 @@ def apply_reference_trash(html):
     if end < 0:
         return html
     block = html[start:end]
+    r173 = issue is not None and issue >= R173_FROM
+    keep_re = re.compile(r"^•\s*(Debris/brush)") if r173 else _R140_KEEP
     kept = [m.group(0) for m in _R140_BULLET.finditer(block)
-            if _R140_KEEP.search(re.sub(r"<[^>]+>", "", m.group(0)))]
-    new = "".join(f"<div>• {__import__('html').escape(b, quote=False)}</div>" for b in REFERENCE_TRASH_BULLETS) + "".join(kept)
+            if keep_re.search(re.sub(r"<[^>]+>", "", m.group(0)))]
+    bullets = R173_BULLETS if r173 else REFERENCE_TRASH_BULLETS
+    head = (f'<div class="ph-trash-sched-head" style="font-weight:bold;color:#2D5016;margin:4px 0;">{R173_HEADING}</div>'
+            if r173 else "")
+    new = head + "".join(f"<div>• {__import__('html').escape(b, quote=False)}</div>" for b in bullets) + "".join(kept)
     return html[:start] + new + html[end:]
 
-def reference_trash_problems(html):
-    """R140: the Reference Guide trash section is the minimal bullet list, not the old area days
-    and not the full Fed Up Trash Valet detail (that belongs in the Community Notice, R141)."""
+def reference_trash_problems(html, issue=None):
+    """R140 (before Dec 6) or R173 (Dec 6+): the Reference Guide trash section is the approved
+    schedule list, not the old area days and not the full Fed Up Trash Valet detail."""
     sec = _r140_section(html)
     text = re.sub(r"<[^>]+>", " ", sec)
     text = text.replace("&amp;", "&").replace("&#x27;", "'")
     hits = []
+    r173 = issue is not None and issue >= R173_FROM
+    tag = "R173" if r173 else "R140"
     if "Trash, Recycling" not in (html or ""):
-        return ["R140: Residents Reference Guide trash section not found"]
-    if "Starting December 1st" not in text:
-        hits.append("R140: Reference Guide trash entry must start with 'Starting December 1st'")
-    for req in REFERENCE_TRASH_REQUIRED:
-        if req not in text:
-            hits.append(f"R140: missing minimal bullet: {req[:80]!r}")
+        return [f"{tag}: Residents Reference Guide trash section not found"]
+    if r173:
+        if R173_HEADING not in text:
+            hits.append(f"R173: missing heading {R173_HEADING!r}")
+        if "Starting December 1st" in text:
+            hits.append("R173: 'Starting December 1st' must be removed")
+        for req in R173_BULLETS:
+            if req not in text:
+                hits.append(f"R173: missing schedule line: {req!r}")
+        if "8:00 a.m." in text:
+            hits.append("R173: use '8 AM', not '8:00 a.m.'")
+        if "Sanitation:" in text:
+            hits.append("R173: drop Sanitation field hours (conflicts with collection 8 to 4)")
+        if "Debris/brush" not in text:
+            hits.append("R173: kept line missing: Debris/brush")
+    else:
+        if "Starting December 1st" not in text:
+            hits.append("R140: Reference Guide trash entry must start with 'Starting December 1st'")
+        for req in REFERENCE_TRASH_REQUIRED:
+            if req not in text:
+                hits.append(f"R140: missing minimal bullet: {req[:80]!r}")
+        for keep in ("Debris/brush", "Sanitation:"):
+            if keep not in text:
+                hits.append(f"R140: kept line missing: {keep}")
     for old in _R140_OLD:
         if old in text:
-            hits.append(f"R140: old area schedule still present: {old!r}")
+            hits.append(f"{tag}: old area schedule still present: {old!r}")
     for moved in _R140_MOVED:
         if moved in text:
-            hits.append(f"R140: full valet detail still in the Reference Guide (belongs in the Community Notice): {moved!r}")
-    for keep in ("Debris/brush", "Sanitation:"):
-        if keep not in text:
-            hits.append(f"R140: kept line missing: {keep}")
+            hits.append(f"{tag}: full valet detail still in the Reference Guide (belongs in the Community Notice): {moved!r}")
     return hits
 
 # R141 (Steven, Nov 20 2026 5:03 PM ET, voice): the full Fed Up Trash Valet source details run as a
@@ -2394,8 +2428,8 @@ def chair_main_omit_problems(html, omit_list, label=""):
 R155_FROM = "2026-12-06"
 R155_GUARD = "dec6_notices_keep_problems"
 R155_DEC6_NOTICES = [
-    "Must drop off your holiday cards by Friday, December 18th",  # R166: Oct 19 reprint, lead notice
-    "Christmas Greeting Reminder",   # R165: Bill Bender email, Dec 4 2026 7:28 PM ET, second
+    "Must drop off your holiday cards by Friday, December 18th",  # R166/R170: Oct 19 reprint, title + More only
+    # R171: Christmas Greeting Reminder removed from the Dec 6 issue (page stays live)
     "Recycling",   # R164: Webmaster, Dec 4 2026 11:28 AM ET (Friday routine; pending Steven's review)
     "Election Inspectors",   # R164: RPM, Dec 4 2026 9:24 AM ET
     "Holiday Guests and Overnight Parking",   # R162: David Bates note (Steven Dec 3 12:30 PM ET, "3 comm notice")
@@ -2608,7 +2642,7 @@ def apply_president_reprint(html, cfg, repo=None):
     m = re.search(r'(<div style="font-size:15px;color:#333333;margin-top:3px;">)(.*?)(</div>)', sec, re.S)
     if not m:
         raise SystemExit("R157: President's Message summary line not found in the seed row")
-    sec = sec[:m.start()] + f'<div class="ph-reprint-body" style="{R157_BODY_STYLE}">' + r157_body_html(cfg, repo) + "</div>" + sec[m.end():]
+    sec = sec[:m.start()] + f'<div class="ph-reprint-body" style="{R157_BODY_STYLE}">' + (r172_lead_html(cfg, repo) if (cfg.get('reprint') or {}).get('lead_only') else r157_body_html(cfg, repo)) + "</div>" + sec[m.end():]
     d = re.search(r'<div style="font-size:14px;color:#666666;margin-top:2px;">[^<]*20\d\d</div>', sec)
     if not d:
         raise SystemExit("R157: grey date line not found in the seed row")
@@ -2638,6 +2672,9 @@ def dec6_president_reprint_problems(issue, html, cfg, repo=None, label=""):
     if not (rp.get("approved") or "").strip():
         hits.append(f"R157: reprint flag has no `approved` note (Steven's decision must be recorded in the issue file){where}")
     hits += dec6_president_summary_problems(issue, html, dict(cfg, reprint=None, _common_only=True), repo, label)
+    if rp.get("lead_only"):
+        # R172 replaces the full-text reprint on the main page; keep the Reprint note and common chrome checks above.
+        return hits
     span = _r156_section(html or "")
     if not span:
         return hits + [f"R157: the From the Board President section is missing{where}"]
@@ -3080,7 +3117,7 @@ def gmail_label_intake_retired_problems(repo):
 R166_FROM = "2026-12-06"
 R166_GUARD = "holiday_card_lead_problems"
 R166_TITLE = "Must drop off your holiday cards by Friday, December 18th"
-R166_SECOND = "Christmas Greeting Reminder"
+R166_SECOND = "Recycling"  # R171: Bender reminder removed; Recycling is second
 R166_PAGE = "2026-10-19-holiday-card-notice.html"
 R166_HANUKKAH = "Hanukkah cards by Friday, December 18th."
 R166_CHRISTMAS = "Christmas cards by Friday, December 18th."
@@ -3106,17 +3143,36 @@ def holiday_card_lead_problems(issue, html, page_html="", label=""):
     if len(titles) < 2 or titles[1] != R166_SECOND:
         second = titles[1] if len(titles) > 1 else None
         hits.append(f"R166: second Community Notice is {second!r}, expected {R166_SECOND!r}{where}")
-    blob = _ue(_re.sub(r"<[^>]+>", " ", (page_html or html)))
-    if R166_HANUKKAH not in blob:
-        hits.append(f"R166: missing {R166_HANUKKAH!r}{where}")
-    if R166_CHRISTMAS not in blob:
-        hits.append(f"R166: missing {R166_CHRISTMAS!r}{where}")
-    if "Holiday Card box in either clubhouse" not in blob:
-        hits.append(f"R166: missing Holiday Card box in either clubhouse{where}")
-    if "volunteered to collect and hand-deliver" not in blob:
-        hits.append(f"R166: missing volunteer collect and hand-deliver wording{where}")
-    if "Bill Bender, Kate Wesolowski and Mike Okash" not in blob:
-        hits.append(f"R166: missing the three signatories{where}")
+    # R170: the main-page card is title + More only (no date line, no deadline teaser).
+    cn = html
+    i = (html or "").find("Community Notices")
+    j = (html or "").find("Community Stories", i) if i >= 0 else -1
+    card = html[i:j] if i >= 0 and j > i else (html or "")
+    # first notice row: from the title to the next title or section end
+    ti = card.find(R166_TITLE)
+    if ti >= 0:
+        nxt = card.find('font-weight:bold;color:#333333;text-align:left;padding-right:', ti + len(R166_TITLE))
+        row = card[ti:nxt if nxt > 0 else len(card)]
+        if 'class="ph-notice-date"' in row or "Hanukkah cards by:" in row:
+            hits.append(f"R170: holiday card notice must not have a date line on the main page{where}")
+        row_txt = _ue(_re.sub(r"<[^>]+>", " ", row))
+        if R166_HANUKKAH in row_txt or R166_CHRISTMAS in row_txt:
+            hits.append(f"R170: holiday card notice must not repeat the Hanukkah/Christmas deadline lines on the main page{where}")
+        if not _re.search(r'href="[^"]*2026-10-19-holiday-card-notice\.html"[^>]*>More →', row):
+            hits.append(f"R170: holiday card notice must have More → to {R166_PAGE}{where}")
+    # Full-email page keeps the original body and both Friday, December 18th deadlines (R166).
+    page = _ue(_re.sub(r"<[^>]+>", " ", (page_html or "")))
+    if page_html:
+        if R166_HANUKKAH not in page:
+            hits.append(f"R166: full page missing {R166_HANUKKAH!r}{where}")
+        if R166_CHRISTMAS not in page:
+            hits.append(f"R166: full page missing {R166_CHRISTMAS!r}{where}")
+        if "Holiday Card box in either clubhouse" not in page:
+            hits.append(f"R166: missing Holiday Card box in either clubhouse{where}")
+        if "volunteered to collect and hand-deliver" not in page:
+            hits.append(f"R166: missing volunteer collect and hand-deliver wording{where}")
+        if "Bill Bender, Kate Wesolowski and Mike Okash" not in page:
+            hits.append(f"R166: missing the three signatories{where}")
     return hits
 
 
@@ -3246,3 +3302,107 @@ def existing_email_pages_paragraph_report(repo_pages, current_names):
             if blob.count(".") >= 3 or blob.count("!") + blob.count("?") >= 2:
                 fails.append(p.name)
     return fails
+
+# R169 (Steven, Dec 4 2026 ~10:45 PM ET): chair-report summaries use 15px like other item bodies, not 17px/1.45.
+R169_FROM = "2026-12-06"
+R169_GUARD = "chair_report_type_problems"
+R169_BODY = "font-size:15px;color:#333333"
+R169_FORBIDDEN = "font-size:17px;line-height:1.45"
+
+
+def chair_report_type_problems(issue, html, label=""):
+    """R169: Committee Chair Reports item text is 15px, not the old 17px / 1.45 line-height."""
+    if not issue or issue < R169_FROM or not html:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    i = html.find("Committee Chair Reports")
+    if i < 0:
+        return [f"R169: Committee Chair Reports section not found{where}"]
+    j = html.find("canonical-section", i + 10)
+    sec = html[i:j] if j > i else html[i:]
+    if R169_FORBIDDEN in sec:
+        hits.append(f"R169: chair-report item still uses 17px with line-height 1.45{where}")
+    if R169_BODY not in sec and "No reports this week" not in sec:
+        hits.append(f"R169: chair-report summary is not the shared 15px body size{where}")
+    return hits
+
+
+# R171 (Steven, Dec 4 2026 ~10:45 PM ET): Bender reminder off the Dec 6 issue; page file stays.
+R171_FROM = "2026-12-06"
+R171_GUARD = "bender_reminder_removed_problems"
+R171_TITLE = "Christmas Greeting Reminder"
+R171_PAGE = "2026-12-04-christmas-greeting-reminder-notice.html"
+
+
+def bender_reminder_removed_problems(issue, html, repo=None, label=""):
+    """R171: the reminder is not a Community Notice on Dec 6+; its Vercel page file remains."""
+    if not issue or issue < R171_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    titles = [t for t, _d in r143_notices_from_html(html or "")]
+    if R171_TITLE in titles:
+        hits.append(f"R171: {R171_TITLE!r} must not appear in Community Notices{where}")
+    pf = _repo_root(repo) / "pages" / R171_PAGE
+    if not pf.exists():
+        hits.append(f"R171: page file {R171_PAGE} must stay published{where}")
+    return hits
+
+
+# R172 (Steven, Dec 4 2026 ~10:45 PM ET): President's Message main page = first archived paragraph only.
+R172_FROM = "2026-12-06"
+R172_GUARD = "dec6_president_lead_problems"
+R172_LEAD_START = "I understand there have been questions regarding the status of Palm Hill"
+R172_LEAD_END = "this matter is presently being addressed and deserves further consideration"
+R172_READ = "Read Full Message"
+R172_ARCHIVES = "President's Message Archives"
+
+
+def r172_lead_text(cfg, repo=None):
+    """First body paragraph of the archived President's Message, wording unchanged."""
+    t = _r157_article(cfg, repo)
+    paras = re.findall(r"<p>(.*?)</p>", t, re.S)
+    if not paras:
+        raise SystemExit("R172: archived President's Message has no <p> body paragraph")
+    # Skip a heading-only first paragraph if present; Henry's message starts with the questions paragraph.
+    for raw in paras:
+        txt = re.sub(r"<[^>]+>", "", raw)
+        txt = __import__("html").unescape(txt)
+        txt = re.sub(r"\s+", " ", txt).strip()
+        if R172_LEAD_START in txt:
+            return txt
+    raise SystemExit("R172: first-paragraph wording not found on the archived message page")
+
+
+def r172_lead_html(cfg, repo=None):
+    txt = r172_lead_text(cfg, repo)
+    return f'<p style="margin:0 0 8px 0;">{__import__("html").escape(txt, quote=False)}</p>'
+
+
+def dec6_president_lead_problems(issue, html, cfg, repo=None, label=""):
+    """R172: main page shows only the first archived paragraph, plus Read Full Message and Archives links."""
+    if not issue or issue < R172_FROM or not cfg:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    span = _r156_section(html or "")
+    if not span:
+        return [f"R172: the From the Board President section is missing{where}"]
+    sec = html[span[0]:span[1]]
+    want = _r156_norm(r172_lead_text(cfg, repo))
+    m = re.search(r'<div class="ph-reprint-body" style="[^"]*">(.*?)</div>', sec, re.S)
+    body = m.group(1) if m else ""
+    got = _r156_norm(body)
+    if not m:
+        hits.append(f"R172: the President's Message lead paragraph (ph-reprint-body) is not on the main page{where}")
+    elif got != want:
+        hits.append(f"R172: main-page text is not the first archived paragraph word for word{where}")
+    if R172_LEAD_END.split()[-1] and "Land Advisory Team" in got:
+        hits.append(f"R172: the full message is still on the main page; show only the first paragraph{where}")
+    if R172_READ not in sec:
+        hits.append(f"R172: missing {R172_READ!r} link{where}")
+    if R172_ARCHIVES not in sec and "President&#x27;s Message Archives" not in sec:
+        hits.append(f"R172: missing President's Message Archives link{where}")
+    return hits
+

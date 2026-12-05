@@ -21,7 +21,11 @@ R166 (Steven, Dec 4 2026, voice): the Oct 19 Webmaster holiday card blast is the
 titled exactly 'Must drop off your holiday cards by Friday, December 18th'; both deadlines read
 'Friday, December 18th.'; Bill's Christmas Greeting Reminder stays second, unchanged.
 R167/R168 (Steven, Dec 4 2026 9:42 PM ET, voice): Fireside Chat letter goes in the Letters section
-immediately before the Residents Reference Guide; email-sourced detail pages use clean paragraphs."""
+immediately before the Residents Reference Guide; email-sourced detail pages use clean paragraphs.
+R169–R173 (Steven, Dec 4 2026 ~10:45 PM ET, voice, review of the live Dec 6 preview): chair-report
+text uses the shared 15px body size; holiday card card is title + More only; Bender reminder is
+removed from this issue (page stays); President's Message is the first archived paragraph only;
+Reference Guide trash heading is "New trash collection schedule" with collection 8 to 4."""
 ISSUE = "2026-12-06"
 VOL_NO = 21
 SHORT = "dec6"
@@ -104,7 +108,6 @@ DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as 
 LOCKED = {
     "NOTICES_EXPECTED": [   # R130/R155/R162/R164/R165/R166: holiday card lead, then Friday Dec 4 notices
         'Must drop off your holiday cards by Friday, December 18th',
-        'Christmas Greeting Reminder',
         'Recycling',
         'Election Inspectors',
         'Holiday Guests and Overnight Parking',
@@ -977,8 +980,7 @@ HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings
 NOTICES = [
     # R166: holiday card reprint leads; R165 Christmas Greeting Reminder is second.
     (CARD_TITLE, CARD_SHORT, "Webmaster", BASE + WM_COPY_CARD),
-    # R165: Christmas Greeting Reminder (Dec 4 7:28 PM ET), then R164 (Recycling 11:28 AM ET, Election Inspectors 9:24 AM ET).
-    (GREET_TITLE, GREET_SHORT, "Bill Bender email", BASE + WM_COPY_GREET),
+    # R171: Christmas Greeting Reminder removed from this issue (page WM_COPY_GREET stays live).
     # R164 Friday Dec 4 2026: Recycling 11:28 AM ET, then Election Inspectors 9:24 AM ET.
     (RECYCLE_TITLE, RECYCLE_P1, "Webmaster", BASE + WM_COPY_RECYCLE),
     (INSPECT_TITLE, INSPECT_BODY, "RPM", BASE + WM_COPY_INSPECT),
@@ -1091,9 +1093,9 @@ NOTICE_DATES = True
 NOTICE_TITLE_DATE_APPROVED = {
     CARD_TITLE: 'Steven, Dec 4 2026, voice: title must be exactly "Must drop off your holiday cards by Friday, December 18th"',
 }
+NOTICE_TITLE_ONLY = {CARD_TITLE}  # R170: title + More → only; no date line, no teaser
 NOTICE_DATE_LINE = {
-    CARD_TITLE: CARD_DATE,  # R166: both deadlines Friday, December 18th
-    GREET_TITLE: GREET_DATE,  # R165: close date in the email's own words (12/18)
+    GREET_TITLE: GREET_DATE,  # kept for the live page; the reminder is off this issue (R171)
     INSPECT_TITLE: INSPECT_DATE,  # R164: source dates only; the 10 am–3 pm range stays off this line (R148)
     COFFEE_XMAS_TITLE: COFFEE_XMAS_DATE,  # R148: start time only (Steven Nov 28 10:55 AM ET)
     HOLIDAY_SCHED_TITLE: HOLIDAY_SCHED_DATE,
@@ -1137,6 +1139,7 @@ NOTICE_EVENT_END_TIMES_APPROVED = set()
 LOCATION_CALENDAR_OVERRIDE_APPROVED = {}
 
 NOTICE_NO_DATE = {  # source gives no date; Steven Oct 30 2026 12:13 PM "yes to all": leave undated
+    CARD_TITLE: "R170: title already states Friday, December 18th; no date line or teaser on the card",
     RECYCLE_TITLE: RECYCLE_NO_DATE_NOTE,  # R164
     DAVID_TITLE: DAVID_NO_DATE_NOTE,
     SCAM_TITLE: "Nov 15 draft: the Webmaster email (Thu Nov 12) warns about a scam received that day; no event date (flagged for Steven)",
@@ -1519,8 +1522,7 @@ R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
 NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-10-19-holiday-card", title=CARD_TITLE,
                      text=CARD_SHORT, page=WM_COPY_CARD, source="Palm Hill Webmaster notice, Oct 19 (drop-off date updated Dec 4)", issues=["2026-12-06"]),
-                dict(date="2026-12-06", id="2026-12-06-christmas-greeting-reminder", title=GREET_TITLE,
-                     text=GREET_SHORT, page=WM_COPY_GREET, source="Email from Bill Bender, Dec 4", issues=["2026-12-06"]),
+                # R171: Christmas Greeting Reminder is off this issue; do not add a Dec 6 archive row. Page stays live.
                 dict(date="2026-12-06", id="2026-12-06-recycling", title=RECYCLE_TITLE,
                      text=RECYCLE_SHORT, page=WM_COPY_RECYCLE, source="Palm Hill Webmaster notice, Dec 4", issues=["2026-12-06"]),
                 dict(date="2026-12-06", id="2026-12-06-election-inspectors", title=INSPECT_TITLE,
@@ -1612,7 +1614,7 @@ VOTE_BANNER = dict(heading="\u2605 Don't forget to vote on Tuesday, November 3!"
 TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
-FIRST_NOTICE = CARD_TITLE  # R103/R166: Oct 19 holiday card reprint leads; greeting reminder is second
+FIRST_NOTICE = CARD_TITLE  # R103/R166/R170: Oct 19 holiday card reprint leads (title + More only)
 # R167: letters/opinion section, immediately before the Residents Reference Guide.
 LETTERS = [dict(title=FIRE_TITLE, date_line=FIRE_DATE, teaser=FIRE_SHORT,
                 source_label="Webmaster", page=WM_COPY_FIRE, sent=FIRE_SENT)]
@@ -1644,7 +1646,8 @@ PRESIDENT = dict(
         label="Reprint",
         link_text="Palm Hill Link, December 2026",
         link_url="https://palmhillnews.vercel.app/pages/archive/link/Link-2026-12.pdf",
-        approved='Steven Leonowicz, Dec 2, 2026 ~11:15 PM ET, voice: show the full land purchase message as a reprint on the Dec 6 main page with a small Reprint note; Dec 2 ~11:20 PM ET: cross-link the December 2026 Link',
+        approved='Steven Leonowicz, Dec 2, 2026 ~11:15 PM ET, voice: show the full land purchase message as a reprint on the Dec 6 main page with a small Reprint note; Dec 2 ~11:20 PM ET: cross-link the December 2026 Link. Updated Dec 4 2026 ~10:45 PM ET, voice: main page shows only the first paragraph, then Read Full Message and Archives (R172).',
+        lead_only=True,  # R172
     ),
 )
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.

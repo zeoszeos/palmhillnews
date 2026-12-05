@@ -24,7 +24,8 @@ SOURCES = {
         use_existing_page=True,
         sections=[dict(heading="Holiday Card box and Friday, December 18th drop-off",
                        keys=["Holiday Card box", "Friday, December 18th", "hand-deliver", "Bill Bender, Kate Wesolowski and Mike Okash"])],
-        approved_omit=[]),
+        # R170: main-page card is title + More only; those keys stay on the full-email page.
+        approved_omit=["Holiday Card box and Friday, December 18th drop-off"]),
     # R167 (Steven, Dec 4 2026): Fireside Chat letter; wording as sent.
     "2026-12-04-fireside-chat-letter.html": dict(
         subject="Fireside Chat", notice_title="Fireside Chat", use_existing_page=True,

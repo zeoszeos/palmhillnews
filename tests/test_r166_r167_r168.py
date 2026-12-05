@@ -9,13 +9,15 @@ TITLE = sr.R166_TITLE
 SECOND = sr.R166_SECOND
 
 
-def _notices(titles):
+def _notices(titles, title_only_first=True):
     rows = []
-    for title in titles:
-        rows.append(
-            f'<td style="font-weight:bold;color:#333333;text-align:left;padding-right:10px;">{title}</td>'
-            f'<div class="ph-notice-date">No date</div>'
-        )
+    for i, title in enumerate(titles):
+        row = f'<td style="font-weight:bold;color:#333333;text-align:left;padding-right:10px;">{title}</td>'
+        if i == 0 and title_only_first:
+            row += '<div style="font-size:15px;color:#333333;margin-top:3px;"><a href="https://palmhillnews.vercel.app/pages/2026-10-19-holiday-card-notice.html" style="color:#3A6B1A;white-space:nowrap;">More →</a></div>'
+        else:
+            row += '<div class="ph-notice-date">No date</div>'
+        rows.append(row)
     return "Community Notices" + "".join(rows) + "Community Stories"
 
 
@@ -32,12 +34,12 @@ def _page():
 
 
 def test_r166_pass():
-    html = _notices([TITLE, SECOND, "Recycling"])
+    html = _notices([TITLE, SECOND])
     assert sr.holiday_card_lead_problems("2026-12-06", html, _page()) == []
 
 
 def test_r166_wrong_first_fails():
-    html = _notices([SECOND, TITLE, "Recycling"])
+    html = _notices([SECOND, TITLE], title_only_first=False)
     hits = sr.holiday_card_lead_problems("2026-12-06", html, _page(), label="preview")
     assert hits and any("first Community Notice" in h for h in hits)
 
