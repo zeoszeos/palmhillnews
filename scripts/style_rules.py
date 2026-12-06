@@ -2484,6 +2484,9 @@ def chair_main_omit_problems(html, omit_list, label=""):
 R155_FROM = "2026-12-06"
 R155_GUARD = "dec6_notices_keep_problems"
 R155_DEC6_NOTICES = [
+    "Thinking of Running for the HOPH Board?",  # R186: Tony Ciaramitaro, Dec 5 3:19 PM ET; leads
+    "Holiday Cruisers luggage drop off and shuttle volunteers",  # R188: webmaster, Dec 5 4:39 PM ET
+    "Mahjong cancelled for December",  # R187: Pat Bufford webmaster, Dec 5 10:52 AM ET
     "Must drop off your holiday cards by Friday, December 18th",  # R166/R170: Oct 19 reprint, title + More only
     # R171: Christmas Greeting Reminder removed from the Dec 6 issue (page stays live)
     "Recycling",   # R164: Webmaster, Dec 4 2026 11:28 AM ET (Friday routine; pending Steven's review)
@@ -3184,7 +3187,7 @@ R166_FORBIDDEN_TITLE = "Holiday Card Drop-off"
 
 
 def holiday_card_lead_problems(issue, html, page_html="", label=""):
-    """R166: holiday card notice is first, exact title, both Friday Dec 18 deadlines, reminder is second."""
+    """R166 (amended R186): holiday card stays in Community Notices with the exact title, both Friday Dec 18 deadlines, and R170 title+More only. It no longer has to lead."""
     if not issue or issue < R166_FROM:
         return []
     from html import unescape as _ue
@@ -3195,13 +3198,10 @@ def holiday_card_lead_problems(issue, html, page_html="", label=""):
     if not titles:
         hits.append(f"R166: no Community Notices found{where}")
         return hits
-    if titles[0] != R166_TITLE:
-        hits.append(f"R166: first Community Notice is {titles[0]!r}, expected {R166_TITLE!r}{where}")
+    if R166_TITLE not in titles:
+        hits.append(f"R166: Community Notices missing {R166_TITLE!r}{where}")
     if R166_FORBIDDEN_TITLE in html or R166_FORBIDDEN_TITLE in (page_html or ""):
         hits.append(f"R166: forbidden wording {R166_FORBIDDEN_TITLE!r} is present{where}")
-    if len(titles) < 2 or titles[1] != R166_SECOND:
-        second = titles[1] if len(titles) > 1 else None
-        hits.append(f"R166: second Community Notice is {second!r}, expected {R166_SECOND!r}{where}")
     # R170: the main-page card is title + More only (no date line, no deadline teaser).
     cn = html
     i = (html or "").find("Community Notices")
@@ -4111,3 +4111,166 @@ def proof_send_target_problems(repo=None, cfg=None, send=None, forward=None):
             out.append(h)
             seen.add(h)
     return out
+
+
+# R186 (Steven, Dec 5 2026, voice): Tony Ciaramitaro's HOPH Board candidate deadline leads Community Notices.
+R186_FROM = "2026-12-06"
+R186_GUARD = "hoph_notice_lead_problems"
+R186_TITLE = "Thinking of Running for the HOPH Board?"
+R186_DATE = "Deadline: Friday, December 11, 4:00 PM"
+R186_PAGE = "2026-12-05-hoph-board-candidate-deadline-notice.html"
+R186_BODY = "If you'd like to run for the Board, you must give the Association written notice of your intent to run by Friday, December 11 at 4:00 PM."
+R186_CANDIDATES = "Candidates Night is Wednesday, January 6 at 6:30 PM in the North Clubhouse"
+R186_ELECTION = "the election is Wednesday, January 20"
+R186_COVER = "Hi Steve"
+
+
+def hoph_notice_lead_problems(issue, html, page_html="", label=""):
+    """R186: HOPH Board candidate deadline is the first Community Notice, with Tony's deadline line and resident-facing wording."""
+    if not issue or issue < R186_FROM:
+        return []
+    from html import unescape as _ue
+    import re as _re
+    where = f" in {label}" if label else ""
+    hits = []
+    titles = [t for t, _d in r143_notices_from_html(html)]
+    if not titles:
+        hits.append(f"R186: no Community Notices found{where}")
+        return hits
+    if titles[0] != R186_TITLE:
+        hits.append(f"R186: first Community Notice is {titles[0]!r}, expected {R186_TITLE!r}{where}")
+    i = (html or "").find("Community Notices")
+    j = (html or "").find("Community Stories", i) if i >= 0 else -1
+    card = html[i:j] if i >= 0 and j > i else (html or "")
+    ti = card.find(R186_TITLE)
+    if ti < 0:
+        hits.append(f"R186: title {R186_TITLE!r} missing from the Community Notices section{where}")
+    else:
+        nxt = card.find('font-weight:bold;color:#333333;text-align:left;padding-right:', ti + len(R186_TITLE))
+        row = card[ti:nxt if nxt > 0 else len(card)]
+        row_txt = _ue(_re.sub(r"<[^>]+>", " ", row))
+        if R186_DATE not in row_txt:
+            hits.append(f"R186: first notice date line must be {R186_DATE!r}{where}")
+        if not _re.search(r'href="[^"]*2026-12-05-hoph-board-candidate-deadline-notice\.html"[^>]*>More \u2192', row):
+            hits.append(f"R186: first notice must have More \u2192 to {R186_PAGE}{where}")
+    page = _ue(_re.sub(r"<[^>]+>", " ", (page_html or "")))
+    if page_html:
+        if R186_DATE not in page and "Friday, December 11, 4:00 PM" not in page:
+            hits.append(f"R186: full page missing the deadline {R186_DATE!r}{where}")
+        if R186_BODY not in page:
+            hits.append(f"R186: full page missing Tony's intent-to-run paragraph{where}")
+        if R186_CANDIDATES not in page:
+            hits.append(f"R186: full page missing {R186_CANDIDATES!r}{where}")
+        if R186_ELECTION not in page:
+            hits.append(f"R186: full page missing {R186_ELECTION!r}{where}")
+        if R186_COVER in page or "Could you add this under Community Notices" in page:
+            hits.append(f"R186: full page must not include Tony's cover note to Steve{where}")
+    return hits
+
+
+# R187 (Steven, Dec 5 2026, voice): Mahjong cancelled for December, Pat Bufford's wording.
+R187_FROM = "2026-12-06"
+R187_GUARD = "mahjong_notice_problems"
+R187_TITLE = "Mahjong cancelled for December"
+R187_DATE = "Returns: the first Wednesday of January"
+R187_PAGE = "2026-12-05-mahjong-cancelled-for-december-notice.html"
+R187_BODY = "There will be no Mahjong for the month of December. See you the first Wednesday of January."
+R187_SIG = "Pat Bufford"
+
+
+def mahjong_notice_problems(issue, html, page_html="", label=""):
+    """R187: Mahjong cancellation is a Community Notice after the HOPH deadline and Holiday Cruisers, wording as sent."""
+    if not issue or issue < R187_FROM:
+        return []
+    from html import unescape as _ue
+    import re as _re
+    where = f" in {label}" if label else ""
+    hits = []
+    titles = [t for t, _d in r143_notices_from_html(html)]
+    if R187_TITLE not in titles:
+        hits.append(f"R187: Community Notices missing {R187_TITLE!r}{where}")
+    elif titles[0] == R187_TITLE:
+        hits.append(f"R187: Mahjong cancellation must not lead Community Notices{where}")
+    if len(titles) >= 3 and titles[2] != R187_TITLE:
+        hits.append(f"R187: third Community Notice is {titles[2]!r}, expected {R187_TITLE!r}{where}")
+    i = (html or "").find("Community Notices")
+    j = (html or "").find("Community Stories", i) if i >= 0 else -1
+    card = html[i:j] if i >= 0 and j > i else (html or "")
+    ti = card.find(R187_TITLE)
+    if ti >= 0:
+        nxt = card.find('font-weight:bold;color:#333333;text-align:left;padding-right:', ti + len(R187_TITLE))
+        row = card[ti:nxt if nxt > 0 else len(card)]
+        row_txt = _ue(_re.sub(r"<[^>]+>", " ", row))
+        if R187_DATE not in row_txt:
+            hits.append(f"R187: Mahjong date line must be {R187_DATE!r}{where}")
+        if not _re.search(r'href="[^"]*2026-12-05-mahjong-cancelled-for-december-notice\.html"[^>]*>More \u2192', row):
+            hits.append(f"R187: Mahjong notice must have More \u2192 to {R187_PAGE}{where}")
+    page = _ue(_re.sub(r"<[^>]+>", " ", (page_html or "")))
+    if page_html:
+        if R187_BODY not in page:
+            hits.append(f"R187: full page missing {R187_BODY!r}{where}")
+        if R187_SIG not in page:
+            hits.append(f"R187: full page missing {R187_SIG!r}{where}")
+    return hits
+
+
+# R188 (Steven, Dec 5 2026, voice): Holiday Cruisers luggage drop-off and shuttle volunteers, Tony's wording.
+R188_FROM = "2026-12-06"
+R188_GUARD = "cruisers_notice_problems"
+R188_TITLE = "Holiday Cruisers luggage drop off and shuttle volunteers"
+R188_DATE = "Monday morning: 9:30 AM \u00b7 Return: December 16th"
+R188_PAGE = "2026-12-05-holiday-cruisers-luggage-drop-off-notice.html"
+R188_TEASER = "Hoping that you can help out the community on Monday morning when we have two busses loading up everyone who will be departing on the Jewell of the Seas from Tampa."
+R188_PHONE = "407-617-6790"
+R188_SHIP = "Jewell of the Seas"
+
+
+def cruisers_notice_problems(issue, html, page_html="", label=""):
+    """R188: Holiday Cruisers is the second Community Notice; title has no date; phone is tel: on the copy page only."""
+    if not issue or issue < R188_FROM:
+        return []
+    from html import unescape as _ue
+    import re as _re
+    where = f" in {label}" if label else ""
+    hits = []
+    titles = [t for t, _d in r143_notices_from_html(html)]
+    if R188_TITLE not in titles:
+        hits.append(f"R188: Community Notices missing {R188_TITLE!r}{where}")
+    if any("Monday morning" in t for t in titles if "Holiday Cruisers" in t or "luggage drop" in t):
+        hits.append(f"R188: Holiday Cruisers title must not include 'Monday morning'{where}")
+    if len(titles) >= 2 and titles[1] != R188_TITLE:
+        hits.append(f"R188: second Community Notice is {titles[1]!r}, expected {R188_TITLE!r}{where}")
+    i = (html or "").find("Community Notices")
+    j = (html or "").find("Community Stories", i) if i >= 0 else -1
+    card = html[i:j] if i >= 0 and j > i else (html or "")
+    ti = card.find(R188_TITLE)
+    if ti >= 0:
+        nxt = card.find('font-weight:bold;color:#333333;text-align:left;padding-right:', ti + len(R188_TITLE))
+        row = card[ti:nxt if nxt > 0 else len(card)]
+        row_txt = _ue(_re.sub(r"<[^>]+>", " ", row))
+        if R188_DATE not in row_txt:
+            hits.append(f"R188: Holiday Cruisers date line must be {R188_DATE!r}{where}")
+        if R188_PHONE in row_txt or "4076176790" in row_txt.replace("-", ""):
+            hits.append(f"R188: issue summary must not include {R188_PHONE}{where}")
+        if R188_TEASER.split(".")[0] not in row_txt and "Jewell of the Seas" not in row_txt and "two busses" not in row_txt:
+            hits.append(f"R188: main-page teaser must use Tony's wording (Jewell of the Seas / busses){where}")
+        if not _re.search(r'href="[^"]*2026-12-05-holiday-cruisers-luggage-drop-off-notice\.html"[^>]*>More \u2192', row):
+            hits.append(f"R188: Holiday Cruisers notice must have More \u2192 to {R188_PAGE}{where}")
+    page = page_html or ""
+    page_txt = _ue(_re.sub(r"<[^>]+>", " ", page))
+    if page_html:
+        if R188_SHIP not in page_txt:
+            hits.append(f"R188: full page missing {R188_SHIP!r}{where}")
+        if "busses" not in page_txt:
+            hits.append(f"R188: full page missing source spelling 'busses'{where}")
+        if "December 16th" not in page_txt:
+            hits.append(f"R188: full page missing 'December 16th'{where}")
+        if "December 7" in page_txt or "Dec 7" in page_txt:
+            hits.append(f"R188: full page must not invent 'December 7' / 'Dec 7' (not in Tony's email){where}")
+        if "????" in page_txt:
+            hits.append(f"R188: full page still has the lost-emoji '????' placeholder{where}")
+        if R188_PHONE not in page_txt:
+            hits.append(f"R188: full page missing {R188_PHONE}{where}")
+        if not _re.search(r'href="tel:\+?1?407[-.]?617[-.]?6790"', page, _re.I):
+            hits.append(f"R188: full page phone must be a tap-to-call tel: link{where}")
+    return hits

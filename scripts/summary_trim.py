@@ -9,6 +9,16 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # R186/R187/R188 (Steven, Dec 5 2026, voice): HOPH Board deadline, Holiday Cruisers, Mahjong; cut, never reworded; More → the copied email
+ ("If you&#x27;d like to run for the Board, you must give the Association written notice",
+  "If you&#x27;d like to run for the Board, you must give the Association written notice of your intent to run by Friday, December 11 at 4:00 PM.",
+  B + "2026-12-05-hoph-board-candidate-deadline-notice.html"),
+ ("Hoping that you can help out the community on Monday morning",
+  "Hoping that you can help out the community on Monday morning when we have two busses loading up",
+  B + "2026-12-05-holiday-cruisers-luggage-drop-off-notice.html"),
+ ("There will be no Mahjong for the month of December.",
+  "There will be no Mahjong for the month of December. See you the first Wednesday of January.",
+  B + "2026-12-05-mahjong-cancelled-for-december-notice.html"),
  # R170 (Steven, Dec 4 2026 ~10:45 PM ET): holiday card card is title + More only; no deadline teaser to trim.
  # R167 (Steven, Dec 4 2026): Fireside Chat letter teaser = opening sentence, wording as sent
  ("First I want thank Henry Klain,Carolyn Story and Greg Lockwood", "First I want thank Henry Klain,Carolyn Story and Greg Lockwood for initiating this meeting last evening.", B + "2026-12-04-fireside-chat-letter.html"),

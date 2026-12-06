@@ -876,7 +876,7 @@ if C.ISSUE >= _sr83.R166_FROM:
     _pg166 = _pf166.read_text(encoding="utf-8") if _pf166.exists() else ""
     for _n166, _x166 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p166 = _sr83.holiday_card_lead_problems(C.ISSUE, _x166, _pg166, label=_n166)
-        L.ok("R166", not _p166, f"{_n166}: holiday card notice leads Community Notices with the Friday, December 18th deadline" + (f" {_p166}" if _p166 else ""))
+        L.ok("R166", not _p166, f"{_n166}: holiday card notice stays in Community Notices with the Friday, December 18th deadlines (title + More only)" + (f" {_p166}" if _p166 else ""))
 
 # R167 (Steven, Dec 4 2026 9:42 PM ET): letters sit immediately before the Residents Reference Guide.
 if C.ISSUE >= _sr83.R167_FROM:
@@ -1012,6 +1012,34 @@ if C.ISSUE >= getattr(_sr83, "R183_FROM", "2026-12-06"):
 # Clark forwards from palmhillblast Gmail to the proofers only when Steven explicitly says to.
 _p185 = _sr83.proof_send_target_problems(_repo_arch)
 L.ok("R185", not _p185, "proofs are sent through MyNetWire to palmhillblast only; Gmail forward to proofers only with Steven's explicit OK" + (f" {_p185}" if _p185 else ""))
+
+
+# R186 (Steven, Dec 5 2026, voice): HOPH Board candidate deadline leads Community Notices.
+if C.ISSUE >= _sr83.R186_FROM:
+    _rp186 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _pf186 = _rp186 / "pages" / _sr83.R186_PAGE
+    _pg186 = _pf186.read_text(encoding="utf-8") if _pf186.is_file() else ""
+    for _n186, _x186 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p186 = _sr83.hoph_notice_lead_problems(C.ISSUE, _x186, _pg186, label=_n186)
+        L.ok("R186", not _p186, f"{_n186}: HOPH Board candidate deadline leads Community Notices with Tony's Friday, December 11, 4:00 PM deadline" + (f" {_p186}" if _p186 else ""))
+
+# R187 (Steven, Dec 5 2026, voice): Mahjong cancelled for December, Pat Bufford's wording.
+if C.ISSUE >= _sr83.R187_FROM:
+    _rp187 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _pf187 = _rp187 / "pages" / _sr83.R187_PAGE
+    _pg187 = _pf187.read_text(encoding="utf-8") if _pf187.is_file() else ""
+    for _n187, _x187 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p187 = _sr83.mahjong_notice_problems(C.ISSUE, _x187, _pg187, label=_n187)
+        L.ok("R187", not _p187, f"{_n187}: Mahjong cancelled for December is a Community Notice in Pat Bufford's wording" + (f" {_p187}" if _p187 else ""))
+
+# R188 (Steven, Dec 5 2026, voice): Holiday Cruisers luggage drop-off and shuttle volunteers, Tony's wording.
+if C.ISSUE >= _sr83.R188_FROM:
+    _rp188 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _pf188 = _rp188 / "pages" / _sr83.R188_PAGE
+    _pg188 = _pf188.read_text(encoding="utf-8") if _pf188.is_file() else ""
+    for _n188, _x188 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p188 = _sr83.cruisers_notice_problems(C.ISSUE, _x188, _pg188, label=_n188)
+        L.ok("R188", not _p188, f"{_n188}: Holiday Cruisers notice is second, source wording, phone tel: on the copy page only" + (f" {_p188}" if _p188 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)

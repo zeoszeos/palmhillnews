@@ -17,6 +17,31 @@ Usage: python3 scripts/source_sections.py ISSUE.html [...]   (exit 1 on any fail
 import re, sys, html as H
 BASE = "https://palmhillnews.vercel.app/pages/"
 SOURCES = {
+    # R186 (Steven, Dec 5 2026): Tony Ciaramitaro HOPH Board candidate deadline; one email = one notice; cover note not published.
+    "2026-12-05-hoph-board-candidate-deadline-notice.html": dict(
+        subject="Thinking of Running for the HOPH Board?",
+        notice_title="Thinking of Running for the HOPH Board?",
+        use_existing_page=True,
+        sections=[dict(heading="HOPH Board candidate deadline Friday, December 11, 4:00 PM",
+                       keys=["intent to run", "Friday, December 11", "4:00 PM"]),
+                  dict(heading="Candidates Night and the election",
+                       keys=["Candidates Night", "January 6", "January 20"])],
+        # Main-page teaser is the first source sentence (R18); Candidates Night stays on the full-email page.
+        approved_omit=["Candidates Night and the election"]),
+    # R188 (Steven, Dec 5 2026): Holiday Cruisers luggage drop-off and shuttle volunteers; one email = one notice.
+    "2026-12-05-holiday-cruisers-luggage-drop-off-notice.html": dict(
+        subject="Holiday Cruisers luggage drop off and shuttle volunteers Monday morning",
+        notice_title="Holiday Cruisers luggage drop off and shuttle volunteers",
+        use_existing_page=True,
+        sections=[dict(heading="Holiday Cruisers luggage drop-off and shuttle volunteers",
+                       keys=["Jewell of the Seas", "busses", "Monday morning"])],
+        # Main-page teaser is a mid-sentence R18 cut of the first source paragraph; keys stay on the full-email page.
+        approved_omit=["Holiday Cruisers luggage drop-off and shuttle volunteers"]),
+    # R187 (Steven, Dec 5 2026): Mahjong cancelled for December, Pat Bufford wording; one email = one notice.
+    "2026-12-05-mahjong-cancelled-for-december-notice.html": dict(
+        subject="Mahjong cancelled for December", notice_title="Mahjong cancelled for December", use_existing_page=True,
+        sections=[dict(heading="No Mahjong for December, returns the first Wednesday of January",
+                       keys=["no Mahjong", "first Wednesday of January"])], approved_omit=[]),
     # R166 (Steven, Dec 4 2026): Oct 19 holiday card reprint; one email = one notice; deadlines updated to Friday, December 18th.
     "2026-10-19-holiday-card-notice.html": dict(
         subject="Send holiday cards to neighbors, no stamps needed",

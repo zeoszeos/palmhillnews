@@ -51,6 +51,9 @@ FIX = {  # R-rules with a specific fix line (others: rule title from STYLE-RULES
     "R183": "drop 'clear bags required' from R173_BULLETS; rebuild, never hand-edit HTML",
     "R184": "set R173_BULLETS to the exact sentence 'Collection hours are from 8 AM to 4 PM.' once, drop the bags-out-by-8 line, keep the Debris/brush call number; rebuild",
     "R185": "record the two-stage proof procedure in config/proof_send.json (MyNetWire proof_send to palmhillblast only; Gmail proof_forward to Susan To and Tony/Chuck/Jean/Gail/Lisa/Teri Cc, exact opening note, explicit Steven OK); do not change issue HTML",
+    "R186": "set FIRST_NOTICE and the first NOTICES row to HOPH_TITLE with Tony's deadline date line and resident-facing paragraph; link More to the HOPH copy page; do not publish the Hi Steve cover note; rebuild, never hand-edit HTML",
+    "R187": "add the Mahjong cancellation as a Community Notice after HOPH and Holiday Cruisers, using Pat Bufford's wording and the Returns date line; rebuild, never hand-edit HTML",
+    "R188": "add the Holiday Cruisers notice as the second Community Notice, title without Monday morning, date line in Tony's wording, teaser without the phone, tel: link on the copy page; rebuild, never hand-edit HTML",
 "R161": "comment out (do not delete) any code that reads or applies PH Newsletter Gmail labels and add the R161 retirement comment; emails are identified by sender per R158; do not change issue content or HTML; the gotwicz exclusion folder is a separate open item the builder does not check",
 
     "R159": "when STORY is empty the Community Stories section must be fully hidden (no header, no placeholder); when STORY is set, the section must show a row with More →, Listen and a date line. Do not use STORY_OMIT_APPROVED as a gate. Never hand-edit the HTML",

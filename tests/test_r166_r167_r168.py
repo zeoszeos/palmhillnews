@@ -38,10 +38,20 @@ def test_r166_pass():
     assert sr.holiday_card_lead_problems("2026-12-06", html, _page()) == []
 
 
-def test_r166_wrong_first_fails():
-    html = _notices([SECOND, TITLE], title_only_first=False)
+def test_r166_missing_card_fails():
+    html = _notices([SECOND], title_only_first=False)
     hits = sr.holiday_card_lead_problems("2026-12-06", html, _page(), label="preview")
-    assert hits and any("first Community Notice" in h for h in hits)
+    assert hits and any("missing" in h for h in hits)
+
+
+def test_r166_card_may_follow_other_notices():
+    html = _notices([SECOND, TITLE], title_only_first=False)
+    # second row is the holiday card; give it title + More only (R170)
+    html = html.replace(
+        TITLE + '</td><div class="ph-notice-date">No date</div>',
+        TITLE + '</td><div style="font-size:15px;color:#333333;margin-top:3px;"><a href="https://palmhillnews.vercel.app/pages/2026-10-19-holiday-card-notice.html" style="color:#3A6B1A;white-space:nowrap;">More →</a></div>',
+    )
+    assert sr.holiday_card_lead_problems("2026-12-06", html, _page()) == []
 
 
 def test_r167_placement():
