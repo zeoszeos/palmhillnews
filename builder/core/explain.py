@@ -44,7 +44,7 @@ FIX = {  # R-rules with a specific fix line (others: rule title from STYLE-RULES
     "R176": "set reprint[headline] to the bold Palm Hill's Land Purchase Initiative line in apply_president_reprint (r176_headline_html); rebuild, never hand-edit HTML",
     "R177": "move Fireside Chat to the end of NOTICES, set LETTERS = [], rebuild; do not create a standalone section",
     "R178": "set STORY thumbnail (Wheel of Fortune photo, 90-110px, absolute URL, alt text) and rebuild; keep both photos on the article page",
-    "R179": 'set CHAIR_ARCHIVE_ONLY = ["Golf Advisory Committee"] so chair_cards keeps the title and one Committee Report Archives link and drops body, date, Listen and Read Full Report; leave the report page in place; rebuild, never hand-edit HTML',
+    "R179": 'set CHAIR_ARCHIVE_ONLY = ["Golf Advisory Committee"] and LOCKED CHAIR_EXPECTED = {} so chair_cards omits the title line and the placeholder; keep the heading and one Committee Report Archives link; leave the report page in place and do not edit the archive page; rebuild, never hand-edit HTML',
     "R180": "after apply_president_summary, move the From the Board President section to immediately after Committee Chair Reports (move_section_after); update run_checks ORDER; rebuild, never hand-edit HTML",
     "R181": "wrap the trash box title in apply_trash_title_link with the absolute palm-hill-trash-recycling.html URL, same text style; rebuild, never hand-edit HTML",
     "R182": "after LINKS_SEVEN, drop the Palm Hill Trash/Recycling bullet from Helpful Webpages (it is the R181 title link); expect 6 links from Dec 6; rebuild",

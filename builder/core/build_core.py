@@ -352,18 +352,17 @@ def chair_cards():
         print("chair reports omitted from main page (R154):", [(c[0], c[1]) for c in shown if c not in _kept])
         shown = _kept
     # President's Message + weekly/monthly Manager reports: stay until replaced by a newer one or Steven overrides (no age cutoff)
-    if not shown:   # R104b (Steven, Nov 12 2026): keep the heading; body is the one placeholder line
-        out.append(f'<tr style="background:{bg(0)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;">'
-                   f'<div style="font-size:15px;color:#333333;">No reports this week.</div></td></tr>')
     _archive_only = set(globals().get("CHAIR_ARCHIVE_ONLY") or [])
+    if _archive_only:
+        _hidden179 = [c for c in shown if c[0] in _archive_only]
+        shown = [c for c in shown if c[0] not in _archive_only]
+        if _hidden179:
+            print("chair report titles omitted from main page (R179):", [(c[0], c[1]) for c in _hidden179])
+    if not shown:
+        if not _archive_only:   # R104b: placeholder only when the section is empty and not archives-only (R179)
+            out.append(f'<tr style="background:{bg(0)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;">'
+                       f'<div style="font-size:15px;color:#333333;">No reports this week.</div></td></tr>')
     for i, (t, d, s, full, lis) in enumerate(sorted(shown, key=lambda c: c[1], reverse=True)):
-        if t in _archive_only:
-            # R179: keep the committee title; drop body, date, Listen and Read Full Report.
-            # The section footer still adds one Committee Report Archives → link.
-            out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;{LEFTBAR}">'
-                       f'<div style="font-size:16px;line-height:20px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{escape(t)}</div>'
-                       f'</td></tr>')
-            continue
         out.append(f'<tr style="background:{bg(i)};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;{LEFTBAR}">'
                    # R63 (Steven Oct 24 2026): Listen on the card's TITLE line, right-justified (like the other sections), not beside Read Full Report
                    f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr><td valign="top" align="left" style="font-size:16px;line-height:20px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{escape(t)}</td>'

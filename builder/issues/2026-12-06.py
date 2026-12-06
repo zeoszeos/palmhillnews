@@ -121,12 +121,10 @@ LOCKED = {
         'Christmas Golf Cart Route',
         'Fireside Chat',  # R177: last Community Notice
     ],
-    # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, voice: "you can leave in the November 10th one"):
-    # main-page Chair Reports keeps the Golf Advisory title; the Nov 10 body is archives-only (R179).
-    # Communications Nov 9 stays in the archive and on its report page (R154 CHAIR_MAIN_OMIT).
-    "CHAIR_EXPECTED": {
-        'Golf Advisory Committee': 'During winter play, use the cart path to allow grass to grow. The 90-degree rule is enforced.',
-    },
+    # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, then Dec 5 2026 ~2:48 AM ET, voice):
+    # main-page Chair Reports keeps the heading and the Committee Report Archives link only.
+    # No Golf Advisory title line (R179). Communications Nov 9 stays in the archive (R154).
+    "CHAIR_EXPECTED": {},
 }
 
 # =====================================================================================================================
@@ -1604,14 +1602,14 @@ ICE_SOURCE_LABEL = "Oct P&E Committee Report"         # R60c linked Source wordi
 # R92 (Steven Oct 30 2026 11:40 AM): Events - Next Week (Nov 8-14) directly under This Week; label derived from ISSUE (L08).
 NEXT_WEEK_SECTION = True
 UPCOMING_LABEL_EXPECTED = None   # unused with NEXT_WEEK_SECTION (was stale Oct 25 carry-over "November 1 through November 22")
-CHAIR_DATES_EXPECTED = []   # R179: archive-only Golf Advisory card has no date line
-CHAIR_DATES_LABEL = "archive-only Golf Advisory: no date on the card (R179)"
+CHAIR_DATES_EXPECTED = []   # R179: no chair card on the main page
+CHAIR_DATES_LABEL = "no chair-report date lines on the main page (R179)"
 RECURRING_CHECK_LABEL = "Recurring: Dec 6 through January 4, 2027, By Date/Name/Location pages"
 # R154: Communications Nov 9 off the main page only; report page and archive row stay.
 CHAIR_MAIN_OMIT = [("Communications Committee", "2026-11-09")]
-# R179 (Steven, Dec 5 2026 ~1:26 AM ET, voice): Golf Advisory keeps its title on the main page but the
-# report body, date, Listen and Read Full Report come off; one Committee Report Archives → link stays.
-# The Nov 10 report page and its listen page stay published (R10).
+# R179 (Steven, Dec 5 2026 ~2:48 AM ET, voice): Golf Advisory is off the main page entirely (no title
+# line). The heading and one Committee Report Archives → link stay. The Nov 10 report page and its
+# listen page stay published (R10); the committee-reports archive page is not edited.
 CHAIR_ARCHIVE_ONLY = ["Golf Advisory Committee"]
 
 # R100 (Steven Oct 31 2026 6:07 PM "Drop community notice"): Tony's Facebook group notice off the main page; Did You Know item kept.
@@ -1666,7 +1664,7 @@ PRESIDENT = dict(
     ),
 )
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
-# R179: Golf Advisory Committee title stays on the main page; the Nov 10 body is in the archives only.
+# R179: Golf Advisory Committee is off the main page (no title line); the Nov 10 report stays in the archives.
 # Communications Committee Nov 9 stays in the archive only (R154).
 
 
