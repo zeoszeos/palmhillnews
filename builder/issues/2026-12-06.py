@@ -112,7 +112,10 @@ NOTICES_KEEP_FROM_PREVIOUS = ["Palm Hill Annual Golf Cart Parade",   # Sat Dec 1
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
-    "NOTICES_EXPECTED": [   # R130/R155/R162/R164/R165/R166: holiday card lead, then Friday Dec 4 notices
+    "NOTICES_EXPECTED": [   # R130/R186/R187/R188: HOPH Board deadline leads; then Dec 5 notices; holiday card stays; Fireside last
+        'Thinking of Running for the HOPH Board?',
+        'Holiday Cruisers luggage drop off and shuttle volunteers',
+        'Mahjong cancelled for December',
         'Must drop off your holiday cards by Friday, December 18th',
         'Recycling',
         'Election Inspectors',
@@ -596,6 +599,59 @@ FIRE_SHORT = "First I want thank Henry Klain,Carolyn Story and Greg Lockwood for
 FIRE_DATE = "Friday, Dec 4, 2026"
 FIRE_SOURCE = "Source: Palm Hill webmaster notice, Dec 4, 2026, copied as sent. Only the per-recipient unsubscribe link was left out."
 FIRE_BLOCKS = [("p", FIRE_P1), ("p", FIRE_P2), ("p", FIRE_P3), ("p", FIRE_P4), ("p", FIRE_P5), ("p", FIRE_P6)]
+
+# R186 (Steven, Dec 5 2026, voice): Tony Ciaramitaro's HOPH Board candidate deadline leads Community Notices.
+# Source: tonysee99@outlook.com to palmhillblast, Sat Dec 5 2026 3:19 PM ET, message 1a247dca2b88d1bf.
+# Resident-facing block only (the "Hi Steve / add this under Community Notices" cover note is not published).
+WM_COPY_HOPH = "2026-12-05-hoph-board-candidate-deadline-notice.html"
+HOPH_TITLE = "Thinking of Running for the HOPH Board?"
+HOPH_SUBJECT = "Thinking of Running for the HOPH Board?"
+HOPH_SENT = "Saturday, Dec 5, 2026, 3:19 PM ET"
+HOPH_DEADLINE = "Deadline: Friday, December 11, 4:00 PM"
+HOPH_BODY = ("If you'd like to run for the Board, you must give the Association written notice of your intent to run by Friday, December 11 at 4:00 PM. "
+             "The easiest way is the \"Submit an Intent to Run Form\" button in the Association's \"Call for Candidates\" email from GetQuorum, sent November 21. "
+             "You can also upload a one-page information sheet with your qualifications or platform. "
+             "Candidates Night is Wednesday, January 6 at 6:30 PM in the North Clubhouse, and the election is Wednesday, January 20.")
+HOPH_SOURCE = "Source: email from Tony Ciaramitaro, Dec 5, 2026; wording copied as sent."
+HOPH_SOURCE_LABEL = "Tony Ciaramitaro"
+HOPH_DATE = HOPH_DEADLINE
+
+# R188 (Steven, Dec 5 2026, voice): Holiday Cruisers luggage drop-off and shuttle volunteers.
+# Webmaster notice to leonowicz/gotwicz (not palmhillblast), Sat Dec 5 2026 4:39 PM ET, message 1a24825e3aceab03.
+# Title drops the source's "Monday morning" (R93). Date line uses Tony's wording; Dec 7 is Steven's confirmation, not in the email.
+# The "????" after "no luggage handling involved!" was a lost emoji and is omitted (R101f).
+# Phone 407-617-6790 is tap-to-call on the copy page only (R21/R114: issue summaries never carry phone numbers).
+WM_COPY_CRUISERS = "2026-12-05-holiday-cruisers-luggage-drop-off-notice.html"
+CRUISERS_TITLE = "Holiday Cruisers luggage drop off and shuttle volunteers"
+CRUISERS_SUBJECT = "Holiday Cruisers luggage drop off and shuttle volunteers Monday morning"
+CRUISERS_SENT = "Saturday, Dec 5, 2026, 4:39 PM ET"
+CRUISERS_DATE = "Monday morning: 9:30 AM \u00b7 Return: December 16th"  # R148: start only; 10:30 AM stays on the copy page
+CRUISERS_P1 = "Hello Palm Hillers.... Holiday Cruisers and Landlubbers..."
+CRUISERS_P2 = "Hoping that you can help out the community on Monday morning when we have two busses loading up everyone who will be departing on the Jewell of the Seas from Tampa."
+CRUISERS_P3 = "Trying to get everyone in and out of the South Clubhouse parking lot that morning, along with those who were otherwise planning on parking there, will become a bit of a logistical challenge. And frankly, all of our cars won't fit in the lot, and/or will fill it to near capacity."
+CRUISERS_P4 = "So..... we have had a wonderful suggestion from one of our resident geniuses to try and muster up a few volunteers who won't be sailing with the group to help shuttle folks from the lot, after luggage has been dropped off, and follow them back to their houses to drop off their car and return them to the lot."
+CRUISERS_P5 = "Cruisers ------ please plan on this routine if at all possible!"
+CRUISERS_P6 = "Neighbors ------- we could really use the help if you are available! You can either use your car or a golf cart as there should be no luggage handling involved!"
+CRUISERS_P7 = "When we return on December 16th, we are asking for volunteers to help do the same in reverse."
+CRUISERS_P8 = "Please call Tony Ciaramitaro at 407-617-6790 if you would consider volunteering to help shuttle folks on Monday morning from 9:30 AM to about 10:30 AM, and/or the following Wednesday, 12/16. I would anticipate that we would optimally need about 6 to 10 drivers to shuttle."
+CRUISERS_P9 = "Huge thanks in advance to everyone!"
+CRUISERS_SIG = "Tony Ciaramitaro"
+CRUISERS_ROLE = "Outside Entertainment"
+CRUISERS_PHONE = "407-617-6790"
+CRUISERS_TEASER = CRUISERS_P2
+CRUISERS_SOURCE = "Source: Palm Hill webmaster notice, Dec 5, 2026, copied as sent. Only the per-recipient unsubscribe link was left out."
+
+# R187 (Steven, Dec 5 2026, voice): Mahjong cancelled for December, Pat Bufford webmaster notice.
+# To leonowicz (not palmhillblast), Sat Dec 5 2026 10:52 AM ET, message 1a246e81ae6e4b76. Do not calendar-check this item.
+WM_COPY_MAHJONG = "2026-12-05-mahjong-cancelled-for-december-notice.html"
+MAHJONG_TITLE = "Mahjong cancelled for December"
+MAHJONG_SUBJECT = "Mahjong cancelled for December"
+MAHJONG_SENT = "Saturday, Dec 5, 2026, 10:52 AM ET"
+MAHJONG_BODY = "There will be no Mahjong for the month of December. See you the first Wednesday of January."
+MAHJONG_SIG = "Pat Bufford"
+MAHJONG_DATE = "Returns: the first Wednesday of January"
+MAHJONG_SOURCE = "Source: Palm Hill webmaster notice, Dec 5, 2026, copied as sent. Only the per-recipient unsubscribe link was left out."
+
 # Cantata: Webmaster gotwicz 1a23da6812c4ac00, Thu Dec 3 2026 3:43 PM ET. Second source on the calendar row only.
 WM_COPY_LOVE = "2026-12-03-love-came-down-a-christmas-story-notice.html"
 LOVE_SUBJECT = "\u201cLove Came Down\u201d - A Christmas Story"
@@ -625,6 +681,31 @@ FAR_FUTURE_EVENTS = [dict(kicker="Save the Date", title=GOLFFORE_TITLE, date="20
                           source_label="Webmaster", source_page=WM_COPY_GOLFFORE)]
 
 WM_COPIES = [
+    # R186/R188/R187: Dec 5 HOPH Board deadline, Holiday Cruisers, Mahjong cancellation (pages + notices).
+    (WM_COPY_HOPH, HOPH_SUBJECT, HOPH_SENT, [
+        ("h", HOPH_DEADLINE),
+        ("p", HOPH_BODY),
+        ("p", "Thanks!"),
+        ("p", "Tony")],
+        dict(source=HOPH_SOURCE, title=HOPH_TITLE, sender="Tony Ciaramitaro")),
+    (WM_COPY_CRUISERS, CRUISERS_SUBJECT, CRUISERS_SENT, [
+        ("p", CRUISERS_P1),
+        ("p", CRUISERS_P2),
+        ("p", CRUISERS_P3),
+        ("p", CRUISERS_P4),
+        ("p", CRUISERS_P5),
+        ("p", CRUISERS_P6),
+        ("p", CRUISERS_P7),
+        ("p", CRUISERS_P8),
+        ("p", CRUISERS_P9),
+        ("p", CRUISERS_SIG),
+        ("p", CRUISERS_ROLE),
+        ("p", CRUISERS_PHONE)],
+        dict(source=CRUISERS_SOURCE, title=CRUISERS_TITLE)),
+    (WM_COPY_MAHJONG, MAHJONG_SUBJECT, MAHJONG_SENT, [
+        ("p", MAHJONG_BODY),
+        ("p", MAHJONG_SIG)],
+        dict(source=MAHJONG_SOURCE, title=MAHJONG_TITLE)),
     # R166: Oct 19 holiday card reprint (page + notice). Then R165 greeting, R164 Recycling / Election Inspectors.
     (WM_COPY_CARD, CARD_SUBJECT, CARD_SENT, [
         ("p", CARD_OPEN),
@@ -983,7 +1064,11 @@ SOUTHREC_TEASER = "The South Recreation Club has positions available for the 202
 HOLIDAY_TITLE = "A convenient way to send holiday cards for Palm Hill residents"  # Steven correction Oct 24 11:39 AM: exact main-page title (R60b guard)
 HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community."  # flyer's own words, verbatim
 NOTICES = [
-    # R166: holiday card reprint leads; R165 Christmas Greeting Reminder is second.
+    # R186: HOPH Board candidate deadline leads. Then R188 Holiday Cruisers, R187 Mahjong, then the holiday card (R166/R170).
+    (HOPH_TITLE, HOPH_BODY, HOPH_SOURCE_LABEL, BASE + WM_COPY_HOPH),
+    (CRUISERS_TITLE, CRUISERS_TEASER, "Webmaster", BASE + WM_COPY_CRUISERS),
+    (MAHJONG_TITLE, MAHJONG_BODY, "Webmaster", BASE + WM_COPY_MAHJONG),
+    # R166/R170: Oct 19 holiday card reprint (title + More only). R171 greeting reminder is off this issue.
     (CARD_TITLE, CARD_SHORT, "Webmaster", BASE + WM_COPY_CARD),
     # R171: Christmas Greeting Reminder removed from this issue (page WM_COPY_GREET stays live).
     # R164 Friday Dec 4 2026: Recycling 11:28 AM ET, then Election Inspectors 9:24 AM ET.
@@ -1103,6 +1188,9 @@ NOTICE_TITLE_DATE_APPROVED = {
 }
 NOTICE_TITLE_ONLY = {CARD_TITLE}  # R170: title + More → only; no date line, no teaser
 NOTICE_DATE_LINE = {
+    HOPH_TITLE: HOPH_DATE,  # R186/R93: Tony's deadline line, tokens as written on the source page
+    CRUISERS_TITLE: CRUISERS_DATE,  # R188/R93: Tony's Monday morning hours and December 16th (no "Dec 7" in source wording)
+    MAHJONG_TITLE: MAHJONG_DATE,  # R187/R93: return wording from Pat Bufford's notice
     FIRE_TITLE: "Sent: Friday, Dec 4, 2026, 11:54 AM ET",  # R177/R93: labeled date line, words from the source Sent line
     GREET_TITLE: GREET_DATE,  # kept for the live page; the reminder is off this issue (R171)
     INSPECT_TITLE: INSPECT_DATE,  # R164: source dates only; the 10 am–3 pm range stays off this line (R148)
@@ -1529,7 +1617,14 @@ R66C_SOURCE_JSON = "builder/oct18/data/dyk-traffic-rules-source.json"; R66C_ROW_
 R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators under 16", "motorcycles", "golf cart registration"]
 
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
-NOTICE_ARCHIVE_ROWS = [dict(date="2026-12-06", id="2026-10-19-holiday-card", title=CARD_TITLE,
+NOTICE_ARCHIVE_ROWS = [
+                dict(date="2026-12-06", id="2026-12-05-hoph-board-candidate-deadline", title=HOPH_TITLE,
+                     text=HOPH_BODY, page=WM_COPY_HOPH, source="Email from Tony Ciaramitaro, Dec 5", issues=["2026-12-06"]),
+                dict(date="2026-12-06", id="2026-12-05-holiday-cruisers-luggage-drop-off", title=CRUISERS_TITLE,
+                     text=CRUISERS_TEASER, page=WM_COPY_CRUISERS, source="Palm Hill Webmaster notice, Dec 5", issues=["2026-12-06"]),
+                dict(date="2026-12-06", id="2026-12-05-mahjong-cancelled-for-december", title=MAHJONG_TITLE,
+                     text=MAHJONG_BODY, page=WM_COPY_MAHJONG, source="Palm Hill Webmaster notice, Dec 5", issues=["2026-12-06"]),
+                dict(date="2026-12-06", id="2026-10-19-holiday-card", title=CARD_TITLE,
                      text=CARD_SHORT, page=WM_COPY_CARD, source="Palm Hill Webmaster notice, Oct 19 (drop-off date updated Dec 4)", issues=["2026-12-06"]),
                 # R171: Christmas Greeting Reminder is off this issue; do not add a Dec 6 archive row. Page stays live.
                 dict(date="2026-12-06", id="2026-12-06-recycling", title=RECYCLE_TITLE,
@@ -1627,7 +1722,7 @@ VOTE_BANNER = dict(heading="\u2605 Don't forget to vote on Tuesday, November 3!"
 TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
-FIRST_NOTICE = CARD_TITLE  # R103/R166/R170: Oct 19 holiday card reprint leads (title + More only)
+FIRST_NOTICE = HOPH_TITLE  # R103/R186: HOPH Board candidate deadline leads Community Notices
 # R167 Letters section is empty this week (R177): Fireside Chat moved to the end of Community Notices.
 LETTERS = []
 
