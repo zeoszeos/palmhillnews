@@ -17,6 +17,21 @@ Usage: python3 scripts/source_sections.py ISSUE.html [...]   (exit 1 on any fail
 import re, sys, html as H
 BASE = "https://palmhillnews.vercel.app/pages/"
 SOURCES = {
+    # Dec 13 draft (Dec 10 2026 review build, pending Steven): two Webmaster emails; one email = one notice.
+    "2026-12-06-want-to-be-involved-in-candidates-night-notice.html": dict(
+        subject="Want to be involved in Candidates Night?", notice_title="Want to be involved in Candidates Night?", use_existing_page=True,
+        sections=[dict(heading="Shareholders invited; a question box in each clubhouse",
+                       keys=["Shareholders", "box placed in each clubhouse"]),
+                  dict(heading="How questions are used and answered",
+                       keys=["bowls", "forwarded to the candidates", "one on one"])],
+        approved_omit=["How questions are used and answered"]),
+    "2026-12-05-corn-hole-equipment-notice.html": dict(
+        subject="Corn Hole Equipment", notice_title="Corn Hole Equipment", use_existing_page=True,
+        sections=[dict(heading="Cornhole courts open any time",
+                       keys=["cornhole", "behind the tennis courts"]),
+                  dict(heading="Equipment in the shed",
+                       keys=["3 sets of boards", "shed", "return everything"])],
+        approved_omit=["Equipment in the shed"]),
     # R186 (Steven, Dec 5 2026): Tony Ciaramitaro HOPH Board candidate deadline; one email = one notice; cover note not published.
     "2026-12-05-hoph-board-candidate-deadline-notice.html": dict(
         subject="Thinking of Running for the HOPH Board?",

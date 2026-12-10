@@ -4274,3 +4274,26 @@ def cruisers_notice_problems(issue, html, page_html="", label=""):
         if not _re.search(r'href="tel:\+?1?407[-.]?617[-.]?6790"', page, _re.I):
             hits.append(f"R188: full page phone must be a tap-to-call tel: link{where}")
     return hits
+
+
+# R189 (Steven, Dec 10 2026): proof timing. Susan Fisher's proof goes out Friday evening after the main build, every week; Saturday
+# stays the content deadline; items added after the proof get a short update email to Susan (drafted for Steven's OK), not a full re-proof.
+R189_FROM = "2026-12-13"
+R189_GUARD = "proof_timing_rule_problems"
+R189_REQUIRED_PHRASES = (
+    "Susan Fisher's proof goes out Friday evening after the main build, every week",
+    "Saturday remains the content deadline",
+    "short update email to Susan (drafted for Steven's OK)",
+    "rather than a full re-proof",
+)
+def _r189_rule_text(repo=None):
+    for line in (_repo_root(repo) / "STYLE-RULES.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("| R189 |"):
+            return line
+    return ""
+def proof_timing_rule_problems(repo=None):
+    """R189: STYLE-RULES.md carries the Friday-evening proof / Saturday-deadline rule with every required phrase."""
+    rule = _r189_rule_text(repo)
+    if not rule:
+        return ["R189: STYLE-RULES.md has no R189 proof-timing row"]
+    return [f"R189: the rule row must say {ph!r}" for ph in R189_REQUIRED_PHRASES if ph not in rule]

@@ -9,6 +9,14 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # Dec 13 draft (Dec 10 2026 review build, pending Steven): Candidates Night, Corn Hole Equipment;
+ # cut, never reworded; More -> the copied Webmaster email
+ ("Shareholders are invited to be involved in the candidates’ night event.",
+  "Shareholders are invited to be involved in the candidates’ night event. There will be a box placed in each clubhouse",
+  B + "2026-12-06-want-to-be-involved-in-candidates-night-notice.html"),
+ ("If you want to practice or just play cornhole you can anytime!",
+  "If you want to practice or just play cornhole you can anytime! Palm Hill has cornhole courts located behind the tennis courts.",
+  B + "2026-12-05-corn-hole-equipment-notice.html"),
  # R186/R187/R188 (Steven, Dec 5 2026, voice): HOPH Board deadline, Holiday Cruisers, Mahjong; cut, never reworded; More → the copied email
  ("If you&#x27;d like to run for the Board, you must give the Association written notice",
   "If you&#x27;d like to run for the Board, you must give the Association written notice of your intent to run by Friday, December 11 at 4:00 PM.",

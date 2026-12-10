@@ -92,6 +92,7 @@ write_set(rec, "recurring-activities", "Recurring Meetings &amp; Events")
 if getattr(C, "ALL_EVENTS_PAGE", False):
     allev = sorted([e for e in events if e.get("status") == "CONFIRMED" and e.get("name") != "Private Event" and not reserved_only_name(e.get("name")) and "test" not in e["name"].lower()
                     and RECURRING[0] <= e["date"] <= RECURRING[1] and not e.get("recurring") and e["name"] not in AS_RECURRING
+                    and (e["date"], e["name"]) not in {(x["date"], x["name"]) for x in events if x.get("recurring")}  # R79b: same title already on Recurring that day
                     and not re.search(r"\bcommittee\b|\bboard of directors\b", e["name"], re.I) and e.get("category") != "CLOSURE" and not e.get("allDay")
                     and (e.get("category") != "Meetings" or e["name"] in ({"Palm Hill MasterPlan Team"} | {str(x).strip() for x in (getattr(C, "EVENTS_FROM_MEETINGS_CATEGORY", None) or []) if str(x).strip()}))], key=k)  # R152
     allev = sorted(collapse_multiday(allev, events), key=k)  # R124
