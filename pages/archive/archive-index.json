@@ -1200,6 +1200,22 @@
       "items": [
         {
           "date": "2026-12-13",
+          "title": "2027 Election Candidates",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-11-election-candidates-notice.html",
+          "issues": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "title": "Golf Course Closed",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-11-golf-course-closed-notice.html",
+          "issues": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "date": "2026-12-13",
           "title": "Want to be involved in Candidates Night?",
           "url": "https://palmhillnews.vercel.app/pages/2026-12-06-want-to-be-involved-in-candidates-night-notice.html",
           "issues": [

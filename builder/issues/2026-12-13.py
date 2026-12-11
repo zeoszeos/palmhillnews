@@ -95,6 +95,8 @@ R60C_ICE_NOTICE = False               # the ice machine notice is dropped for No
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
     "NOTICES_EXPECTED": [   # Dec 13 DRAFT: two new Webmaster notices, newest first; R130 drops all Dec 6 notices
+        '2027 Election Candidates',
+        'Golf Course Closed',
         'Want to be involved in Candidates Night?',
         'Corn Hole Equipment',
     ],
@@ -666,6 +668,33 @@ CORNHOLE_EQ_SHORT = CORNHOLE_EQ_TEASER
 CORNHOLE_EQ_NO_DATE_NOTE = "Dec 13 draft: the Sullivans' Dec 5 Webmaster email is standing information with no date (flagged for Steven)"
 CORNHOLE_EQ_SOURCE = "Source: Palm Hill webmaster notice, Dec 5, 2026, copied as sent. Only the per-recipient unsubscribe link was left out."
 
+# ---------- Dec 13 Friday-evening additions (Webmaster + RPM, gotwicz, swept Fri Dec 11 2026 ~6:30 PM ET; pending Steven) ----------
+# 2027 Election Candidates: RPM gotwicz 1a266ec0493ad508, Fri Dec 11 2026 4:04 PM ET. Words copied as sent (names one per line on the copy page).
+WM_COPY_ELECT = "2026-12-11-election-candidates-notice.html"
+ELECT_TITLE = "2027 Election Candidates"
+ELECT_SUBJECT = "[#XN9945971] Message from Home Owners of Palm Hill, Inc - 2027 Election Candidates"
+ELECT_SENT = "Friday, Dec 11, 2026, 4:04 PM ET"
+ELECT_P1 = "The following people are your candidates for the upcoming 2026 Board election."
+ELECT_NAMES = ["Philip Bloom", "Carmen Foti", "Theresa MacGilvray", "Lisa McClure", "Gordon Sanford", "Charles Silcox"]
+ELECT_P2 = "The second notice of the annual meeting will be emailed or mailed to you no later than December 21, 2026."
+ELECT_TEASER = ELECT_P1   # R18: first source sentence (3-line cap); the second-notice date is on the date line
+ELECT_SHORT = ELECT_TEASER
+ELECT_DATE = "Second notice of the annual meeting: no later than December 21, 2026"
+# Golf Course Closed: Webmaster gotwicz 1a2663d33d1e5019, Fri Dec 11 2026 12:53 PM ET. The email subject ("Golf Course Closed Dec 16 & 17th")
+# carries dates, so the main-page title drops them (R93); the copy page keeps the subject as sent. Title is a placeholder for Steven to confirm.
+WM_COPY_GOLFCLOSE = "2026-12-11-golf-course-closed-notice.html"
+GOLFCLOSE_TITLE = "Golf Course Closed"
+GOLFCLOSE_SUBJECT = "Golf Course Closed Dec 16 & 17th"
+GOLFCLOSE_SENT = "Friday, Dec 11, 2026, 12:53 PM ET"
+GOLFCLOSE_P1 = ("The Golf Course will be closed starting at 4PM, Wednesday, December 16, 2026 through 7AM Thursday, December 17, 2026.  "
+                "The Golf Course Superintendent and staff will be spraying chemicals for Dollar Weed and watering the course through the night. "
+                "For the safety of everyone and protecting the Golf Course, Walking or Driving on the golf course, including Putting Green area, during this time is prohibited.  "
+                "Play will resume after 7AM on Thursday, December 17th.")
+GOLFCLOSE_P2 = "Any questions, please reach out to Randy Mitchell."
+GOLFCLOSE_TEASER = "The Golf Course will be closed starting at 4PM, Wednesday, December 16, 2026 through 7AM Thursday, December 17, 2026."   # R18: first source sentence
+GOLFCLOSE_SHORT = GOLFCLOSE_TEASER
+GOLFCLOSE_DATE = "Closed starting: 4PM, Wednesday, December 16, 2026"   # R148: start time only; the 7AM reopening is in the teaser and on the copy page
+
 # Cantata: Webmaster gotwicz 1a23da6812c4ac00, Thu Dec 3 2026 3:43 PM ET. Second source on the calendar row only.
 WM_COPY_LOVE = "2026-12-03-love-came-down-a-christmas-story-notice.html"
 LOVE_SUBJECT = "\u201cLove Came Down\u201d - A Christmas Story"
@@ -695,6 +724,17 @@ FAR_FUTURE_EVENTS = [dict(kicker="Save the Date", title=GOLFFORE_TITLE, date="20
                           source_label="Webmaster", source_page=WM_COPY_GOLFFORE)]
 
 WM_COPIES = [
+    # Dec 11 Friday-evening additions (newest first): 2027 Election Candidates (RPM), Golf Course Closed (Webmaster).
+    (WM_COPY_ELECT, ELECT_SUBJECT, ELECT_SENT, [
+        ("p", ELECT_P1)] + [("p", n) for n in ELECT_NAMES] + [("p", ELECT_P2),
+        ("p", "Sincerely,"),
+        ("p", "Resource Property Management, Inc. on behalf of Home Owners of Palm Hill, Inc"),
+        ("p", "(727) 581-2662 | www.resourcepropertymgmt.com")],
+        dict(source="Source: Resource Property Management message to residents, copied as sent.",
+             sender="Resource Property Management", title=ELECT_TITLE)),
+    (WM_COPY_GOLFCLOSE, GOLFCLOSE_SUBJECT, GOLFCLOSE_SENT, [
+        ("p", GOLFCLOSE_P1), ("p", GOLFCLOSE_P2)],
+        dict(title=GOLFCLOSE_TITLE)),
     # Dec 13 DRAFT: North Block Captain (Dec 10), Candidates Night (Dec 6), Corn Hole Equipment (Dec 5) -- pages + notices.
     (WM_COPY_CANDNIGHT, CANDNIGHT_SUBJECT, CANDNIGHT_SENT, [
         ("h", CANDNIGHT_H), ("p", CANDNIGHT_P1), ("p", CANDNIGHT_P2), ("p", CANDNIGHT_P3), ("p", CANDNIGHT_P4),
@@ -1087,6 +1127,8 @@ HOLIDAY_TITLE = "A convenient way to send holiday cards for Palm Hill residents"
 HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community."  # flyer's own words, verbatim
 NOTICES = [
     # Dec 13 DRAFT (pending Steven): newest first.
+    (ELECT_TITLE, ELECT_TEASER, "RPM", BASE + WM_COPY_ELECT),
+    (GOLFCLOSE_TITLE, GOLFCLOSE_TEASER, "Webmaster", BASE + WM_COPY_GOLFCLOSE),
     (CANDNIGHT_TITLE, CANDNIGHT_TEASER, "Webmaster", BASE + WM_COPY_CANDNIGHT),
     (CORNHOLE_EQ_TITLE, CORNHOLE_EQ_TEASER, "Webmaster", BASE + WM_COPY_CORNHOLE_EQ),
     # R186: HOPH Board candidate deadline leads. Then R188 Holiday Cruisers, R187 Mahjong, then the holiday card (R166/R170).
@@ -1213,6 +1255,8 @@ NOTICE_TITLE_DATE_APPROVED = {
 }
 NOTICE_TITLE_ONLY = {CARD_TITLE}  # R170: title + More → only; no date line, no teaser
 NOTICE_DATE_LINE = {
+    ELECT_TITLE: ELECT_DATE,  # Dec 11 RPM: source date only
+    GOLFCLOSE_TITLE: GOLFCLOSE_DATE,  # Dec 11 Webmaster: closure window in source wording
     HOPH_TITLE: HOPH_DATE,  # R186/R93: Tony's deadline line, tokens as written on the source page
     CRUISERS_TITLE: CRUISERS_DATE,  # R188/R93: Tony's Monday morning hours and December 16th (no "Dec 7" in source wording)
     MAHJONG_TITLE: MAHJONG_DATE,  # R187/R93: return wording from Pat Bufford's notice
@@ -1645,6 +1689,10 @@ R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators
 
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
 NOTICE_ARCHIVE_ROWS = [
+                dict(date="2026-12-13", id="2026-12-11-election-candidates", title=ELECT_TITLE,
+                     text=ELECT_SHORT, page=WM_COPY_ELECT, source="Resource Property Management message, Dec 11", issues=["2026-12-13"]),
+                dict(date="2026-12-13", id="2026-12-11-golf-course-closed", title=GOLFCLOSE_TITLE,
+                     text=GOLFCLOSE_SHORT, page=WM_COPY_GOLFCLOSE, source="Palm Hill Webmaster notice, Dec 11", issues=["2026-12-13"]),
                 dict(date="2026-12-13", id="2026-12-06-want-to-be-involved-in-candidates-night", title=CANDNIGHT_TITLE,
                      text=CANDNIGHT_SHORT, page=WM_COPY_CANDNIGHT, source="Palm Hill Webmaster notice, Dec 6", issues=["2026-12-13"]),
                 dict(date="2026-12-13", id="2026-12-05-corn-hole-equipment", title=CORNHOLE_EQ_TITLE,
@@ -1753,7 +1801,7 @@ VOTE_BANNER = dict(heading="\u2605 Don't forget to vote on Tuesday, November 3!"
 TOP_BANNERS = []   # Nov 8: DST (Nov 1) and vote (Nov 3) banners are past
 
 # R103 (Steven Oct 31 2026, via Susan's proof note): the Webmaster December Link Deadline notice is the first Community Notice
-FIRST_NOTICE = CANDNIGHT_TITLE  # Dec 13 draft: newest notice first (no Steven lead pick yet)
+FIRST_NOTICE = ELECT_TITLE  # Dec 13 draft: newest notice first (no Steven lead pick yet)
 # R167 Letters section is empty this week (R177): Fireside Chat moved to the end of Community Notices.
 LETTERS = []
 

@@ -9,6 +9,9 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # Dec 11 2026 Friday-evening additions: 2027 Election Candidates (RPM), Golf Course Closed (Webmaster); source sentences, cut never reworded
+ ("The following people are your candidates for the upcoming 2026 Board election.", "The following people are your candidates for the upcoming 2026 Board election.", B + "2026-12-11-election-candidates-notice.html"),
+ ("The Golf Course will be closed starting at 4PM", "The Golf Course will be closed starting at 4PM, Wednesday, December 16, 2026 through 7AM Thursday, December 17, 2026.", B + "2026-12-11-golf-course-closed-notice.html"),
  # Dec 13 draft (Dec 10 2026 review build, pending Steven): Candidates Night, Corn Hole Equipment;
  # cut, never reworded; More -> the copied Webmaster email
  ("Shareholders are invited to be involved in the candidates’ night event.",

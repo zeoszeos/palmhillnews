@@ -18,6 +18,13 @@ import re, sys, html as H
 BASE = "https://palmhillnews.vercel.app/pages/"
 SOURCES = {
     # Dec 13 draft (Dec 10 2026 review build, pending Steven): two Webmaster emails; one email = one notice.
+    # Dec 11 2026 Friday-evening additions: Election Candidates (RPM), Golf Course Closed (Webmaster); one email = one notice.
+    "2026-12-11-election-candidates-notice.html": dict(
+        subject="[#XN9945971] Message from Home Owners of Palm Hill, Inc - 2027 Election Candidates", notice_title="2027 Election Candidates", use_existing_page=True,
+        sections=[dict(heading="Candidates for the upcoming 2026 Board election", keys=["candidates", "Silcox"])], approved_omit=[]),
+    "2026-12-11-golf-course-closed-notice.html": dict(
+        subject="Golf Course Closed Dec 16 & 17th", notice_title="Golf Course Closed", use_existing_page=True,
+        sections=[dict(heading="Golf Course closed Dec 16 4PM to Dec 17 7AM", keys=["closed starting", "Dollar Weed"])], approved_omit=[]),
     "2026-12-06-want-to-be-involved-in-candidates-night-notice.html": dict(
         subject="Want to be involved in Candidates Night?", notice_title="Want to be involved in Candidates Night?", use_existing_page=True,
         sections=[dict(heading="Shareholders invited; a question box in each clubhouse",
