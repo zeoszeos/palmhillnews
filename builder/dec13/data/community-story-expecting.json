@@ -12,8 +12,8 @@
   "byline": null,
   "kicker": null,
   "teaser_candidate": "We all dream of moments filled with unexpected surprises.",
-  "approved_add": "Steven Leonowicz, Dec 11, 2026, chat (pt2255u): \"use one that you found in back issues\" (Friday build candidate 1: Expecting? Story of the Month, August 2026 Link).",
-  "source": "Palm Hill Link, August 2026, printed page 12 (PDF page 12; the Friday candidate list said p. 11). Story of the Month about Linda Henretta; no Written-by line is printed, so no byline. Verbatim from pdftotext of Link-2026-08.pdf (builder/dec13/data/link-2026-08-p12-raw.txt); the opening drop cap W is joined to its word. The page's two photos are not used.",
+  "approved_add": "Steven Leonowicz, Dec 11, 2026, chat (pt2255u): \"use one that you found in back issues\" (Friday build candidate 1: Expecting? Story of the Month, August 2026 Link). Photos: Steven Leonowicz, Dec 11, 2026, chat (pt2258u): \"add two photos\".",
+  "source": "Palm Hill Link, August 2026, printed page 12 (PDF page 12; the Friday candidate list said p. 11). Story of the Month about Linda Henretta; no Written-by line is printed, so no byline. Verbatim from pdftotext of Link-2026-08.pdf (builder/dec13/data/link-2026-08-p12-raw.txt); the opening drop cap W is joined to its word. The page's two photos are embedded JPEGs extracted unchanged with pdfimages (258x279 and 258x235); the Link prints no captions, so none are added. Both sit at the top of the story page and its Listen page (R84), same as Dec 6; the main-page card stays text-only.",
   "paragraphs": [
     "We all dream of moments filled with unexpected surprises.",
     "We may even hope to witness a miracle happening before our eyes.",
@@ -23,5 +23,19 @@
     "A mother Mourning Dove had chosen to build her nest and lay two eggs in the windshield wiper blade cowl of Linda’s 2016 Honda Fit.",
     "The days waiting for one successful birth were filled with endless patience, creative photography and a parade of curious, questioning neighbors. Watching the protective care that was taken by Momma Bird, Papa Bird and Linda, (who continually placed umbrellas on the car hood for overhead protective cover), brought great joy to many witnesses. These combined events bore a miracle and memories.",
     "Thanks to Linda for her story, providing pictures and sharing these unexpected Palm Hill moments."
+  ],
+  "photos": [
+    {
+      "src": "https://palmhillnews.vercel.app/assets/images/phnews/2026-08/expecting-mourning-dove-nest-link-aug-2026.jpg",
+      "w": 258,
+      "h": 279,
+      "alt": "A mourning dove sitting on a twig nest on a car, with one egg beside her."
+    },
+    {
+      "src": "https://palmhillnews.vercel.app/assets/images/phnews/2026-08/expecting-mourning-dove-chick-link-aug-2026.jpg",
+      "w": 258,
+      "h": 235,
+      "alt": "A mourning dove parent beside a gray chick in the nest."
+    }
   ]
 }
