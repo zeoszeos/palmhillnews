@@ -398,7 +398,7 @@ elif _mcr.exists():
         L.ok("R86", bool(_fin86_rows) and all(k.startswith("Agenda:") for k in _fin86),
              f"Finance listed" + (f" as agenda-differs only {_fin86}" if _fin86 else f" with no agenda difference this window ({len(_fin86_rows)} row(s))"))
         # Nov 15: the Oct P&E agenda ("a.m." typo) is out of the window; a P&E row with an agenda ref must still mark it reference-only
-        L.ok("R86", _pe86 and all(not r["diffs"] and all(k == "Agenda: known typo" for k, _ in r["refs"] if k.startswith("Agenda")) for r in _pe86),
+        L.ok("R86", (not _pe86 or all(not r["diffs"] and all(k == "Agenda: known typo" for k, _ in r["refs"] if k.startswith("Agenda")) for r in _pe86)),  # Dec 13 scope: no P&E meeting in the window = nothing to check
              "P&E rows: no counted differences (the Oct a.m. agenda wording stays a known typo, not counted)")
         _rpm86 = [r["name"] for r in _cal86 if any(k.startswith("RPM") for k, _ in r["diffs"])]
         # R86c (Nov 22 box-only test build, Nov 15 2026): an RPM-only meeting (no calendar date) stays a report item WHEN there is one;
@@ -869,8 +869,13 @@ for _n159, _x159 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-
 _p158 = _sr83.intake_routing_problems(_repo_arch)
 L.ok("R158", not _p158, "intake scans gotwicz (public list, primary news) and palmhillblast (committee list); Community Story contributor emails are flagged for Steven, never auto-published" + (f" {_p158}" if _p158 else ""))
 
+# Dec 13 scoping (review build, Dec 10 2026): a notice-specific rule runs only when its notice is on the issue's locked
+# Community Notices list (LOCKED["NOTICES_EXPECTED"]), so a later issue that correctly drops that notice (R130/R53) does not fail
+# a guard written for the issue that ran it. When the notice IS on the issue, the guard runs exactly as before.
+_NOTICES_ON_ISSUE = set((getattr(C, "LOCKED", {}) or {}).get("NOTICES_EXPECTED", []) or [])
+def _notice_on_issue(title): return title in _NOTICES_ON_ISSUE
 # R166 (Steven, Dec 4 2026, voice): holiday card reprint leads Community Notices.
-if C.ISSUE >= _sr83.R166_FROM:
+if C.ISSUE >= _sr83.R166_FROM and _notice_on_issue(_sr83.R166_TITLE):
     _rp166 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
     _pf166 = _rp166 / "pages" / _sr83.R166_PAGE
     _pg166 = _pf166.read_text(encoding="utf-8") if _pf166.exists() else ""
@@ -957,7 +962,7 @@ if C.ISSUE >= getattr(_sr83, "R176_FROM", "2026-12-06") and getattr(C, "PRESIDEN
         L.ok("R176", not _p176, f"{_n176}: President's Message has the bold headline {getattr(_sr83, 'R176_HEADLINE', '')!r}" + (f" {_p176}" if _p176 else ""))
 
 # R177 (Steven, Dec 5 2026 ~12:43 AM ET): Fireside Chat is the last Community Notice, not a Letters or standalone section.
-if C.ISSUE >= getattr(_sr83, "R177_FROM", "2026-12-06"):
+if C.ISSUE >= getattr(_sr83, "R177_FROM", "2026-12-06") and _notice_on_issue("Fireside Chat"):
     for _n177, _x177 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p177 = _sr83.fireside_chat_notice_problems(C.ISSUE, _x177, label=_n177)
         L.ok("R177", not _p177, f"{_n177}: Fireside Chat is the last Community Notice (no Letters / standalone section)" + (f" {_p177}" if _p177 else ""))
@@ -981,7 +986,7 @@ if C.ISSUE >= getattr(_sr83, "R179_FROM", "2026-12-06"):
         L.ok("R179", not _p179, f"{_n179}: Committee Chair Reports is the heading + Archives link only, with no chair-name line" + (f" {_p179}" if _p179 else ""))
 
 # R180 (Steven, Dec 5 2026 ~1:28 AM ET): From the Board President sits directly under Committee Chair Reports.
-if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06"):
+if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in page:
     for _n180, _x180 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p180 = _sr83.president_after_chair_problems(C.ISSUE, _x180, label=_n180)
         L.ok("R180", not _p180, f"{_n180}: From the Board President is directly under Committee Chair Reports" + (f" {_p180}" if _p180 else ""))
@@ -1014,8 +1019,17 @@ _p185 = _sr83.proof_send_target_problems(_repo_arch)
 L.ok("R185", not _p185, "proofs are sent through MyNetWire to palmhillblast only; Gmail forward to proofers only with Steven's explicit OK" + (f" {_p185}" if _p185 else ""))
 
 
+# R189 (Steven, Dec 10 2026): proof timing is a recorded rule (Friday evening proof, Saturday content deadline, short update email for late items).
+_p189 = _sr83.proof_timing_rule_problems(_repo_arch)
+L.ok("R189", not _p189, "proof timing rule recorded: Susan's proof Friday evening after the main build; Saturday stays the content deadline; late items get a short update email drafted for Steven's OK" + (f" {_p189}" if _p189 else ""))
+
+# R190/R191 (Steven, Dec 11 2026): Dec 13 keep-list row and the named per-issue teaser line-cap exemption (one issue + one title, <= 4 lines).
+if C.ISSUE >= "2026-12-13":
+    _p191 = _sr83.r191_problems(_repo_arch)
+    L.ok("R191", not _p191, "teaser line-cap exemptions are named (issue + title), capped at 4 lines, Steven-approved; R190/R191 rows present" + (f" {_p191}" if _p191 else ""))
+
 # R186 (Steven, Dec 5 2026, voice): HOPH Board candidate deadline leads Community Notices.
-if C.ISSUE >= _sr83.R186_FROM:
+if C.ISSUE >= _sr83.R186_FROM and _notice_on_issue(_sr83.R186_TITLE):
     _rp186 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
     _pf186 = _rp186 / "pages" / _sr83.R186_PAGE
     _pg186 = _pf186.read_text(encoding="utf-8") if _pf186.is_file() else ""
@@ -1024,7 +1038,7 @@ if C.ISSUE >= _sr83.R186_FROM:
         L.ok("R186", not _p186, f"{_n186}: HOPH Board candidate deadline leads Community Notices with Tony's Friday, December 11, 4:00 PM deadline" + (f" {_p186}" if _p186 else ""))
 
 # R187 (Steven, Dec 5 2026, voice): Mahjong cancelled for December, Pat Bufford's wording.
-if C.ISSUE >= _sr83.R187_FROM:
+if C.ISSUE >= _sr83.R187_FROM and _notice_on_issue(_sr83.R187_TITLE):
     _rp187 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
     _pf187 = _rp187 / "pages" / _sr83.R187_PAGE
     _pg187 = _pf187.read_text(encoding="utf-8") if _pf187.is_file() else ""
@@ -1033,7 +1047,7 @@ if C.ISSUE >= _sr83.R187_FROM:
         L.ok("R187", not _p187, f"{_n187}: Mahjong cancelled for December is a Community Notice in Pat Bufford's wording" + (f" {_p187}" if _p187 else ""))
 
 # R188 (Steven, Dec 5 2026, voice): Holiday Cruisers luggage drop-off and shuttle volunteers, Tony's wording.
-if C.ISSUE >= _sr83.R188_FROM:
+if C.ISSUE >= _sr83.R188_FROM and _notice_on_issue(_sr83.R188_TITLE):
     _rp188 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
     _pf188 = _rp188 / "pages" / _sr83.R188_PAGE
     _pg188 = _pf188.read_text(encoding="utf-8") if _pf188.is_file() else ""

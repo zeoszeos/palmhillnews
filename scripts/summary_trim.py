@@ -9,6 +9,18 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # Dec 11 2026 Friday-evening additions: 2027 Election Candidates (RPM), Golf Course Closed (Webmaster); source sentences, cut never reworded
+ # R191 (Steven Dec 11 2026, "yes"): the six candidate names stay in the main-page teaser (3-line cap exemption, this notice only)
+ ("The following people are your candidates for the upcoming 2026 Board election.", "The following people are your candidates for the upcoming 2026 Board election. Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure, Gordon Sanford, Charles Silcox.", B + "2026-12-11-election-candidates-notice.html"),
+ ("The Golf Course will be closed starting at 4PM", "The Golf Course will be closed starting at 4PM, Wednesday, December 16, 2026 through 7AM Thursday, December 17, 2026.", B + "2026-12-11-golf-course-closed-notice.html"),
+ # Dec 13 draft (Dec 10 2026 review build, pending Steven): Candidates Night, Corn Hole Equipment;
+ # cut, never reworded; More -> the copied Webmaster email
+ ("Shareholders are invited to be involved in the candidates’ night event.",
+  "Shareholders are invited to be involved in the candidates’ night event. There will be a box placed in each clubhouse",
+  B + "2026-12-06-want-to-be-involved-in-candidates-night-notice.html"),
+ ("If you want to practice or just play cornhole you can anytime!",
+  "If you want to practice or just play cornhole you can anytime! Palm Hill has cornhole courts located behind the tennis courts.",
+  B + "2026-12-05-corn-hole-equipment-notice.html"),
  # R186/R187/R188 (Steven, Dec 5 2026, voice): HOPH Board deadline, Holiday Cruisers, Mahjong; cut, never reworded; More → the copied email
  ("If you&#x27;d like to run for the Board, you must give the Association written notice",
   "If you&#x27;d like to run for the Board, you must give the Association written notice of your intent to run by Friday, December 11 at 4:00 PM.",

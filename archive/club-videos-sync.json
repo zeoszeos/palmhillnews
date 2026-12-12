@@ -1,17 +1,125 @@
 {
- "pulled": "2026-11-12T13:49:51-05:00",
+ "pulled": "2026-12-11T19:16:32-05:00",
  "added": [
   [
-   "communications",
-   "2026-11-09"
+   "board",
+   "2025-07-17"
+  ],
+  [
+   "board",
+   "2025-07-30"
+  ],
+  [
+   "board",
+   "2025-09-24"
+  ],
+  [
+   "board",
+   "2025-10-29"
+  ],
+  [
+   "board",
+   "2025-11-19"
+  ],
+  [
+   "board",
+   "2026-11-20"
   ],
   [
    "buildings-and-grounds",
-   "2026-11-10"
+   "2025-07-16"
+  ],
+  [
+   "buildings-and-grounds",
+   "2025-08-13"
+  ],
+  [
+   "buildings-and-grounds",
+   "2025-10-08"
+  ],
+  [
+   "buildings-and-grounds",
+   "2025-11-12"
+  ],
+  [
+   "buildings-and-grounds",
+   "2025-12-10"
+  ],
+  [
+   "buildings-and-grounds",
+   "2026-01-14"
+  ],
+  [
+   "buildings-and-grounds",
+   "2026-12-09"
+  ],
+  [
+   "communications",
+   "2026-12-04"
+  ],
+  [
+   "finance",
+   "2025-08-20"
+  ],
+  [
+   "finance",
+   "2025-09-12"
+  ],
+  [
+   "finance",
+   "2025-10-22"
+  ],
+  [
+   "finance",
+   "2025-11-13"
+  ],
+  [
+   "finance",
+   "2026-11-16"
   ],
   [
    "golf",
-   "2026-11-10"
+   "2025-07-08"
+  ],
+  [
+   "golf",
+   "2025-11-11"
+  ],
+  [
+   "golf",
+   "2025-12-09"
+  ],
+  [
+   "golf",
+   "2026-12-08"
+  ],
+  [
+   "planning-and-environmental",
+   "2025-09-16"
+  ],
+  [
+   "planning-and-environmental",
+   "2025-11-14"
+  ],
+  [
+   "planning-and-environmental",
+   "2026-12-09"
+  ],
+  [
+   "rules-and-regulations",
+   "2025-07-01"
+  ],
+  [
+   "rules-and-regulations",
+   "2025-09-09"
+  ],
+  [
+   "rules-and-regulations",
+   "2025-10-07"
+  ],
+  [
+   "rules-and-regulations",
+   "2025-12-09"
   ]
  ],
  "dead": []

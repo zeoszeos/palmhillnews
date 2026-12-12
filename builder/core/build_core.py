@@ -86,8 +86,12 @@ for e in sorted([e for e in events if ok(e) and is_cmte(e) and inw(e, MEETINGS)]
     seen.add(k); meetings.append(dict(e, name=nm))
 # L09: Tony "Meetings" category stays out of This Week/Upcoming, except MasterPlan Team (L25, Oct 10).
 MEETINGS_CAT_ALLOWED = {"Palm Hill MasterPlan Team"} | {str(x).strip() for x in (globals().get("EVENTS_FROM_MEETINGS_CATEGORY") or []) if str(x).strip()}  # R152
+# R79b (Dec 13 review build, Dec 10 2026): the calendar can list the same title twice on one date, one flagged recurring and one not
+# (Cornhole Tournament, Sat Jan 9, 2027: 10:00 AM recurring, 11:00 AM not). The title is already on the Recurring pages that day, so
+# the unflagged twin is not repeated on All Events / This Week / Next Week (recurring.py applies the same key; run_checks R79 uses it).
+_REC_KEYS = {(e["date"], e["name"]) for e in events if ok(e) and (e.get("recurring") or e["name"] in AS_RECURRING)}
 def evsel(w):
-    return sorted([e for e in events if ok(e) and inw(e, w) and not e.get("recurring") and not is_cmte(e)
+    return sorted([e for e in events if ok(e) and inw(e, w) and not e.get("recurring") and not is_cmte(e) and (e["date"], e["name"]) not in _REC_KEYS
                    and e["name"] not in AS_RECURRING and e.get("category") != "CLOSURE" and not e.get("allDay")
                    and (e.get("category") != "Meetings" or e["name"] in MEETINGS_CAT_ALLOWED)],
                   key=lambda e: (e["date"], e["start"]))
