@@ -1023,6 +1023,11 @@ L.ok("R185", not _p185, "proofs are sent through MyNetWire to palmhillblast only
 _p189 = _sr83.proof_timing_rule_problems(_repo_arch)
 L.ok("R189", not _p189, "proof timing rule recorded: Susan's proof Friday evening after the main build; Saturday stays the content deadline; late items get a short update email drafted for Steven's OK" + (f" {_p189}" if _p189 else ""))
 
+# R190/R191 (Steven, Dec 11 2026): Dec 13 keep-list row and the named per-issue teaser line-cap exemption (one issue + one title, <= 4 lines).
+if C.ISSUE >= "2026-12-13":
+    _p191 = _sr83.r191_problems(_repo_arch)
+    L.ok("R191", not _p191, "teaser line-cap exemptions are named (issue + title), capped at 4 lines, Steven-approved; R190/R191 rows present" + (f" {_p191}" if _p191 else ""))
+
 # R186 (Steven, Dec 5 2026, voice): HOPH Board candidate deadline leads Community Notices.
 if C.ISSUE >= _sr83.R186_FROM and _notice_on_issue(_sr83.R186_TITLE):
     _rp186 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))

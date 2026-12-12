@@ -22,8 +22,12 @@ DEFAULT_WORK = "/tmp/phnews-dec13/work"
 # Verbatim from the December Link page; story + listen pages staged by builder/dec6/stage_dec6_content.py.
 # Community Story (R45/R159): no pick yet for Dec 13. Candidates are listed for Steven in the PR; nothing inserted.
 # Draft PR #193 (Palm Hill Bandits, June 2026 Link) is staged separately and is NOT used here unless Steven picks it.
-STORY = None
-STORY_OMIT_DRYRUN_NOTE = "Dec 13 review copy (Dec 10): no Community Story picked; section hidden (R159). Candidates listed for Steven."
+# Community Story (R45/R83; Steven, Dec 11 2026, chat pt2255u: "use one that you found in back issues"): Friday candidate 1,
+# 'Expecting? Story of the Month', Palm Hill Link August 2026, printed page 12 (Linda Henretta). Verbatim; staged by
+# builder/dec13/stage_dec13_content.py (text only; the page's two photos are not used).
+STORY = dict(json="builder/dec13/data/community-story-expecting.json", listen="2026-08-listen-expecting-story-of-the-month.html", teaser_sentences=1)
+STORY_PICK_APPROVED = 'Steven Leonowicz, Dec 11, 2026, chat: "use one that you found in back issues"'
+STORY_OMIT_DRYRUN_NOTE = None         # Dec 13 has a story (Expecting?, Aug 2026 Link)
 # Carry policy (set up Oct 24 2026 8:3x PM; Steven confirms Friday): keep notices still valid on/after Nov 1, drop Oct 25 one-offs.
 NOTICES_DROPPED = ["Library Closed starting the week of October 26th", "Info from Linda", "North Clubhouse Ice Machine Moved",
                    "Help with maintaining Sanitation Field", "Please observe important stop sign rules",
@@ -90,15 +94,31 @@ NOTICES_NO_VOLUNTEER_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:52 AM ET, chat
 # Dec 3 2026 12:30 PM ET (Steven, chat "6 y"): Spectrum and New Valet Trash Service leave the keep-list.
 # Dec 13 review copy: no keep-list yet (Steven decides). R130 drops every Dec 6 notice; still-valid ones are listed for him in the PR
 # (holiday cards Dec 18, Election Inspectors Dec 18, Holiday Guests parking, Mahjong December, Recycling, Cruisers return Dec 16).
-NOTICES_KEEP_FROM_PREVIOUS = []
+# R190 (Steven, Dec 11 2026, chat pt2255u: "all" to "Which Dec 6 notices to bring back"): the six still-current Dec 6 notices
+# return on Dec 13 by name (R130 keep-list). HOPH Board (deadline Dec 11), Golf Cart Parade and Route (Dec 12) and Fireside Chat
+# stay dropped (not offered; expired or R177). Bill Bender's Christmas Greeting Reminder did not run Dec 6 and stays off (R171).
+NOTICES_KEEP_FROM_PREVIOUS = ["Holiday Cruisers luggage drop off and shuttle volunteers",   # return Dec 16
+                              "Mahjong cancelled for December",
+                              "Must drop off your holiday cards by Friday, December 18th",
+                              "Recycling",
+                              "Election Inspectors",                                        # Dec 18
+                              "Holiday Guests and Overnight Parking"]
+NOTICES_KEEP_APPROVED = 'Steven Leonowicz, Dec 11, 2026, chat: "all" (bring back the Dec 6 notices)'
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
-    "NOTICES_EXPECTED": [   # Dec 13 DRAFT: two new Webmaster notices, newest first; R130 drops all Dec 6 notices
+    "NOTICES_EXPECTED": [   # Dec 13: new notices newest first, then the R190 Dec 6 keep-list
         '2027 Election Candidates',
         'Golf Course Closed',
         'Want to be involved in Candidates Night?',
         'Corn Hole Equipment',
+        # R190 (Steven Dec 11 2026, "all"): Dec 6 keep-list, in the Dec 6 order
+        'Holiday Cruisers luggage drop off and shuttle volunteers',
+        'Mahjong cancelled for December',
+        'Must drop off your holiday cards by Friday, December 18th',
+        'Recycling',
+        'Election Inspectors',
+        'Holiday Guests and Overnight Parking',
     ],
     # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, then Dec 5 2026 ~2:48 AM ET, voice):
     # main-page Chair Reports keeps the heading and the Committee Report Archives link only.
@@ -677,7 +697,9 @@ ELECT_SENT = "Friday, Dec 11, 2026, 4:04 PM ET"
 ELECT_P1 = "The following people are your candidates for the upcoming 2026 Board election."
 ELECT_NAMES = ["Philip Bloom", "Carmen Foti", "Theresa MacGilvray", "Lisa McClure", "Gordon Sanford", "Charles Silcox"]
 ELECT_P2 = "The second notice of the annual meeting will be emailed or mailed to you no later than December 21, 2026."
-ELECT_TEASER = ELECT_P1   # R18: first source sentence (3-line cap); the second-notice date is on the date line
+# R191 (Steven, Dec 11 2026, chat pt2255u: "yes" to putting the six candidate names in the main-page teaser): first source
+# sentence + the six names as listed in the email (comma-joined). Exempt from the 3-line teaser cap for this notice only (R191).
+ELECT_TEASER = ELECT_P1 + " " + ", ".join(ELECT_NAMES) + "."
 ELECT_SHORT = ELECT_TEASER
 ELECT_DATE = "Second notice of the annual meeting: no later than December 21, 2026"
 # Golf Course Closed: Webmaster gotwicz 1a2663d33d1e5019, Fri Dec 11 2026 12:53 PM ET. The email subject ("Golf Course Closed Dec 16 & 17th")
@@ -1570,7 +1592,7 @@ RULES_ARCHIVE_TITLE = "Rules and Regulations Committee Report"
 RULES_ARCHIVE_SOURCE = "Source: Rules and Regulations Committee Report (Bob Newport)"
 
 # ---------- Community Story archive row label (story itself: STORY above) ----------
-STORY_DATE_LABEL = "Dec 2026"   # archive "date_label" for this issue's story row (Link month, same form as Feb 2026 / Oct 2026)
+STORY_DATE_LABEL = "Aug 2026"   # archive "date_label" for this issue's story row (Link month, same form as Feb 2026 / Oct 2026)
 
 # ---------- Weekly Manager Update (page items, PDF attachment, main-page card) ----------
 # Weekly Manager Update Nov 13 (Megan Leftwich, "Weekly Update 2026.11.13", originally sent Fri Nov 13 2026

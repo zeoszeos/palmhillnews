@@ -30,6 +30,12 @@ def static(s):
     return fails
 
 VR = "/workspace/.venv-vr/bin/python"
+def _r191_cap(path, title):
+    """R191 (Steven, Dec 11 2026): a Steven-approved teaser may exceed the 3-line cap only on the issue and title named in
+    style_rules.R191_LINE_EXEMPT, up to the recorded cap. The issue date comes from the file name (PHNEWS-YYYY-MM-DD-*)."""
+    import style_rules as _sr191
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(path))
+    return _sr191.r191_line_cap(m.group(1) if m else "", title)
 def rendered(path):
     try: from playwright.sync_api import sync_playwright
     except ImportError:  # builder python has no playwright: measure in the visual-regression venv (fails closed)
@@ -44,7 +50,8 @@ def rendered(path):
         for w in (390, 660):
             pg = b.new_page(viewport={"width": w, "height": 900}); pg.goto("file://" + os.path.abspath(path))
             for x in pg.evaluate(js):
-                if x["sec"].startswith("Community Notices") and x["lines"] > 3: fails.append(f"R60/R18 [{w}px] {x['title'][:40]}: {x['lines']} lines")
+                _cap = _r191_cap(path, x["title"])  # R191: named per-issue exemption only; every other notice stays at 3
+                if x["sec"].startswith("Community Notices") and x["lines"] > _cap: fails.append(f"R60/R18 [{w}px] {x['title'][:40]}: {x['lines']} lines")
         b.close()
     return fails
 

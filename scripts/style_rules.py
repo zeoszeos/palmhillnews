@@ -4191,7 +4191,8 @@ def mahjong_notice_problems(issue, html, page_html="", label=""):
         hits.append(f"R187: Community Notices missing {R187_TITLE!r}{where}")
     elif titles[0] == R187_TITLE:
         hits.append(f"R187: Mahjong cancellation must not lead Community Notices{where}")
-    if len(titles) >= 3 and titles[2] != R187_TITLE:
+    # R190 (Dec 11 2026): the third-place slot was the Dec 6 layout; later issues keep the wording checks only.
+    if issue <= "2026-12-06" and len(titles) >= 3 and titles[2] != R187_TITLE:
         hits.append(f"R187: third Community Notice is {titles[2]!r}, expected {R187_TITLE!r}{where}")
     i = (html or "").find("Community Notices")
     j = (html or "").find("Community Stories", i) if i >= 0 else -1
@@ -4238,7 +4239,8 @@ def cruisers_notice_problems(issue, html, page_html="", label=""):
         hits.append(f"R188: Community Notices missing {R188_TITLE!r}{where}")
     if any("Monday morning" in t for t in titles if "Holiday Cruisers" in t or "luggage drop" in t):
         hits.append(f"R188: Holiday Cruisers title must not include 'Monday morning'{where}")
-    if len(titles) >= 2 and titles[1] != R188_TITLE:
+    # R190 (Dec 11 2026): the second-place slot was the Dec 6 layout; later issues keep the wording checks only.
+    if issue <= "2026-12-06" and len(titles) >= 2 and titles[1] != R188_TITLE:
         hits.append(f"R188: second Community Notice is {titles[1]!r}, expected {R188_TITLE!r}{where}")
     i = (html or "").find("Community Notices")
     j = (html or "").find("Community Stories", i) if i >= 0 else -1
@@ -4297,3 +4299,28 @@ def proof_timing_rule_problems(repo=None):
     if not rule:
         return ["R189: STYLE-RULES.md has no R189 proof-timing row"]
     return [f"R189: the rule row must say {ph!r}" for ph in R189_REQUIRED_PHRASES if ph not in rule]
+
+
+# R191 (Steven, Dec 11 2026, chat: "yes" to the six candidate names in the main-page teaser): the 2027 Election Candidates
+# teaser on the Dec 13 issue may run to 4 lines so all six names show. Named issue + title only; R18/R60 stay at 3 for
+# every other notice and every other issue. check_notices.py reads r191_line_cap.
+R191_LINE_EXEMPT = {("2026-12-13", "2027 Election Candidates"): dict(max_lines=4, approved='Steven Leonowicz, Dec 11, 2026, chat: "yes" (six candidate names in the teaser)')}
+
+def r191_line_cap(issue, title, default=3):
+    for (iss, ttl), v in R191_LINE_EXEMPT.items():
+        if issue == iss and (title or "").strip().startswith(ttl):
+            return int(v["max_lines"])
+    return default
+
+def r191_problems(repo):
+    """R190/R191 guard: each exemption is one issue + one title, capped at 4 lines, records Steven's approval; both rows exist."""
+    from pathlib import Path as _P
+    hits = []
+    for (iss, ttl), v in R191_LINE_EXEMPT.items():
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", iss) or not ttl: hits.append(f"R191: bad key {(iss, ttl)!r}")
+        if int(v.get("max_lines", 99)) > 4: hits.append(f"R191: {ttl}: cap above 4 lines")
+        if "Steven" not in (v.get("approved") or ""): hits.append(f"R191: {ttl}: no Steven approval recorded")
+    rules = (_P(repo) / "STYLE-RULES.md").read_text(encoding="utf-8")
+    if not re.search(r"^\| R191 \|", rules, re.M): hits.append("R191: STYLE-RULES.md has no R191 row")
+    if not re.search(r"^\| R190 \|", rules, re.M): hits.append("R190: STYLE-RULES.md has no R190 row")
+    return hits
