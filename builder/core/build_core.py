@@ -985,6 +985,11 @@ if _tel.applies(ISSUE):
 if ISSUE >= "2026-11-15":
     s = _sr.fix_masthead_seams(s)
     s = _sr.fix_masthead_single_paint(s)  # R132: only the wrapping cell paints the green (Gmail iOS seams)
+# R192: Dec 13+ masthead sides are one poinsettia and a flipped PNG of that same file (no CSS scaleX).
+if ISSUE >= _sr.R192_FROM:
+    s = _sr.apply_masthead_poinsettias(s)
+    _bad192 = _sr.masthead_poinsettia_problems(s, ISSUE)
+    if _bad192: raise SystemExit("R192: " + "; ".join(_bad192))
 OUTF.write_text(s, encoding="utf-8")
 _cn.check(str(OUTF))  # R60 rendered 3-line guard at 390/660px
 # STYLE-RULES R76 (Steven, Oct 25 2026 9:29 AM): from listen_settings v2_from on, every page this NL links with ?listen=1

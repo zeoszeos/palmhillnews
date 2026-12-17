@@ -1383,6 +1383,215 @@ def masthead_single_paint_problems(html):
         hits.append("masthead cells must stay 50% / 1% / 50% (R129 palm centering)")
     return hits
 
+
+# ---------------------------------------------------------------------------
+# R192 (Steven and Mabel, Dec 17 2026): both masthead side images are the
+# same deep-red poinsettia, facing opposite ways. The right image is its own
+# horizontally flipped PNG. Email clients (Outlook, Gmail) often drop CSS
+# transform:scaleX(-1), so the mirror must be in the file. From the Dec 13
+# issue on. Earlier issues, including every frozen archive copy, keep the
+# palm pair and the existing palm URL. The palm file stays published.
+# ---------------------------------------------------------------------------
+R192_FROM = "2026-12-13"
+R192_GUARD = "masthead_poinsettia_problems"
+MASTHEAD_SIDE_BASE = "https://palmhillnews.vercel.app/assets/images/phnews/v2/"
+MASTHEAD_PALM_FILE = "masthead-palm-hd-320x334-v1.png"
+MASTHEAD_POINSETTIA_LEFT = "masthead-poinsettia-hd-320x334-v1.png"
+MASTHEAD_POINSETTIA_RIGHT = "masthead-poinsettia-hd-320x334-v1-mirror.png"
+_HEADER_PALM_IMG_RE = re.compile(r'<img class="header-palm"[^>]*>')
+
+
+def _png_decode(path):
+    """Decode an 8-bit non-interlaced RGB or RGBA PNG. Returns (w, h, channels, rows)."""
+    import struct
+    import zlib
+    data = _Path(path).read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG")
+    pos, width, height, bit, color, inter, idat = 8, None, None, None, None, None, []
+    while pos + 8 <= len(data):
+        ln, typ = struct.unpack(">I4s", data[pos:pos + 8])
+        pos += 8
+        chunk = data[pos:pos + ln]
+        pos += ln + 4
+        if typ == b"IHDR":
+            width, height, bit, color, _comp, _filt, inter = struct.unpack(">IIBBBBB", chunk[:13])
+        elif typ == b"IDAT":
+            idat.append(chunk)
+        elif typ == b"IEND":
+            break
+    if bit != 8 or inter != 0 or color not in (2, 6):
+        raise ValueError(f"unsupported PNG {width}x{height} bit={bit} color={color} interlace={inter}")
+    ch = 4 if color == 6 else 3
+    raw = zlib.decompress(b"".join(idat))
+    stride, rows, i, prev = width * ch, [], 0, bytearray(width * ch)
+
+    def _paeth(a, b, c):
+        p = a + b - c
+        pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+        if pa <= pb and pa <= pc:
+            return a
+        return b if pb <= pc else c
+
+    for _y in range(height):
+        filt = raw[i]
+        i += 1
+        row = bytearray(raw[i:i + stride])
+        i += stride
+        if filt == 1:
+            for x in range(stride):
+                left = row[x - ch] if x >= ch else 0
+                row[x] = (row[x] + left) & 255
+        elif filt == 2:
+            for x in range(stride):
+                row[x] = (row[x] + prev[x]) & 255
+        elif filt == 3:
+            for x in range(stride):
+                left = row[x - ch] if x >= ch else 0
+                row[x] = (row[x] + ((left + prev[x]) // 2)) & 255
+        elif filt == 4:
+            for x in range(stride):
+                a = row[x - ch] if x >= ch else 0
+                b = prev[x]
+                c = prev[x - ch] if x >= ch else 0
+                row[x] = (row[x] + _paeth(a, b, c)) & 255
+        elif filt != 0:
+            raise ValueError(f"bad PNG filter {filt}")
+        rows.append(bytes(row))
+        prev = row
+    if i != len(raw):
+        raise ValueError("trailing PNG image data")
+    return width, height, ch, rows
+
+
+def _flip_png_rows(rows, channels, width):
+    out = []
+    for row in rows:
+        buf = bytearray(len(row))
+        for x in range(width):
+            buf[(width - 1 - x) * channels:(width - x) * channels] = row[x * channels:(x + 1) * channels]
+        out.append(bytes(buf))
+    return out
+
+
+def _masthead_side_imgs(html):
+    return _HEADER_PALM_IMG_RE.findall(html or "")
+
+
+def _poinsettia_img_tag(tag, filename):
+    tag = re.sub(r'\bsrc="[^"]*"', 'src="' + MASTHEAD_SIDE_BASE + filename + '"', tag, count=1)
+    tag = re.sub(r';?\s*transform\s*:\s*scaleX\(\s*-1\s*\)\s*;?', "", tag)
+    return re.sub(r'style="([^"]*)"', lambda m: 'style="' + m.group(1).strip().strip(";") + ';"', tag)
+
+
+def apply_masthead_poinsettias(html):
+    """R192: left side is the poinsettia; right side is the flipped PNG, with no CSS scaleX."""
+    if not html or 'class="header-palm"' not in html:
+        return html
+    matches = list(_HEADER_PALM_IMG_RE.finditer(html))
+    if len(matches) < 2:
+        return html
+    files = (MASTHEAD_POINSETTIA_LEFT, MASTHEAD_POINSETTIA_RIGHT)
+    for match, filename in zip(reversed(matches[:2]), reversed(files)):
+        tag = _poinsettia_img_tag(match.group(0), filename)
+        html = html[:match.start()] + tag + html[match.end():]
+    return html
+
+
+def masthead_poinsettia_problems(html, issue=None):
+    """R192: Dec 13+ uses one poinsettia and its mirror file. Earlier issues keep both palms."""
+    if not html or 'class="header-palm"' not in html:
+        return []
+    imgs = _masthead_side_imgs(html)
+    holiday = issue is not None and issue >= R192_FROM
+    hits = []
+    if len(imgs) != 2:
+        hits.append(f"R192: the masthead must have exactly 2 side images, found {len(imgs)}")
+        return hits
+    if holiday:
+        if MASTHEAD_POINSETTIA_LEFT not in imgs[0] or MASTHEAD_PALM_FILE in imgs[0]:
+            hits.append("R192: the left side image must be the poinsettia PNG")
+        if MASTHEAD_POINSETTIA_RIGHT not in imgs[1] or MASTHEAD_POINSETTIA_LEFT + '"' in imgs[1]:
+            hits.append("R192: the right side image must be the horizontally mirrored poinsettia file")
+        if html.count(MASTHEAD_POINSETTIA_LEFT) != 1 or html.count(MASTHEAD_POINSETTIA_RIGHT) != 1:
+            hits.append("R192: the left poinsettia and its mirror file must each appear once")
+        if MASTHEAD_PALM_FILE in html:
+            hits.append("R192: a Dec 13+ issue must not use the palm masthead file")
+        for n, tag in enumerate(imgs, 1):
+            if "scaleX" in tag or "transform" in tag:
+                hits.append(f"R192: side image {n} still uses a CSS transform; the mirror has to be in the PNG")
+    else:
+        if MASTHEAD_POINSETTIA_LEFT in html or MASTHEAD_POINSETTIA_RIGHT in html:
+            hits.append("R192: issues before Dec 13 keep the palm masthead; poinsettia files must not appear")
+        # The 320px palm pair is the current banner. Older archived issues (for example Oct 4's 128px palm) stay as sent.
+        if MASTHEAD_PALM_FILE in html:
+            if html.count(MASTHEAD_PALM_FILE) != 2:
+                hits.append("R192: issues before Dec 13 that use the 320px palm keep both of those images")
+            if "scaleX(-1)" not in imgs[1]:
+                hits.append("R192: issues before Dec 13 still mirror the right palm with CSS scaleX(-1)")
+            if "scaleX" in imgs[0]:
+                hits.append("R192: the left palm is not flipped")
+    return hits
+
+
+def poinsettia_asset_problems(repo):
+    """R192: the two PNGs are 320x334 and the right file is a pixel-exact horizontal mirror of the left."""
+    repo = _Path(repo)
+    folder = repo / "public/assets/images/phnews/v2"
+    left = folder / MASTHEAD_POINSETTIA_LEFT
+    right = folder / MASTHEAD_POINSETTIA_RIGHT
+    if not left.is_file() or not right.is_file():
+        return ["R192: poinsettia PNG pair is missing from public/assets/images/phnews/v2/ (left file and horizontal mirror)"]
+    if not (folder / MASTHEAD_PALM_FILE).is_file():
+        return ["R192: the existing palm file must stay published so older issue URLs keep working"]
+    try:
+        lw, lh, lc, lrows = _png_decode(left)
+        rw, rh, rc, rrows = _png_decode(right)
+    except ValueError as exc:
+        return [f"R192: could not read the poinsettia PNGs ({exc})"]
+    hits = []
+    if (lw, lh) != (320, 334) or (rw, rh) != (320, 334):
+        hits.append(f"R192: poinsettia PNGs must be 320x334, matching the palm (left {lw}x{lh}, mirror {rw}x{rh})")
+    if lc != rc or lc not in (3, 4):
+        hits.append("R192: both poinsettia PNGs must be RGB or RGBA and use the same color type")
+    elif _flip_png_rows(lrows, lc, lw) != rrows:
+        hits.append("R192: the right poinsettia file is not a pixel-exact horizontal mirror of the left file")
+    if lrows == rrows:
+        hits.append("R192: the left and right poinsettia files are the same picture; the right one must face the opposite way")
+    return hits
+
+
+def masthead_poinsettia_repo_problems(repo):
+    """R192 across the checkout: current issue uses the mirrored pair; archived issues stay palms."""
+    repo = _Path(repo)
+    hits = []
+    try:
+        cur = current_issue(repo)
+    except OSError:
+        cur = ""
+    if cur >= R192_FROM:
+        hits.extend(poinsettia_asset_problems(repo))
+    pages = []
+    archive = repo / "pages/archive/issues"
+    if archive.is_dir():
+        pages.extend((p.stem, p) for p in sorted(archive.glob("*.html")) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem))
+    previews = repo / "pages/previews"
+    if previews.is_dir():
+        for path in sorted(previews.glob("*/*.html")):
+            issue = path.parent.name
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", issue) and path.name.startswith("PHNEWS-"):
+                pages.append((issue, path))
+    for issue, path in pages:
+        try:
+            html = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        rel = path.relative_to(repo).as_posix()
+        for problem in masthead_poinsettia_problems(html, issue):
+            hits.append(f"{rel}: {problem}")
+    return hits
+
+
 # ---------------------------------------------------------------------------
 # R130 (Steven, Nov 14 2026 5:58 PM ET): do not rerun a Community Notice
 # that appeared in the previous sent issue, unless it is on that issue's

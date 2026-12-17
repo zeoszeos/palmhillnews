@@ -55,6 +55,10 @@ if _dm.applies(I):
 if I >= "2026-11-15":
     s = _sr.fix_masthead_seams(s)  # R129: masthead seam fix; never rewrite frozen as-sent copies of earlier issues
     s = _sr.fix_masthead_single_paint(s)  # R132: only the wrapping masthead cell paints #2D5016
+if I >= _sr.R192_FROM:
+    s = _sr.apply_masthead_poinsettias(s)  # R192: mirrored poinsettia PNGs; archived issues are not republished here
+    _bad192 = _sr.masthead_poinsettia_problems(s, I)
+    if _bad192: raise SystemExit("R192: " + "; ".join(_bad192))
 s = _sr.assert_archive_labels(_sr.archive_labels(s), NAME)  # R41/R43
 s = _sr.assert_source_credits(s, NAME)
 # R45/R159: a story present must pass the row checks; no story means the section is hidden (no written OK required).
