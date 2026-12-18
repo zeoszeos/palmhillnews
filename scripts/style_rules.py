@@ -4324,3 +4324,200 @@ def r191_problems(repo):
     if not re.search(r"^\| R191 \|", rules, re.M): hits.append("R191: STYLE-RULES.md has no R191 row")
     if not re.search(r"^\| R190 \|", rules, re.M): hits.append("R190: STYLE-RULES.md has no R190 row")
     return hits
+
+
+import ast as _ast194
+# R194 (Steven, Dec 18 2026, voice call: "Yeah, for sure."): one rule number is defined once.
+# A later module-level assignment of R192_FROM replaces the earlier one when the file loads.
+# A later "R192" key in an explain.py dict does the same. duplicate_rule_problems reads the
+# source (AST for Python, the row text for STYLE-RULES.md) so both copies are visible.
+# The same run_checks label on the preview and the SEND is one check: strip the words
+# preview, SEND and NL from the message and the templates match. A for-loop over those
+# copies is one call in the source. A different message is a different check. Labels that
+# already state several assertions of one rule are listed, with their template counts, in
+# R194_ONE_RULE_TEMPLATES; a new label is allowed one message template.
+R194_GUARD = "duplicate_rule_problems"
+R194_ONE_RULE_TEMPLATES = {
+    "L05b": 2, "L13": 2, "L13b": 2, "L16": 2,
+    "R104": 5, "R118": 3, "R120": 2, "R126": 2, "R144": 2, "R174": 2,
+    "R77": 3, "R79": 4, "R80": 2, "R81": 3, "R83": 4, "R84": 3,
+    "R85": 2, "R85d": 2, "R86": 10, "R87": 3, "R89": 2, "R91": 2,
+    "R93": 4, "R94": 2, "R97": 2, "R99": 4,
+}
+_R194_ROW_RE = re.compile(r"^\|\s*(R\d+[a-z]?)\s*\|")
+_R194_LABEL_RE = re.compile(r"^(?:R\d+[a-z]?|L\d+[a-z]?)$")
+_R194_CONST_RE = re.compile(r"^R\d+[a-z]?_[A-Z][A-Z0-9_]*$")
+_R194_COPY_RE = re.compile(r"\b(?:preview|send|nl)\b", re.I)
+
+def _r194_rel(repo, path):
+    repo = _Path(repo).resolve()
+    try:
+        return _Path(path).resolve().relative_to(repo).as_posix()
+    except ValueError:
+        return _Path(path).as_posix()
+
+def _r194_const_parts(node):
+    if isinstance(node, _ast194.Constant) and isinstance(node.value, str):
+        return [node.value]
+    if isinstance(node, _ast194.JoinedStr):
+        return [v.value for v in node.values if isinstance(v, _ast194.Constant) and isinstance(v.value, str)]
+    if isinstance(node, _ast194.BinOp) and isinstance(node.op, _ast194.Add):
+        return _r194_const_parts(node.left) + _r194_const_parts(node.right)
+    if isinstance(node, _ast194.IfExp):
+        return _r194_const_parts(node.body) + _r194_const_parts(node.orelse)
+    return []
+
+def _r194_template(node):
+    text = " ".join(_r194_const_parts(node)) if node is not None else ""
+    text = _R194_COPY_RE.sub(" ", text)
+    text = re.sub(r"[^a-z0-9]+", " ", text.casefold())
+    return " ".join(text.split())
+
+def _r194_style_row_problems(repo):
+    path = _Path(repo) / "STYLE-RULES.md"
+    if not path.is_file():
+        return []
+    found = {}
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        m = _R194_ROW_RE.match(line)
+        if m:
+            found.setdefault(m.group(1), []).append(n)
+    return [f"R194: STYLE-RULES.md duplicate row {rid} (lines {', '.join(map(str, lines))})"
+            for rid, lines in sorted(found.items()) if len(lines) > 1]
+
+def _r194_walk_dicts(node, hits, rel):
+    if isinstance(node, _ast194.Dict):
+        found = {}
+        for key in node.keys:
+            if isinstance(key, _ast194.Constant):
+                ident = key.value if isinstance(key.value, str) else repr(key.value)
+                found.setdefault(ident, []).append(key.lineno)
+        for ident, lines in sorted(found.items(), key=lambda kv: (str(kv[0]), kv[1])):
+            if len(lines) > 1:
+                hits.append(f"R194: {rel} duplicate key {ident!r} (lines {', '.join(map(str, lines))})")
+        for val in node.values:
+            _r194_walk_dicts(val, hits, rel)
+    elif isinstance(node, (_ast194.List, _ast194.Tuple, _ast194.Set)):
+        for elt in node.elts:
+            _r194_walk_dicts(elt, hits, rel)
+    elif isinstance(node, _ast194.IfExp):
+        _r194_walk_dicts(node.body, hits, rel)
+        _r194_walk_dicts(node.orelse, hits, rel)
+
+def _r194_explain_problems(repo):
+    path = _Path(repo) / "builder" / "core" / "explain.py"
+    if not path.is_file():
+        return []
+    rel = _r194_rel(repo, path)
+    try:
+        tree = _ast194.parse(path.read_text(encoding="utf-8"))
+    except SyntaxError as exc:
+        return [f"R194: {rel} could not be parsed (line {exc.lineno})"]
+    hits = []
+    for stmt in tree.body:
+        value = stmt.value if isinstance(stmt, (_ast194.Assign, _ast194.AnnAssign)) else None
+        if value is not None:
+            _r194_walk_dicts(value, hits, rel)
+    return hits
+
+def _r194_label_groups(path):
+    """label -> {message template -> [line numbers]} for string-literal L.ok / L2.ok calls."""
+    tree = _ast194.parse(_Path(path).read_text(encoding="utf-8"))
+    groups = {}
+    for node in _ast194.walk(tree):
+        if not isinstance(node, _ast194.Call):
+            continue
+        func = node.func
+        if not (isinstance(func, _ast194.Attribute) and func.attr == "ok" and isinstance(func.value, _ast194.Name)):
+            continue
+        if not node.args or not isinstance(node.args[0], _ast194.Constant) or not isinstance(node.args[0].value, str):
+            continue
+        if not _R194_LABEL_RE.match(node.args[0].value):
+            continue
+        msg = node.args[2] if len(node.args) > 2 else None
+        groups.setdefault(node.args[0].value, {}).setdefault(_r194_template(msg), []).append(node.lineno)
+    return groups
+
+def _r194_label_problems(repo):
+    path = _Path(repo) / "builder" / "core" / "run_checks.py"
+    if not path.is_file():
+        return []
+    rel = _r194_rel(repo, path)
+    try:
+        groups = _r194_label_groups(path)
+    except SyntaxError as exc:
+        return [f"R194: {rel} could not be parsed (line {exc.lineno})"]
+    hits = []
+    for lab, temps in sorted(groups.items()):
+        allowed = R194_ONE_RULE_TEMPLATES.get(lab, 1)
+        if len(temps) > allowed:
+            lines = sorted(n for nums in temps.values() for n in nums)
+            hits.append(f"R194: {rel} duplicate label {lab} is used for {len(temps)} different checks (lines {', '.join(map(str, lines))})")
+    return hits
+
+def _r194_target_names(target):
+    if isinstance(target, _ast194.Name):
+        yield target.id
+    elif isinstance(target, (_ast194.Tuple, _ast194.List)):
+        for elt in target.elts:
+            yield from _r194_target_names(elt)
+    elif isinstance(target, _ast194.Starred):
+        yield from _r194_target_names(target.value)
+
+class _R194ConstVisitor(_ast194.NodeVisitor):
+    """Module-level rule constants. A function or class body is a different scope and is not counted."""
+    def __init__(self):
+        self.found = {}
+    def visit_FunctionDef(self, node):
+        return
+    visit_AsyncFunctionDef = visit_FunctionDef
+    def visit_ClassDef(self, node):
+        return
+    def visit_Lambda(self, node):
+        return
+    def _add(self, targets, lineno):
+        names = []
+        for target in targets:
+            for name in _r194_target_names(target):
+                if name not in names:
+                    names.append(name)
+        for name in names:
+            if _R194_CONST_RE.match(name):
+                self.found.setdefault(name, []).append(lineno)
+    def visit_Assign(self, node):
+        self._add(node.targets, node.lineno)
+    def visit_AnnAssign(self, node):
+        self._add([node.target], node.lineno)
+    def visit_AugAssign(self, node):
+        self._add([node.target], node.lineno)
+
+def _r194_const_problems(repo):
+    """Rule constants (R192_FROM, R192_GUARD) assigned more than once at module level in one file.
+
+    An assignment directly in the module, including one inside a module-level if, replaces the name
+    when the file loads. An assignment inside a function or class does not.
+    """
+    root = _Path(repo)
+    hits = []
+    files = []
+    for base in (root / "builder", root / "scripts"):
+        if base.is_dir():
+            files.extend(p for p in base.rglob("*.py") if "__pycache__" not in p.parts)
+    for path in sorted(files):
+        rel = _r194_rel(repo, path)
+        try:
+            tree = _ast194.parse(path.read_text(encoding="utf-8"))
+        except SyntaxError as exc:
+            hits.append(f"R194: {rel} could not be parsed (line {exc.lineno})")
+            continue
+        visitor = _R194ConstVisitor()
+        visitor.visit(tree)
+        for name, lines in sorted(visitor.found.items()):
+            if len(lines) > 1:
+                hits.append(f"R194: {rel} duplicate constant {name} (lines {', '.join(map(str, lines))})")
+    return hits
+
+def duplicate_rule_problems(repo):
+    """R194. Each hit names the file, the identifier, and the line numbers of every copy."""
+    return (_r194_style_row_problems(repo) + _r194_explain_problems(repo)
+            + _r194_label_problems(repo) + _r194_const_problems(repo))
