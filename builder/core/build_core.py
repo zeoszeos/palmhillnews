@@ -985,7 +985,7 @@ if _tel.applies(ISSUE):
 if ISSUE >= "2026-11-15":
     s = _sr.fix_masthead_seams(s)
     s = _sr.fix_masthead_single_paint(s)  # R132: only the wrapping cell paints the green (Gmail iOS seams)
-# R192: a configured holiday/celebration theme replaces both side images and the gold-bar greeting.
+# R192: a configured holiday/celebration theme replaces the side images and adds a red greeting row under the volume row. The gold bar stays the standard tagline.
 # The default theme (palms + standard tagline) is a no-op, so Dec 13 and earlier stay as sent.
 s = _sr.apply_masthead_theme(s, ISSUE)
 _bad192 = _sr.masthead_theme_problems(s, ISSUE)

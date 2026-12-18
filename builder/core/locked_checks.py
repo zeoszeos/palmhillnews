@@ -77,7 +77,7 @@ def check_email(page):
              and page.count('masthead-palm-hd-320x334-v1.png') == 2, "issue date Oct 11, 2026 (L21 3-letter month); HD palm x2")
     else:
         L.ok("L02", page.count('>' + C.ISSUE_LONG + '</span>') == 1 and '>October 4, 2026</span>' not in page and '>Oct 4, 2026</span>' not in page
-             and not _sr192.masthead_theme_problems(page, C.ISSUE), f"issue date {C.ISSUE_LONG}; {_sr192.masthead_theme(C.ISSUE)['id']} side images and gold-bar greeting")
+             and not _sr192.masthead_theme_problems(page, C.ISSUE), f"issue date {C.ISSUE_LONG}; {_sr192.masthead_theme(C.ISSUE)['id']} side images and red greeting row")
     # L03 section order (This Week omitted when empty — L07, Steven Oct 11 ~1:00 PM ET)
     got = [t for _, t in _headings(page)]
     expect = SECTION_ORDER if THIS_WEEK_EXPECTED else SECTION_ORDER_NO_THIS_WEEK

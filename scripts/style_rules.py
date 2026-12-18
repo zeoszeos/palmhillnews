@@ -1385,16 +1385,17 @@ def masthead_single_paint_problems(html):
 
 
 # ---------------------------------------------------------------------------
-# R192 (Steven and Mabel, Dec 17 2026; revised Dec 18): the masthead side
-# images and the gold-bar greeting come from one theme list. The default
-# theme is the palm pair (right side still CSS-mirrored, as sent) plus the
-# standard tagline. A holiday or celebration theme replaces both, for a date
-# range and/or an explicit list of issue dates. Add a future celebration by
-# appending a dict to MASTHEAD_THEMES. Do not edit newsletter HTML for this.
-# The palm file stays published so already-sent issues keep their URL.
-# Christmas 2026 runs Dec 20 through Dec 27: identical poinsettias. The right
+# R192 (Steven and Mabel, Dec 17 2026; revised Dec 18): side images and an
+# optional holiday greeting come from one theme list. The gold bar always
+# keeps the standard tagline. A celebration theme replaces the two side
+# images and adds its greeting as its own white row directly under the
+# volume/address/time row, bold italic red. The default theme adds no row
+# and does not rewrite HTML, so already-sent issues stay byte for byte.
+# Add a future celebration by appending a dict to MASTHEAD_THEMES
+# (from/through and/or issues, images, greeting, optional greeting_color).
+# Christmas 2026 (Dec 20 through Dec 27): identical poinsettias. The right
 # file is a horizontal flip of the left file (Outlook and Gmail often strip
-# CSS scaleX). Dec 13 and every earlier issue stay on the default theme.
+# CSS scaleX). Greeting: "Merry Christmas and Happy Holidays" in #9B1B1B.
 # ---------------------------------------------------------------------------
 MASTHEAD_SIDE_BASE = "https://palmhillnews.vercel.app/assets/images/phnews/v2/"
 MASTHEAD_PALM_FILE = "masthead-palm-hd-320x334-v1.png"
@@ -1403,15 +1404,17 @@ MASTHEAD_POINSETTIA_RIGHT = "masthead-poinsettia-hd-320x334-v1-mirror.png"
 MASTHEAD_STANDARD_GREETING = (
     "A look at upcoming events, meetings, maintenance notices, useful resources and helpful links"
 )
+MASTHEAD_GREETING_COLOR = "#9B1B1B"
 MASTHEAD_DEFAULT_THEME = {
     "id": "default",
     "left": MASTHEAD_PALM_FILE,
     "right": MASTHEAD_PALM_FILE,
     "css_flip_right": True,
-    "greeting": MASTHEAD_STANDARD_GREETING,
+    "greeting": None,
 }
 # from/through are inclusive issue dates. issues lists extra dates outside that
 # range (a one-day celebration, or an override that should not use the range).
+# greeting is the white-row text. greeting_color defaults to #9B1B1B.
 MASTHEAD_THEMES = (
     {
         "id": "christmas-2026",
@@ -1422,6 +1425,7 @@ MASTHEAD_THEMES = (
         "right": MASTHEAD_POINSETTIA_RIGHT,
         "css_flip_right": False,
         "greeting": "Merry Christmas and Happy Holidays",
+        "greeting_color": "#9B1B1B",
     },
 )
 R192_FROM = "2026-12-20"  # first configured holiday issue; matching is MASTHEAD_THEMES
@@ -1429,6 +1433,14 @@ R192_GUARD = "masthead_theme_problems"
 _HEADER_PALM_IMG_RE = re.compile(r'<img class="header-palm"[^>]*>')
 _GOLD_GREETING_RE = re.compile(
     r'(<span style="font:italic 13px/18px Georgia,serif;color:#ffffff;">)([^<]*)(</span>)'
+)
+_VOL_ROW_RE = re.compile(
+    r'<tr><td bgcolor="#EAF4E4" height="21" style="height:21px;background:#EAF4E4;padding:0;color:#3e513f;">.*?</table></td></tr>',
+    re.S,
+)
+_GREETING_ROW_RE = re.compile(
+    r'<tr><td bgcolor="#FFFFFF" align="center" style="background:#FFFFFF;padding:10px 16px 11px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
+    r'<span style="font:italic 700 15px/20px Georgia,serif;color:(#[0-9A-Fa-f]{6});letter-spacing:0\.3px;white-space:nowrap;">([^<]*)</span></td></tr>'
 )
 
 
@@ -1521,11 +1533,28 @@ def _theme_matches(theme, issue):
 
 
 def masthead_theme(issue):
-    """The side-image and gold-bar theme for an issue date. Default is palms + the standard tagline."""
+    """Side images and optional red greeting row for an issue date. Default is palms and no extra row."""
     for theme in MASTHEAD_THEMES:
         if _theme_matches(theme, issue):
             return theme
     return MASTHEAD_DEFAULT_THEME
+
+
+def _theme_greeting_color(theme):
+    color = theme.get("greeting_color") or MASTHEAD_GREETING_COLOR
+    if not re.fullmatch(r"#[0-9A-Fa-f]{6}", color or ""):
+        return MASTHEAD_GREETING_COLOR
+    return color
+
+
+def _greeting_row_html(text, color):
+    """The mockup's white greeting row: bold italic Georgia, centered, red by default."""
+    safe = _h.escape(text, quote=False)
+    return (
+        '<tr><td bgcolor="#FFFFFF" align="center" style="background:#FFFFFF;padding:10px 16px 11px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
+        f'<span style="font:italic 700 15px/20px Georgia,serif;color:{color};letter-spacing:0.3px;white-space:nowrap;">{safe}</span>'
+        "</td></tr>"
+    )
 
 
 def _side_img_tag(tag, filename, css_flip):
@@ -1541,11 +1570,23 @@ def _gold_greetings(html):
     return _GOLD_GREETING_RE.findall(html or "")
 
 
+def _place_greeting_row(html, row):
+    """Insert the greeting row once, directly under the volume/address/time row. A second pass replaces it."""
+    vol = _VOL_ROW_RE.search(html or "")
+    if not vol:
+        return html
+    tail = html[vol.end():]
+    existing = re.match(r"(\s*)" + _GREETING_ROW_RE.pattern, tail)
+    if existing:
+        return html[:vol.end()] + existing.group(1) + row + tail[existing.end():]
+    return html[:vol.end()] + "\n  " + row + tail
+
+
 def apply_masthead_theme(html, issue):
-    """R192: when the issue has a celebration theme, set both side images and the gold-bar greeting.
-    The default theme leaves the HTML alone, so already-sent issues stay byte for byte."""
+    """R192: a celebration theme sets both side images and adds the red greeting row under the volume row.
+    The gold bar stays the standard tagline. The default theme leaves the HTML byte for byte."""
     theme = masthead_theme(issue)
-    if not html or theme.get("id") == "default":
+    if not html or theme.get("id") == "default" or not theme.get("greeting"):
         return html
     matches = list(_HEADER_PALM_IMG_RE.finditer(html))
     if len(matches) >= 2:
@@ -1553,13 +1594,13 @@ def apply_masthead_theme(html, issue):
         for match, (filename, flip) in zip(reversed(matches[:2]), reversed(specs)):
             tag = _side_img_tag(match.group(0), filename, flip)
             html = html[:match.start()] + tag + html[match.end():]
-    greeting = _h.escape(theme["greeting"], quote=False)
-    html, _n = _GOLD_GREETING_RE.subn(lambda m: m.group(1) + greeting + m.group(3), html, count=1)
-    return html
+    row = _greeting_row_html(theme["greeting"], _theme_greeting_color(theme))
+    return _place_greeting_row(html, row)
 
 
 def masthead_theme_problems(html, issue=None):
-    """R192: a themed issue has that theme's images and gold-bar greeting. Every other issue keeps palms and the standard tagline."""
+    """R192: a themed issue keeps the gold-bar tagline and adds one red greeting row under the volume row.
+    Every other issue keeps palms, the standard tagline, and no greeting row."""
     if not html or 'class="header-palm"' not in html:
         return []
     theme = masthead_theme(issue)
@@ -1568,15 +1609,18 @@ def masthead_theme_problems(html, issue=None):
     if len(imgs) != 2:
         hits.append(f"R192: the masthead must have exactly 2 side images, found {len(imgs)}")
         return hits
-    greetings = [text for _open, text, _close in _gold_greetings(html)]
-    if theme.get("id") == "default":
+    gold = [text for _open, text, _close in _gold_greetings(html)]
+    rows = _GREETING_ROW_RE.findall(html)
+    if theme.get("id") == "default" or not theme.get("greeting"):
         for other in MASTHEAD_THEMES:
-            if other["greeting"] in html:
-                hits.append(f"R192: {issue or 'this issue'} keeps the standard gold-bar tagline, not {other['greeting']!r}")
+            if other.get("greeting") and other["greeting"] in html:
+                hits.append(f"R192: {issue or 'this issue'} has no holiday greeting row")
             if other["left"] != MASTHEAD_PALM_FILE and other["left"] in html:
                 hits.append(f"R192: {issue or 'this issue'} keeps the palm side images")
             if other["right"] != MASTHEAD_PALM_FILE and other["right"] not in (other["left"],) and other["right"] in html:
                 hits.append(f"R192: {issue or 'this issue'} keeps the palm side images")
+        if rows:
+            hits.append("R192: an unthemed issue must not have a holiday greeting row")
         if MASTHEAD_PALM_FILE in html:
             if html.count(MASTHEAD_PALM_FILE) != 2:
                 hits.append("R192: the default masthead keeps both 320px palm images")
@@ -1584,7 +1628,7 @@ def masthead_theme_problems(html, issue=None):
                 hits.append("R192: the default masthead still mirrors the right palm with CSS scaleX(-1)")
             if "scaleX" in imgs[0]:
                 hits.append("R192: the left palm is not flipped")
-        if greetings and greetings[0] != MASTHEAD_STANDARD_GREETING:
+        if gold and gold[0] != MASTHEAD_STANDARD_GREETING:
             hits.append("R192: the gold bar must keep the standard tagline")
         elif 'bgcolor="#8B6914"' in html and MASTHEAD_STANDARD_GREETING not in html:
             hits.append("R192: the gold bar must keep the standard tagline")
@@ -1605,10 +1649,16 @@ def masthead_theme_problems(html, issue=None):
         hits.append("R192: this theme mirrors the right image with CSS scaleX(-1)")
     if MASTHEAD_PALM_FILE not in (theme["left"], theme["right"]) and MASTHEAD_PALM_FILE in html:
         hits.append("R192: this theme must not use the palm masthead file")
-    if len(greetings) != 1 or greetings[0] != theme["greeting"]:
-        hits.append(f"R192: the gold bar must read {theme['greeting']!r}")
-    if theme["greeting"] != MASTHEAD_STANDARD_GREETING and MASTHEAD_STANDARD_GREETING in html:
-        hits.append("R192: the standard tagline must be replaced by the theme greeting")
+    if len(gold) != 1 or gold[0] != MASTHEAD_STANDARD_GREETING:
+        hits.append("R192: the gold bar must keep the standard tagline")
+    color = _theme_greeting_color(theme)
+    if len(rows) != 1 or rows[0] != (color, theme["greeting"]):
+        hits.append(f"R192: one greeting row must sit under the volume row, {theme['greeting']!r} in {color}")
+    else:
+        vol = _VOL_ROW_RE.search(html)
+        row_at = html.find(f'color:{color};letter-spacing:0.3px;white-space:nowrap;">{theme["greeting"]}')
+        if not vol or row_at < vol.end():
+            hits.append("R192: the greeting row must be directly under the volume/address/time row")
     return hits
 
 

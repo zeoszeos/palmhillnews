@@ -1,4 +1,4 @@
-"""R192: celebration themes replace both masthead side images and the gold-bar greeting."""
+"""R192: a celebration theme sets mirrored side images and a red greeting row under the volume row."""
 import sys
 from pathlib import Path
 
@@ -17,24 +17,36 @@ GOLD = (
     'padding:0 8px;color:#ffffff;text-align:center;"><span style="font:italic 13px/18px Georgia,serif;'
     'color:#ffffff;">' + sr.MASTHEAD_STANDARD_GREETING + '</span></td></tr>'
 )
+VOL = (
+    '<tr><td bgcolor="#EAF4E4" height="21" style="height:21px;background:#EAF4E4;padding:0;color:#3e513f;">'
+    '<table></table></td></tr>'
+)
 BANNER = (
     f'<table><tr><td class="header-palm-cell">{PALM}</td><td>title</td>'
-    f'<td class="header-palm-cell">{PALM_FLIP}</td></tr></table>{GOLD}'
+    f'<td class="header-palm-cell">{PALM_FLIP}</td></tr></table>{GOLD}\n  {VOL}\n'
+    '  <tr><td style="padding:16px 20px;">Committee &amp; Board Meeting Schedules</td></tr></table>'
 )
+RED = "Merry Christmas and Happy Holidays"
 
 
-def test_dec20_uses_mirrored_poinsettias_and_holiday_greeting():
+def test_dec20_keeps_the_gold_bar_and_adds_a_red_greeting_row():
     assert sr.masthead_theme("2026-12-20")["id"] == "christmas-2026"
-    assert sr.masthead_theme("2026-12-27")["greeting"] == "Merry Christmas and Happy Holidays"
+    assert sr.masthead_theme("2026-12-27")["greeting"] == RED
     out = sr.apply_masthead_theme(BANNER, "2026-12-20")
     assert out.count(sr.MASTHEAD_POINSETTIA_LEFT) == 1
     assert out.count(sr.MASTHEAD_POINSETTIA_RIGHT) == 1
     assert "scaleX" not in out and "transform" not in out
     assert sr.MASTHEAD_PALM_FILE not in out
-    assert "Merry Christmas and Happy Holidays" in out
-    assert sr.MASTHEAD_STANDARD_GREETING not in out
+    assert sr.MASTHEAD_STANDARD_GREETING in out
+    assert out.count(RED) == 1
+    assert "color:#9B1B1B" in out
+    assert 'font:italic 700 15px/20px Georgia,serif;color:#9B1B1B' in out
+    vol_at = out.find('bgcolor="#EAF4E4" height="21"')
+    greet_at = out.find(RED)
+    assert vol_at < greet_at
     assert sr.masthead_theme_problems(out, "2026-12-20") == []
     assert sr.apply_masthead_theme(out, "2026-12-20") == out
+    assert out.count(RED) == 1
 
 
 def test_right_tag_is_the_mirror_file():
@@ -52,7 +64,7 @@ def test_dec13_and_after_the_range_keep_the_default():
     assert sr.masthead_theme_problems(BANNER, "2026-12-13") == []
     swapped = sr.apply_masthead_theme(BANNER, "2026-12-20")
     problems = sr.masthead_theme_problems(swapped, "2026-12-13")
-    assert problems and any("standard" in p or "palm" in p for p in problems)
+    assert problems and any("greeting row" in p or "palm" in p for p in problems)
 
 
 def test_asset_pair_is_a_pixel_mirror_and_repo_pages_agree():
@@ -68,11 +80,11 @@ def test_asset_pair_is_a_pixel_mirror_and_repo_pages_agree():
     assert sr.masthead_theme_repo_problems(ROOT) == []
 
 
-def test_sent_dec13_preview_still_has_palms_and_the_standard_tagline():
+def test_sent_dec13_preview_still_has_palms_and_no_greeting_row():
     html = (ROOT / "pages/previews/2026-12-13/PHNEWS-2026-12-13-preview.html").read_text(encoding="utf-8")
     assert sr.masthead_theme_problems(html, "2026-12-13") == []
     assert sr.MASTHEAD_PALM_FILE in html and "poinsettia" not in html
     assert sr.MASTHEAD_STANDARD_GREETING in html
-    assert "Merry Christmas and Happy Holidays" not in html
+    assert RED not in html and "#9B1B1B" not in html
     send = (ROOT / "pages/previews/2026-12-13/PHNEWS-2026-12-13-SEND.html").read_text(encoding="utf-8")
     assert sr.masthead_theme_problems(send, "2026-12-13") == []

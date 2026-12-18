@@ -32,7 +32,7 @@ if _sr83.masthead_theme(C.ISSUE).get("id") == "default":
     L.ok("L02", page.count(f">Sunday, {C.ISSUE_LONG}</span>") == 1 and page.count("masthead-palm-hd-320x334-v1.png") == 2, f"issue date Sunday, {C.ISSUE_LONG}; HD palm x2")
 else:
     L.ok("L02", page.count(f">Sunday, {C.ISSUE_LONG}</span>") == 1 and not _sr83.masthead_theme_problems(page, C.ISSUE),
-         f"issue date Sunday, {C.ISSUE_LONG}; {_sr83.masthead_theme(C.ISSUE)['id']} side images and gold-bar greeting")
+         f"issue date Sunday, {C.ISSUE_LONG}; {_sr83.masthead_theme(C.ISSUE)['id']} side images and red greeting row")
 # L03 section order (Oct 25 approved order)
 ORDER = ["Committee &amp; Board Meeting Schedules", "Committee Chair Reports", "Events - This Week", "Recurring Meetings &amp; Events",
          "Community Notices", "Monthly Shareholders Report", "Weekly Manager Update", "Events - Upcoming", "Community Stories",
@@ -1027,12 +1027,12 @@ L.ok("R185", not _p185, "proofs are sent through MyNetWire to palmhillblast only
 _p189 = _sr83.proof_timing_rule_problems(_repo_arch)
 L.ok("R189", not _p189, "proof timing rule recorded: Susan's proof Friday evening after the main build; Saturday stays the content deadline; late items get a short update email drafted for Steven's OK" + (f" {_p189}" if _p189 else ""))
 
-# R192 (Steven and Mabel, Dec 17–18 2026): themed issues use that theme's side images and gold-bar greeting.
+# R192 (Steven and Mabel, Dec 17–18 2026): themed issues keep the gold-bar tagline and add a red greeting row under the volume row.
 _p192 = _sr83.masthead_theme_repo_problems(_repo_arch)
 _p192 += _sr83.masthead_theme_problems(page, C.ISSUE)
 if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists():
     _p192 += _sr83.masthead_theme_problems((ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"), C.ISSUE)
-L.ok("R192", not _p192, "celebration themes set mirrored side images and the gold-bar greeting; Dec 13 and earlier keep palms and the standard tagline" + (f" {_p192}" if _p192 else ""))
+L.ok("R192", not _p192, "celebration themes set mirrored side images and a red greeting row under the volume row; the gold bar keeps the standard tagline; Dec 13 and earlier have no greeting row" + (f" {_p192}" if _p192 else ""))
 
 # R190/R191 (Steven, Dec 11 2026): Dec 13 keep-list row and the named per-issue teaser line-cap exemption (one issue + one title, <= 4 lines).
 if C.ISSUE >= "2026-12-13":
