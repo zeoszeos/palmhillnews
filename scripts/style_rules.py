@@ -1385,7 +1385,7 @@ def masthead_single_paint_problems(html):
 
 
 # ---------------------------------------------------------------------------
-# R192 (Steven and Mabel, Dec 17 2026; revised Dec 18): side images and an
+# R193 (Steven and Mabel, Dec 17 2026; revised Dec 18): side images and an
 # optional holiday greeting come from one theme list. The gold bar always
 # keeps the standard tagline. A celebration theme replaces the two side
 # images and adds its greeting as its own white row directly under the
@@ -1428,8 +1428,8 @@ MASTHEAD_THEMES = (
         "greeting_color": "#9B1B1B",
     },
 )
-R192_FROM = "2026-12-20"  # first configured holiday issue; matching is MASTHEAD_THEMES
-R192_GUARD = "masthead_theme_problems"
+R193_FROM = "2026-12-20"  # first configured holiday issue; matching is MASTHEAD_THEMES
+R193_GUARD = "masthead_theme_problems"
 _HEADER_PALM_IMG_RE = re.compile(r'<img class="header-palm"[^>]*>')
 _GOLD_GREETING_RE = re.compile(
     r'(<span style="font:italic 13px/18px Georgia,serif;color:#ffffff;">)([^<]*)(</span>)'
@@ -1583,7 +1583,7 @@ def _place_greeting_row(html, row):
 
 
 def apply_masthead_theme(html, issue):
-    """R192: a celebration theme sets both side images and adds the red greeting row under the volume row.
+    """R193: a celebration theme sets both side images and adds the red greeting row under the volume row.
     The gold bar stays the standard tagline. The default theme leaves the HTML byte for byte."""
     theme = masthead_theme(issue)
     if not html or theme.get("id") == "default" or not theme.get("greeting"):
@@ -1599,7 +1599,7 @@ def apply_masthead_theme(html, issue):
 
 
 def masthead_theme_problems(html, issue=None):
-    """R192: a themed issue keeps the gold-bar tagline and adds one red greeting row under the volume row.
+    """R193: a themed issue keeps the gold-bar tagline and adds one red greeting row under the volume row.
     Every other issue keeps palms, the standard tagline, and no greeting row."""
     if not html or 'class="header-palm"' not in html:
         return []
@@ -1607,67 +1607,67 @@ def masthead_theme_problems(html, issue=None):
     imgs = _masthead_side_imgs(html)
     hits = []
     if len(imgs) != 2:
-        hits.append(f"R192: the masthead must have exactly 2 side images, found {len(imgs)}")
+        hits.append(f"R193: the masthead must have exactly 2 side images, found {len(imgs)}")
         return hits
     gold = [text for _open, text, _close in _gold_greetings(html)]
     rows = _GREETING_ROW_RE.findall(html)
     if theme.get("id") == "default" or not theme.get("greeting"):
         for other in MASTHEAD_THEMES:
             if other.get("greeting") and other["greeting"] in html:
-                hits.append(f"R192: {issue or 'this issue'} has no holiday greeting row")
+                hits.append(f"R193: {issue or 'this issue'} has no holiday greeting row")
             if other["left"] != MASTHEAD_PALM_FILE and other["left"] in html:
-                hits.append(f"R192: {issue or 'this issue'} keeps the palm side images")
+                hits.append(f"R193: {issue or 'this issue'} keeps the palm side images")
             if other["right"] != MASTHEAD_PALM_FILE and other["right"] not in (other["left"],) and other["right"] in html:
-                hits.append(f"R192: {issue or 'this issue'} keeps the palm side images")
+                hits.append(f"R193: {issue or 'this issue'} keeps the palm side images")
         if rows:
-            hits.append("R192: an unthemed issue must not have a holiday greeting row")
+            hits.append("R193: an unthemed issue must not have a holiday greeting row")
         if MASTHEAD_PALM_FILE in html:
             if html.count(MASTHEAD_PALM_FILE) != 2:
-                hits.append("R192: the default masthead keeps both 320px palm images")
+                hits.append("R193: the default masthead keeps both 320px palm images")
             if "scaleX(-1)" not in imgs[1]:
-                hits.append("R192: the default masthead still mirrors the right palm with CSS scaleX(-1)")
+                hits.append("R193: the default masthead still mirrors the right palm with CSS scaleX(-1)")
             if "scaleX" in imgs[0]:
-                hits.append("R192: the left palm is not flipped")
+                hits.append("R193: the left palm is not flipped")
         if gold and gold[0] != MASTHEAD_STANDARD_GREETING:
-            hits.append("R192: the gold bar must keep the standard tagline")
+            hits.append("R193: the gold bar must keep the standard tagline")
         elif 'bgcolor="#8B6914"' in html and MASTHEAD_STANDARD_GREETING not in html:
-            hits.append("R192: the gold bar must keep the standard tagline")
+            hits.append("R193: the gold bar must keep the standard tagline")
         return hits
     if theme["left"] not in imgs[0] or (theme["left"] != theme["right"] and theme["right"] in imgs[0]):
-        hits.append(f"R192: the left side image must be {theme['left']}")
+        hits.append(f"R193: the left side image must be {theme['left']}")
     if theme["right"] not in imgs[1]:
-        hits.append(f"R192: the right side image must be {theme['right']}")
+        hits.append(f"R193: the right side image must be {theme['right']}")
     if not theme.get("css_flip_right"):
         for n, tag in enumerate(imgs, 1):
             if "scaleX" in tag or "transform" in tag:
-                hits.append(f"R192: side image {n} still uses a CSS transform; a mirrored theme puts the flip in the PNG")
+                hits.append(f"R193: side image {n} still uses a CSS transform; a mirrored theme puts the flip in the PNG")
         if theme["left"] != theme["right"] and html.count(theme["left"]) != 1:
-            hits.append(f"R192: {theme['left']} must appear once")
+            hits.append(f"R193: {theme['left']} must appear once")
         if html.count(theme["right"]) != 1:
-            hits.append(f"R192: {theme['right']} must appear once")
+            hits.append(f"R193: {theme['right']} must appear once")
     elif "scaleX(-1)" not in imgs[1] or "scaleX" in imgs[0]:
-        hits.append("R192: this theme mirrors the right image with CSS scaleX(-1)")
+        hits.append("R193: this theme mirrors the right image with CSS scaleX(-1)")
     if MASTHEAD_PALM_FILE not in (theme["left"], theme["right"]) and MASTHEAD_PALM_FILE in html:
-        hits.append("R192: this theme must not use the palm masthead file")
+        hits.append("R193: this theme must not use the palm masthead file")
     if len(gold) != 1 or gold[0] != MASTHEAD_STANDARD_GREETING:
-        hits.append("R192: the gold bar must keep the standard tagline")
+        hits.append("R193: the gold bar must keep the standard tagline")
     color = _theme_greeting_color(theme)
     if len(rows) != 1 or rows[0] != (color, theme["greeting"]):
-        hits.append(f"R192: one greeting row must sit under the volume row, {theme['greeting']!r} in {color}")
+        hits.append(f"R193: one greeting row must sit under the volume row, {theme['greeting']!r} in {color}")
     else:
         vol = _VOL_ROW_RE.search(html)
         row_at = html.find(f'color:{color};letter-spacing:0.3px;white-space:nowrap;">{theme["greeting"]}')
         if not vol or row_at < vol.end():
-            hits.append("R192: the greeting row must be directly under the volume/address/time row")
+            hits.append("R193: the greeting row must be directly under the volume/address/time row")
     return hits
 
 
 def poinsettia_asset_problems(repo):
-    """R192: each file-mirrored theme pair is the same picture, and the poinsettia pair is 320x334."""
+    """R193: each file-mirrored theme pair is the same picture, and the poinsettia pair is 320x334."""
     repo = _Path(repo)
     folder = repo / "public/assets/images/phnews/v2"
     if not (folder / MASTHEAD_PALM_FILE).is_file():
-        return ["R192: the existing palm file must stay published so older issue URLs keep working"]
+        return ["R193: the existing palm file must stay published so older issue URLs keep working"]
     hits = []
     seen = set()
     for theme in MASTHEAD_THEMES:
@@ -1679,27 +1679,27 @@ def poinsettia_asset_problems(repo):
         seen.add(key)
         left, right = folder / theme["left"], folder / theme["right"]
         if not left.is_file() or not right.is_file():
-            hits.append(f"R192: {theme['id']} image pair is missing from public/assets/images/phnews/v2/")
+            hits.append(f"R193: {theme['id']} image pair is missing from public/assets/images/phnews/v2/")
             continue
         try:
             lw, lh, lc, lrows = _png_decode(left)
             rw, rh, rc, rrows = _png_decode(right)
         except ValueError as exc:
-            hits.append(f"R192: could not read the {theme['id']} PNGs ({exc})")
+            hits.append(f"R193: could not read the {theme['id']} PNGs ({exc})")
             continue
         if theme["id"] == "christmas-2026" and ((lw, lh) != (320, 334) or (rw, rh) != (320, 334)):
-            hits.append(f"R192: poinsettia PNGs must be 320x334, matching the palm (left {lw}x{lh}, mirror {rw}x{rh})")
+            hits.append(f"R193: poinsettia PNGs must be 320x334, matching the palm (left {lw}x{lh}, mirror {rw}x{rh})")
         if lc != rc or (lw, lh) != (rw, rh) or lc not in (3, 4):
-            hits.append(f"R192: {theme['id']} side images must be the same size and color type")
+            hits.append(f"R193: {theme['id']} side images must be the same size and color type")
         elif _flip_png_rows(lrows, lc, lw) != rrows:
-            hits.append(f"R192: the {theme['id']} right file is not a pixel-exact horizontal mirror of the left file")
+            hits.append(f"R193: the {theme['id']} right file is not a pixel-exact horizontal mirror of the left file")
         if lrows == rrows:
-            hits.append(f"R192: the {theme['id']} side images are the same picture; the right one must face the opposite way")
+            hits.append(f"R193: the {theme['id']} side images are the same picture; the right one must face the opposite way")
     return hits
 
 
 def masthead_theme_repo_problems(repo):
-    """R192 across the checkout: themed issues use that theme; sent issues keep palms and the standard tagline."""
+    """R193 across the checkout: themed issues use that theme; sent issues keep palms and the standard tagline."""
     repo = _Path(repo)
     hits = list(poinsettia_asset_problems(repo))
     pages = []
@@ -1723,7 +1723,7 @@ def masthead_theme_repo_problems(repo):
     return hits
 
 
-# Names kept so a caller written against the first R192 draft still resolves.
+# Earlier function names still resolve.
 apply_masthead_poinsettias = apply_masthead_theme
 masthead_poinsettia_problems = masthead_theme_problems
 masthead_poinsettia_repo_problems = masthead_theme_repo_problems

@@ -94,8 +94,8 @@ def rule_checks(html, page):
             _cs = re.findall(r'<p class="ph-cal-check" style="([^"]*)"', html)
             if len(_cs) != 1 or "text-align:right" not in _cs[0].replace(" ", ""):
                 fails.append(f"R25 Calendar check line not right-aligned: {_cs}")
-            for _p192 in masthead_theme_problems(html, _iso):
-                fails.append(_p192)
+            for _p193 in masthead_theme_problems(html, _iso):
+                fails.append(_p193)
     # R25 (Oct 17): Helpful Webpages label 'Committee Meeting Video Archives', never 'Committee Meeting Videos - Archives'
     if re.search(r"Videos\s*-\s*Archives", html): fails.append("R25 label 'Committee Meeting Videos - Archives' (use 'Committee Meeting Video Archives')")
     # R25 (Oct 17): one More → per item (no inline More → plus a second More → row to the same page)

@@ -985,11 +985,11 @@ if _tel.applies(ISSUE):
 if ISSUE >= "2026-11-15":
     s = _sr.fix_masthead_seams(s)
     s = _sr.fix_masthead_single_paint(s)  # R132: only the wrapping cell paints the green (Gmail iOS seams)
-# R192: a configured holiday/celebration theme replaces the side images and adds a red greeting row under the volume row. The gold bar stays the standard tagline.
+# R193: a configured holiday/celebration theme replaces the side images and adds a red greeting row under the volume row. The gold bar stays the standard tagline.
 # The default theme (palms + standard tagline) is a no-op, so Dec 13 and earlier stay as sent.
 s = _sr.apply_masthead_theme(s, ISSUE)
-_bad192 = _sr.masthead_theme_problems(s, ISSUE)
-if _bad192: raise SystemExit("R192: " + "; ".join(_bad192))
+_bad193 = _sr.masthead_theme_problems(s, ISSUE)
+if _bad193: raise SystemExit("R193: " + "; ".join(_bad193))
 OUTF.write_text(s, encoding="utf-8")
 _cn.check(str(OUTF))  # R60 rendered 3-line guard at 390/660px
 # STYLE-RULES R76 (Steven, Oct 25 2026 9:29 AM): from listen_settings v2_from on, every page this NL links with ?listen=1

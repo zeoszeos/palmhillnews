@@ -1,4 +1,4 @@
-"""R192: a celebration theme sets mirrored side images and a red greeting row under the volume row."""
+"""R193: a celebration theme sets mirrored side images and a red greeting row under the volume row."""
 import sys
 from pathlib import Path
 

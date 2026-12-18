@@ -55,9 +55,9 @@ if _dm.applies(I):
 if I >= "2026-11-15":
     s = _sr.fix_masthead_seams(s)  # R129: masthead seam fix; never rewrite frozen as-sent copies of earlier issues
     s = _sr.fix_masthead_single_paint(s)  # R132: only the wrapping masthead cell paints #2D5016
-s = _sr.apply_masthead_theme(s, I)  # R192: themed side images + red greeting row; gold bar stays; default theme leaves sent issues unchanged
-_bad192 = _sr.masthead_theme_problems(s, I)
-if _bad192: raise SystemExit("R192: " + "; ".join(_bad192))
+s = _sr.apply_masthead_theme(s, I)  # R193: themed side images + red greeting row; gold bar stays; default theme leaves sent issues unchanged
+_bad193 = _sr.masthead_theme_problems(s, I)
+if _bad193: raise SystemExit("R193: " + "; ".join(_bad193))
 s = _sr.assert_archive_labels(_sr.archive_labels(s), NAME)  # R41/R43
 s = _sr.assert_source_credits(s, NAME)
 # R45/R159: a story present must pass the row checks; no story means the section is hidden (no written OK required).
