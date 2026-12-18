@@ -7,16 +7,22 @@ import style_rules as sr
 import story_candidates as sc
 
 
-def test_missing_april_june_july_are_listed():
+def test_april_june_july_are_in_catalog():
+    """Those three issues were received Dec 3, 2026 and belong in the catalog; they are no longer missing."""
     issues, _ = sc.load_link_catalog(ROOT)
-    missing = sc.missing_link_months(issues)
-    assert missing == ["2026-04", "2026-06", "2026-07"]
+    have = {i["month"] for i in issues}
+    assert {"2026-04", "2026-06", "2026-07"} <= have
+    assert sc.missing_link_months(issues) == []
     report = sc.scan(ROOT)
-    months = [m["month"] for m in report["missing_link_months"]]
-    assert months == ["2026-04", "2026-06", "2026-07"]
-    text = sc.format_report(report)
-    assert "April 2026" in text and "June 2026" in text and "July 2026" in text
-    assert "missing" in text.lower()
+    missing = [m["month"] for m in report["missing_link_months"]]
+    assert "2026-04" not in missing and "2026-06" not in missing and "2026-07" not in missing
+    # No recorded Community Story yet: listed as available, never deconstructed
+    for month in ("2026-04", "2026-06", "2026-07"):
+        cands = [c for c in report["candidates"] if c.get("date") == month]
+        assert cands, month
+        assert cands[0]["kind"] == "link_issue_available"
+        assert "does not list articles" in cands[0]["excerpt"]
+        assert cands[0]["url"].endswith(f"Link-{month}.pdf")
 
 
 def test_catalog_recorded_story_is_already_used():

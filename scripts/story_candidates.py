@@ -7,7 +7,7 @@ builder/issues/*.py or sets STORY.
 Sources (all offline / file-based):
   (1) The Palm Hill Link archive CATALOG only (`data/link-issues.json`). Already-recorded story
       entries (the catalog's `story` field, and community-stories rows in archive-items.json) may
-      be listed. Missing months (e.g. April, June, July 2026 until received) are listed as missing.
+      be listed. Missing months, if any, are listed as missing (April, June and July 2026 were received Dec 3, 2026 and are in the catalog).
       This script does not open, parse, OCR, or inventory a Link PDF (no Link deconstruction).
   (2) An exported mail JSON supplied by the Friday routine (Gmail is read by connector tools
       outside this repo). Especially flags mail from known contributors David Bates and

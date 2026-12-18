@@ -21,8 +21,7 @@ A new week = **one new content file**. Never copy a builder (the R71 guard stops
     The routine reads gotwicz@gmail.com and palmhillblast@gmail.com (connector tools, outside this repo) and writes a
     mail export JSON, then runs `python3 scripts/story_candidates.py --mail <export.json> --out <report>`.
     The script also reads the Link archive catalog (`data/link-issues.json`) and already-used stories
-    (`archive/archive-items.json`). April, June and July 2026 are listed as missing until those PDFs arrive
-    (never invented). The scan does **not** open or take apart a Link PDF. It prints a short candidate list
+    (`archive/archive-items.json`). April, June and July 2026 are in the catalog (received Dec 3, 2026). Any month still missing is listed as missing (never invented). The scan does **not** open or take apart a Link PDF. It prints a short candidate list
     (title, source, date, one-line source-wording excerpt, link/path, already-used flag) for Steven to pick
     or decline. Present that list in the chat. The script **never** writes `STORY` or an issue file; `STORY`
     stays empty unless Steven picks, and an empty section hides under R159.
