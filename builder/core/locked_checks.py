@@ -69,15 +69,15 @@ def check_email(page):
     L.ok("L01", page.count('<span class="header-time header-volno"') == 1 and
          re.search(r'header-volno"[^>]*>' + re.escape(C.VOLNO) + r'</span></td><td align="center"[^>]*><span class="address-text"[^>]*>1800 Seminole Blvd, Largo, FL 33778</span></td><td width="80" align="right"[^>]*><span class="header-time"[^>]*>\d{1,2}:\d{2} (AM|PM)</span>', page) is not None,
          f"address bar = [{C.VOLNO}] [1800 Seminole Blvd…] [build time h:mm AM/PM]")
-    # L02 issue date + masthead side images (R192: poinsettias from Dec 13; palms before that)
+    # L02 issue date + masthead theme (R192: default palms + standard tagline; a configured theme replaces both)
     _sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
     import style_rules as _sr192
-    if C.ISSUE >= _sr192.R192_FROM:
-        L.ok("L02", page.count('>' + C.ISSUE_LONG + '</span>') == 1 and '>October 4, 2026</span>' not in page and '>Oct 4, 2026</span>' not in page
-             and not _sr192.masthead_poinsettia_problems(page, C.ISSUE), f"issue date {C.ISSUE_LONG}; identical mirrored poinsettias")
-    else:
+    if _sr192.masthead_theme(C.ISSUE).get("id") == "default":
         L.ok("L02", page.count('>' + C.ISSUE_LONG + '</span>') == 1 and '>October 4, 2026</span>' not in page and '>Oct 4, 2026</span>' not in page
              and page.count('masthead-palm-hd-320x334-v1.png') == 2, "issue date Oct 11, 2026 (L21 3-letter month); HD palm x2")
+    else:
+        L.ok("L02", page.count('>' + C.ISSUE_LONG + '</span>') == 1 and '>October 4, 2026</span>' not in page and '>Oct 4, 2026</span>' not in page
+             and not _sr192.masthead_theme_problems(page, C.ISSUE), f"issue date {C.ISSUE_LONG}; {_sr192.masthead_theme(C.ISSUE)['id']} side images and gold-bar greeting")
     # L03 section order (This Week omitted when empty — L07, Steven Oct 11 ~1:00 PM ET)
     got = [t for _, t in _headings(page)]
     expect = SECTION_ORDER if THIS_WEEK_EXPECTED else SECTION_ORDER_NO_THIS_WEEK

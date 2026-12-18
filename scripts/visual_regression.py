@@ -13,7 +13,7 @@ Needs: /workspace/.venv-vr (python -m venv; pip install playwright pillow numpy;
 """
 import sys, os, re, json, argparse, pathlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from style_rules import title_month_violations, sunshine_main_card_problem, SUNSHINE_DYK_TITLE, reserved_only_hits, sep30_shareholders_main_problem, listen_iphone_tree_problems, masthead_poinsettia_problems
+from style_rules import title_month_violations, sunshine_main_card_problem, SUNSHINE_DYK_TITLE, reserved_only_hits, sep30_shareholders_main_problem, listen_iphone_tree_problems, masthead_theme_problems
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageChops
 import numpy as np
@@ -94,7 +94,7 @@ def rule_checks(html, page):
             _cs = re.findall(r'<p class="ph-cal-check" style="([^"]*)"', html)
             if len(_cs) != 1 or "text-align:right" not in _cs[0].replace(" ", ""):
                 fails.append(f"R25 Calendar check line not right-aligned: {_cs}")
-            for _p192 in masthead_poinsettia_problems(html, _iso):
+            for _p192 in masthead_theme_problems(html, _iso):
                 fails.append(_p192)
     # R25 (Oct 17): Helpful Webpages label 'Committee Meeting Video Archives', never 'Committee Meeting Videos - Archives'
     if re.search(r"Videos\s*-\s*Archives", html): fails.append("R25 label 'Committee Meeting Videos - Archives' (use 'Committee Meeting Video Archives')")
