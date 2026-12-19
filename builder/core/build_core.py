@@ -890,6 +890,17 @@ _SS = getattr(C, "STAY_SAFE", None)
 if ISSUE >= _sr198.R198_FROM:
     _rg = s.find(">Residents Reference Guide</span>")
     assert _rg > 0, "R198: Residents Reference Guide not found"
+    if _SS and _SS.get("page"):
+        # R198b (Steven, Dec 19 2026): every tip gets its own detail/read-aloud page (Listen icon target) and an archive row
+        # in the Stay Safe Online Archives (archive/archive-items.json -> pages/archive/stay-safe-online.html).
+        _ssp = PAGES / _SS["page"]
+        _ssp_html = _sr198.stay_safe_tip_page(_SS, ISSUE, (PAGES / "2026-12-06-did-you-know-holiday-decorations.html").read_text(encoding="utf-8"))
+        if not _ssp.exists() or _ssp.read_text(encoding="utf-8") != _ssp_html:
+            if _is_published_page(_SS["page"]) and _ssp.exists():
+                print("R198b: published tip page kept:", _SS["page"])
+            else:
+                _ssp.write_text(_ssp_html, encoding="utf-8"); print("R198b: wrote tip page", _SS["page"])
+        _aj.add_rows(REPO, "stay-safe-online", [_sr198.stay_safe_archive_row(_SS, ISSUE)])
     if _SS:
         _rgstart = max(s.rfind('<div class="canonical-section">', 0, _rg), s.rfind('<div class="section04">', 0, _rg),
                        s.rfind('<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">', 0, _rg))
