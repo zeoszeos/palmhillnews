@@ -1383,6 +1383,367 @@ def masthead_single_paint_problems(html):
         hits.append("masthead cells must stay 50% / 1% / 50% (R129 palm centering)")
     return hits
 
+
+# ---------------------------------------------------------------------------
+# R193 (Steven and Mabel, Dec 17 2026; revised Dec 18): side images and an
+# optional holiday greeting come from one theme list. The gold bar always
+# keeps the standard tagline. A celebration theme replaces the two side
+# images and adds its greeting as its own white row directly under the
+# volume/address/time row, bold italic red. The default theme adds no row
+# and does not rewrite HTML, so already-sent issues stay byte for byte.
+# Add a future celebration by appending a dict to MASTHEAD_THEMES
+# (from/through and/or issues, images, greeting, optional greeting_color).
+# Christmas 2026 (Dec 20 through Dec 27): identical poinsettias. The right
+# file is a horizontal flip of the left file (Outlook and Gmail often strip
+# CSS scaleX). Greeting: "Merry Christmas and Happy Holidays" in #9B1B1B.
+# ---------------------------------------------------------------------------
+MASTHEAD_SIDE_BASE = "https://palmhillnews.vercel.app/assets/images/phnews/v2/"
+MASTHEAD_PALM_FILE = "masthead-palm-hd-320x334-v1.png"
+MASTHEAD_POINSETTIA_LEFT = "masthead-poinsettia-hd-320x334-v1.png"
+MASTHEAD_POINSETTIA_RIGHT = "masthead-poinsettia-hd-320x334-v1-mirror.png"
+MASTHEAD_STANDARD_GREETING = (
+    "A look at upcoming events, meetings, maintenance notices, useful resources and helpful links"
+)
+MASTHEAD_GREETING_COLOR = "#9B1B1B"
+MASTHEAD_DEFAULT_THEME = {
+    "id": "default",
+    "left": MASTHEAD_PALM_FILE,
+    "right": MASTHEAD_PALM_FILE,
+    "css_flip_right": True,
+    "greeting": None,
+}
+# from/through are inclusive issue dates. issues lists extra dates outside that
+# range (a one-day celebration, or an override that should not use the range).
+# greeting is the white-row text. greeting_color defaults to #9B1B1B.
+MASTHEAD_THEMES = (
+    {
+        "id": "christmas-2026",
+        "from": "2026-12-20",
+        "through": "2026-12-27",
+        "issues": (),
+        "left": MASTHEAD_POINSETTIA_LEFT,
+        "right": MASTHEAD_POINSETTIA_RIGHT,
+        "css_flip_right": False,
+        "greeting": "Merry Christmas and Happy Holidays",
+        "greeting_color": "#9B1B1B",
+    },
+)
+R193_FROM = "2026-12-20"  # first configured holiday issue; matching is MASTHEAD_THEMES
+R193_GUARD = "masthead_theme_problems"
+_HEADER_PALM_IMG_RE = re.compile(r'<img class="header-palm"[^>]*>')
+_GOLD_GREETING_RE = re.compile(
+    r'(<span style="font:italic 13px/18px Georgia,serif;color:#ffffff;">)([^<]*)(</span>)'
+)
+_VOL_ROW_RE = re.compile(
+    r'<tr><td bgcolor="#EAF4E4" height="21" style="height:21px;background:#EAF4E4;padding:0;color:#3e513f;">.*?</table></td></tr>',
+    re.S,
+)
+_GREETING_ROW_RE = re.compile(
+    r'<tr><td bgcolor="#FBFDF9" align="center" style="background:#FBFDF9;padding:5px 16px 5px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
+    r'<span style="font:italic 700 15px/20px Georgia,serif;color:(#[0-9A-Fa-f]{6});letter-spacing:0\.3px;white-space:nowrap;">([^<]*)</span></td></tr>'
+)
+
+
+def _png_decode(path):
+    """Decode an 8-bit non-interlaced RGB or RGBA PNG. Returns (w, h, channels, rows)."""
+    import struct
+    import zlib
+    data = _Path(path).read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG")
+    pos, width, height, bit, color, inter, idat = 8, None, None, None, None, None, []
+    while pos + 8 <= len(data):
+        ln, typ = struct.unpack(">I4s", data[pos:pos + 8])
+        pos += 8
+        chunk = data[pos:pos + ln]
+        pos += ln + 4
+        if typ == b"IHDR":
+            width, height, bit, color, _comp, _filt, inter = struct.unpack(">IIBBBBB", chunk[:13])
+        elif typ == b"IDAT":
+            idat.append(chunk)
+        elif typ == b"IEND":
+            break
+    if bit != 8 or inter != 0 or color not in (2, 6):
+        raise ValueError(f"unsupported PNG {width}x{height} bit={bit} color={color} interlace={inter}")
+    ch = 4 if color == 6 else 3
+    raw = zlib.decompress(b"".join(idat))
+    stride, rows, i, prev = width * ch, [], 0, bytearray(width * ch)
+
+    def _paeth(a, b, c):
+        p = a + b - c
+        pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+        if pa <= pb and pa <= pc:
+            return a
+        return b if pb <= pc else c
+
+    for _y in range(height):
+        filt = raw[i]
+        i += 1
+        row = bytearray(raw[i:i + stride])
+        i += stride
+        if filt == 1:
+            for x in range(stride):
+                left = row[x - ch] if x >= ch else 0
+                row[x] = (row[x] + left) & 255
+        elif filt == 2:
+            for x in range(stride):
+                row[x] = (row[x] + prev[x]) & 255
+        elif filt == 3:
+            for x in range(stride):
+                left = row[x - ch] if x >= ch else 0
+                row[x] = (row[x] + ((left + prev[x]) // 2)) & 255
+        elif filt == 4:
+            for x in range(stride):
+                a = row[x - ch] if x >= ch else 0
+                b = prev[x]
+                c = prev[x - ch] if x >= ch else 0
+                row[x] = (row[x] + _paeth(a, b, c)) & 255
+        elif filt != 0:
+            raise ValueError(f"bad PNG filter {filt}")
+        rows.append(bytes(row))
+        prev = row
+    if i != len(raw):
+        raise ValueError("trailing PNG image data")
+    return width, height, ch, rows
+
+
+def _flip_png_rows(rows, channels, width):
+    out = []
+    for row in rows:
+        buf = bytearray(len(row))
+        for x in range(width):
+            buf[(width - 1 - x) * channels:(width - x) * channels] = row[x * channels:(x + 1) * channels]
+        out.append(bytes(buf))
+    return out
+
+
+def _masthead_side_imgs(html):
+    return _HEADER_PALM_IMG_RE.findall(html or "")
+
+
+def _theme_matches(theme, issue):
+    if not issue:
+        return False
+    if issue in (theme.get("issues") or ()):
+        return True
+    start, end = theme.get("from"), theme.get("through")
+    if start and issue >= start and (not end or issue <= end):
+        return True
+    return False
+
+
+def masthead_theme(issue):
+    """Side images and optional red greeting row for an issue date. Default is palms and no extra row."""
+    for theme in MASTHEAD_THEMES:
+        if _theme_matches(theme, issue):
+            return theme
+    return MASTHEAD_DEFAULT_THEME
+
+
+def _theme_greeting_color(theme):
+    color = theme.get("greeting_color") or MASTHEAD_GREETING_COLOR
+    if not re.fullmatch(r"#[0-9A-Fa-f]{6}", color or ""):
+        return MASTHEAD_GREETING_COLOR
+    return color
+
+
+def _greeting_row_html(text, color):
+    """The greeting row: bold italic Georgia 15px/20px, centered, red by default.
+    Steven, Dec 18 2026 7:16 PM ET: the row was too high, so vertical padding is 3px above and below the
+    20px line. Background is the R97 email near-white #FBFDF9 (not pure #FFFFFF), because publish_issue.py adds
+    this row to the SEND copy AFTER the R97 tint pass."""
+    safe = _h.escape(text, quote=False)
+    return (
+        '<tr><td bgcolor="#FBFDF9" align="center" style="background:#FBFDF9;padding:5px 16px 5px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
+        f'<span style="font:italic 700 15px/20px Georgia,serif;color:{color};letter-spacing:0.3px;white-space:nowrap;">{safe}</span>'
+        "</td></tr>"
+    )
+
+
+def _side_img_tag(tag, filename, css_flip):
+    tag = re.sub(r'\bsrc="[^"]*"', 'src="' + MASTHEAD_SIDE_BASE + filename + '"', tag, count=1)
+    tag = re.sub(r';?\s*transform\s*:\s*scaleX\(\s*-1\s*\)\s*;?', "", tag)
+    tag = re.sub(r'style="([^"]*)"', lambda m: 'style="' + m.group(1).strip().strip(";") + ';"', tag)
+    if css_flip:
+        tag = tag.replace('margin:auto;"', 'margin:auto;transform:scaleX(-1);"')
+    return tag
+
+
+def _gold_greetings(html):
+    return _GOLD_GREETING_RE.findall(html or "")
+
+
+def _place_greeting_row(html, row):
+    """Insert the greeting row once, directly under the volume/address/time row. A second pass replaces it.
+    Steven, Dec 18 2026 10:13 PM ET: when a greeting row is present, narrow the white gap beneath it by
+    tightening the body cell's top padding from 16px to 4px so the greeting sits evenly above the first header."""
+    vol = _VOL_ROW_RE.search(html or "")
+    if not vol:
+        return html
+    tail = html[vol.end():]
+    existing = re.match(r"(\s*)" + _GREETING_ROW_RE.pattern, tail)
+    if existing:
+        rest = re.sub(r'^(\s*<tr><td style="padding:)(?:16px 20px|4px 20px 16px 20px);">', r'\g<1>0px 20px 16px 20px;">', tail[existing.end():], count=1)
+        return html[:vol.end()] + existing.group(1) + row + rest
+    tail = re.sub(r'^(\s*<tr><td style="padding:)(?:16px 20px|4px 20px 16px 20px);">', r'\g<1>0px 20px 16px 20px;">', tail, count=1)
+    return html[:vol.end()] + "\n  " + row + tail
+
+
+def apply_masthead_theme(html, issue):
+    """R193: a celebration theme sets both side images and adds the red greeting row under the volume row.
+    The gold bar stays the standard tagline. The default theme leaves the HTML byte for byte."""
+    theme = masthead_theme(issue)
+    if not html or theme.get("id") == "default" or not theme.get("greeting"):
+        return html
+    matches = list(_HEADER_PALM_IMG_RE.finditer(html))
+    if len(matches) >= 2:
+        specs = ((theme["left"], False), (theme["right"], bool(theme.get("css_flip_right"))))
+        for match, (filename, flip) in zip(reversed(matches[:2]), reversed(specs)):
+            tag = _side_img_tag(match.group(0), filename, flip)
+            html = html[:match.start()] + tag + html[match.end():]
+    row = _greeting_row_html(theme["greeting"], _theme_greeting_color(theme))
+    return _place_greeting_row(html, row)
+
+
+def masthead_theme_problems(html, issue=None):
+    """R193: a themed issue keeps the gold-bar tagline and adds one red greeting row under the volume row.
+    Every other issue keeps palms, the standard tagline, and no greeting row."""
+    if not html or 'class="header-palm"' not in html:
+        return []
+    theme = masthead_theme(issue)
+    imgs = _masthead_side_imgs(html)
+    hits = []
+    if len(imgs) != 2:
+        hits.append(f"R193: the masthead must have exactly 2 side images, found {len(imgs)}")
+        return hits
+    gold = [text for _open, text, _close in _gold_greetings(html)]
+    rows = _GREETING_ROW_RE.findall(html)
+    if theme.get("id") == "default" or not theme.get("greeting"):
+        for other in MASTHEAD_THEMES:
+            if other.get("greeting") and other["greeting"] in html:
+                hits.append(f"R193: {issue or 'this issue'} has no holiday greeting row")
+            if other["left"] != MASTHEAD_PALM_FILE and other["left"] in html:
+                hits.append(f"R193: {issue or 'this issue'} keeps the palm side images")
+            if other["right"] != MASTHEAD_PALM_FILE and other["right"] not in (other["left"],) and other["right"] in html:
+                hits.append(f"R193: {issue or 'this issue'} keeps the palm side images")
+        if rows:
+            hits.append("R193: an unthemed issue must not have a holiday greeting row")
+        if MASTHEAD_PALM_FILE in html:
+            if html.count(MASTHEAD_PALM_FILE) != 2:
+                hits.append("R193: the default masthead keeps both 320px palm images")
+            if "scaleX(-1)" not in imgs[1]:
+                hits.append("R193: the default masthead still mirrors the right palm with CSS scaleX(-1)")
+            if "scaleX" in imgs[0]:
+                hits.append("R193: the left palm is not flipped")
+        if gold and gold[0] != MASTHEAD_STANDARD_GREETING:
+            hits.append("R193: the gold bar must keep the standard tagline")
+        elif 'bgcolor="#8B6914"' in html and MASTHEAD_STANDARD_GREETING not in html:
+            hits.append("R193: the gold bar must keep the standard tagline")
+        return hits
+    if theme["left"] not in imgs[0] or (theme["left"] != theme["right"] and theme["right"] in imgs[0]):
+        hits.append(f"R193: the left side image must be {theme['left']}")
+    if theme["right"] not in imgs[1]:
+        hits.append(f"R193: the right side image must be {theme['right']}")
+    if not theme.get("css_flip_right"):
+        for n, tag in enumerate(imgs, 1):
+            if "scaleX" in tag or "transform" in tag:
+                hits.append(f"R193: side image {n} still uses a CSS transform; a mirrored theme puts the flip in the PNG")
+        if theme["left"] != theme["right"] and html.count(theme["left"]) != 1:
+            hits.append(f"R193: {theme['left']} must appear once")
+        if html.count(theme["right"]) != 1:
+            hits.append(f"R193: {theme['right']} must appear once")
+    elif "scaleX(-1)" not in imgs[1] or "scaleX" in imgs[0]:
+        hits.append("R193: this theme mirrors the right image with CSS scaleX(-1)")
+    if MASTHEAD_PALM_FILE not in (theme["left"], theme["right"]) and MASTHEAD_PALM_FILE in html:
+        hits.append("R193: this theme must not use the palm masthead file")
+    if len(gold) != 1 or gold[0] != MASTHEAD_STANDARD_GREETING:
+        hits.append("R193: the gold bar must keep the standard tagline")
+    color = _theme_greeting_color(theme)
+    if len(rows) != 1 or rows[0] != (color, theme["greeting"]):
+        hits.append(f"R193: one greeting row must sit under the volume row, {theme['greeting']!r} in {color}")
+    else:
+        vol = _VOL_ROW_RE.search(html)
+        row_at = html.find(f'color:{color};letter-spacing:0.3px;white-space:nowrap;">{theme["greeting"]}')
+        if not vol or row_at < vol.end():
+            hits.append("R193: the greeting row must be directly under the volume/address/time row")
+    # Steven, Dec 18 2026 7:16 PM ET: greeting row height fits the 15px bold italic greeting (3px padding above/below),
+    # and its background is the R97 near-white #FBFDF9 so the SEND copy has no pure-white background.
+    if "padding:5px 16px 5px 16px" not in html or 'bgcolor="#FBFDF9" align="center" style="background:#FBFDF9;padding:5px' not in html:
+        hits.append("R193: the greeting row must use 5px vertical padding and the near-white #FBFDF9 background")
+    if re.search(r'bgcolor="#FFFFFF" align="center"[^>]*>\s*<span[^>]*>' + re.escape(theme["greeting"]), html):
+        hits.append("R193/R97: the greeting row must not use a pure-white background")
+    if re.search(_GREETING_ROW_RE.pattern + r'\s*<tr><td style="padding:(?:16px 20px|4px 20px 16px 20px);">', html):
+        hits.append("R193: body top padding under the greeting row must be 0px so spacing above and below the greeting is equal")
+    return hits
+
+
+def poinsettia_asset_problems(repo):
+    """R193: each file-mirrored theme pair is the same picture, and the poinsettia pair is 320x334."""
+    repo = _Path(repo)
+    folder = repo / "public/assets/images/phnews/v2"
+    if not (folder / MASTHEAD_PALM_FILE).is_file():
+        return ["R193: the existing palm file must stay published so older issue URLs keep working"]
+    hits = []
+    seen = set()
+    for theme in MASTHEAD_THEMES:
+        if theme.get("css_flip_right") or theme["left"] == theme["right"]:
+            continue
+        key = (theme["left"], theme["right"])
+        if key in seen:
+            continue
+        seen.add(key)
+        left, right = folder / theme["left"], folder / theme["right"]
+        if not left.is_file() or not right.is_file():
+            hits.append(f"R193: {theme['id']} image pair is missing from public/assets/images/phnews/v2/")
+            continue
+        try:
+            lw, lh, lc, lrows = _png_decode(left)
+            rw, rh, rc, rrows = _png_decode(right)
+        except ValueError as exc:
+            hits.append(f"R193: could not read the {theme['id']} PNGs ({exc})")
+            continue
+        if theme["id"] == "christmas-2026" and ((lw, lh) != (320, 334) or (rw, rh) != (320, 334)):
+            hits.append(f"R193: poinsettia PNGs must be 320x334, matching the palm (left {lw}x{lh}, mirror {rw}x{rh})")
+        if lc != rc or (lw, lh) != (rw, rh) or lc not in (3, 4):
+            hits.append(f"R193: {theme['id']} side images must be the same size and color type")
+        elif _flip_png_rows(lrows, lc, lw) != rrows:
+            hits.append(f"R193: the {theme['id']} right file is not a pixel-exact horizontal mirror of the left file")
+        if lrows == rrows:
+            hits.append(f"R193: the {theme['id']} side images are the same picture; the right one must face the opposite way")
+    return hits
+
+
+def masthead_theme_repo_problems(repo):
+    """R193 across the checkout: themed issues use that theme; sent issues keep palms and the standard tagline."""
+    repo = _Path(repo)
+    hits = list(poinsettia_asset_problems(repo))
+    pages = []
+    archive = repo / "pages/archive/issues"
+    if archive.is_dir():
+        pages.extend((p.stem, p) for p in sorted(archive.glob("*.html")) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem))
+    previews = repo / "pages/previews"
+    if previews.is_dir():
+        for path in sorted(previews.glob("*/*.html")):
+            issue = path.parent.name
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", issue) and path.name.startswith("PHNEWS-"):
+                pages.append((issue, path))
+    for issue, path in pages:
+        try:
+            html = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        rel = path.relative_to(repo).as_posix()
+        for problem in masthead_theme_problems(html, issue):
+            hits.append(f"{rel}: {problem}")
+    return hits
+
+
+# Earlier function names still resolve.
+apply_masthead_poinsettias = apply_masthead_theme
+masthead_poinsettia_problems = masthead_theme_problems
+masthead_poinsettia_repo_problems = masthead_theme_repo_problems
+
+
 # ---------------------------------------------------------------------------
 # R130 (Steven, Nov 14 2026 5:58 PM ET): do not rerun a Community Notice
 # that appeared in the previous sent issue, unless it is on that issue's
