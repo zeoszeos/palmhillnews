@@ -7,7 +7,7 @@ from pathlib import Path
 _SR = Path(__file__).resolve().parents[2] / "STYLE-RULES.md"
 L_FAMILY = {  # locked checks (run_checks.py / locked_checks.py), by number
     "L01": ("the masthead Vol./No. must match this issue", "set VOL_NO in builder/issues/<date>.py"),
-    "L02": ("the masthead date must be this Sunday's date", "check ISSUE in the content file"),
+    "L02": ("the masthead date must be this Sunday's date, with the theme's side images and, when themed, a red greeting row under the volume row", "check ISSUE; themes live in style_rules.MASTHEAD_THEMES and apply_masthead_theme"),
     "L03": ("sections must appear in the approved order", "fix the section order (or, for a new approved order, update run_checks ORDER)"),
     "L04": ("private/test items must never reach residents", "remove the listed item from the source data"),
     "L05": ("Meetings rows must match the calendar pull exactly", "re-pull the calendar or fix MTG_EXTRA / MTG_OVERRIDE in the content file"),
@@ -54,6 +54,7 @@ FIX = {  # R-rules with a specific fix line (others: rule title from STYLE-RULES
     "R186": "set FIRST_NOTICE and the first NOTICES row to HOPH_TITLE with Tony's deadline date line and resident-facing paragraph; link More to the HOPH copy page; do not publish the Hi Steve cover note; rebuild, never hand-edit HTML",
     "R187": "add the Mahjong cancellation as a Community Notice after HOPH and Holiday Cruisers, using Pat Bufford's wording and the Returns date line; rebuild, never hand-edit HTML",
     "R191": "keep each R191_LINE_EXEMPT entry to one issue + one title, max_lines <= 4, with Steven's approval; keep the R190/R191 rows in STYLE-RULES.md; never raise the global 3-line cap",
+    "R193": "set the issue's theme in style_rules.MASTHEAD_THEMES (from/through and/or issues, side images, greeting text, optional greeting_color); the gold bar stays the standard tagline and the greeting is a red row under the volume row; build_core and publish_issue call apply_masthead_theme; Dec 13 and earlier stay unchanged",
     "R194": "give the new or renumbered rule its own unused id: one STYLE-RULES.md row, one explain.py key, one run_checks label per check, and one module-level R###_ constant assignment. Before merging, compare that id with the current week's local draft branch and any uncommitted work",
     "R189": "add or restore the R189 proof-timing row in STYLE-RULES.md (Friday evening proof after the main build; Saturday stays the content deadline; short update email to Susan drafted for Steven's OK for late items)",
     "R188": "add the Holiday Cruisers notice as the second Community Notice, title without Monday morning, date line in Tony's wording, teaser without the phone, tel: link on the copy page; rebuild, never hand-edit HTML",
