@@ -41,7 +41,11 @@ LISTEN_JS = r"""() => [...document.querySelectorAll('a')].filter(a => a.textCont
   return {ws: cs.whiteSpace, h: r.height, lh, inset: Math.round(br.right - r.right), href: a.href}; })"""
 
 CALCHECK_JS = r"""() => { const p = document.querySelector('p.ph-cal-check'); if (!p) return null;
-  const r = document.createRange(); r.selectNodeContents(p); const t = r.getBoundingClientRect(), b = p.getBoundingClientRect(), cs = getComputedStyle(p);
+  const r = document.createRange(); r.selectNodeContents(p); const t = r.getBoundingClientRect(), cs = getComputedStyle(p);
+  // R196 (Dec 20 2026+): the Calendar check <p> sits in the right cell of the same-line footer row, so the <p> box is
+  // only as wide as its text; measure against the footer row table instead (the text must still end at the row's right edge).
+  const row = p.closest('table.ph-footer-meta');
+  const b = (row || p).getBoundingClientRect();
   return {align: cs.textAlign, gap: Math.round(b.right - parseFloat(cs.paddingRight) - t.right), left: Math.round(t.left - b.left)}; }"""
 
 def calcheck_checks(c, view):

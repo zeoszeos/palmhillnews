@@ -1034,6 +1034,18 @@ if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists():
     _p193 += _sr83.masthead_theme_problems((ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"), C.ISSUE)
 L.ok("R193", not _p193, "celebration themes set mirrored side images and a red greeting row under the volume row; the gold bar keeps the standard tagline; Dec 13 and earlier have no greeting row" + (f" {_p193}" if _p193 else ""))
 
+# R196 (Steven, Dec 18 2026): from Dec 20 2026 the 'Comments, Suggestions: palmhillblast@gmail.com' line is left-justified on the Calendar check row.
+if C.ISSUE >= _sr83.R196_FROM:
+    _p196 = _sr83.footer_feedback_repo_problems(_repo_arch)
+    _p196 += _sr83.footer_feedback_problems(C.ISSUE, page, "preview")
+    if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists():
+        _p196 += _sr83.footer_feedback_problems(C.ISSUE, (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"), "SEND")
+    L.ok("R196", not _p196, "'Comments, Suggestions: palmhillblast@gmail.com' (mailto link) left-justified on the same 11px #888888 row as the right-justified Calendar check line" + (f" {_p196}" if _p196 else ""))
+
+# R197 (Steven, Dec 18 2026): review copies are merged first (index.html stays on the published issue); never send to anyone but Steven without his explicit order.
+_p197 = _sr83.review_merge_rule_problems(_repo_arch)
+L.ok("R197", not _p197, "merge-for-review rule recorded: merge new assets, detail pages, banners and preview pages before a review copy and verify 200 OK; Steve L only unless Steven gives a strict explicit order" + (f" {_p197}" if _p197 else ""))
+
 # R190/R191 (Steven, Dec 11 2026): Dec 13 keep-list row and the named per-issue teaser line-cap exemption (one issue + one title, <= 4 lines).
 if C.ISSUE >= "2026-12-13":
     _p191 = _sr83.r191_problems(_repo_arch)
