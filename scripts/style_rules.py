@@ -1439,7 +1439,7 @@ _VOL_ROW_RE = re.compile(
     re.S,
 )
 _GREETING_ROW_RE = re.compile(
-    r'<tr><td bgcolor="#FFFFFF" align="center" style="background:#FFFFFF;padding:10px 16px 11px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
+    r'<tr><td bgcolor="#FBFDF9" align="center" style="background:#FBFDF9;padding:5px 16px 5px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
     r'<span style="font:italic 700 15px/20px Georgia,serif;color:(#[0-9A-Fa-f]{6});letter-spacing:0\.3px;white-space:nowrap;">([^<]*)</span></td></tr>'
 )
 
@@ -1548,10 +1548,13 @@ def _theme_greeting_color(theme):
 
 
 def _greeting_row_html(text, color):
-    """The mockup's white greeting row: bold italic Georgia, centered, red by default."""
+    """The greeting row: bold italic Georgia 15px/20px, centered, red by default.
+    Steven, Dec 18 2026 7:16 PM ET: the row was too high, so vertical padding is 3px above and below the
+    20px line. Background is the R97 email near-white #FBFDF9 (not pure #FFFFFF), because publish_issue.py adds
+    this row to the SEND copy AFTER the R97 tint pass."""
     safe = _h.escape(text, quote=False)
     return (
-        '<tr><td bgcolor="#FFFFFF" align="center" style="background:#FFFFFF;padding:10px 16px 11px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
+        '<tr><td bgcolor="#FBFDF9" align="center" style="background:#FBFDF9;padding:5px 16px 5px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
         f'<span style="font:italic 700 15px/20px Georgia,serif;color:{color};letter-spacing:0.3px;white-space:nowrap;">{safe}</span>'
         "</td></tr>"
     )
@@ -1571,14 +1574,18 @@ def _gold_greetings(html):
 
 
 def _place_greeting_row(html, row):
-    """Insert the greeting row once, directly under the volume/address/time row. A second pass replaces it."""
+    """Insert the greeting row once, directly under the volume/address/time row. A second pass replaces it.
+    Steven, Dec 18 2026 10:13 PM ET: when a greeting row is present, narrow the white gap beneath it by
+    tightening the body cell's top padding from 16px to 4px so the greeting sits evenly above the first header."""
     vol = _VOL_ROW_RE.search(html or "")
     if not vol:
         return html
     tail = html[vol.end():]
     existing = re.match(r"(\s*)" + _GREETING_ROW_RE.pattern, tail)
     if existing:
-        return html[:vol.end()] + existing.group(1) + row + tail[existing.end():]
+        rest = re.sub(r'^(\s*<tr><td style="padding:)(?:16px 20px|4px 20px 16px 20px);">', r'\g<1>0px 20px 16px 20px;">', tail[existing.end():], count=1)
+        return html[:vol.end()] + existing.group(1) + row + rest
+    tail = re.sub(r'^(\s*<tr><td style="padding:)(?:16px 20px|4px 20px 16px 20px);">', r'\g<1>0px 20px 16px 20px;">', tail, count=1)
     return html[:vol.end()] + "\n  " + row + tail
 
 
@@ -1659,6 +1666,14 @@ def masthead_theme_problems(html, issue=None):
         row_at = html.find(f'color:{color};letter-spacing:0.3px;white-space:nowrap;">{theme["greeting"]}')
         if not vol or row_at < vol.end():
             hits.append("R193: the greeting row must be directly under the volume/address/time row")
+    # Steven, Dec 18 2026 7:16 PM ET: greeting row height fits the 15px bold italic greeting (3px padding above/below),
+    # and its background is the R97 near-white #FBFDF9 so the SEND copy has no pure-white background.
+    if "padding:5px 16px 5px 16px" not in html or 'bgcolor="#FBFDF9" align="center" style="background:#FBFDF9;padding:5px' not in html:
+        hits.append("R193: the greeting row must use 5px vertical padding and the near-white #FBFDF9 background")
+    if re.search(r'bgcolor="#FFFFFF" align="center"[^>]*>\s*<span[^>]*>' + re.escape(theme["greeting"]), html):
+        hits.append("R193/R97: the greeting row must not use a pure-white background")
+    if re.search(_GREETING_ROW_RE.pattern + r'\s*<tr><td style="padding:(?:16px 20px|4px 20px 16px 20px);">', html):
+        hits.append("R193: body top padding under the greeting row must be 0px so spacing above and below the greeting is equal")
     return hits
 
 

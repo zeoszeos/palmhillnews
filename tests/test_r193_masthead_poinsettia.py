@@ -44,6 +44,7 @@ def test_dec20_keeps_the_gold_bar_and_adds_a_red_greeting_row():
     vol_at = out.find('bgcolor="#EAF4E4" height="21"')
     greet_at = out.find(RED)
     assert vol_at < greet_at
+    assert '<tr><td style="padding:0px 20px 16px 20px;">' in out
     assert sr.masthead_theme_problems(out, "2026-12-20") == []
     assert sr.apply_masthead_theme(out, "2026-12-20") == out
     assert out.count(RED) == 1
