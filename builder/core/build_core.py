@@ -261,11 +261,21 @@ sys.path.insert(0, SCRIPTS); import notice_page as _np
 # R60c-style source checks + generated notice pages (NOTICE_PAGES, content file) + Webmaster copy pages (WM_COPIES)
 for _sv, _spg, _smsg in SOURCE_VERBATIM:
     assert _sv in (PAGES / _spg).read_text(encoding="utf-8"), _smsg
-_R85_GEN = {_p["page"] for _p in NOTICE_PAGES} | {_w[0] for _w in WM_COPIES}  # R85b: copy pages this build renders (may carry a pre-Nov-1 source date)
+import subprocess as _sp_pub
+def _is_published_page(_rel):
+    """Standing rule: archived/published pages in HEAD stay untouched on rebuild (never downgraded mid-build)."""
+    return (PAGES / _rel).exists() and _sp_pub.run(
+        ["git", "-C", str(REPO), "cat-file", "-e", f"HEAD:pages/{_rel}"], capture_output=True
+    ).returncode == 0
+_R85_GEN = set()  # R85b: copy pages this build actually renders
 for _p in NOTICE_PAGES:
+    if _is_published_page(_p["page"]): continue
+    _R85_GEN.add(_p["page"])
     (PAGES / _p["page"]).write_text(_np.render(_p["subject"], _p["sent"], _p["blocks"], **_p["kw"]), encoding="utf-8")
     _np.notice_listen.add(str(REPO), _p["page"])
 for _w in WM_COPIES:   # R95: optional 5th element = render keywords (e.g. an RPM message's own source line/sender)
+    if _is_published_page(_w[0]): continue
+    _R85_GEN.add(_w[0])
     _np.write(str(REPO), *_w[:4], **(_w[4] if len(_w) > 4 else {}))
 NOTICES = [n for n in NOTICES if n[0] not in NOTICES_DROPPED_OCT25]
 # Per-issue carry policy (content file NOTICES_DROPPED): keep notices still valid on/after the issue date, drop the previous
@@ -818,7 +828,8 @@ if globals().get("LINKS_SEVEN", False):
         assert _tb182 in _hw, "R182: Palm Hill Trash/Recycling bullet not found in Helpful Webpages"
         s = s.replace(_tb182, "", 1)
         _hw = s[s.index("Helpful Webpages</div>"):]; _hw = _hw[:_hw.index("</td>")]
-        assert _hw.count("<div>• ") == 6 and "Palm Hill Trash/Recycling" not in _hw and "palm-hill-trash-recycling.html" not in _hw, "R182: Helpful Webpages must have 6 links and no trash/recycling bullet"
+        _n198 = 1 if ISSUE >= _sr.R198_FROM else 0   # R198: permanent Stay Safe Online link added later in the build
+        assert _hw.count("<div>• ") == 6 + (1 if "stay-safe-online" in _hw else 0) and "Palm Hill Trash/Recycling" not in _hw and "palm-hill-trash-recycling.html" not in _hw, "R182: Helpful Webpages must have 6 links and no trash/recycling bullet"
 import title_dates as _td; s = _td.fix(s)  # STYLE-RULES.md R19 no dates in titles above a date line  # STYLE-RULES.md R14 Helpful Webpages
 # R104 (Steven Nov 1 2026 11:55 AM): a section with no current item shows no header -- the content file's HIDE_SECTIONS
 # {heading: reason} removes the whole section (header + rows) from the main page; archive pages and their URLs are untouched.
@@ -869,6 +880,26 @@ if _LETTERS:
               s.rfind('<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">', 0, _rg))
     s = s[:_aL] + _lsec + s[_aL:]
     print(f"R167 Letters section inserted ({len(_LETTERS)} letter(s)) immediately before the Residents Reference Guide")
+
+# R198 (Steven, Dec 19 2026): Stay Safe Online recurring section (Communications Committee tips from Tony Ciaramitaro),
+# standard dark-green banner, right after Community Stories and just above the Residents Reference Guide (after Letters when
+# Letters run). Content file STAY_SAFE = dict(...) ; None/absent = the section is hidden (like Did You Know, R104).
+# A permanent Stay Safe Online link goes in the Residents Reference Guide Helpful Webpages box from R198_FROM.
+import style_rules as _sr198
+_SS = getattr(C, "STAY_SAFE", None)
+if ISSUE >= _sr198.R198_FROM:
+    _rg = s.find(">Residents Reference Guide</span>")
+    assert _rg > 0, "R198: Residents Reference Guide not found"
+    if _SS:
+        _rgstart = max(s.rfind('<div class="canonical-section">', 0, _rg), s.rfind('<div class="section04">', 0, _rg),
+                       s.rfind('<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">', 0, _rg))
+        s = s[:_rgstart] + _sr198.stay_safe_section(_SS) + s[_rgstart:]
+        print("R198: Stay Safe Online section inserted above the Residents Reference Guide")
+    else:
+        print("R198 hidden section: Stay Safe Online (no tip this issue)")
+    s = _sr198.add_stay_safe_reference_link(s)
+    _p198 = _sr198.stay_safe_problems(ISSUE, s, _SS, "build")
+    if _p198: raise SystemExit("R198: " + "; ".join(_p198))
 
 # STYLE-RULES R40 (Steven, Oct 17 7:23 PM; replaces R22): NO review/test stamp on any copy (previews and test copies included).
 _ct = datetime.fromtimestamp(os.path.getmtime(CALF), ZoneInfo("America/New_York"))
@@ -924,7 +955,14 @@ if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in 
         print("R172 President's Message first-paragraph only (R157 reprint flag, lead_only):", _sr.r172_lead_text(PRESIDENT, REPO))
     else:
         print("R157 President's Message FULL-TEXT REPRINT (flagged in the issue file):" if _rp else "R156 President's Message summary:", ("%d words" % len(_sr._r156_norm(_sr.r157_body_html(PRESIDENT, REPO)).split())) if _rp else _sr.r156_teaser(PRESIDENT))
-    if ISSUE >= _sr.R180_FROM:
+    if _sr.president_leads(ISSUE):
+        # R195 (Steven, Dec 18 2026 7:16 PM ET): From the Board President leads, directly below the masthead.
+        s = _sr.move_section_before(s, "From the Board President", "Committee &amp; Board Meeting Schedules", section_span)
+        _p195 = _sr.president_leads_problems(ISSUE, s, "build")
+        if _p195:
+            raise SystemExit("R195: " + "; ".join(_p195))
+        print("R195: From the Board President placed first, directly below the masthead")
+    elif ISSUE >= _sr.R180_FROM:
         # R180: From the Board President sits immediately after Committee Chair Reports
         # (not merely above Community Stories). Community Stories stays after Notices.
         s = _sr.move_section_after(s, "From the Board President", "Committee Chair Reports", section_span)

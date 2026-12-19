@@ -17,6 +17,38 @@ Usage: python3 scripts/source_sections.py ISSUE.html [...]   (exit 1 on any fail
 import re, sys, html as H
 BASE = "https://palmhillnews.vercel.app/pages/"
 SOURCES = {
+    # Saturday late items (Steven Dec 19 2026): Candidate Information Sheets, Annual Membership Meeting second notice.
+    "2026-12-19-candidate-information-sheets-2027-notice.html": dict(
+        subject="Candidate Information Sheets for 2027",
+        notice_title="2027 Candidate Information Sheets", use_existing_page=True,
+        sections=[dict(heading="Candidate Information Sheets for 2027",
+                       keys=["Candidate Information Sheets", "Get to know them"])], approved_omit=[]),
+    "2026-12-18-annual-membership-meeting-second-notice.html": dict(
+        subject="Notice is given of the Annual Membership Meeting of the HOPH, Inc.",
+        notice_title="Annual Membership Meeting (Second Notice)", use_existing_page=True,
+        sections=[dict(heading="Annual Membership Meeting January 20, 2027, 1:00 PM, North Clubhouse Recreation Hall",
+                       keys=["Annual Membership Meeting", "January 20, 2027"])], approved_omit=[]),
+    # Dec 20 additions (Steven Dec 18 2026 7:09 PM ET): four new Community Notices; one source email = one notice.
+    "2026-12-17-replacement-payment-coupon-booklets-notice.html": dict(
+        subject="[#XN9997150] Message from Home Owners of Palm Hill, Inc - Important Update: Replacement Payment Coupon Booklets",
+        notice_title="Important Update: Replacement Payment Coupon Booklets", use_existing_page=True,
+        sections=[dict(heading="New payment processing lockbox address and replacement coupon booklets",
+                       keys=["lockbox", "coupon booklets"])], approved_omit=[]),
+    "2026-12-17-north-clubhouse-rooms-closed-notice.html": dict(
+        subject="North Clubhouse rooms closed Dec 28 to 30 from 10am-4pm",
+        notice_title="North Clubhouse rooms closed", use_existing_page=True,
+        sections=[dict(heading="North Main Hall and Pool Room North closed Dec 28–30; Ping Pong canceled Dec 29",
+                       keys=["North Main Hall", "Pool Room North", "Ping Pong"])], approved_omit=[]),
+    "2026-12-16-2nd-christmas-golf-cart-parade-notice.html": dict(
+        subject="2nd Christmas Golf Cart Parade",
+        notice_title="2nd Christmas Golf Cart Parade", use_existing_page=True,
+        sections=[dict(heading="2nd Christmas Golf Cart Parade on Wednesday, December 23",
+                       keys=["December 23", "5:45 PM", "6:00 PM"])], approved_omit=[]),
+    "2026-12-14-landscaping-service-delayed-notice.html": dict(
+        subject="[#XN9953862] Message from Home Owners of Palm Hill, Inc - Landscaping Service Delayed Due to Weather",
+        notice_title="Landscaping Service Delayed Due to Weather", use_existing_page=True,
+        sections=[dict(heading="Landscaping service pushed back to December 22 due to weather",
+                       keys=["December 22", "mowing schedule"])], approved_omit=[]),
     # Dec 13 draft (Dec 10 2026 review build, pending Steven): two Webmaster emails; one email = one notice.
     # Dec 11 2026 Friday-evening additions: Election Candidates (RPM), Golf Course Closed (Webmaster); one email = one notice.
     "2026-12-11-election-candidates-notice.html": dict(

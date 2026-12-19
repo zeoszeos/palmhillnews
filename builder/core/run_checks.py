@@ -36,11 +36,13 @@ else:
 # L03 section order (Oct 25 approved order)
 ORDER = ["Committee &amp; Board Meeting Schedules", "Committee Chair Reports", "Events - This Week", "Recurring Meetings &amp; Events",
          "Community Notices", "Monthly Shareholders Report", "Weekly Manager Update", "Events - Upcoming", "Community Stories",
-         "From the Board President", "Did You Know?", "Letters", "Residents Reference Guide"]
+         "From the Board President", "Did You Know?", "Letters", "Stay Safe Online", "Residents Reference Guide"]   # R198: Stay Safe Online just above the guide
 _SK104 = {"president": "From the Board President", "story": "Community Stories", "chair": "Committee Chair Reports", "manager": "Weekly Manager Update", "shareholders": "Monthly Shareholders Report", "dyk": "Did You Know?"}
 _HID = {_SK104[k]: v for k, v in (getattr(C, "HIDE_SECTIONS", None) or {}).items()}   # R114 (Steven Nov 4 2026 8:50 PM): each EVENT_PAGE_TEL number is a tap-to-call link on its More → event page.
 if not getattr(C, "STORY", None):  # R159: empty Community Stories is hidden (same as other R104 sections)
     _HID.setdefault("Community Stories", "no Community Story this week (R159)")
+if not getattr(C, "STAY_SAFE", None):  # R198: no Stay Safe Online tip this issue -> section hidden
+    _HID.setdefault("Stay Safe Online", "no Stay Safe Online tip this issue (R198)")
 if not getattr(C, "LETTERS", None):  # R167: no letters this week -> hide the section
     _HID.setdefault("Letters", "no letters this week (R167)")
 for _lb114, _num114, _pg114 in getattr(C, "EVENT_PAGE_TEL", []):
@@ -55,7 +57,11 @@ UPH = "Events - Next Week" if _NWS else "Events - Upcoming"
 if _NWS:
     ORDER.remove("Events - Upcoming"); ORDER.insert(ORDER.index("Events - This Week") + 1, "Events - Next Week")
 # R180: From the Board President sits directly under Committee Chair Reports (from Dec 6).
-if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in ORDER and "Committee Chair Reports" in ORDER:
+if _sr83.president_leads(C.ISSUE) and "From the Board President" in ORDER:
+    # R195 (Steven, Dec 18 2026 7:16 PM ET): Dec 20 leads with From the Board President, directly below the masthead.
+    ORDER.remove("From the Board President")
+    ORDER.insert(0, "From the Board President")
+elif C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in ORDER and "Committee Chair Reports" in ORDER:
     ORDER.remove("From the Board President")
     ORDER.insert(ORDER.index("Committee Chair Reports") + 1, "From the Board President")
 L.ok("L03", got == ORDER, f"section order {got}")
@@ -286,7 +292,7 @@ if getattr(C, "ALL_EVENTS_PAGE", False):
 if getattr(C, "LINKS_SEVEN", False):
     _hw = page[page.index("Helpful Webpages</div>"):]; _hw = _hw[:_hw.index("</td>")]
     _lb = re.findall(r'<div>• <a href="([^"]+)"[^>]*>([^<]+)</a></div>', _hw)
-    L.ok("R81", len(_lb) == (6 if C.ISSUE >= getattr(_sr83, "R182_FROM", "2026-12-06") else 7) and (lc.BASE + "archive/videos.html", "Committee Meeting Videos") in _lb and (lc.BASE + "archive/palm-hill-link.html", "Palm Hill Link") in _lb
+    L.ok("R81", len(_lb) == (7 if C.ISSUE >= getattr(_sr83, "R198_FROM", "2026-12-20") else 6 if C.ISSUE >= getattr(_sr83, "R182_FROM", "2026-12-06") else 7) and (lc.BASE + "archive/videos.html", "Committee Meeting Videos") in _lb and (lc.BASE + "archive/palm-hill-link.html", "Palm Hill Link") in _lb
          and not any(t in ("Committee Meeting Videos - Latest", "Committee Meeting Video Archives", "Palm Hill Link Monthly", "Palm Hill Link Archives") for _, t in _lb),
          f"Helpful Webpages = {len(_lb)} links {[t for _, t in _lb]}")
     _RA = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)) / "pages" / "archive"
@@ -990,10 +996,16 @@ if C.ISSUE >= getattr(_sr83, "R179_FROM", "2026-12-06"):
         L.ok("R179", not _p179, f"{_n179}: Committee Chair Reports is the heading + Archives link only, with no chair-name line" + (f" {_p179}" if _p179 else ""))
 
 # R180 (Steven, Dec 5 2026 ~1:28 AM ET): From the Board President sits directly under Committee Chair Reports.
-if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in page:
+if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in page and not _sr83.president_leads(C.ISSUE):
     for _n180, _x180 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p180 = _sr83.president_after_chair_problems(C.ISSUE, _x180, label=_n180)
         L.ok("R180", not _p180, f"{_n180}: From the Board President is directly under Committee Chair Reports" + (f" {_p180}" if _p180 else ""))
+
+# R195 (Steven, Dec 18 2026 7:16 PM ET): Dec 20 leads with From the Board President, directly below the masthead.
+if _sr83.president_leads(C.ISSUE) and "From the Board President" in page:
+    for _n195, _x195 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p195 = _sr83.president_leads_problems(C.ISSUE, _x195, label=_n195)
+        L.ok("R195", not _p195, f"{_n195}: From the Board President is first, directly below the masthead" + (f" {_p195}" if _p195 else ""))
 
 # R181 (Steven, Dec 5 2026 ~1:29 AM ET): trash box title links to the trash/recycling page.
 if C.ISSUE >= getattr(_sr83, "R181_FROM", "2026-12-06"):
@@ -1087,3 +1099,10 @@ fails = [r for r in res if r[1] == "FAIL"]
 print(f"run_checks {C.ISSUE}: {len(res) - len(fails)} PASS, {len(fails)} FAIL")
 sys.exit(1 if fails else 0)
 
+
+# R198 (Steven, Dec 19 2026): Stay Safe Online section (after Community Stories, just above the Residents Reference Guide; hidden
+# when no tip) and the permanent Stay Safe Online link in Helpful Webpages.
+if C.ISSUE >= getattr(_sr83, "R198_FROM", "2026-12-20"):
+    for _n198, _x198 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p198 = _sr83.stay_safe_problems(C.ISSUE, _x198, getattr(C, "STAY_SAFE", None), label=_n198)
+        L.ok("R198", not _p198, f"{_n198}: Stay Safe Online section placement/wording and permanent reference link" + (f" {_p198}" if _p198 else ""))

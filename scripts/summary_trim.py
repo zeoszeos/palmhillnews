@@ -9,9 +9,19 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # Saturday late items (Steven, Dec 19 2026): Candidate Information Sheets and Annual Membership Meeting second notice; source wording, More → the copied email
+ ('Here are your Candidate Information Sheets. Get to know them!', 'Here are your Candidate Information Sheets. Get to know them! Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure,', B + '2026-12-19-candidate-information-sheets-2027-notice.html', ("2026-12-20",)),
+ ('NOTICE IS HEREBY GIVEN of the Annual Membership Meeting of the Home Owners of Palm Hill, Inc.', 'NOTICE IS HEREBY GIVEN of the Annual Membership Meeting of the Home Owners of Palm Hill, Inc. to be held:', B + '2026-12-18-annual-membership-meeting-second-notice.html', ("2026-12-20",)),
+ # Dec 20 additions (Steven, Dec 18 2026 7:09 PM ET): four new notices; teaser already short (source sentences), trim adds the inline More → (R23/R47)
+ ('Beginning January 1, 2027, Resource Property Management will be using a new payment processing lockbox address.', 'Beginning January 1, 2027, Resource Property Management will be using a new payment processing lockbox address.', B + '2026-12-17-replacement-payment-coupon-booklets-notice.html', ("2026-12-20",)),
+ ('The North Main Hall and the Pool Room North will be closed from 10 AM to 4 PM on Monday, Dec 28, Tuesday, Dec 29 and Wednesday, Dec 30', 'The North Main Hall and the Pool Room North will be closed from 10 AM to 4 PM on Monday, Dec 28, Tuesday, Dec 29', B + '2026-12-17-north-clubhouse-rooms-closed-notice.html', ("2026-12-20",)),
+ ('We can have another parade on Wednesday, December 23rd. Line up at 5:45 PM in front of the North Clubhouse. Start at 6:00 PM.', 'We can have another parade on Wednesday, December 23rd. Line up at 5:45 PM in front of the North Clubhouse. Start at 6:00 PM.', B + '2026-12-16-2nd-christmas-golf-cart-parade-notice.html', ("2026-12-20",)),
+ ('Due to recent weather conditions, your landscaping service will be pushed back to December 22nd.', 'Due to recent weather conditions, your landscaping service will be pushed back to December 22nd.', B + '2026-12-14-landscaping-service-delayed-notice.html', ("2026-12-20",)),
  # Dec 11 2026 Friday-evening additions: 2027 Election Candidates (RPM), Golf Course Closed (Webmaster); source sentences, cut never reworded
  # R191 (Steven Dec 11 2026, "yes"): the six candidate names stay in the main-page teaser (3-line cap exemption, this notice only)
- ("The following people are your candidates for the upcoming 2026 Board election.", "The following people are your candidates for the upcoming 2026 Board election. Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure, Gordon Sanford, Charles Silcox.", B + "2026-12-11-election-candidates-notice.html"),
+ ("The following people are your candidates for the upcoming 2026 Board election.", "The following people are your candidates for the upcoming 2026 Board election. Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure, Gordon Sanford, Charles Silcox.", B + "2026-12-11-election-candidates-notice.html", ("2026-12-13",)),
+ # R191b (Dec 17 2026): Dec 20 keeps the 3-line first-sentence teaser, still with More -> its copied RPM email page
+ ("The following people are your candidates for the upcoming 2026 Board election.", "The following people are your candidates for the upcoming 2026 Board election.", B + "2026-12-11-election-candidates-notice.html", ("2026-12-20",)),
  ("The Golf Course will be closed starting at 4PM", "The Golf Course will be closed starting at 4PM, Wednesday, December 16, 2026 through 7AM Thursday, December 17, 2026.", B + "2026-12-11-golf-course-closed-notice.html"),
  # Dec 13 draft (Dec 10 2026 review build, pending Steven): Candidates Night, Corn Hole Equipment;
  # cut, never reworded; More -> the copied Webmaster email
@@ -107,18 +117,26 @@ SHORT = [
  ("Did you know Palm Hill has a private, residents-only Facebook group?", "Did you know Palm Hill has a private, residents-only Facebook group? Park news, events and photos.", None),
 ]
 OPEN = 'margin-top:3px;">'
+# R191b (Dec 17 2026, enforcing R191 "for that issue and title only"): a SHORT entry may carry a 4th field, the issue dates it
+# applies to. Outside those issues the entry is skipped (the item keeps its own 3-line teaser). Issue = env PHNEWS_ISSUE.
+import os as _os
+def _entries():
+    iss = _os.environ.get("PHNEWS_ISSUE")
+    for e in SHORT:
+        if len(e) > 3 and iss and iss not in e[3]: continue
+        yield e[:3]
 def unmatched(s, base=B):
     """R18b (Steven, Oct 24 2026 9:05 PM, coding batch 1): SHORT entries whose saved full-text prefix is not in s.
     Returns [(prefix, url, current)]; current=True when the entry's More page is linked in s (the item is in this issue
     but its text no longer starts with the saved prefix, so it would go out untrimmed). The builder reports all and fails on current."""
     out = []
-    for pre, short, url in SHORT:
+    for pre, short, url in _entries():
         if s.find(OPEN + pre) >= 0: continue
         cur = bool(url) and (url.replace(B, base) in s) and short not in s
         out.append((pre, url, cur))
     return out
 def trim(s, base=B):
-    for pre, short, url in SHORT:
+    for pre, short, url in _entries():
         i = s.find(OPEN + pre)
         if i < 0: continue
         a = i + len(OPEN); b = s.index("</div>", a); inner = s[a:b]
