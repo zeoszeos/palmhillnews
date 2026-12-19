@@ -3071,7 +3071,38 @@ def apply_president_reprint(html, cfg, repo=None):
     _note176 = r176_headline_html(cfg) if _rp176.get("headline") else r157_note_html(cfg)
     sec = sec[:d.start()] + _note176 + sec[d.start():]
     sec = re.sub(r'(<img src=")[^"]*speaker-read-aloud-green-gold-[^"]*(")', lambda x: x.group(1) + LISTEN_ICON_URL + x.group(2), sec)
+    sec = president_retarget(sec, cfg)
     return html[:a] + sec + html[b:]
+
+
+PRESIDENT_SEED_PAGE = "2026-10-10-henry-klain-presidents-message-october.html"
+PRESIDENT_SEED_LISTEN = "2026-10-10-listen-henry-klain-presidents-message-october.html"
+PRESIDENT_SEED_DATE_LINE = "Saturday, Oct 10, 2026"
+
+
+def president_date_line(date_iso):
+    """'Thursday, Dec 17, 2026' style (R19 grey date line), from the PRESIDENT date_iso."""
+    from datetime import date as _date
+    d = _date.fromisoformat(date_iso)
+    mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.month - 1]
+    return f"{d.strftime('%A')}, {mon} {d.day}, {d.year}"
+
+
+def president_retarget(sec, cfg):
+    """Point the seed President's Message row (October 2026 message) at the PRESIDENT page/Listen page and date.
+    October config: nothing changes (same URLs, same 'Saturday, Oct 10, 2026')."""
+    page, listen = cfg.get("page"), cfg.get("listen")
+    if page and page != PRESIDENT_SEED_PAGE:
+        sec = sec.replace(R156_BASE + PRESIDENT_SEED_PAGE, R156_BASE + page)
+    if listen and listen != PRESIDENT_SEED_LISTEN:
+        sec = sec.replace(R156_BASE + PRESIDENT_SEED_LISTEN, R156_BASE + listen)
+    if cfg.get("date_iso"):
+        want = president_date_line(cfg["date_iso"])
+        if want != PRESIDENT_SEED_DATE_LINE:
+            sec = sec.replace(
+                f'<div style="font-size:14px;color:#666666;margin-top:2px;">{PRESIDENT_SEED_DATE_LINE}</div>',
+                f'<div style="font-size:14px;color:#666666;margin-top:2px;">{want}</div>', 1)
+    return sec
 
 
 def _r157_tokens(t):
@@ -3775,6 +3806,7 @@ def bender_reminder_removed_problems(issue, html, repo=None, label=""):
 # R172 (Steven, Dec 4 2026 ~10:45 PM ET): President's Message main page = first archived paragraph only.
 R172_FROM = "2026-12-06"
 R172_GUARD = "dec6_president_lead_problems"
+R172_OCTOBER_PAGE = "2026-10-10-henry-klain-presidents-message-october.html"
 R172_LEAD_START = "I understand there have been questions regarding the status of Palm Hill"
 R172_LEAD_END = "this matter is presently being addressed and deserves further consideration"
 R172_READ = "Read Full Message"
@@ -3787,14 +3819,16 @@ def r172_lead_text(cfg, repo=None):
     paras = re.findall(r"<p>(.*?)</p>", t, re.S)
     if not paras:
         raise SystemExit("R172: archived President's Message has no <p> body paragraph")
-    # Skip a heading-only first paragraph if present; Henry's message starts with the questions paragraph.
-    for raw in paras:
-        txt = re.sub(r"<[^>]+>", "", raw)
-        txt = __import__("html").unescape(txt)
-        txt = re.sub(r"\s+", " ", txt).strip()
-        if R172_LEAD_START in txt:
-            return txt
-    raise SystemExit("R172: first-paragraph wording not found on the archived message page")
+    # The lead is the FIRST body paragraph of the linked page (Dec 18 2026: Henry's Dec 17 holiday message).
+    # October 2026 page: its first paragraph is the one containing R172_LEAD_START, so Dec 6 is unchanged.
+    txt = re.sub(r"<[^>]+>", "", paras[0])
+    txt = __import__("html").unescape(txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if not txt:
+        raise SystemExit("R172: first body paragraph of the archived message page is empty")
+    if cfg.get("page") == R172_OCTOBER_PAGE and R172_LEAD_START not in txt:
+        raise SystemExit("R172: first-paragraph wording not found on the archived message page")
+    return txt
 
 
 def r172_lead_html(cfg, repo=None):
@@ -4159,7 +4193,7 @@ R180_HEADS = (
     "Committee & Board Meeting Schedules", "Committee Chair Reports", "From the Board President",
     "Events - This Week", "Events - Next Week", "Events - Upcoming",
     "Recurring Meetings & Events", "Community Notices", "Community Stories",
-    "Did You Know?", "Letters", "Residents Reference Guide",
+    "Did You Know?", "Letters", "Stay Safe Online", "Residents Reference Guide",
     "Weekly Manager Update", "Monthly Shareholders Report",
 )
 
@@ -4198,6 +4232,42 @@ def move_section_after(html, moving, after, span_fn):
     html = html[:a] + html[b:]
     _c, d = span_fn(html, after)
     return html[:d] + block + html[d:]
+
+
+# R195 (Steven, Dec 18 2026 7:16 PM ET, "lead with henrys message"): for the Dec 20 issue only, From the Board President
+# (Henry Klain's holiday message) is the FIRST section, directly below the masthead and above Committee & Board Meeting
+# Schedules. This replaces the R180 position (after Committee Chair Reports) for issues listed in R195_ISSUES only.
+R195_ISSUES = ("2026-12-20",)
+R195_GUARD = "president_leads_problems"
+R195_FIRST = "Committee & Board Meeting Schedules"
+
+
+def president_leads(issue):
+    return bool(issue) and issue in R195_ISSUES
+
+
+def move_section_before(html, moving, before, span_fn):
+    """Move the canonical section moving to immediately before the section before."""
+    a, b = span_fn(html, moving)
+    block = html[a:b]
+    html = html[:a] + html[b:]
+    c, _d = span_fn(html, before)
+    return html[:c] + block + html[c:]
+
+
+def president_leads_problems(issue, html, label=""):
+    """R195: From the Board President is the first section on the page, directly above Committee & Board Meeting Schedules."""
+    if not president_leads(issue):
+        return []
+    where = f" in {label}" if label else ""
+    heads = main_page_heads(html)
+    if "From the Board President" not in heads:
+        return [f"R195: From the Board President is missing{where}"]
+    if heads[0] != "From the Board President":
+        return [f"R195: From the Board President must be the first section, directly below the masthead (order: {heads}){where}"]
+    if len(heads) < 2 or heads[1] != R195_FIRST:
+        return [f"R195: {R195_FIRST} must come directly after From the Board President (order: {heads}){where}"]
+    return []
 
 
 # R181 (Steven, Dec 5 2026 ~1:29 AM ET): the trash box title is a link to the existing trash/recycling page.
@@ -4788,4 +4858,96 @@ def review_merge_rule_problems(repo):
     for needle in ("merge", "index.html", "200 OK", "Steve L", "explicit"):
         if needle not in row.group(0):
             hits.append(f"R197: the R197 row must mention '{needle}'")
+    return hits
+
+
+# R198 (Steven, Dec 19 2026, phone: "Yes and yes" to the new Stay Safe Online section; "Takes Chuck's name off the safety intro"):
+# Stay Safe Online is a recurring section (Communications Committee tips supplied by Tony Ciaramitaro, every other Sunday from Dec 20).
+# Standard dark-green #2D5016 section banner titled "Stay Safe Online", placed right after Community Stories and just above the
+# Residents Reference Guide. Hidden entirely when the issue has no tip (content file STAY_SAFE absent/None), like Did You Know (R104).
+# Launch week (Dec 20) only: one italic intro line, without Chuck's name. Tip text is Tony's wording, word for word; the link line
+# carries the clickable palmhillcountryclub.net/stay-safe-online link. The Residents Reference Guide "Helpful Webpages" box carries a
+# permanent Stay Safe Online link from Dec 20.
+R198_FROM = "2026-12-20"
+R198_GUARD = "stay_safe_problems"
+R198_TITLE = "Stay Safe Online"
+R198_URL = "https://www.palmhillcountryclub.net/stay-safe-online/"
+R198_INTRO_DEC20 = "New biweekly series from the Communications Committee: short, practical tips to help residents protect the accounts where their money lives."
+R198_REF_ANCHOR = '<div>• <a href="https://palmhillnews.vercel.app/pages/information/about-palm-hill-country-club.html" style="color:#3A6B1A;">About Palm Hill Country Club</a></div>'
+R198_REF_LINK = f'<div>• <a href="{R198_URL}" style="color:#3A6B1A;">Stay Safe Online</a></div>'
+
+
+def stay_safe_section(cfg):
+    from html import escape as _e
+    intro = (f'<div class="ph-stay-safe-intro" style="font-size:15px;font-style:italic;color:#333333;padding:2px 8px 4px 8px;">{_e(cfg["intro"])}</div>'
+             if cfg.get("intro") else "")
+    link = (f'{_e(cfg["link_before"])}<a href="{_e(cfg["url"])}" style="color:#3A6B1A;">{_e(cfg["link_text"])}</a>{_e(cfg["link_after"])}')
+    return ('<div class="canonical-section"><div class="section-title" data-heading-variant="standard" align="center" '
+            'style="background:#2D5016;color:#FFFFFF;padding:8px 12px;margin:0 0 6px 0;border-radius:3px;font-size:19px;font-weight:bold">'
+            '<span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;">Stay Safe Online</span></div>'
+            + intro +
+            '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">'
+            '<tr style="background:#FFFFFF;page-break-inside:avoid;break-inside:avoid;"><td style="padding:6px 8px;border-bottom:1px solid #ddd;">'
+            f'<div style="font-size:15px;line-height:18px;font-weight:bold;color:#333333;">{_e(cfg["heading"])}</div>'
+            f'<div style="font-size:15px;color:#333333;margin-top:3px;">{_e(cfg["body"])}</div>'
+            f'<div style="font-size:15px;color:#333333;margin-top:3px;">{link}</div>'
+            '</td></tr></table></div>')
+
+
+def add_stay_safe_reference_link(html):
+    """R198: permanent Stay Safe Online link in Helpful Webpages (idempotent)."""
+    if R198_REF_LINK in html:
+        return html
+    if html.count(R198_REF_ANCHOR) != 1:
+        raise SystemExit("R198: Helpful Webpages 'About Palm Hill Country Club' bullet not found once")
+    return html.replace(R198_REF_ANCHOR, R198_REF_ANCHOR + "\n          " + R198_REF_LINK, 1)
+
+
+def stay_safe_problems(issue, html, cfg, label=""):
+    """R198 guard: section present iff the issue has a tip; standard banner; placed after Community Stories and directly above
+    the Residents Reference Guide (or after Letters, which sit directly above the guide); intro only on Dec 20 and never naming
+    Chuck; tip wording as supplied; permanent reference link present."""
+    if not issue or issue < R198_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    hits = []
+    h = html or ""
+    present = f">{R198_TITLE}</span>" in h
+    if bool(cfg) != present:
+        hits.append(f"R198: Stay Safe Online section {'missing' if cfg else 'shown with no tip'}{where}")
+    if R198_REF_LINK not in h:
+        hits.append(f"R198: permanent Stay Safe Online link missing from Helpful Webpages{where}")
+    if not present:
+        return hits
+    heads = []
+    known = set(R180_HEADS) | {R198_TITLE}
+    for m in re.finditer(r">([^<]+)</span>", h):
+        t = m.group(1).replace("&amp;", "&")
+        if t in known and t not in heads:
+            heads.append(t)
+    i = heads.index(R198_TITLE)
+    after = heads[i + 1] if i + 1 < len(heads) else None
+    if after not in ("Residents Reference Guide", "Letters"):
+        hits.append(f"R198: Stay Safe Online must sit just above the Residents Reference Guide (order: {heads}){where}")
+    if "Community Stories" in heads and heads.index("Community Stories") > i:
+        hits.append(f"R198: Stay Safe Online must come after Community Stories (order: {heads}){where}")
+    a = h.find(f">{R198_TITLE}</span>")
+    nxt = [x for x in (h.find('<div class="canonical-section">', a), h.find('<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">', a)) if x > 0]
+    sec = h[a:min(nxt) if nxt else len(h)]
+    if "background:#2D5016" not in h[max(0, a - 400):a]:
+        hits.append(f"R198: Stay Safe Online banner is not the standard dark-green #2D5016 banner{where}")
+    has_intro = 'class="ph-stay-safe-intro"' in sec
+    if issue == "2026-12-20" and cfg and cfg.get("intro") and not has_intro:
+        hits.append(f"R198: Dec 20 launch intro line missing{where}")
+    if issue != "2026-12-20" and has_intro:
+        hits.append(f"R198: launch intro line is for Dec 20 only{where}")
+    if re.search(r"Chuck", sec):
+        hits.append(f"R198: Stay Safe Online section must not name Chuck{where}")
+    if cfg:
+        from html import escape as _e
+        for k in ("heading", "body", "link_text"):
+            if _e(cfg[k]) not in sec:
+                hits.append(f"R198: tip {k} is not Tony's wording as supplied{where}")
+        if f'href="{cfg["url"]}"' not in sec:
+            hits.append(f"R198: tip link line is not clickable{where}")
     return hits
