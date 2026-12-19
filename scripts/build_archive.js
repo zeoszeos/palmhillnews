@@ -61,7 +61,7 @@ See archive/RUNBOOK-archive.md.`);
 const changed = [];
 const built = new Map(); // file -> content as of this run (lets later steps read results even with --check)
 
-const SECTION_ORDER = ['community-stories', 'presidents-message', 'meetings', 'committee-reports', 'manager-reports', 'weekly-manager-updates', 'events', 'community-notices', 'did-you-know', 'videos'];
+const SECTION_ORDER = ['community-stories', 'presidents-message', 'meetings', 'committee-reports', 'manager-reports', 'weekly-manager-updates', 'events', 'community-notices', 'did-you-know', 'stay-safe-online', 'videos'];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // L21 code policy (Steven, Oct 9, 2026): every user-visible month is three letters (Jan … Dec), phones especially.
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -458,6 +458,7 @@ const NOUNS = {
   'community-stories': ['Community Story', 'Community Stories'], 'presidents-message': ["President's Message", "President's Messages"],
   meetings: ['Meeting', 'Meetings'], 'committee-reports': ['Committee Report', 'Committee Reports'], 'manager-reports': ['Shareholders Report', 'Shareholders Reports'],
   'weekly-manager-updates': ['Weekly Manager Update', 'Weekly Manager Updates'],
+  'stay-safe-online': ['Stay Safe Online Tip', 'Stay Safe Online Tips'],
   events: ['Special Event', 'Special Events'], 'community-notices': ['Notice', 'Notices'], 'did-you-know': ['Did You Know', 'Did You Know'], videos: ['Video', 'Videos'],
 };
 function issueContents(iss) {
@@ -512,7 +513,7 @@ ${issueContents(latest) ? `<p class="pa-in">In this issue: ${esc(issueContents(l
 // Steven, Oct 9: Megan's monthly report (prepared for each Board meeting) is "Monthly Shareholders Reports"
 // (section key manager-reports kept so its URL and #anchors stay permanent); her weekly office updates are their own
 // section, Weekly Manager Updates. Fail closed if a weekly item lands in the monthly section or vice versa.
-const HUB_KEEP = ['community-stories', 'presidents-message', 'committee-reports', 'manager-reports', 'weekly-manager-updates'];
+const HUB_KEEP = ['community-stories', 'presidents-message', 'committee-reports', 'manager-reports', 'weekly-manager-updates', 'stay-safe-online'];  // R198b (Steven, Dec 19 2026): Stay Safe Online archive
 const HUB_VIDEO_KEYS = ['videos'];
 const HUB_LISTED = [...HUB_KEEP, ...HUB_VIDEO_KEYS];
 const HUB_EXCLUDE = SECTION_ORDER.filter((k) => !HUB_LISTED.includes(k));

@@ -4877,21 +4877,83 @@ R198_REF_ANCHOR = '<div>• <a href="https://palmhillnews.vercel.app/pages/infor
 R198_REF_LINK = f'<div>• <a href="{R198_URL}" style="color:#3A6B1A;">Stay Safe Online</a></div>'
 
 
+R198_BASE = "https://palmhillnews.vercel.app/pages/"
+R198_ARCHIVE_URL = "https://palmhillnews.vercel.app/pages/archive/stay-safe-online.html"
+R198_ARCHIVE_LABEL = "Stay Safe Online Archives →"
+# Same Listen control as the Community Notices rows: v4 speaker icon, 24px, "Listen", ?listen=1 on the tip's own page (R174).
+R198_LISTEN_LINK = ('<a href="{href}" style="color:#3A6B1A;white-space:nowrap;font-size:14px;display:inline-block;margin-right:14px;">'
+                    '<img src="https://palmhillnews.vercel.app/assets/images/phnews/v4/speaker-read-aloud-green-gold-48-v1.png" '
+                    'width="24" height="24" alt="" style="display:inline-block;width:24px;height:24px;vertical-align:middle;border:0;'
+                    'outline:none;text-decoration:none;margin:-3px 4px -3px 0;">Listen</a>')
+
+
+def stay_safe_page(cfg):
+    """Detail/read-aloud page of a tip (cfg['page']); the Listen icon opens it with ?listen=1."""
+    return cfg.get("page")
+
+
 def stay_safe_section(cfg):
+    """R198 section. R198b (Steven, Dec 19 2026: "We'll need an archive page for this new safety section" / "And a listen icon"):
+    the tip heading line carries the standard Listen icon (opens the tip page with ?listen=1) and the section ends with
+    "Stay Safe Online Archives →" linking pages/archive/stay-safe-online.html, like Story Archives → in Community Stories."""
     from html import escape as _e
     intro = (f'<div class="ph-stay-safe-intro" style="font-size:15px;font-style:italic;color:#333333;padding:2px 8px 4px 8px;">{_e(cfg["intro"])}</div>'
              if cfg.get("intro") else "")
     link = (f'{_e(cfg["link_before"])}<a href="{_e(cfg["url"])}" style="color:#3A6B1A;">{_e(cfg["link_text"])}</a>{_e(cfg["link_after"])}')
+    page = stay_safe_page(cfg)
+    if page:
+        head = ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>'
+                f'<td valign="top" align="left" style="font-size:15px;line-height:18px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{_e(cfg["heading"])}</td>'
+                '<td valign="top" align="right" style="font-size:13px;line-height:18px;text-align:right;white-space:nowrap;width:1%;">'
+                + R198_LISTEN_LINK.format(href=f"{R198_BASE}{page}?listen=1") + '</td></tr></table>')
+    else:
+        head = f'<div style="font-size:15px;line-height:18px;font-weight:bold;color:#333333;">{_e(cfg["heading"])}</div>'
+    archive = ('<div class="ph-stay-safe-archive" style="margin-top:4px;padding:0 8px;font-size:14px;line-height:1.6;">'
+               f'<a href="{R198_ARCHIVE_URL}" style="color:#3A6B1A;white-space:nowrap;">{R198_ARCHIVE_LABEL}</a></div>')
     return ('<div class="canonical-section"><div class="section-title" data-heading-variant="standard" align="center" '
             'style="background:#2D5016;color:#FFFFFF;padding:8px 12px;margin:0 0 6px 0;border-radius:3px;font-size:19px;font-weight:bold">'
             '<span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;">Stay Safe Online</span></div>'
             + intro +
             '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">'
             '<tr style="background:#FFFFFF;page-break-inside:avoid;break-inside:avoid;"><td style="padding:6px 8px;border-bottom:1px solid #ddd;">'
-            f'<div style="font-size:15px;line-height:18px;font-weight:bold;color:#333333;">{_e(cfg["heading"])}</div>'
+            + head +
             f'<div style="font-size:15px;color:#333333;margin-top:3px;">{_e(cfg["body"])}</div>'
             f'<div style="font-size:15px;color:#333333;margin-top:3px;">{link}</div>'
-            '</td></tr></table></div>')
+            '</td></tr></table>' + archive + '</div>')
+
+
+def stay_safe_tip_page(cfg, issue, template):
+    """R198b: the tip's own detail/read-aloud page, in the Did You Know detail-page shell (template =
+    pages/2026-12-06-did-you-know-holiday-decorations.html text): title + Listen button, date line, Tony's wording word for
+    word, the club link line, and a Stay Safe Online Archives link. Keeps the template's v2 page-listen script."""
+    import re as _re
+    from html import escape as _e
+    from datetime import date as _d
+    heading = cfg["heading"]; page = cfg["page"]
+    t = template
+    head_end = t.index("<main>"); tail = t[t.index("</main>"):]
+    head = t[:head_end]
+    head = _re.sub(r"<title>.*?</title>", f"<title>{_e(heading)} — Palm Hill Country Club</title>", head, flags=_re.S)
+    head = _re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + R198_BASE + page + m.group(2), head)
+    bi = t.index('<a class="ph-listen"'); btn = t[bi:t.index("</a>", bi) + 4]
+    d = _d.fromisoformat(cfg.get("date") or issue)
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    date_line = f"{days[d.weekday()]}, {months[d.month - 1]} {d.day}, {d.year}"
+    link = (f'{_e(cfg["link_before"])}<a href="{_e(cfg["url"])}" style="color:#3A6B1A">{_e(cfg["link_text"])}</a>{_e(cfg["link_after"])}')
+    main = (f'<main><div class="hd"><h1 class="ph-section" style="margin:0">{_e(heading)}</h1>{btn}</div>\n'
+            f'<p class="ph-meta" style="font-size:15px;color:#666">{date_line}</p>\n'
+            f'<div class="content-card"><p>{_e(cfg["body"])}</p>\n<p>{link}</p></div>\n'
+            f'<p class="source" style="font-size:14px;color:#666"><a href="{R198_ARCHIVE_URL}" style="color:#3A6B1A">{R198_ARCHIVE_LABEL}</a></p>\n')
+    return head + main + tail
+
+
+def stay_safe_archive_row(cfg, issue):
+    """R198b: archive-items.json row for a tip in the stay-safe-online section."""
+    body = cfg["body"].strip()
+    first = body.split(". ")[0].rstrip(".") + "."
+    return {"date": cfg.get("date") or issue, "title": cfg["heading"], "summary": first, "page": cfg["page"],
+            "listen": cfg["page"], "issues": [issue]}
 
 
 def add_stay_safe_reference_link(html):
@@ -4950,4 +5012,11 @@ def stay_safe_problems(issue, html, cfg, label=""):
                 hits.append(f"R198: tip {k} is not Tony's wording as supplied{where}")
         if f'href="{cfg["url"]}"' not in sec:
             hits.append(f"R198: tip link line is not clickable{where}")
+        # R198b (Steven, Dec 19 2026): Listen icon on the tip heading line + Stay Safe Online Archives link.
+        if cfg.get("page"):
+            want = f'href="{R198_BASE}{cfg["page"]}?listen=1"'
+            if want not in sec or "speaker-read-aloud-green-gold-48-v1.png" not in sec:
+                hits.append(f"R198b: Listen icon missing on the Stay Safe Online tip (must open {cfg['page']}?listen=1){where}")
+        if f'href="{R198_ARCHIVE_URL}"' not in sec or R198_ARCHIVE_LABEL not in sec:
+            hits.append(f"R198b: Stay Safe Online Archives link missing from the Stay Safe Online section{where}")
     return hits

@@ -2111,4 +2111,5 @@ STAY_SAFE = dict(
     link_text="palmhillcountryclub.net/stay-safe-online",
     link_after=" (sign in first).",
     url="https://www.palmhillcountryclub.net/stay-safe-online/",
+    page="2026-12-20-stay-safe-online-tip-1.html",   # R198b: tip detail/read-aloud page (Listen icon opens it with ?listen=1)
 )
