@@ -1051,6 +1051,11 @@ if C.ISSUE >= "2026-12-13":
     _p191 = _sr83.r191_problems(_repo_arch)
     L.ok("R191", not _p191, "teaser line-cap exemptions are named (issue + title), capped at 4 lines, Steven-approved; R190/R191 rows present" + (f" {_p191}" if _p191 else ""))
 
+# R194 (Steven, Dec 18 2026, voice: "Yeah, for sure."): one rule number is defined once.
+# The same label on preview and SEND is one check (see style_rules.R194_ONE_RULE_TEMPLATES).
+_p194 = _sr83.duplicate_rule_problems(_repo_arch)
+L.ok("R194", not _p194, "each rule number is defined once: one STYLE-RULES row, one explain.py key, one run_checks label per check, one module-level rule constant" + (f" {_p194}" if _p194 else ""))
+
 # R186 (Steven, Dec 5 2026, voice): HOPH Board candidate deadline leads Community Notices.
 if C.ISSUE >= _sr83.R186_FROM and _notice_on_issue(_sr83.R186_TITLE):
     _rp186 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
