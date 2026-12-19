@@ -883,6 +883,12 @@ _conf = re.compile(r'<p style="font-size:12px;color:#666666;font-style:italic;te
 assert len(_conf.findall(s)) == 1, "R25: footer calendar-confirm sentence not found exactly once"
 s = _conf.sub(lambda m: CALCHECK_P, s)
 assert "All Newsletter Archives →" not in s and "always confirm event times" not in s and s.count('class="ph-cal-check"') == 1, "R25 footer"
+# R196 (Steven, Dec 18 2026, voice): from Dec 20 2026, 'Comments, Suggestions: palmhillblast@gmail.com' sits left-justified
+# on the same 11px #888888 row as the right-justified Calendar check line. Earlier issues keep the R25 footer unchanged.
+if ISSUE >= _sr.R196_FROM:
+    s = _sr.apply_footer_feedback(s, ISSUE)
+    _bad196 = _sr.footer_feedback_problems(ISSUE, s, OUTF.name)
+    if _bad196: raise SystemExit("R196: " + "; ".join(_bad196))
 # R140 (Steven Nov 20 2026 5:03 PM ET): Reference Guide trash/recycling is the minimal Starting December 1st list.
 if ISSUE >= _sr.R140_FROM:
     s = _sr.apply_reference_trash(s, ISSUE)

@@ -4685,3 +4685,107 @@ def r191_problems(repo):
     if not re.search(r"^\| R191 \|", rules, re.M): hits.append("R191: STYLE-RULES.md has no R191 row")
     if not re.search(r"^\| R190 \|", rules, re.M): hits.append("R190: STYLE-RULES.md has no R190 row")
     return hits
+
+
+# R196 (Steven, Dec 18 2026, voice: "the line that has calendar check ... should be the same line and the same font
+# for the comments and suggestions, but justified to the other, the left side of the line"; standing rule from Dec 20 2026):
+# "Comments, Suggestions: palmhillblast@gmail.com" (clickable mailto link) sits left-justified on the same 11px #888888
+# row as the right-justified Calendar check line.
+R196_FROM = "2026-12-20"
+R196_EMAIL = "palmhillblast@gmail.com"
+# Steven, Dec 18 2026, voice: "comments dash suggestions in, in the subject matter" - the link pre-fills the subject.
+R196_SUBJECT = "Comments - Suggestions"
+R196_MAILTO = "mailto:palmhillblast@gmail.com?subject=Comments%20-%20Suggestions"
+R196_TABLE_OPEN = '<table class="ph-footer-meta" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0 0;">'
+_R196_CAL_P = re.compile(r'<p class="ph-cal-check"[^>]*>[^<]*</p>')
+_R196_TABLE = re.compile(r'<table class="ph-footer-meta"[^>]*>.*?</table>', re.S)
+
+
+def footer_feedback_row(calcheck_p):
+    """R196: wrap one Calendar check <p> in the same-line footer row (feedback left, Calendar check right)."""
+    inner = re.sub(r'(<p class="ph-cal-check" style="[^"]*?)margin:12px 0 0 0;', r"\g<1>margin:0;", calcheck_p, count=1)
+    return (
+        R196_TABLE_OPEN
+        + '<tr><td align="left" style="font-size:11px;color:#888888;text-align:left;">Comments, Suggestions: '
+        + f'<a href="{R196_MAILTO}" style="color:#888888;text-decoration:underline;">{R196_EMAIL}</a></td>'
+        + '<td align="right" style="text-align:right;white-space:nowrap;">' + inner + "</td></tr></table>"
+    )
+
+
+def apply_footer_feedback(html, issue):
+    """R196: from Dec 20 2026, put the feedback line on the Calendar check row. Earlier issues are returned unchanged.
+    Idempotent: an existing row is rebuilt from its Calendar check <p>."""
+    if not issue or str(issue) < R196_FROM:
+        return html
+    tables = _R196_TABLE.findall(html)
+    if tables:
+        if len(tables) != 1:
+            return html
+        p = _R196_CAL_P.search(tables[0])
+        if not p:
+            return html
+        return html.replace(tables[0], footer_feedback_row(p.group(0)), 1)
+    ps = _R196_CAL_P.findall(html)
+    if len(ps) != 1:
+        return html
+    return html.replace(ps[0], footer_feedback_row(ps[0]), 1)
+
+
+def footer_feedback_problems(issue, html, label=""):
+    """R196 guard for issues on/after Dec 20 2026: exactly one ph-footer-meta row holding the left feedback link and the
+    right-justified Calendar check <p>; the <p class="ph-cal-check"> stays intact so the R24/R25 regexes still match."""
+    if not issue or str(issue) < R196_FROM:
+        return []
+    where = f" ({label})" if label else ""
+    hits = []
+    tables = _R196_TABLE.findall(html or "")
+    if len(tables) != 1:
+        hits.append(f"R196: expected exactly one same-line footer row ({R196_TABLE_OPEN}...), found {len(tables)}{where}")
+        return hits
+    t = tables[0]
+    if not t.startswith(R196_TABLE_OPEN):
+        hits.append(f"R196: footer row table must be {R196_TABLE_OPEN}{where}")
+    left = re.search(
+        r'<td align="left" style="font-size:11px;color:#888888;text-align:left;">Comments, Suggestions: '
+        r'<a href="' + re.escape(R196_MAILTO) + r'"[^>]*>palmhillblast@gmail\.com</a></td>', t)
+    if not left:
+        hits.append(f"R196: left cell must read 'Comments, Suggestions: {R196_EMAIL}' with a {R196_MAILTO} link (subject '{R196_SUBJECT}'), 11px #888888{where}")
+    ps = _R196_CAL_P.findall(t)
+    if len(ps) != 1 or "text-align:right" not in ps[0] or not re.search(r">Calendar check - [^<]+</p>$", ps[0]):
+        hits.append('R196: right cell must hold the right-justified <p class="ph-cal-check">Calendar check - ...</p>' + where)
+    elif left and t.find(ps[0]) < left.end():
+        hits.append(f"R196: the Calendar check must be in the right cell, after the feedback line{where}")
+    if html.count("Comments, Suggestions:") != 1:
+        hits.append(f"R196: 'Comments, Suggestions:' must appear exactly once{where}")
+    if len(_R196_CAL_P.findall(html)) != 1:
+        hits.append('R196: the page must keep exactly one <p class="ph-cal-check">' + where)
+    return hits
+
+
+def footer_feedback_repo_problems(repo):
+    """R196 repo guard: the STYLE-RULES.md row exists, and the Dec 20 preview page carries the same-line footer row."""
+    from pathlib import Path as _P
+    repo = _P(repo)
+    hits = []
+    rules = (repo / "STYLE-RULES.md").read_text(encoding="utf-8")
+    if not re.search(r"^\| R196 \|", rules, re.M):
+        hits.append("R196: STYLE-RULES.md has no R196 row")
+    prev = repo / "pages/previews/2026-12-20/PHNEWS-2026-12-20-preview.html"
+    if prev.exists():
+        hits += footer_feedback_problems("2026-12-20", prev.read_text(encoding="utf-8"), prev.name)
+    return hits
+
+
+# R197 (Steven, Dec 18 2026, voice): review copies are always merged first; never send to all users without his explicit order.
+def review_merge_rule_problems(repo):
+    """R197 guard: STYLE-RULES.md records the merge-for-review and never-send-to-all rule."""
+    from pathlib import Path as _P
+    rules = (_P(repo) / "STYLE-RULES.md").read_text(encoding="utf-8")
+    row = re.search(r"^\| R197 \|.*$", rules, re.M)
+    if not row:
+        return ["R197: STYLE-RULES.md has no R197 row"]
+    hits = []
+    for needle in ("merge", "index.html", "200 OK", "Steve L", "explicit"):
+        if needle not in row.group(0):
+            hits.append(f"R197: the R197 row must mention '{needle}'")
+    return hits

@@ -58,6 +58,10 @@ if I >= "2026-11-15":
 s = _sr.apply_masthead_theme(s, I)  # R193: themed side images + red greeting row; gold bar stays; default theme leaves sent issues unchanged
 _bad193 = _sr.masthead_theme_problems(s, I)
 if _bad193: raise SystemExit("R193: " + "; ".join(_bad193))
+if I >= _sr.R196_FROM:  # R196: same-line footer feedback row (Dec 20 2026 onward; earlier sent issues unchanged)
+    s = _sr.apply_footer_feedback(s, I)
+    _bad196 = _sr.footer_feedback_problems(I, s, NAME)
+    if _bad196: raise SystemExit("R196: " + "; ".join(_bad196))
 s = _sr.assert_archive_labels(_sr.archive_labels(s), NAME)  # R41/R43
 s = _sr.assert_source_credits(s, NAME)
 # R45/R159: a story present must pass the row checks; no story means the section is hidden (no written OK required).
