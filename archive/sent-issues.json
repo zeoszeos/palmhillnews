@@ -2,6 +2,22 @@
   "_about": "Source of truth for which PHNEWS issues have shipped (STYLE-RULES R127/R128). The public archive index may only list issues with status=shipped whose date is before the current week's issue (style_rules.current_issue()). Add a shipped row only after the blast (or web-only publish) has gone out, and add that issue to the archive the following week from the as-sent HTML. Never invent as-sent copy. The current week's issue stays out until the following week.",
   "issues": [
     {
+      "date": "2026-12-20",
+      "volume": 1,
+      "number": 23,
+      "label": "Week of Dec 20, 2026",
+      "sent": "2026-12-20T03:00:00-05:00",
+      "file_dated": "2026-12-19T23:30:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (53,508 bytes; 53,392 chars), PR #209 build (bbad49d5, Batch 1181639 11:32 PM ET review copy) pasted unchanged into MyNetWire and queued once to Active All Users (1,375 recipients, Batch 1181647) Sunday, Dec 20, 2026 at 3:00 AM ET: /workspace/mynetwire-proof/PHNEWS-2026-12-20-SEND-BATCH-1181639.html.",
+      "nas": "02-Issues/2026-12/2026-12-20/sent-final/PHNEWS-2026-12-20-FINAL.html",
+      "as_sent_path": "archive/sent-final/2026-12-20/PHNEWS-2026-12-20-SEND.html",
+      "status": "shipped",
+      "archive_page": "pages/archive/issues/2026-12-20.html",
+      "bytes": 53508,
+      "sha256": "54ade17ac78ae2d7837af33e6c2bc8f61abe9f30a94d2fda12183a60e6a75b8a"
+    },
+    {
       "date": "2026-12-06",
       "volume": 1,
       "number": 21,
@@ -106,7 +122,7 @@
       "sent_note": "Exact resident-blast clock time was not in the repo; NAS and Omen were not reachable from this job. file_dated is the SEND Calendar check stamp (October 24, 3:35 PM ET). The SEND matches the locked Oct 25 preview on main except publish transforms (relative page hrefs became absolute palmhillnews.vercel.app URLs).",
       "file_dated": "2026-10-24T15:35:00-04:00",
       "format": "Email newsletter",
-      "source": "As-sent SEND (75,294 bytes) from the Oct 25 work tree: PHNEWS-2026-10-25-SEND.html, identical to nas-layout/2026-10/2026-10-25/sent-final/PHNEWS-2026-10-25-FINAL.html and /workspace/PHNEWS-2026-10-25-SEND-source.txt. Calendar check: October 24, 3:35 PM \u2014 same stamp as pages/previews/2026-10-25/PHNEWS-2026-10-25-preview.html on main.",
+      "source": "As-sent SEND (75,294 bytes) from the Oct 25 work tree: PHNEWS-2026-10-25-SEND.html, identical to nas-layout/2026-10/2026-10-25/sent-final/PHNEWS-2026-10-25-FINAL.html and /workspace/PHNEWS-2026-10-25-SEND-source.txt. Calendar check: October 24, 3:35 PM — same stamp as pages/previews/2026-10-25/PHNEWS-2026-10-25-preview.html on main.",
       "as_sent_path": "archive/sent-final/2026-10-25/PHNEWS-2026-10-25-SEND.html",
       "status": "shipped",
       "archive_page": "pages/archive/issues/2026-10-25.html",

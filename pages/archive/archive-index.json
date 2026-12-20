@@ -326,6 +326,15 @@
           ]
         },
         {
+          "date": "2026-06-01",
+          "title": "Palm Hill Bandits, By Dawn’s Early Light",
+          "url": "https://palmhillnews.vercel.app/pages/2026-06-palm-hill-bandits-by-dawns-early-light.html",
+          "listen_url": "https://palmhillnews.vercel.app/pages/2026-06-listen-palm-hill-bandits-by-dawns-early-light.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
           "date": "2026-02-01",
           "title": "Katra Peck’s Painting Chosen for Display in Horizon West Bay Complex in Downtown Largo",
           "url": "https://palmhillnews.vercel.app/pages/2026-02-katra-peck-painting-horizon-west-bay.html",
@@ -349,6 +358,15 @@
       "email_link_label": "President's Message Archives →",
       "page_link_label": "President's Message Archives →",
       "items": [
+        {
+          "date": "2026-12-17",
+          "title": "Holiday Message from our President Henry Klain",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-17-henry-klain-holiday-message.html",
+          "listen_url": "https://palmhillnews.vercel.app/pages/2026-12-17-listen-henry-klain-holiday-message.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
         {
           "date": "2026-10-10",
           "title": "President's Message — October 2026",
@@ -791,6 +809,15 @@
       "page_link_label": "Committee Report Archives →",
       "items": [
         {
+          "date": "2026-12-09",
+          "title": "Planning and Environmental Committee Report",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-09-planning-and-environmental-committee-report.html",
+          "listen_url": "https://palmhillnews.vercel.app/pages/2026-12-20-listen-planning-environmental-committee-report.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
           "date": "2026-11-10",
           "title": "Golf Advisory Committee Report",
           "url": "https://palmhillnews.vercel.app/pages/2026-11-10-golf-advisory-committee-report.html",
@@ -990,6 +1017,14 @@
       "page_link_label": "Weekly Manager Report Archives →",
       "items": [
         {
+          "date": "2026-12-11",
+          "title": "Weekly Manager Update",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-11-weekly-manager-update.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
           "date": "2026-11-13",
           "title": "Weekly Manager Update",
           "url": "https://palmhillnews.vercel.app/pages/2026-11-13-weekly-manager-update.html",
@@ -1080,6 +1115,14 @@
       "email_link_label": "Event Archives →",
       "page_link_label": "Event Archives →",
       "items": [
+        {
+          "date": "2026-12-21",
+          "title": "Christmas Social and Sing-a-Long",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-16-christmas-social-and-sing-a-long-notice.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
         {
           "date": "2026-11-21",
           "title": "Travel Tag Distribution",
@@ -1207,6 +1250,54 @@
       "email_link_label": "Notice Archives →",
       "page_link_label": "Notice Archives →",
       "items": [
+        {
+          "date": "2026-12-20",
+          "title": "2027 Candidate Information Sheets",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-19-candidate-information-sheets-2027-notice.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "title": "Annual Membership Meeting (Second Notice)",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-18-annual-membership-meeting-second-notice.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "title": "Important Update: Replacement Payment Coupon Booklets",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-17-replacement-payment-coupon-booklets-notice.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "title": "North Clubhouse rooms closed",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-17-north-clubhouse-rooms-closed-notice.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "title": "2nd Christmas Golf Cart Parade",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-16-2nd-christmas-golf-cart-parade-notice.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "title": "Landscaping Service Delayed Due to Weather",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-14-landscaping-service-delayed-notice.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
         {
           "date": "2026-12-13",
           "title": "2027 Election Candidates",
@@ -1843,6 +1934,23 @@
             "2026-09-21",
             "2026-09-27",
             "2026-10-04"
+          ]
+        }
+      ]
+    },
+    "stay-safe-online": {
+      "title": "Stay Safe Online Archives",
+      "url": "https://palmhillnews.vercel.app/pages/archive/stay-safe-online.html",
+      "email_link_label": "Stay Safe Online Archives →",
+      "page_link_label": "Stay Safe Online Archives →",
+      "items": [
+        {
+          "date": "2026-12-20",
+          "title": "Stay Safe Online, Tip #1: Lock down your mobile phone number.",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-20-stay-safe-online-tip-1.html",
+          "listen_url": "https://palmhillnews.vercel.app/pages/2026-12-20-stay-safe-online-tip-1.html",
+          "issues": [
+            "2026-12-20"
           ]
         }
       ]
