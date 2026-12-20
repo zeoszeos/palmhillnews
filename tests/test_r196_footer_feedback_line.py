@@ -44,10 +44,24 @@ def test_earlier_issues_unchanged_and_not_checked():
             assert "Comments, Suggestions" not in html
 
 
+# The Calendar check stamp changes with every calendar re-pull, so the preview is checked against the
+# footer layout with a "Calendar check - <Month> <Day>, <Time>" pattern, not a hardcoded stamp.
+STAMP = r"Calendar check - (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{1,2}:\d{2} [AP]M"
+ROW_RX = re.compile(re.escape(ROW).replace(re.escape("Calendar check - December 18, 7:28 PM"), "(" + STAMP + ")"))
+
+
+def _preview_row(html):
+    m = ROW_RX.search(html)
+    assert m, "R196 footer row layout not found in the Dec 20 preview"
+    return m
+
+
 def test_dec20_preview_has_same_line_footer():
     html = PREVIEW.read_text(encoding="utf-8")
     assert sr.footer_feedback_problems("2026-12-20", html, PREVIEW.name) == []
-    assert ROW in html
+    _preview_row(html)
+    assert len(ROW_RX.findall(html)) == 1
+    assert html.count('<table class="ph-footer-meta"') == 1
     assert sr.footer_feedback_repo_problems(ROOT) == []
 
 
@@ -72,11 +86,13 @@ def test_calendar_check_regexes_still_match():
     stamp_src = (ROOT / "scripts/check_preview_send_stamp.py").read_text(encoding="utf-8")
     vr_src = (ROOT / "scripts/visual_regression.py").read_text(encoding="utf-8")
     stamp_rx = re.search(r'CAL = re\.compile\(r\'([^\']+)\'\)', stamp_src).group(1)
-    assert re.findall(stamp_rx, html) == ["Calendar check - December 18, 7:28 PM"]
+    stamp = re.findall(stamp_rx, html)
+    assert len(stamp) == 1 and re.fullmatch(STAMP, stamp[0]), stamp
     vr_rxs = re.findall(r"re\.findall\(r'(<p class=\"ph-cal-check\"[^']*)'", vr_src)
     assert len(vr_rxs) == 2
     fl = re.findall(vr_rxs[0], html)
-    assert fl == ["Calendar check - December 18, 7:28 PM"]
+    assert fl == stamp
+    assert _preview_row(html).group(1) == stamp[0]
     cs = re.findall(vr_rxs[1], html)
     assert len(cs) == 1 and "text-align:right" in cs[0]
 

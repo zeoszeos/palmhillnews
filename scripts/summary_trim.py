@@ -10,7 +10,8 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
  # Saturday late items (Steven, Dec 19 2026): Candidate Information Sheets and Annual Membership Meeting second notice; source wording, More → the copied email
- ('Here are your Candidate Information Sheets. Get to know them!', 'Here are your Candidate Information Sheets. Get to know them! Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure,', B + '2026-12-19-candidate-information-sheets-2027-notice.html', ("2026-12-20",)),
+ # R199 (Steven, Dec 19 2026 8:32 PM ET, phone: "Try and squeeze all the candidates names on the main page"): all six names, as listed in the Website Administrator notice
+ ('Here are your Candidate Information Sheets. Get to know them!', 'Here are your Candidate Information Sheets. Get to know them! Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure, Gordon Sanford, Charles Silcox.', B + '2026-12-19-candidate-information-sheets-2027-notice.html', ("2026-12-20",)),
  ('NOTICE IS HEREBY GIVEN of the Annual Membership Meeting of the Home Owners of Palm Hill, Inc.', 'NOTICE IS HEREBY GIVEN of the Annual Membership Meeting of the Home Owners of Palm Hill, Inc. to be held:', B + '2026-12-18-annual-membership-meeting-second-notice.html', ("2026-12-20",)),
  # Dec 20 additions (Steven, Dec 18 2026 7:09 PM ET): four new notices; teaser already short (source sentences), trim adds the inline More → (R23/R47)
  ('Beginning January 1, 2027, Resource Property Management will be using a new payment processing lockbox address.', 'Beginning January 1, 2027, Resource Property Management will be using a new payment processing lockbox address.', B + '2026-12-17-replacement-payment-coupon-booklets-notice.html', ("2026-12-20",)),
