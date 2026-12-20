@@ -1426,6 +1426,14 @@ MASTHEAD_THEMES = (
         "css_flip_right": False,
         "greeting": "Merry Christmas and Happy Holidays",
         "greeting_color": "#9B1B1B",
+        # R193 Easter egg (Steven, Dec 20 2026, voice call): on the listed issues only, the greeting text and both
+        # side poinsettias link to the Pinellas County Christmas lights driving routes. The look does not change
+        # (same greeting color, no underline, no image border). Listed by issue, so Dec 27 does not inherit it.
+        "easter_egg": {
+            "issues": ("2026-12-20",),
+            "href": "https://holidaylightcontest.com/pinellas-county-christmas-lights-map-and-driving-routes/",
+            "title": "Pinellas County Christmas Lights Driving Routes",
+        },
     },
 )
 R193_FROM = "2026-12-20"  # first configured holiday issue; matching is MASTHEAD_THEMES
@@ -1440,8 +1448,10 @@ _VOL_ROW_RE = re.compile(
 )
 _GREETING_ROW_RE = re.compile(
     r'<tr><td bgcolor="#FBFDF9" align="center" style="background:#FBFDF9;padding:5px 16px 5px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
-    r'<span style="font:italic 700 15px/20px Georgia,serif;color:(#[0-9A-Fa-f]{6});letter-spacing:0\.3px;white-space:nowrap;">([^<]*)</span></td></tr>'
+    r'<span style="font:italic 700 15px/20px Georgia,serif;color:(#[0-9A-Fa-f]{6});letter-spacing:0\.3px;white-space:nowrap;">(?:<a\b[^>]*>)?([^<]*)(?:</a>)?</span></td></tr>'
 )
+# R193 Easter egg: a side image wrapped in its link (the anchor directly around one header-palm <img>).
+_SIDE_EGG_WRAP_RE = re.compile(r'<a\b[^>]*>(<img class="header-palm"[^>]*>)</a>')
 
 
 def _png_decode(path):
@@ -1547,7 +1557,45 @@ def _theme_greeting_color(theme):
     return color
 
 
-def _greeting_row_html(text, color):
+def masthead_easter_egg(issue):
+    """R193 Easter egg for an issue: the theme's easter_egg dict when the issue is listed in it, else None."""
+    theme = masthead_theme(issue)
+    egg = theme.get("easter_egg")
+    if not egg or not issue or issue not in (egg.get("issues") or ()):
+        return None
+    return egg
+
+
+def _easter_egg_hrefs():
+    return {t["easter_egg"]["href"] for t in MASTHEAD_THEMES if t.get("easter_egg")}
+
+
+def _egg_greeting_link(text, color, egg):
+    safe = _h.escape(text, quote=False)
+    return (
+        f'<a href="{_h.escape(egg["href"], quote=True)}" target="_blank" rel="noopener" '
+        f'title="{_h.escape(egg["title"], quote=True)}" style="color:{color};text-decoration:none;">{safe}</a>'
+    )
+
+
+def _egg_side_link(tag, egg):
+    if not re.search(r'\bborder="0"', tag):
+        tag = tag[:-1].rstrip() + ' border="0">'  # keep class="header-palm" first so the side-image regex still matches
+    return (
+        f'<a href="{_h.escape(egg["href"], quote=True)}" target="_blank" rel="noopener" '
+        f'title="{_h.escape(egg["title"], quote=True)}" style="text-decoration:none;">{tag}</a>'
+    )
+
+
+def _unwrap_side_eggs(html):
+    """Remove any Easter-egg anchor around a side image, so a second pass (or another issue) never nests links."""
+    hrefs = _easter_egg_hrefs()
+    def drop(m):
+        return m.group(1) if any(f'href="{h}"' in m.group(0) for h in hrefs) else m.group(0)
+    return _SIDE_EGG_WRAP_RE.sub(drop, html)
+
+
+def _greeting_row_html(text, color, egg=None):
     """The greeting row: bold italic Georgia 15px/20px, centered, red by default.
     Steven, Dec 18 2026 7:16 PM ET: the row was too high, so vertical padding is 3px above and below the
     20px line. Background is the R97 email near-white #FBFDF9 (not pure #FFFFFF), because publish_issue.py adds
@@ -1555,8 +1603,9 @@ def _greeting_row_html(text, color):
     safe = _h.escape(text, quote=False)
     return (
         '<tr><td bgcolor="#FBFDF9" align="center" style="background:#FBFDF9;padding:5px 16px 5px 16px;text-align:center;border-top:1px solid #d9e6d0;">'
-        f'<span style="font:italic 700 15px/20px Georgia,serif;color:{color};letter-spacing:0.3px;white-space:nowrap;">{safe}</span>'
-        "</td></tr>"
+        f'<span style="font:italic 700 15px/20px Georgia,serif;color:{color};letter-spacing:0.3px;white-space:nowrap;">'
+        + (_egg_greeting_link(text, color, egg) if egg else safe)
+        + "</span></td></tr>"
     )
 
 
@@ -1595,14 +1644,50 @@ def apply_masthead_theme(html, issue):
     theme = masthead_theme(issue)
     if not html or theme.get("id") == "default" or not theme.get("greeting"):
         return html
+    html = _unwrap_side_eggs(html)
+    egg = masthead_easter_egg(issue)
     matches = list(_HEADER_PALM_IMG_RE.finditer(html))
     if len(matches) >= 2:
         specs = ((theme["left"], False), (theme["right"], bool(theme.get("css_flip_right"))))
         for match, (filename, flip) in zip(reversed(matches[:2]), reversed(specs)):
             tag = _side_img_tag(match.group(0), filename, flip)
+            if egg:
+                tag = _egg_side_link(tag, egg)  # R193 Easter egg: both side images link, look unchanged
             html = html[:match.start()] + tag + html[match.end():]
-    row = _greeting_row_html(theme["greeting"], _theme_greeting_color(theme))
+    row = _greeting_row_html(theme["greeting"], _theme_greeting_color(theme), egg)
     return _place_greeting_row(html, row)
+
+
+def masthead_easter_egg_problems(html, issue=None):
+    """R193 Easter egg (Steven, Dec 20 2026): on an issue listed in the theme's easter_egg, the greeting text and both side
+    images link to the egg URL (new tab, tooltip, no underline, link color = the greeting color, images border="0").
+    Every other issue, including later issues of the same theme (Dec 27) and unthemed issues, carries no egg link."""
+    if not html:
+        return []
+    hits = []
+    egg = masthead_easter_egg(issue)
+    hrefs = _easter_egg_hrefs()
+    if not egg:
+        for href in sorted(hrefs):
+            if href in html:
+                hits.append(f"R193 Easter egg: {issue or 'this issue'} is not an Easter-egg issue and must not link {href}")
+        return hits
+    theme = masthead_theme(issue)
+    color = _theme_greeting_color(theme)
+    want_text = _egg_greeting_link(theme["greeting"], color, egg)
+    if html.count(want_text) != 1:
+        hits.append(f"R193 Easter egg: the greeting {theme['greeting']!r} must be one link to {egg['href']} in {color} with no underline and the tooltip {egg['title']!r}")
+    imgs = _masthead_side_imgs(html)
+    if len(imgs) != 2:
+        hits.append(f"R193 Easter egg: the masthead must have exactly 2 side images, found {len(imgs)}")
+    for n, tag in enumerate(imgs, 1):
+        if _egg_side_link(tag, egg) not in html:
+            hits.append(f"R193 Easter egg: side image {n} must be wrapped in the link to {egg['href']} with the tooltip {egg['title']!r}")
+        if not re.search(r'\bborder="0"', tag):
+            hits.append(f"R193 Easter egg: side image {n} must carry border=\"0\"")
+    if html.count(egg["href"]) != 3:
+        hits.append(f"R193 Easter egg: {egg['href']} must appear exactly 3 times (greeting + both side images), found {html.count(egg['href'])}")
+    return hits
 
 
 def masthead_theme_problems(html, issue=None):
@@ -1663,7 +1748,11 @@ def masthead_theme_problems(html, issue=None):
         hits.append(f"R193: one greeting row must sit under the volume row, {theme['greeting']!r} in {color}")
     else:
         vol = _VOL_ROW_RE.search(html)
-        row_at = html.find(f'color:{color};letter-spacing:0.3px;white-space:nowrap;">{theme["greeting"]}')
+        row_at = html.find(f'color:{color};letter-spacing:0.3px;white-space:nowrap;">')
+        _after = html[row_at:].split(">", 2) if row_at >= 0 else []
+        if row_at >= 0 and not (html[row_at:].split(">", 1)[1].startswith(theme["greeting"]) or (
+                html[row_at:].split(">", 1)[1].startswith("<a ") and len(_after) > 2 and _after[2].startswith(theme["greeting"]))):
+            row_at = -1
         if not vol or row_at < vol.end():
             hits.append("R193: the greeting row must be directly under the volume/address/time row")
     # Steven, Dec 18 2026 7:16 PM ET: greeting row height fits the 15px bold italic greeting (3px padding above/below),
@@ -1674,6 +1763,7 @@ def masthead_theme_problems(html, issue=None):
         hits.append("R193/R97: the greeting row must not use a pure-white background")
     if re.search(_GREETING_ROW_RE.pattern + r'\s*<tr><td style="padding:(?:16px 20px|4px 20px 16px 20px);">', html):
         hits.append("R193: body top padding under the greeting row must be 0px so spacing above and below the greeting is equal")
+    hits.extend(masthead_easter_egg_problems(html, issue))
     return hits
 
 
@@ -1735,6 +1825,16 @@ def masthead_theme_repo_problems(repo):
         rel = path.relative_to(repo).as_posix()
         for problem in masthead_theme_problems(html, issue):
             hits.append(f"{rel}: {problem}")
+    # R193 Easter egg: archived as-sent issues never carry an egg link unless that issue is listed for it.
+    if archive.is_dir():
+        for p_ in sorted(archive.glob("*.html")):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p_.stem) and not masthead_easter_egg(p_.stem):
+                try:
+                    text = p_.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+                for problem in masthead_easter_egg_problems(text, p_.stem):
+                    hits.append(f"{p_.relative_to(repo).as_posix()}: {problem}")
     return hits
 
 
