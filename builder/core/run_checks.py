@@ -1090,6 +1090,20 @@ if C.ISSUE >= _sr83.R188_FROM and _notice_on_issue(_sr83.R188_TITLE):
         _p188 = _sr83.cruisers_notice_problems(C.ISSUE, _x188, _pg188, label=_n188)
         L.ok("R188", not _p188, f"{_n188}: Holiday Cruisers notice is second, source wording, phone tel: on the copy page only" + (f" {_p188}" if _p188 else ""))
 
+# R199 (Steven, Dec 19 2026 8:32 PM ET): the Dec 20 main-page "2027 Candidate Information Sheets" entry names all six candidates.
+if C.ISSUE == getattr(_sr83, "R199_ISSUE", "2026-12-20"):
+    _repo199 = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    for _n199, _x199 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p199 = _sr83.r199_problems(_repo199, _x199, C.ISSUE)
+        L.ok("R199", not _p199, f"{_n199}: 2027 Candidate Information Sheets entry names all six candidates (notice spelling) with More →" + (f" {_p199}" if _p199 else ""))
+
+# R198 (Steven, Dec 19 2026): Stay Safe Online section (after Community Stories, just above the Residents Reference Guide; hidden
+# when no tip) and the permanent Stay Safe Online link in Helpful Webpages.
+if C.ISSUE >= getattr(_sr83, "R198_FROM", "2026-12-20"):
+    for _n198, _x198 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p198 = _sr83.stay_safe_problems(C.ISSUE, _x198, getattr(C, "STAY_SAFE", None), label=_n198)
+        L.ok("R198", not _p198, f"{_n198}: Stay Safe Online section placement/wording and permanent reference link" + (f" {_p198}" if _p198 else ""))
+
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
 for r in res:
@@ -1098,11 +1112,3 @@ for r in res:
 fails = [r for r in res if r[1] == "FAIL"]
 print(f"run_checks {C.ISSUE}: {len(res) - len(fails)} PASS, {len(fails)} FAIL")
 sys.exit(1 if fails else 0)
-
-
-# R198 (Steven, Dec 19 2026): Stay Safe Online section (after Community Stories, just above the Residents Reference Guide; hidden
-# when no tip) and the permanent Stay Safe Online link in Helpful Webpages.
-if C.ISSUE >= getattr(_sr83, "R198_FROM", "2026-12-20"):
-    for _n198, _x198 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
-        _p198 = _sr83.stay_safe_problems(C.ISSUE, _x198, getattr(C, "STAY_SAFE", None), label=_n198)
-        L.ok("R198", not _p198, f"{_n198}: Stay Safe Online section placement/wording and permanent reference link" + (f" {_p198}" if _p198 else ""))

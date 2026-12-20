@@ -4735,7 +4735,9 @@ def proof_timing_rule_problems(repo=None):
 # R191 (Steven, Dec 11 2026, chat: "yes" to the six candidate names in the main-page teaser): the 2027 Election Candidates
 # teaser on the Dec 13 issue may run to 4 lines so all six names show. Named issue + title only; R18/R60 stay at 3 for
 # every other notice and every other issue. check_notices.py reads r191_line_cap.
-R191_LINE_EXEMPT = {("2026-12-13", "2027 Election Candidates"): dict(max_lines=4, approved='Steven Leonowicz, Dec 11, 2026, chat: "yes" (six candidate names in the teaser)')}
+R191_LINE_EXEMPT = {("2026-12-13", "2027 Election Candidates"): dict(max_lines=4, approved='Steven Leonowicz, Dec 11, 2026, chat: "yes" (six candidate names in the teaser)'),
+    # R199 (Steven, Dec 19 2026 8:32 PM ET, phone: "Try and squeeze all the candidates names on the main page")
+    ("2026-12-20", "2027 Candidate Information Sheets"): dict(max_lines=4, approved='Steven Leonowicz, Dec 19, 2026 8:32 PM ET, phone: "Try and squeeze all the candidates names on the main page"')}
 
 def r191_line_cap(issue, title, default=3):
     for (iss, ttl), v in R191_LINE_EXEMPT.items():
@@ -5019,4 +5021,63 @@ def stay_safe_problems(issue, html, cfg, label=""):
                 hits.append(f"R198b: Listen icon missing on the Stay Safe Online tip (must open {cfg['page']}?listen=1){where}")
         if f'href="{R198_ARCHIVE_URL}"' not in sec or R198_ARCHIVE_LABEL not in sec:
             hits.append(f"R198b: Stay Safe Online Archives link missing from the Stay Safe Online section{where}")
+    return hits
+
+
+# R199 (Steven, Dec 19 2026 8:32 PM ET, phone: "Try and squeeze all the candidates names on the main page"):
+# the Dec 20 "2027 Candidate Information Sheets" Community Notices entry on the main page lists all six 2027 Board
+# candidates, spelled as in the Website Administrator notice (the notice page lists them). Names come from that page,
+# never typed here; the teaser keeps its More -> link to the notice page.
+R199_ISSUE = "2026-12-20"
+R199_TITLE = "2027 Candidate Information Sheets"
+R199_NOTICE_PAGE = "pages/2026-12-19-candidate-information-sheets-2027-notice.html"
+
+
+def r199_candidate_names(repo):
+    """The candidate names listed on the copied Website Administrator notice page (between 'Get to know them!' and the website line)."""
+    from pathlib import Path as _P
+    import html as _h
+    s = (_P(repo) / R199_NOTICE_PAGE).read_text(encoding="utf-8")
+    t = _h.unescape(re.sub(r"<[^>]+>", "\n", re.sub(r"<(script|style)\b.*?</\1>", "", s, flags=re.S)))
+    lines = [x.strip() for x in t.split("\n") if x.strip()]
+    i = lines.index("Get to know them!")
+    names = []
+    for x in lines[i + 1:]:
+        if x.startswith("The Candidate Information Sheets"):
+            break
+        names.append(x)
+    return names
+
+
+def r199_problems(repo, issue_html, issue=R199_ISSUE):
+    """R199 guard: on the Dec 20 main page (preview or SEND) the Candidate Information Sheets entry names every candidate."""
+    from pathlib import Path as _P
+    import html as _h
+    if issue != R199_ISSUE:
+        return []
+    hits = []
+    rules = (_P(repo) / "STYLE-RULES.md").read_text(encoding="utf-8")
+    if not re.search(r"^\| R199 \| ", rules, re.M):
+        hits.append("R199: STYLE-RULES.md has no R199 row")
+    names = r199_candidate_names(repo)
+    if len(names) != 6:
+        hits.append(f"R199: notice page lists {len(names)} candidate names, expected 6: {names}")
+    k = issue_html.find(">" + R199_TITLE + "</td>")
+    if k < 0:
+        return hits + [f"R199: '{R199_TITLE}' entry not found on the main page"]
+    a = issue_html.find('margin-top:3px;">', k)
+    b = issue_html.find("</div>", a)
+    entry = issue_html[a:b]
+    text = _h.unescape(re.sub(r"<[^>]+>", "", entry))
+    pos = -1
+    for n in names:
+        j = text.find(n)
+        if j < 0:
+            hits.append(f"R199: candidate '{n}' missing from the main-page '{R199_TITLE}' entry")
+        elif j < pos:
+            hits.append(f"R199: candidate '{n}' out of notice order on the main page")
+        else:
+            pos = j
+    if "2026-12-19-candidate-information-sheets-2027-notice.html" not in entry or "More →" not in text:
+        hits.append("R199: main-page entry lost its More → link to the notice page")
     return hits
