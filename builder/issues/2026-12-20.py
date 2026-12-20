@@ -120,7 +120,10 @@ LOCKED = {
     # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, then Dec 5 2026 ~2:48 AM ET, voice):
     # main-page Chair Reports keeps the heading and the Committee Report Archives link only.
     # No Golf Advisory title line (R179). Communications Nov 9 stays in the archive (R154).
-    "CHAIR_EXPECTED": {},  # R179: no chair card on the main page
+    # R179 narrowed (Steven, Dec 19 2026): a fresh chair report inside the 30-day window shows its card (R77).
+    "CHAIR_EXPECTED": {
+        'Planning and Environmental Committee': "The laundry is just about ready for the machines to go in.",  # Elaine Cole, Dec 9 report (R18)
+    },
 }
 
 # =====================================================================================================================
@@ -2025,17 +2028,18 @@ ICE_SOURCE_LABEL = "Oct P&E Committee Report"         # R60c linked Source wordi
 # R92 (Steven Oct 30 2026 11:40 AM): Events - Next Week (Nov 8-14) directly under This Week; label derived from ISSUE (L08).
 NEXT_WEEK_SECTION = True
 UPCOMING_LABEL_EXPECTED = None   # unused with NEXT_WEEK_SECTION (was stale Oct 25 carry-over "November 1 through November 22")
-CHAIR_DATES_EXPECTED = []   # R179: no chair-report date lines on the main page
-CHAIR_DATES_LABEL = "no chair-report date lines on the main page (R179)"
+CHAIR_DATES_EXPECTED = ["Wednesday, Dec 9, 2026"]   # L14 chair report dates (R179 narrowed Dec 19 2026)
+CHAIR_DATES_LABEL = "chair date Planning and Environmental Dec 9 (3-letter months)"
 RECURRING_CHECK_LABEL = "Recurring: Dec 20 through January 18, 2027, By Date/Name/Location pages"
 # R154: Communications Nov 9 off the main page only; report page and archive row stay.
 CHAIR_MAIN_OMIT = [("Communications Committee", "2026-11-09")]
 # R179 (Steven, Dec 5 2026 ~2:48 AM ET, voice): Golf Advisory is off the main page entirely (no title
 # line). The heading and one Committee Report Archives → link stay. The Nov 10 report page and its
 # listen page stay published (R10); the committee-reports archive page is not edited.
-# R179 applies from Dec 6 on: the main-page Chair Reports section is heading + Archives link only. The Dec 9 P&E report (Elaine Cole)
-# is published as its own page and listed in the Committee Report Archives. Showing its card on the main page needs Steven to change R179.
-CHAIR_ARCHIVE_ONLY = ["Golf Advisory Committee", "Planning and Environmental Committee"]
+# R179 narrowed (Steven, Dec 19 2026): R179 was written for Dec 6; after Dec 6 it applies only to a week with no fresh chair
+# report. Elaine Cole's Dec 9 Planning and Environmental Committee report is fresh (inside the 30-day window), so its card
+# shows on the Dec 20 main page under R77. Golf Advisory Nov 10 stays off the main page.
+CHAIR_ARCHIVE_ONLY = ["Golf Advisory Committee"]
 
 # R100 (Steven Oct 31 2026 6:07 PM "Drop community notice"): Tony's Facebook group notice off the main page; Did You Know item kept.
 TONY_FB_NOTICE = False

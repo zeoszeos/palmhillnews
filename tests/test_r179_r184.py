@@ -39,6 +39,46 @@ def test_r179_body_fails():
 def test_r179_report_page_stays():
     assert (ROOT / "pages" / "2026-11-10-golf-advisory-committee-report.html").is_file()
 
+
+# R179 narrowed (Steven, Dec 19 2026): after Dec 6, R179 applies only to a week with no fresh chair report.
+CARD = ('<div style="font-weight:bold;color:#333333;text-align:left;padding-right:8px;">Planning and Environmental Committee</div>'
+        '<a href="https://palmhillnews.vercel.app/pages/2026-12-20-listen-planning-environmental-committee-report.html">Listen</a>'
+        '<div>Wednesday, Dec 9, 2026</div><div>The laundry is just about ready for the machines to go in.</div>'
+        '<a href="https://palmhillnews.vercel.app/pages/2026-12-09-planning-and-environmental-committee-report.html">Read Full Report →</a>')
+
+def test_r179_narrowed_fresh_card_later_issue_passes():
+    html = _sec(CHAIR, CARD + f'<a href="{ARCH}">Committee Report Archives →</a>') + _sec(PRES)
+    assert sr.chair_archive_only_problems("2026-12-20", html, repo=str(ROOT)) == []
+
+def test_r179_narrowed_fresh_card_needs_one_archives_link():
+    html = _sec(CHAIR, CARD) + _sec(PRES)
+    hits = sr.chair_archive_only_problems("2026-12-20", html, repo=str(ROOT))
+    assert hits and any("Archives" in h for h in hits)
+
+def test_r179_dec6_card_still_fails():
+    html = _sec(CHAIR, CARD + f'<a href="{ARCH}">Committee Report Archives →</a>') + _sec(PRES)
+    assert sr.chair_archive_only_problems("2026-12-06", html, repo=str(ROOT))
+
+def test_r179_later_empty_week_placeholder_fails():
+    html = _sec(CHAIR, 'No reports this week.' + f'<a href="{ARCH}">Committee Report Archives →</a>') + _sec(PRES)
+    assert sr.chair_archive_only_problems("2026-12-27", html, repo=str(ROOT))
+
+def test_r179_later_empty_week_archives_only_passes():
+    html = _sec(CHAIR, f'<a href="{ARCH}">Committee Report Archives →</a>') + _sec(PRES)
+    assert sr.chair_archive_only_problems("2026-12-27", html, repo=str(ROOT)) == []
+
+def test_r179_dec20_preview_shows_elaine_card():
+    prev = ROOT / "pages" / "previews" / "2026-12-20" / "PHNEWS-2026-12-20-preview.html"
+    html = prev.read_text(encoding="utf-8")
+    sec = sr._chair_section(html)
+    assert "Planning and Environmental Committee" in sec
+    assert "Wednesday, Dec 9, 2026" in sec
+    assert "The laundry is just about ready for the machines to go in." in sec
+    assert "2026-12-09-planning-and-environmental-committee-report.html" in sec
+    assert "2026-12-20-listen-planning-environmental-committee-report.html" in sec
+    assert "Golf Advisory Committee" not in sec
+    assert sr.chair_archive_only_problems("2026-12-20", html, repo=str(ROOT)) == []
+
 def test_r180_president_after_chair_passes():
     html = _sec("Committee & Board Meeting Schedules") + _sec(CHAIR) + _sec(PRES) + _sec("Events - This Week")
     assert sr.president_after_chair_problems("2026-12-06", html) == []
