@@ -993,7 +993,7 @@ if C.ISSUE >= getattr(_sr83, "R179_FROM", "2026-12-06"):
     _rp179 = Path(__import__("os").environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
     for _n179, _x179 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p179 = _sr83.chair_archive_only_problems(C.ISSUE, _x179, _rp179, label=_n179)
-        L.ok("R179", not _p179, f"{_n179}: Committee Chair Reports is the heading + Archives link only, with no chair-name line" + (f" {_p179}" if _p179 else ""))
+        L.ok("R179", not _p179, f"{_n179}: " + ("Committee Chair Reports shows the fresh chair report card(s) with one Archives link (R179 narrowed Dec 19 2026; R77)" if C.ISSUE > getattr(_sr83, "R179_FROM", "2026-12-06") and ("Read Full Report" in _sr83._chair_section(_x179)) else "Committee Chair Reports is the heading + Archives link only, with no chair-name line") + (f" {_p179}" if _p179 else ""))
 
 # R180 (Steven, Dec 5 2026 ~1:28 AM ET): From the Board President sits directly under Committee Chair Reports.
 if C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in page and not _sr83.president_leads(C.ISSUE):

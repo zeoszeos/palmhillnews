@@ -4116,6 +4116,11 @@ def story_of_the_month_thumbnail_problems(issue, html, story_page_html=None, thu
 # title line (the earlier title-only Golf Advisory card is now off the main page). The report body, Listen, date
 # and Read Full Report stay off the main page. The report page stays published (existing URLs stay valid); the
 # committee-reports archive page is not edited by this rule.
+# Narrowed (Steven, Dec 19 2026, chat "Yes and send me a review copy of the nl with all our updates", approving
+# narrowing R179 and putting Elaine Cole's Dec 9 Planning and Environmental Committee report card on the Dec 20 main
+# page): R179 was written for Dec 6 and had been carried forward to every later issue. From Dec 13 on it applies only
+# to a week with no fresh chair report (heading + Archives link only, no placeholder); a later week with a fresh chair
+# report inside the 30-day window shows its card normally under R77.
 R179_FROM = "2026-12-06"
 R179_GUARD = "chair_archive_only_problems"
 R179_TITLE = "Golf Advisory Committee"
@@ -4151,12 +4156,29 @@ def _chair_section(html):
 
 
 def chair_archive_only_problems(issue, html, repo=None, label=""):
-    """R179: Chair Reports is the heading + one Archives link only; no chair-name lines; report page stays."""
+    """R179: Chair Reports is the heading + one Archives link only; no chair-name lines; report page stays.
+    Narrowed Dec 19 2026 (Steven approved): after Dec 6, R179 applies only to a week with no fresh chair report
+    (no report card in the section). A later week that shows a fresh chair card follows R77 (30-day window)."""
     if not issue or issue < R179_FROM:
         return []
     where = f" in {label}" if label else ""
     hits = []
     sec = _chair_section(html)
+    if issue > R179_FROM and (R179_TITLE_MARK in sec or "Read Full Report" in sec):
+        # R179 narrowed (Steven, Dec 19 2026): fresh chair report card on a later main page -> normal R77 behavior.
+        # The heading and exactly one Committee Report Archives link must still be there.
+        if ">Committee Chair Reports</span>" not in (html or ""):
+            return [f"R179: the Committee Chair Reports heading is missing{where}"]
+        _n = sec.count(R179_ARCHIVES)
+        if _n != 1:
+            hits.append(f"R179: Committee Report Archives → must appear exactly once in the section (found {_n}){where}")
+        if R179_ARCH_URL not in sec:
+            hits.append(f"R179: the Archives link must be {R179_ARCH_URL}{where}")
+        if repo is not None:
+            from pathlib import Path as _P
+            if not (_P(repo) / "pages" / R179_PAGE).is_file():
+                hits.append(f"R179: the report page pages/{R179_PAGE} must stay in the repo{where}")
+        return hits
     if ">Committee Chair Reports</span>" not in (html or ""):
         return [f"R179: the Committee Chair Reports heading is missing{where}"]
     for name in R179_CHAIR_NAMES:
