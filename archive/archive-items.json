@@ -1,29 +1,247 @@
 {
   "_about": "Hand-curated archive membership for Newsletter Archive v1 (Jul 21 - Oct 4, 2026; issues are the exact sent builds, keyed by send date). scripts/build_archive.js turns this into pages/archive/*. Item URLs are existing permanent pages (Handbook 8); they are never moved or renamed. 'hidden' pages stay live but are not listed.",
   "base_url": "https://palmhillnews.vercel.app",
-  "numbering": {"_about": "Newspaper-style issue numbers: Vol. 1, No. 1 = the first resident issue, sent 2026-07-21. Each SENT issue (not corrections or notices) is the next No.; the volume goes up on every Jul 21 anniversary and No. restarts at 1. scripts/build_archive.js checks every issues[].volume/number against this rule.", "first_issue": "2026-07-21", "volume_anniversary": "07-21"},
+  "numbering": {
+    "_about": "Newspaper-style issue numbers: Vol. 1, No. 1 = the first resident issue, sent 2026-07-21. Each SENT issue (not corrections or notices) is the next No.; the volume goes up on every Jul 21 anniversary and No. restarts at 1. scripts/build_archive.js checks every issues[].volume/number against this rule.",
+    "first_issue": "2026-07-21",
+    "volume_anniversary": "07-21"
+  },
   "issues": [
-    {"date": "2026-12-06", "volume": 1, "number": 21, "label": "Week of Dec 6, 2026", "sent": "2026-12-05T22:59:00-05:00", "file_dated": "2026-12-05T20:14:00-05:00", "format": "Email newsletter", "source": "As-sent SEND (61,879 bytes), the December 5, 8:21 PM masthead / Calendar check December 5, 8:14 PM build (main 2974a0ab, PR #199 merge, tag sent-2026-12-06) pasted into MyNetWire and queued once to Active All Users (1,377 recipients) Saturday, Dec 5, 2026 at about 10:59 PM ET: /workspace/phnews-dec6-sent-20261205/PHNEWS-2026-12-06-SEND.html (byte-identical to PHNEWS-2026-12-06-SEND-proof2.html). Calendar check: December 5, 8:14 PM.", "nas": "02-Issues/2026-12/2026-12-06/sent-final/PHNEWS-2026-12-06-FINAL.html"},
-    {"date": "2026-11-29", "volume": 1, "number": 20, "label": "Week of Nov 29, 2026", "sent": "2026-11-28T20:57:00-05:00", "file_dated": "2026-11-28T10:54:00-05:00", "format": "Email newsletter", "source": "As-sent SEND (61,100 bytes), the November 28, 11:08 AM masthead / Calendar check November 28, 10:54 AM build (PR #185 squash 28fded2d) pasted into MyNetWire and queued once to Active All Users (1,370 recipients) Saturday, Nov 28, 2026 at about 8:57 PM ET: /workspace/handoff-nov29-final/send.txt (byte-identical to PHNEWS-2026-11-29-SEND-final-merged-28fded2d.html). Calendar check: November 28, 10:54 AM.", "nas": "02-Issues/2026-11/2026-11-29/sent-final/PHNEWS-2026-11-29-FINAL.html"},
-    {"date": "2026-11-22", "volume": 1, "number": 19, "label": "Week of Nov 22, 2026", "sent": "2026-11-21T23:03:00-05:00", "file_dated": "2026-11-21T16:04:00-05:00", "format": "Email newsletter", "source": "As-sent SEND (58,067 bytes), the November 21, 4:04 PM r8 build (PR #181, 11d6a15) pasted into MyNetWire and queued once to Active All Users (1,370 recipients) Saturday, Nov 21, 2026 at about 11:03 PM ET: /workspace/phnews-consolidation/nov22-r2/PHNEWS-2026-11-22-SEND-r8.html. Calendar check: November 21, 4:04 PM.", "nas": "02-Issues/2026-11/2026-11-22/sent-final/PHNEWS-2026-11-22-FINAL.html"},
-    {"date": "2026-11-15", "volume": 1, "number": 18, "label": "Week of Nov 15, 2026", "sent": "2026-11-15T12:56:00-05:00", "file_dated": "2026-11-15T11:34:00-05:00", "format": "Email newsletter", "source": "As-sent SEND (57,711 bytes), the 11:34 AM R133 build (PR #175, e1de4f8) pasted into MyNetWire and queued once to Active All Users (1,368 recipients) Sunday, Nov 15, 2026 at 12:56 PM ET: /workspace/phnews-consolidation/nov15/PHNEWS-2026-11-15-SEND-r133-final-1134am.html, identical to the pasted source text. Calendar check: November 15, 11:34 AM.", "nas": "02-Issues/2026-11/2026-11-15/sent-final/PHNEWS-2026-11-15-FINAL.html"},
-    {"date": "2026-11-08", "volume": 1, "number": 17, "label": "Week of Nov 8, 2026", "sent": "2026-11-07T22:17:00-05:00", "file_dated": "2026-11-07T10:54:00-05:00", "format": "Email newsletter", "source": "Locked as-sent SEND on main at pages/previews/2026-11-08/PHNEWS-2026-11-08-SEND.html (71,876 bytes). Sent via MyNetWire Saturday, Nov 7, 2026 at about 10:17 PM ET. Calendar check: November 7, 10:54 AM.", "nas": "02-Issues/2026-11/2026-11-08/sent-final/PHNEWS-2026-11-08-FINAL.html"},
-    {"date": "2026-11-01", "volume": 1, "number": 16, "label": "Week of Nov 1, 2026", "sent": "2026-11-01T00:33:00-04:00", "file_dated": "2026-11-01T00:33:00-04:00", "format": "Email newsletter", "source": "As-sent SEND (81,040 bytes) from the Nov 1 work tree: PHNEWS-2026-11-01-SEND.html, identical to nas-layout/2026-11/2026-11-01/sent-final/PHNEWS-2026-11-01-FINAL.html.", "nas": "02-Issues/2026-11/2026-11-01/sent-final/PHNEWS-2026-11-01-FINAL.html", "sent_note": "Exact resident-blast clock time was not in the repo; NAS and Omen were not reachable from this job. file_dated is the SEND Calendar check stamp (November 1, 12:33 AM ET), which matches the Nov 1 12:38 AM ET preview commit 9b8dfa7. Differences vs that preview are publish_issue / later shared-style transforms (absolute page URLs, R97 pale #FBFDF9 card background, color-scheme light only)."},
-    {"date": "2026-10-25", "volume": 1, "number": 15, "label": "Week of Oct 25, 2026", "sent": "2026-10-24T15:35:00-04:00", "file_dated": "2026-10-24T15:35:00-04:00", "format": "Email newsletter", "source": "As-sent SEND (75,294 bytes) from the Oct 25 work tree: PHNEWS-2026-10-25-SEND.html, identical to nas-layout/2026-10/2026-10-25/sent-final/PHNEWS-2026-10-25-FINAL.html and /workspace/PHNEWS-2026-10-25-SEND-source.txt. Calendar check: October 24, 3:35 PM — same stamp as pages/previews/2026-10-25/PHNEWS-2026-10-25-preview.html on main.", "nas": "02-Issues/2026-10/2026-10-25/sent-final/PHNEWS-2026-10-25-FINAL.html", "sent_note": "Exact resident-blast clock time was not in the repo; NAS and Omen were not reachable from this job. file_dated is the SEND Calendar check stamp (October 24, 3:35 PM ET). The SEND matches the locked Oct 25 preview on main except publish transforms (relative page hrefs became absolute palmhillnews.vercel.app URLs)."},
-    {"date": "2026-10-18", "volume": 1, "number": 14, "label": "Week of Oct 18, 2026", "sent": "2026-10-16T17:30:00-04:00", "file_dated": "2026-10-16T17:30:00-04:00", "format": "Web issue (published to palmhillnews.vercel.app; no email blast)", "source": "Final build from the Oct 18 preview (Steven approved web publish Fri Oct 16, 5:21 PM ET)", "nas": "02-Issues/2026-10/2026-10-18/sent-final/PHNEWS-2026-10-18-FINAL.html"},
-    {"date": "2026-10-11", "volume": 1, "number": 13, "label": "Week of Oct 11, 2026", "sent": "2026-10-11T13:44:00-04:00", "file_dated": "2026-10-11T13:03:00-04:00", "format": "Email newsletter", "source": "Final as-sent HTML (Omen agent-tools PHNEWS-2026-10-11-FINAL-REVIEW.html); resident blast in leonowicz inbox, \"Palm Hill Weekly Newsletter\", Oct 11 1:44 PM ET", "nas": "02-Issues/2026-10/2026-10-11/sent-final/PHNEWS-2026-10-11-FINAL-REVIEW-as-sent-omen.html"},
-    {"date": "2026-10-04", "volume": 1, "number": 12, "label": "Week of Oct 4, 2026", "sent": "2026-10-04T14:24:00-04:00", "file_dated": "2026-10-04T14:24:00-04:00", "format": "Email newsletter", "source": "Resident blast body (leonowicz inbox, noreply@palmhillcountryclub.net, Oct 4 2:24 PM ET)", "nas": "02-Issues/2026-10/2026-10-04/sent-final/PHNEWS-2026-10-04-sent-PHNEWS-2026-10-04-resident-blast-body_leonowicz_1a108293563aeaf5.html"},
-    {"date": "2026-09-27", "volume": 1, "number": 11, "label": "Week of Sep 27, 2026", "sent": "2026-09-27T10:38:00-04:00", "file_dated": "2026-09-26T22:09:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "PHNEWS-2026-09-27-Final-Production-Candidate3.html (palmhillblast, Sep 26 11:02 PM ET)", "nas": "02-Issues/2026-09/2026-09-27/sent-final/PHNEWS-2026-09-27-sent-PHNEWS-2026-09-27-Final-Production-Candidate3.html"},
-    {"date": "2026-09-21", "volume": 1, "number": 10, "label": "Week of Sep 21, 2026", "sent": "2026-09-21T17:59:00-04:00", "file_dated": "2026-09-21T09:13:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_2026-09-21_20260921_091336.html (identical to the linked PHNewsletter20260921.pdf)", "nas": "02-Issues/2026-09/2026-09-21/sent-final/PHNEWS-2026-09-21-sent-Palm_Hill_Newsletter_2026-09-21_20260921_091336.html"},
-    {"date": "2026-09-13", "volume": 1, "number": 9, "label": "Week of Sep 13, 2026", "sent": "2026-09-13T10:12:00-04:00", "file_dated": "2026-09-13T09:39:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_2026-09-13_20260913_093957.html (identical to the linked PHillNewsletter20260913.pdf)", "nas": "02-Issues/2026-09/2026-09-13/sent-final/PHNEWS-2026-09-13-sent-Palm_Hill_Newsletter_2026-09-13_20260913_093957.html"},
-    {"date": "2026-09-08", "volume": 1, "number": 8, "label": "Week of Sep 6, 2026", "sent": "2026-09-08T16:41:00-04:00", "file_dated": "2026-09-06T22:09:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_2026-09-06_20260906_220919.html (identical to the linked PHillNewsletter09062026.pdf)", "nas": "02-Issues/2026-09/2026-09-08/sent-final/PHNEWS-2026-09-08-sent-Palm_Hill_Newsletter_2026-09-06_20260906_220919.html"},
-    {"date": "2026-08-30", "volume": 1, "number": 7, "label": "Week of Aug 30, 2026", "sent": "2026-08-30T12:24:00-04:00", "file_dated": "2026-08-29T15:09:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_2026-08-29_20260829_150903.html (identical to the Current_Week PDF uploaded Aug 30)", "nas": "02-Issues/2026-08/2026-08-30/sent-final/PHNEWS-2026-08-30-sent-Palm_Hill_Newsletter_2026-08-29_20260829_150903.html"},
-    {"date": "2026-08-24", "volume": 1, "number": 6, "label": "Week of Aug 23, 2026", "sent": "2026-08-24T11:24:00-04:00", "file_dated": "2026-08-24T10:47:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_2026-08-24_1047.html (last build before the 11:24 AM send)", "nas": "02-Issues/2026-08/2026-08-24/sent-final/PHNEWS-2026-08-24-sent-Palm_Hill_Newsletter_2026-08-24_1047.html", "caveat": "Last build made before the send; the sent PDF was not kept, so small differences are possible."},
-    {"date": "2026-08-17", "volume": 1, "number": 5, "label": "Week of Aug 16, 2026", "sent": "2026-08-17T12:21:00-04:00", "file_dated": "2026-08-16T16:28:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_2026-08-16.html (sent to Jean Aug 17 12:09 PM ET)", "nas": "02-Issues/2026-08/2026-08-17/sent-final/PHNEWS-2026-08-17-sent-Palm_Hill_Newsletter_2026-08-16.html"},
-    {"date": "2026-08-11", "volume": 1, "number": 4, "label": "Week of Aug 9, 2026", "sent": "2026-08-11T11:45:00-04:00", "file_dated": "2026-08-09T21:25:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_2026-08-10_20260810012538..html (last build sent to Jean, Aug 9 9:29 PM ET)", "nas": "02-Issues/2026-08/2026-08-11/sent-final/PHNEWS-2026-08-11-sent-Palm_Hill_Newsletter_2026-08-10_20260810012538..html"},
-    {"date": "2026-08-03", "volume": 1, "number": 3, "label": "Week of Aug 2, 2026", "sent": "2026-08-03T17:48:00-04:00", "file_dated": "2026-08-02T23:18:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_Week_of_August_2_2026_20260803031837..html (sent to Jean Aug 3 5:08 PM ET)", "nas": "02-Issues/2026-08/2026-08-03/sent-final/PHNEWS-2026-08-03-sent-Palm_Hill_Newsletter_Week_of_August_2_2026_20260803031837..html"},
-    {"date": "2026-07-26", "volume": 1, "number": 2, "label": "Week of Jul 26, 2026", "sent": "2026-07-26T23:33:00-04:00", "file_dated": "2026-07-26T20:21:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_Week_of_July_26_2026_202148.html (build sent to residents)", "nas": "02-Issues/2026-07/2026-07-26/sent-final/PHNEWS-2026-07-26-sent-Palm_Hill_Newsletter_Week_of_July_26_2026_202148.html", "caveat": "This is the version residents received. The Golf Committee meeting date in it was corrected afterward."},
-    {"date": "2026-07-21", "volume": 1, "number": 1, "label": "Week of Jul 19, 2026", "sent": "2026-07-21T16:59:00-04:00", "file_dated": "2026-07-21T14:48:00-04:00", "format": "PDF on palmhillcountryclub.net", "source": "Palm_Hill_Newsletter_Week_of_July_19_2026.html (Gmail palmhillblast attachment to the committee, Jul 21 3:03 PM ET)", "nas": "02-Issues/2026-07/2026-07-21/sent-final/PHNEWS-2026-07-21-sent-Palm_Hill_Newsletter_Week_of_July_19_2026.html"}
+    {
+      "date": "2026-12-06",
+      "volume": 1,
+      "number": 21,
+      "label": "Week of Dec 6, 2026",
+      "sent": "2026-12-05T22:59:00-05:00",
+      "file_dated": "2026-12-05T20:14:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (61,879 bytes), the December 5, 8:21 PM masthead / Calendar check December 5, 8:14 PM build (main 2974a0ab, PR #199 merge, tag sent-2026-12-06) pasted into MyNetWire and queued once to Active All Users (1,377 recipients) Saturday, Dec 5, 2026 at about 10:59 PM ET: /workspace/phnews-dec6-sent-20261205/PHNEWS-2026-12-06-SEND.html (byte-identical to PHNEWS-2026-12-06-SEND-proof2.html). Calendar check: December 5, 8:14 PM.",
+      "nas": "02-Issues/2026-12/2026-12-06/sent-final/PHNEWS-2026-12-06-FINAL.html"
+    },
+    {
+      "date": "2026-11-29",
+      "volume": 1,
+      "number": 20,
+      "label": "Week of Nov 29, 2026",
+      "sent": "2026-11-28T20:57:00-05:00",
+      "file_dated": "2026-11-28T10:54:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (61,100 bytes), the November 28, 11:08 AM masthead / Calendar check November 28, 10:54 AM build (PR #185 squash 28fded2d) pasted into MyNetWire and queued once to Active All Users (1,370 recipients) Saturday, Nov 28, 2026 at about 8:57 PM ET: /workspace/handoff-nov29-final/send.txt (byte-identical to PHNEWS-2026-11-29-SEND-final-merged-28fded2d.html). Calendar check: November 28, 10:54 AM.",
+      "nas": "02-Issues/2026-11/2026-11-29/sent-final/PHNEWS-2026-11-29-FINAL.html"
+    },
+    {
+      "date": "2026-11-22",
+      "volume": 1,
+      "number": 19,
+      "label": "Week of Nov 22, 2026",
+      "sent": "2026-11-21T23:03:00-05:00",
+      "file_dated": "2026-11-21T16:04:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (58,067 bytes), the November 21, 4:04 PM r8 build (PR #181, 11d6a15) pasted into MyNetWire and queued once to Active All Users (1,370 recipients) Saturday, Nov 21, 2026 at about 11:03 PM ET: /workspace/phnews-consolidation/nov22-r2/PHNEWS-2026-11-22-SEND-r8.html. Calendar check: November 21, 4:04 PM.",
+      "nas": "02-Issues/2026-11/2026-11-22/sent-final/PHNEWS-2026-11-22-FINAL.html"
+    },
+    {
+      "date": "2026-11-15",
+      "volume": 1,
+      "number": 18,
+      "label": "Week of Nov 15, 2026",
+      "sent": "2026-11-15T12:56:00-05:00",
+      "file_dated": "2026-11-15T11:34:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (57,711 bytes), the 11:34 AM R133 build (PR #175, e1de4f8) pasted into MyNetWire and queued once to Active All Users (1,368 recipients) Sunday, Nov 15, 2026 at 12:56 PM ET: /workspace/phnews-consolidation/nov15/PHNEWS-2026-11-15-SEND-r133-final-1134am.html, identical to the pasted source text. Calendar check: November 15, 11:34 AM.",
+      "nas": "02-Issues/2026-11/2026-11-15/sent-final/PHNEWS-2026-11-15-FINAL.html"
+    },
+    {
+      "date": "2026-11-08",
+      "volume": 1,
+      "number": 17,
+      "label": "Week of Nov 8, 2026",
+      "sent": "2026-11-07T22:17:00-05:00",
+      "file_dated": "2026-11-07T10:54:00-05:00",
+      "format": "Email newsletter",
+      "source": "Locked as-sent SEND on main at pages/previews/2026-11-08/PHNEWS-2026-11-08-SEND.html (71,876 bytes). Sent via MyNetWire Saturday, Nov 7, 2026 at about 10:17 PM ET. Calendar check: November 7, 10:54 AM.",
+      "nas": "02-Issues/2026-11/2026-11-08/sent-final/PHNEWS-2026-11-08-FINAL.html"
+    },
+    {
+      "date": "2026-11-01",
+      "volume": 1,
+      "number": 16,
+      "label": "Week of Nov 1, 2026",
+      "sent": "2026-11-01T00:33:00-04:00",
+      "file_dated": "2026-11-01T00:33:00-04:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (81,040 bytes) from the Nov 1 work tree: PHNEWS-2026-11-01-SEND.html, identical to nas-layout/2026-11/2026-11-01/sent-final/PHNEWS-2026-11-01-FINAL.html.",
+      "nas": "02-Issues/2026-11/2026-11-01/sent-final/PHNEWS-2026-11-01-FINAL.html",
+      "sent_note": "Exact resident-blast clock time was not in the repo; NAS and Omen were not reachable from this job. file_dated is the SEND Calendar check stamp (November 1, 12:33 AM ET), which matches the Nov 1 12:38 AM ET preview commit 9b8dfa7. Differences vs that preview are publish_issue / later shared-style transforms (absolute page URLs, R97 pale #FBFDF9 card background, color-scheme light only)."
+    },
+    {
+      "date": "2026-10-25",
+      "volume": 1,
+      "number": 15,
+      "label": "Week of Oct 25, 2026",
+      "sent": "2026-10-24T15:35:00-04:00",
+      "file_dated": "2026-10-24T15:35:00-04:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (75,294 bytes) from the Oct 25 work tree: PHNEWS-2026-10-25-SEND.html, identical to nas-layout/2026-10/2026-10-25/sent-final/PHNEWS-2026-10-25-FINAL.html and /workspace/PHNEWS-2026-10-25-SEND-source.txt. Calendar check: October 24, 3:35 PM — same stamp as pages/previews/2026-10-25/PHNEWS-2026-10-25-preview.html on main.",
+      "nas": "02-Issues/2026-10/2026-10-25/sent-final/PHNEWS-2026-10-25-FINAL.html",
+      "sent_note": "Exact resident-blast clock time was not in the repo; NAS and Omen were not reachable from this job. file_dated is the SEND Calendar check stamp (October 24, 3:35 PM ET). The SEND matches the locked Oct 25 preview on main except publish transforms (relative page hrefs became absolute palmhillnews.vercel.app URLs)."
+    },
+    {
+      "date": "2026-10-18",
+      "volume": 1,
+      "number": 14,
+      "label": "Week of Oct 18, 2026",
+      "sent": "2026-10-16T17:30:00-04:00",
+      "file_dated": "2026-10-16T17:30:00-04:00",
+      "format": "Web issue (published to palmhillnews.vercel.app; no email blast)",
+      "source": "Final build from the Oct 18 preview (Steven approved web publish Fri Oct 16, 5:21 PM ET)",
+      "nas": "02-Issues/2026-10/2026-10-18/sent-final/PHNEWS-2026-10-18-FINAL.html"
+    },
+    {
+      "date": "2026-10-11",
+      "volume": 1,
+      "number": 13,
+      "label": "Week of Oct 11, 2026",
+      "sent": "2026-10-11T13:44:00-04:00",
+      "file_dated": "2026-10-11T13:03:00-04:00",
+      "format": "Email newsletter",
+      "source": "Final as-sent HTML (Omen agent-tools PHNEWS-2026-10-11-FINAL-REVIEW.html); resident blast in leonowicz inbox, \"Palm Hill Weekly Newsletter\", Oct 11 1:44 PM ET",
+      "nas": "02-Issues/2026-10/2026-10-11/sent-final/PHNEWS-2026-10-11-FINAL-REVIEW-as-sent-omen.html"
+    },
+    {
+      "date": "2026-10-04",
+      "volume": 1,
+      "number": 12,
+      "label": "Week of Oct 4, 2026",
+      "sent": "2026-10-04T14:24:00-04:00",
+      "file_dated": "2026-10-04T14:24:00-04:00",
+      "format": "Email newsletter",
+      "source": "Resident blast body (leonowicz inbox, noreply@palmhillcountryclub.net, Oct 4 2:24 PM ET)",
+      "nas": "02-Issues/2026-10/2026-10-04/sent-final/PHNEWS-2026-10-04-sent-PHNEWS-2026-10-04-resident-blast-body_leonowicz_1a108293563aeaf5.html"
+    },
+    {
+      "date": "2026-09-27",
+      "volume": 1,
+      "number": 11,
+      "label": "Week of Sep 27, 2026",
+      "sent": "2026-09-27T10:38:00-04:00",
+      "file_dated": "2026-09-26T22:09:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "PHNEWS-2026-09-27-Final-Production-Candidate3.html (palmhillblast, Sep 26 11:02 PM ET)",
+      "nas": "02-Issues/2026-09/2026-09-27/sent-final/PHNEWS-2026-09-27-sent-PHNEWS-2026-09-27-Final-Production-Candidate3.html"
+    },
+    {
+      "date": "2026-09-21",
+      "volume": 1,
+      "number": 10,
+      "label": "Week of Sep 21, 2026",
+      "sent": "2026-09-21T17:59:00-04:00",
+      "file_dated": "2026-09-21T09:13:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_2026-09-21_20260921_091336.html (identical to the linked PHNewsletter20260921.pdf)",
+      "nas": "02-Issues/2026-09/2026-09-21/sent-final/PHNEWS-2026-09-21-sent-Palm_Hill_Newsletter_2026-09-21_20260921_091336.html"
+    },
+    {
+      "date": "2026-09-13",
+      "volume": 1,
+      "number": 9,
+      "label": "Week of Sep 13, 2026",
+      "sent": "2026-09-13T10:12:00-04:00",
+      "file_dated": "2026-09-13T09:39:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_2026-09-13_20260913_093957.html (identical to the linked PHillNewsletter20260913.pdf)",
+      "nas": "02-Issues/2026-09/2026-09-13/sent-final/PHNEWS-2026-09-13-sent-Palm_Hill_Newsletter_2026-09-13_20260913_093957.html"
+    },
+    {
+      "date": "2026-09-08",
+      "volume": 1,
+      "number": 8,
+      "label": "Week of Sep 6, 2026",
+      "sent": "2026-09-08T16:41:00-04:00",
+      "file_dated": "2026-09-06T22:09:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_2026-09-06_20260906_220919.html (identical to the linked PHillNewsletter09062026.pdf)",
+      "nas": "02-Issues/2026-09/2026-09-08/sent-final/PHNEWS-2026-09-08-sent-Palm_Hill_Newsletter_2026-09-06_20260906_220919.html"
+    },
+    {
+      "date": "2026-08-30",
+      "volume": 1,
+      "number": 7,
+      "label": "Week of Aug 30, 2026",
+      "sent": "2026-08-30T12:24:00-04:00",
+      "file_dated": "2026-08-29T15:09:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_2026-08-29_20260829_150903.html (identical to the Current_Week PDF uploaded Aug 30)",
+      "nas": "02-Issues/2026-08/2026-08-30/sent-final/PHNEWS-2026-08-30-sent-Palm_Hill_Newsletter_2026-08-29_20260829_150903.html"
+    },
+    {
+      "date": "2026-08-24",
+      "volume": 1,
+      "number": 6,
+      "label": "Week of Aug 23, 2026",
+      "sent": "2026-08-24T11:24:00-04:00",
+      "file_dated": "2026-08-24T10:47:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_2026-08-24_1047.html (last build before the 11:24 AM send)",
+      "nas": "02-Issues/2026-08/2026-08-24/sent-final/PHNEWS-2026-08-24-sent-Palm_Hill_Newsletter_2026-08-24_1047.html",
+      "caveat": "Last build made before the send; the sent PDF was not kept, so small differences are possible."
+    },
+    {
+      "date": "2026-08-17",
+      "volume": 1,
+      "number": 5,
+      "label": "Week of Aug 16, 2026",
+      "sent": "2026-08-17T12:21:00-04:00",
+      "file_dated": "2026-08-16T16:28:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_2026-08-16.html (sent to Jean Aug 17 12:09 PM ET)",
+      "nas": "02-Issues/2026-08/2026-08-17/sent-final/PHNEWS-2026-08-17-sent-Palm_Hill_Newsletter_2026-08-16.html"
+    },
+    {
+      "date": "2026-08-11",
+      "volume": 1,
+      "number": 4,
+      "label": "Week of Aug 9, 2026",
+      "sent": "2026-08-11T11:45:00-04:00",
+      "file_dated": "2026-08-09T21:25:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_2026-08-10_20260810012538..html (last build sent to Jean, Aug 9 9:29 PM ET)",
+      "nas": "02-Issues/2026-08/2026-08-11/sent-final/PHNEWS-2026-08-11-sent-Palm_Hill_Newsletter_2026-08-10_20260810012538..html"
+    },
+    {
+      "date": "2026-08-03",
+      "volume": 1,
+      "number": 3,
+      "label": "Week of Aug 2, 2026",
+      "sent": "2026-08-03T17:48:00-04:00",
+      "file_dated": "2026-08-02T23:18:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_Week_of_August_2_2026_20260803031837..html (sent to Jean Aug 3 5:08 PM ET)",
+      "nas": "02-Issues/2026-08/2026-08-03/sent-final/PHNEWS-2026-08-03-sent-Palm_Hill_Newsletter_Week_of_August_2_2026_20260803031837..html"
+    },
+    {
+      "date": "2026-07-26",
+      "volume": 1,
+      "number": 2,
+      "label": "Week of Jul 26, 2026",
+      "sent": "2026-07-26T23:33:00-04:00",
+      "file_dated": "2026-07-26T20:21:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_Week_of_July_26_2026_202148.html (build sent to residents)",
+      "nas": "02-Issues/2026-07/2026-07-26/sent-final/PHNEWS-2026-07-26-sent-Palm_Hill_Newsletter_Week_of_July_26_2026_202148.html",
+      "caveat": "This is the version residents received. The Golf Committee meeting date in it was corrected afterward."
+    },
+    {
+      "date": "2026-07-21",
+      "volume": 1,
+      "number": 1,
+      "label": "Week of Jul 19, 2026",
+      "sent": "2026-07-21T16:59:00-04:00",
+      "file_dated": "2026-07-21T14:48:00-04:00",
+      "format": "PDF on palmhillcountryclub.net",
+      "source": "Palm_Hill_Newsletter_Week_of_July_19_2026.html (Gmail palmhillblast attachment to the committee, Jul 21 3:03 PM ET)",
+      "nas": "02-Issues/2026-07/2026-07-21/sent-final/PHNEWS-2026-07-21-sent-Palm_Hill_Newsletter_Week_of_July_19_2026.html"
+    }
   ],
   "link_map": {
     "2026-09-07-rpm-offices-closed-labor-day.html": "2026-09-07-rpm-offices-closed-in-observance-of-labor-day.html",
@@ -31,7 +249,8 @@
     "2026-08-21-weekly-manager-update.html": "2026-08-21-weekly-manager-update-2026-08-21.html",
     "2027-08-03-spectrum-outage-aug-3.html": "2026-08-03-spectrum-outage-aug-3.html"
   },
-  "hidden": ["2026-07-29-july-s-board-report-on-real-estate-sales.html", 
+  "hidden": [
+    "2026-07-29-july-s-board-report-on-real-estate-sales.html",
     "2026-09-08-golf-advisory-committee.html",
     "2026-06-30-fwd-golf-advisory-committee-meeting-summary-june-3.html",
     "2026-06-30-golf-advisory-committee-meeting-summary-june-30-20.html",
@@ -41,218 +260,2163 @@
     "2026-08-24-weekly-manager-update-2026-08-24.html"
   ],
   "sections": {
-    "community-stories": {"clean_listen": true, "title": "Community Stories", "hub_label": "Story Archives", "prev": "Story Archives →", "past": "Story Archives →", "lead": "Stories about Palm Hill neighbors and park life. The current story comes first, then earlier stories, newest first. Each story has a read-aloud version.", "strip_listen": true, "plain_rows": true, "story_nav": true, "story_nav_back": true, "feature_latest": true, "feature_label": "Current Story", "feature_read": "Read the story →", "feature_rest": "Story Archives", "items": [
-      {"date": "2026-08-01", "date_label": "Aug 2026", "title": "Expecting? Story of the Month", "summary": "We all dream of moments filled with unexpected surprises.", "page": "2026-08-expecting-story-of-the-month.html", "listen": "2026-08-listen-expecting-story-of-the-month.html", "issues": ["2026-12-13"], "listen_v": 2},
-      {"date": "2026-12-01", "date_label": "Dec 2026", "title": "Story of the Month: Carolyn Hooper, Still Serving", "summary": "Carolyn Hooper was born on an Easter Sunday morning in Ocean Grove, New Jersey, where cars were not allowed to park on the town streets, or drive through the town on Sundays.", "page": "2026-12-carolyn-hooper-still-serving.html", "listen": "2026-12-listen-carolyn-hooper-still-serving.html", "issues": ["2026-12-06"], "listen_v": 2},
-      {"date": "2026-11-01", "date_label": "Nov 2026", "title": "Smiling @ the Ladies Luncheon", "summary": "Volunteering for the first time appeared daunting. Sure, everyone says, “It’s easy, you’ll be fine.”", "page": "2026-11-smiling-at-the-ladies-luncheon.html", "listen": "2026-11-listen-smiling-at-the-ladies-luncheon.html", "issues": ["2026-11-29"], "listen_v": 2},
-      {"date": "2026-11-01", "date_label": "Nov 2026", "title": "Way Back When", "summary": "Forty years ago this month, on November 7, 1986, the State declared Home Owners of Palm Hill, Inc. officially a cooperative.", "page": "2026-11-way-back-when.html", "listen": "2026-11-listen-way-back-when.html", "issues": ["2026-11-22"], "listen_v": 2},
-      {"date": "2026-11-01", "date_label": "Nov 2026", "title": "Serving on the Palm Hill Board of Directors", "summary": "A board member is the guardian of your community, assets, and lifestyle.", "page": "2026-11-carolyn-story-serving-on-the-board.html", "listen": "2026-11-listen-carolyn-story-serving-on-the-board.html", "issues": ["2026-11-15"], "listen_v": 2},
-      {"date": "2026-11-01", "date_label": "Nov 2026", "title": "Story of the Month: A Life Well Lived", "summary": "I’m currently in search of Palm Hill Residents who fit into what I believe is a rare category.", "page": "2026-11-tom-palladino-a-life-well-lived.html", "listen": "2026-11-listen-tom-palladino-story.html", "issues": ["2026-11-08"], "listen_v": 2},
-      {"date": "2026-02-01", "date_label": "Feb 2026", "title": "Katra Peck’s Painting Chosen for Display in Horizon West Bay Complex in Downtown Largo", "summary": "The 30 by 40-inch abstract painting purchased by the City of Largo was inspired by the rocks at Sand Key, said Katra.", "page": "2026-02-katra-peck-painting-horizon-west-bay.html", "listen": "2026-02-listen-katra-peck-story.html", "issues": ["2026-11-01"], "listen_v": 2},
-      {"date": "2026-10-01", "date_label": "Oct 2026", "title": "Joe Clay - Keeper of The Course", "summary": "Joe started his life in St Louis, Missouri, and dutifully served in The United States Air Force. Upon leaving the military, he earned his college degree in Golf Course Operations.", "page": "2026-10-joe-clay-keeper-of-the-course.html", "listen": "2026-10-listen-joe-clay-story.html", "issues": ["2026-10-25"]},
-      {"date": "2026-10-04", "title": "97½ and Still Chasing Birdies Instead of Birthdays", "byline": "Carolyn M. Story, as told by Mary Leslie", "summary": "Mary Leslie, 97½, on nearly four decades at Palm Hill, eleven holes-in-one here, and why she counts fairways, not years.", "page": "2026-10-04-mary-leslie-chasing-birdies.html", "listen": "2026-10-04-listen-mary-leslie-story.html", "source": "Palm Hill Link, Oct 2026 (pages 9–10)", "issues": ["2026-10-04"]},
-      {"date": "2026-09-01", "date_label": "Palm Hill Link, Sep 2026", "title": "For the Love of the Game: Marge Taylor", "byline": "Carolyn M. Story, as told by Marge Taylor", "summary": "Marge Taylor, 90, a Palm Hill resident since 1991, on 17 holes-in-one, the day a tornado crossed Hole #6, and earning the title “Queen of the Greens.”", "page": "2026-09-marge-taylor-love-of-the-game.html", "listen": "2026-09-listen-marge-taylor-story.html", "source": "Palm Hill Link, Sep 2026 (pages 10–12)", "issues": ["2026-10-18"]},
-      {"date": "2026-01-01", "date_label": "Palm Hill Link, Jan 2026", "title": "Going Strong: Couples Golf Celebrates 17 Years", "byline": "Carolyn Story with Mac McElhinney", "summary": "How Couples Golf began in 2008 to bring “Yes” and “No” neighbors back together (rule #4: no talking about Palm Hill), and its 17th-anniversary party.", "page": "2026-01-couples-golf-17-years.html", "listen": "2026-01-listen-couples-golf-story.html", "source": "Palm Hill Link, Jan 2026 (cover story, pages 2 and 4)", "issues": []}
-    ]},
-    "presidents-message": {"clean_listen": true, "title": "President's Message", "hub_label": "President's Message Archives", "prev": "President's Message Archives →", "story_nav": true, "story_nav_read": "Read the Message →", "past": "President's Message Archives →", "strip_listen": true, "lead": "Messages from Palm Hill Board Presidents, newest first.", "items": [
-      {"date": "2026-12-17", "title": "Holiday Message from our President Henry Klain", "byline": "Henry Klain, President, HOPH Inc", "summary": "As we enter the Christmas season and the holidays ahead, may the coming weeks bring peace, joy, and opportunities for celebration to people everywhere.", "source": "Email from Henry Klain, Dec 17, 2026", "page": "2026-12-17-henry-klain-holiday-message.html", "listen": "2026-12-17-listen-henry-klain-holiday-message.html", "issues": ["2026-12-20"]},
-      {"date": "2026-10-10", "title": "President's Message — October 2026", "byline": "Henry Klain, President, HOPH Inc", "summary": "Land purchase initiative: on Sep 30 the Board unanimously formed a Land Advisory Team (Dave Kohli, Craig Mayer, Greg Lockwood) to study buying the leased land; any purchase needs a two-thirds shareholder vote.", "source": "Email from Henry Klain, Oct 10, 2026", "also_in": {"label": "Palm Hill Link, December 2026", "url": "https://palmhillnews.vercel.app/pages/archive/link/Link-2026-12.pdf"}, "page": "2026-10-10-henry-klain-presidents-message-october.html", "listen": "2026-10-10-listen-henry-klain-presidents-message-october.html", "issues": ["2026-10-11", "2026-10-18"]},
-      {"date": "2026-10-04", "title": "Status Update", "byline": "Henry Klain, President, HOPH Inc", "page": "2026-10-04-henry-klain-status-update.html", "listen": "2026-10-04-listen-henry-klain-message.html", "issues": ["2026-10-04"]},
-      {"date": "2026-08-21", "title": "Looking Forward", "byline": "Henry Klain, President, HOPH Inc", "summary": "Reflections on what makes Palm Hill special: a shareholder-built retirement cooperative sustained by volunteers, worth protecting for generations.", "source": "Email to Palm Hill residents, Aug 21, 2026", "page": "2026-08-21-henry-klain-looking-forward.html", "listen": "2026-08-21-listen-henry-klain-looking-forward.html", "issues": []},
-      {"date": "2026-04-11", "title": "Community Update on Property Management Review", "byline": "Henry Klain, President, HOPH Inc", "summary": "After 200+ survey responses, the Board chose to work on improvements with RPM: a 30-item deficiencies report, a corrective action plan, and a further review later this year.", "source": "Email to Palm Hill residents, Apr 11, 2026", "page": "2026-04-11-henry-klain-property-management-review.html", "listen": "2026-04-11-listen-henry-klain-property-management-review.html", "issues": []},
-      {"date": "2026-03-15", "title": "Attention Shareholders: Value of Co-operative Shares", "byline": "Henry Klain, President, HOPH Inc", "summary": "Questions about the value of co-operative shares? Read the Finance Committee’s Aug 2024 “Share Price Article” on the Palm Hill website.", "source": "Email to Palm Hill residents, Mar 15, 2026", "page": "2026-03-15-henry-klain-share-value.html", "listen": "2026-03-15-listen-henry-klain-share-value.html", "issues": []},
-      {"date": "2026-01-23", "title": "Interest in Chairing Committees", "byline": "Henry Klain, President, HOPH Inc", "summary": "The 2026 officers are confirmed; committee chairs will be appointed Jan 30, 2026. Expressions of interest due Jan 26.", "source": "Email to Palm Hill residents, Jan 23, 2026", "page": "2026-01-23-henry-klain-interest-in-chairing-committees.html", "listen": "2026-01-23-listen-henry-klain-interest-in-chairing-committees.html", "issues": []},
-      {"date": "2026-01-20", "title": "Message from the President of the HOPH", "byline": "Henry Klain, President, HOPH Inc", "summary": "A call to treat Palm Hill volunteers with respect and to seek accurate information through proper channels instead of spreading misinformation.", "source": "Email to Palm Hill residents, Jan 20, 2026", "page": "2026-01-20-henry-klain-message-from-the-president.html", "listen": "2026-01-20-listen-henry-klain-message.html", "issues": []},
-      {"date": "2025-12-07", "title": "From our Board of Directors: Holiday Greetings", "byline": "Henry Klain, President, HOPH Inc", "summary": "Holiday greetings on behalf of the Board: joy, togetherness and a renewed appreciation for the place we call home.", "source": "Email to Palm Hill residents, Dec 7, 2025", "page": "2025-12-07-henry-klain-holiday-greetings.html", "listen": "2025-12-07-listen-henry-klain-holiday-greetings.html", "issues": []},
-      {"date": "2025-08-12", "title": "Important Letter from President Henry Klain", "byline": "Henry Klain, President", "summary": "The Board backs solar panels on the clubhouse roofs to cut electricity costs; shareholders vote at a special meeting on Friday, Sep 26, 2025, before federal tax credits expire Dec 31, 2025.", "source": "Email to Palm Hill residents, Aug 12, 2025", "page": "2025-08-12-henry-klain-solar-panels-letter.html", "listen": "2025-08-12-listen-henry-klain-solar-panels-letter.html", "issues": []},
-      {"date": "2025-06-26", "title": "Revised Notice from the President Henry Klain", "byline": "Henry Klain, President, HOPH Inc", "summary": "The Second Amendment to the Palm Hill land lease with the Taylors is signed, supporting 15 years of financial stability; it takes effect Jul 1, 2025.", "source": "Email to Palm Hill residents, Jun 26, 2025", "page": "2025-06-26-henry-klain-revised-notice-lease-amendment.html", "listen": "2025-06-26-listen-henry-klain-revised-notice.html", "issues": []},
-      {"date": "2025-06-25", "title": "Palm Hill: A Community at a Crossroads", "byline": "Henry Klain, President, Palm Hill Board of Directors", "summary": "Why Palm Hill should rethink duplicate North/South amenities, put aging pipes first, and plan its future together with shareholders.", "source": "Email to Palm Hill residents, Jun 25, 2025", "page": "2025-06-25-henry-klain-community-at-a-crossroads.html", "listen": "2025-06-25-listen-henry-klain-crossroads.html", "issues": []},
-      {"date": "2025-06-20", "title": "Notice from President Henry Klain: Board Resolves Land Lease and Approves Revised Budget", "byline": "Henry Klain, President, HOPH Inc", "summary": "The 15-year land lease is resolved at $45 million; a revised budget would cut the monthly fee from $677 to $554 starting Aug 1, 2025, with $50 a month going to the Reserve Fund.", "source": "Email to Palm Hill residents, Jun 20, 2025", "page": "2025-06-20-henry-klain-land-lease-resolved.html", "listen": "2025-06-20-listen-henry-klain-land-lease-resolved.html", "issues": []},
-      {"date": "2025-06-06", "title": "Pleased to Share Some Positive News Regarding Land Lease", "byline": "Henry Klain, President, HOPH Inc", "summary": "The Taylor family agreed to a final land value of $45,000,000, $3,000,000 below the appraisal; a revised budget aims to lower fees from Aug 1, 2025.", "source": "Email to Palm Hill residents, Jun 6, 2025", "page": "2025-06-06-henry-klain-land-lease-news.html", "listen": "2025-06-06-listen-henry-klain-land-lease-news.html", "issues": []},
-      {"date": "2025-06-04", "title": "Announcement: Land Lease Reduction and Budget Update", "byline": "Henry Klain, President, HOPH Inc", "summary": "A reduced land lease valuation of $48,000,000 was achieved; the Board commits to passing the savings on through lower monthly fees.", "source": "Email to Palm Hill residents, Jun 4, 2025", "page": "2025-06-04-henry-klain-land-lease-reduction.html", "listen": "2025-06-04-listen-henry-klain-land-lease-reduction.html", "issues": []},
-      {"date": "2025-01-24", "title": "President’s Message: 2025 Officers and Committees", "byline": "Henry Klain, President, HOPH Inc", "summary": "The 2025 officers and new directors, and a call for committee volunteers before the Jan 29 appointments meeting.", "source": "Email to Palm Hill residents, Jan 24, 2025", "page": "2025-01-24-henry-klain-presidents-message.html", "listen": "2025-01-24-listen-henry-klain-presidents-message.html", "issues": []},
-      {"date": "2024-12-20", "title": "Message of our HOPH Board President: Happy Holidays", "byline": "Henry Klain, President, HOPH Inc", "summary": "Holiday wishes from the Board, committees and volunteers: Merry Christmas, Happy Holidays and a Happy New Year to all.", "source": "Email to Palm Hill residents, Dec 20, 2024", "page": "2024-12-20-henry-klain-holiday-message.html", "listen": "2024-12-20-listen-henry-klain-holiday-message.html", "issues": []},
-      {"date": "2024-11-28", "title": "Message from our Palm Hill Board of Director’s President: Happy Thanksgiving", "byline": "Henry Klain, President, HOPH Inc", "summary": "A Thanksgiving message: reach out to those less fortunate and celebrate together. Happy Thanksgiving to all.", "source": "Email to Palm Hill residents, Nov 28, 2024", "page": "2024-11-28-henry-klain-thanksgiving.html", "listen": "2024-11-28-listen-henry-klain-thanksgiving.html", "issues": []},
-      {"date": "2024-10-11", "title": "Message from Home Owners of Palm Hill, Inc - President’s Message - Post Hurricane Milton", "byline": "Henry Klain, President, HOPH Inc", "summary": "After Hurricane Milton: thanks for a safe evacuation, damage cataloguing led by Park Manager Megan, and updates by email, Vantaca and Channel 732. Palm Hill Strong!", "source": "Email from Resource Property Management to Palm Hill residents, Oct 11, 2024", "page": "2024-10-11-henry-klain-post-hurricane-milton.html", "listen": "2024-10-11-listen-henry-klain-post-hurricane-milton.html", "issues": []},
-      {"date": "2024-10-07", "title": "President’s Message - Hurricane Milton", "byline": "Henry Klain, President, HOPH Inc", "summary": "Before Hurricane Milton: secure your home, follow evacuation orders, check on neighbors. Safety and protection of life remains paramount.", "source": "Email from Resource Property Management to Palm Hill residents, Oct 7, 2024", "page": "2024-10-07-henry-klain-hurricane-milton.html", "listen": "2024-10-07-listen-henry-klain-hurricane-milton.html", "issues": []},
-      {"date": "2024-06-24", "title": "Message from the President of the HOPH: Jun 2024", "byline": "Henry Klain, President, HOPH Inc", "summary": "A Jun 2024 update on infrastructure, contracts and the land lease, and why the Board will not rebid the property management contract now.", "source": "Email to Palm Hill residents, Jun 24, 2024", "page": "2024-06-24-henry-klain-june-2024-message.html", "listen": "2024-06-24-listen-henry-klain-june-2024-message.html", "issues": []},
-      {"date": "2024-01-28", "title": "Welcome to 2024: Message from the President of the HOPH", "byline": "Henry Klain, President, HOPH Inc.", "summary": "Henry Klain’s first message as President: committee co-chairs appointed, and 2024 priorities including infrastructure, rules compliance, communications, the Taylor land lease reset and Vantaca.", "source": "Email to Palm Hill residents, Jan 28, 2024", "page": "2024-01-28-henry-klain-welcome-to-2024.html", "listen": "2024-01-28-listen-henry-klain-welcome-to-2024.html", "issues": []},
-      {"date": "2024-01-10", "title": "President’s Report: Election Ballots and South Rec Hall Camera", "byline": "Pat Foor, President, HOPH Inc", "summary": "An unauthorized camera was removed from the South Rec Hall lobby, and ballot and proxy handling changes ahead of the Jan 17, 2024 election.", "source": "Email to Palm Hill residents, Jan 10, 2024", "page": "2024-01-10-pat-foor-presidents-report.html", "listen": "2024-01-10-listen-pat-foor-presidents-report.html", "issues": []},
-      {"date": "2023-12-30", "title": "President’s Corner: Looking Ahead to 2024", "byline": "Pat Foor, President, HOPH Inc", "summary": "An apology for contributing to negativity in the community and a call to work more collaboratively in 2024.", "source": "Email to Palm Hill residents, Dec 30, 2023", "page": "2023-12-30-pat-foor-presidents-corner.html", "listen": "2023-12-30-listen-pat-foor-presidents-corner.html", "issues": []},
-      {"date": "2023-12-20", "title": "Important Information from President Pat Foor", "byline": "Pat Foor, President, HOPH Inc", "summary": "A police report was filed about golf pro shop funds; from Jan 1, 2024, cash is no longer accepted at the pro shop or office.", "source": "Email to Palm Hill residents, Dec 20, 2023", "page": "2023-12-20-pat-foor-important-information.html", "listen": "2023-12-20-listen-pat-foor-important-information.html", "issues": []},
-      {"date": "2023-05-27", "title": "President’s Corner May 2023", "byline": "Pat Foor, President, HOPH Inc", "summary": "Treasurer Dan Avery resigns from the Board, and how the Bylaws let the Board fill the vacancy until the Jan 2024 election.", "source": "Email to Palm Hill residents, May 27, 2023", "page": "2023-05-27-pat-foor-presidents-corner.html", "listen": "2023-05-27-listen-pat-foor-presidents-corner.html", "issues": []},
-      {"date": "2023-04-27", "title": "Apr President’s Report", "byline": "Pat Foor, President, HOPH Inc", "summary": "Who is coordinating the big projects (North Well, Spectrum, land lease, RV expansion, solar, water leaks), and how to report rule infractions.", "source": "Email to Palm Hill residents, Apr 27, 2023", "page": "2023-04-27-pat-foor-april-presidents-report.html", "listen": "2023-04-27-listen-pat-foor-april-presidents-report.html", "issues": []},
-      {"date": "2022-12-10", "title": "President’s Corner - Dec 2022", "byline": "Pat Foor, President, HOPH Inc", "summary": "Why the Board sometimes holds closed executive sessions under Florida law, the south sewer re-lining, and the north side water over-usage investigation.", "source": "Email to Palm Hill residents, Dec 10, 2022", "page": "2022-12-10-pat-foor-presidents-corner.html", "listen": "2022-12-10-listen-pat-foor-presidents-corner.html", "issues": []},
-      {"date": "2022-10-10", "title": "President’s Corner - Oct 2022", "byline": "Pat Foor, President, HOPH Inc", "summary": "Thanks after Hurricane Ian, why evacuation orders matter, and two budget concerns: north side water bills and overfilled construction dumpsters.", "source": "Email to Palm Hill residents, Oct 10, 2022", "page": "2022-10-10-pat-foor-presidents-corner.html", "listen": "2022-10-10-listen-pat-foor-presidents-corner.html", "issues": []},
-      {"date": "2022-08-27", "title": "President’s Corner - Aug 2022", "byline": "Pat Foor, President, HOPH Inc", "summary": "The first in-person Board meeting since 2020, healthy finances, the RV parking expansion, senior food distribution, south sewer repairs and new recycling rules.", "source": "Email to Palm Hill residents, Aug 27, 2022", "page": "2022-08-27-pat-foor-presidents-corner.html", "listen": "2022-08-27-listen-pat-foor-presidents-corner.html", "issues": []},
-      {"date": "2022-05-04", "title": "President’s Corner - May 4, 2022: Insurance and Liability Facts Related to Dog Bites", "byline": "Pat Foor, President, HOPH Inc", "summary": "Why dog bite liability matters to Palm Hill, what our insurer will and won’t cover, and the limited sub-limit coverage now in place.", "source": "Email to Palm Hill residents, May 4, 2022", "page": "2022-05-04-pat-foor-presidents-corner.html", "listen": "2022-05-04-listen-pat-foor-presidents-corner.html", "issues": []},
-      {"date": "2022-04-14", "title": "President’s Message - Apr 2022: The Dog Park Question", "byline": "Pat Foor, President, HOPH Inc", "summary": "The history of the 16th Avenue corridor and garden area, why the Board rescinded the 2021 dog park motion, and the insurance and legal concerns behind it.", "source": "Email to Palm Hill residents, Apr 14, 2022", "page": "2022-04-14-pat-foor-presidents-message-dog-park.html", "listen": "2022-04-14-listen-pat-foor-presidents-message-dog-park.html", "issues": []},
-      {"date": "2022-03-27", "title": "President’s Corner - Mar 2022", "byline": "Pat Foor, President, HOPH Inc", "summary": "Spring visitors and permits, driving safely, flea spraying, the toilet repair program, volunteers, hybrid committee meetings and web blasts.", "source": "Email to Palm Hill residents, Mar 27, 2022", "page": "2022-03-27-pat-foor-presidents-corner.html", "listen": "2022-03-27-listen-pat-foor-presidents-corner.html", "issues": []},
-      {"date": "2022-01-22", "title": "A Message from the New HOPH Board President", "byline": "Pat Foor, President, HOPH Inc", "summary": "Pat Foor’s first message as President: the 2022 officers and committee chairs, and a commitment to listening and respectful dialogue.", "source": "Email to Palm Hill residents, Jan 22, 2022", "page": "2022-01-22-pat-foor-new-hoph-board-president.html", "listen": "2022-01-22-listen-pat-foor-new-hoph-board-president.html", "issues": []},
-      {"date": "2021-06-03", "title": "President’s Corner - Jun 3, 2021", "byline": "Dave Kohli, President, HOPH Inc", "summary": "Clearing up Mesco’s shutdown and its options, plus updates on online voting, the Reserve Study and infrastructure plan, and pickleball and bocce courts.", "source": "Email to Palm Hill residents, Jun 3, 2021", "page": "2021-06-03-dave-kohli-presidents-corner.html", "listen": "2021-06-03-listen-dave-kohli-presidents-corner.html", "issues": []},
-      {"date": "2021-03-24", "title": "President’s Corner - Mar 23, 2021", "byline": "Dave Kohli, President, HOPH Inc", "summary": "Board results: finances, the 2021-22 budget at $396 a month, insurance, a new Reserve Study, online voting, flea spraying, and the 718 Sugar home.", "source": "Email to Palm Hill residents, Mar 24, 2021", "page": "2021-03-24-dave-kohli-presidents-corner.html", "listen": "2021-03-24-listen-dave-kohli-presidents-corner.html", "issues": []},
-      {"date": "2021-02-17", "title": "President’s Corner - Feb 2021", "byline": "Dave Kohli, President, HOPH Inc", "summary": "Results of the first full Board meeting: the 2021-22 budget pre-approval, new committee members, office renovations, and a planned Town Hall.", "source": "Email to Palm Hill residents, Feb 17, 2021", "page": "2021-02-17-dave-kohli-presidents-corner.html", "listen": "2021-02-17-listen-dave-kohli-presidents-corner.html", "issues": []},
-      {"date": "2021-02-01", "title": "First President’s Corner from HOPH President-Elect Dave Kohli", "byline": "Dave Kohli, President, HOPH Inc", "summary": "Dave Kohli’s first message as President: the new Executive Committee and Board, a call for committee chairs, and his goals for 2021.", "source": "Email to Palm Hill residents, Feb 1, 2021", "page": "2021-02-01-dave-kohli-first-presidents-corner.html", "listen": "2021-02-01-listen-dave-kohli-first-presidents-corner.html", "issues": []},
-      {"date": "2020-07-29", "title": "The President’s Corner - Jul 29, 2020", "byline": "Craig Mayer, President, HOPH Inc", "summary": "The Park Manager stays on and gets an assistant, an update on the Jackson lawsuit, the Executive Committee’s authority, and Covid-19 protocols.", "source": "Email to Palm Hill residents, Jul 29, 2020", "page": "2020-07-29-craig-mayer-presidents-corner.html", "listen": "2020-07-29-listen-craig-mayer-presidents-corner.html", "issues": []},
-      {"date": "2020-05-25", "title": "A Message from the President: Proposed Memorial Day Service", "byline": "Craig Mayer, President, HOPH Inc", "summary": "A Vietnam veteran asks residents not to attend an unapproved Memorial Day gathering during Covid-19, and to honor the Fallen quietly at home.", "source": "Email to Palm Hill residents, May 25, 2020", "page": "2020-05-25-craig-mayer-memorial-day-message.html", "listen": "2020-05-25-listen-craig-mayer-memorial-day-message.html", "issues": []},
-      {"date": "2020-04-30", "title": "President’s Corner - Apr 30, 2020: Covid-19 Reopening Guidelines", "byline": "Craig Mayer, President, HOPH Inc", "summary": "After Covid-19 claimed two residents, guiding principles for reopening Palm Hill’s amenities and operations safely.", "source": "Email to Palm Hill residents, Apr 30, 2020", "page": "2020-04-30-craig-mayer-presidents-corner.html", "listen": "2020-04-30-listen-craig-mayer-presidents-corner.html", "issues": []},
-      {"date": "2020-01-28", "title": "The President’s Corner - Jan 2020", "byline": "Craig Mayer, President, HOPH Inc", "summary": "The first President’s Corner: thanks after a record election turnout, why member directory emails were hidden, and upcoming Board meetings.", "source": "Email to Palm Hill residents, Jan 28, 2020", "page": "2020-01-28-craig-mayer-presidents-corner.html", "listen": "2020-01-28-listen-craig-mayer-presidents-corner.html", "issues": []}
-    ]},
-    "meetings": {"title": "Committee & Board Meetings", "hub_label": "Meeting Archives", "prev": "Meeting Archives →", "past": "Meeting Archives →", "lead": "Committee and Board meeting pages from past newsletters, newest meeting first. Zoom links are not listed here.", "items": [
-      {"date": "2026-07-22", "title": "Finance Committee Meeting", "page": "2026-07-22-finance-committee-meeting.html", "issues": ["2026-07-21"]},
-      {"date": "2026-08-10", "title": "Rules & Regulations Committee Meeting", "page": "2026-08-10-rules-and-regulations-committee-meeting.html", "issues": ["2026-08-11"]},
-      {"date": "2026-08-11", "title": "Golf Committee Meeting — Cancelled", "page": "2026-08-11-golf-committee-meeting-cancelled.html", "issues": ["2026-08-03", "2026-08-11"], "also": [{"page": "2026-08-11-golf-committee.html", "label": "First listing →"}]},
-      {"date": "2026-08-12", "title": "Buildings & Grounds Committee Meeting", "page": "2026-08-12-buildings-and-grounds-committee-meeting.html", "issues": ["2026-08-03", "2026-08-11"], "also": [{"page": "2026-08-12-building-grounds-committee.html", "label": "First listing →"}]},
-      {"date": "2026-08-12", "title": "Planning & Environmental Committee Meeting", "page": "2026-08-12-planning-and-environmental-meeting.html", "issues": ["2026-08-03", "2026-08-11"], "also": [{"page": "2026-08-12-planning-environmental-committee.html", "label": "First listing →"}]},
-      {"date": "2026-08-17", "title": "Communications Committee Meeting", "page": "2026-08-17-communications-committee-meeting.html", "issues": ["2026-08-03", "2026-08-11", "2026-08-17"], "also": [{"page": "2026-08-17-communications-committee.html", "label": "First listing →"}]},
-      {"date": "2026-08-19", "title": "Finance Committee Meeting", "page": "2026-08-19-finance-committee-meeting.html", "issues": ["2026-08-17"]},
-      {"date": "2026-08-27", "title": "Compliance Committee Meeting", "page": "2026-08-27-compliance-committee-meeting.html", "issues": ["2026-08-17"]},
-      {"date": "2026-09-09", "title": "Buildings & Grounds Committee Meeting", "page": "2026-09-09-buildings-and-grounds-committee-meeting.html", "issues": ["2026-09-08"]},
-      {"date": "2026-09-09", "title": "Planning & Environmental Committee Meeting", "page": "2026-09-09-planning-and-environmental-committee-meeting.html", "issues": ["2026-09-08"]},
-      {"date": "2026-10-12", "title": "Communications Committee Meeting", "page": "2026-10-12-communications-committee-meeting.html", "issues": [], "also": [{"page": "2026-10-12-communications-committee-notice.html", "label": "Original notice →"}], "strip_extra": ["2026-10-12-communications-committee-zoom.html"]},
-      {"date": "2026-10-13", "title": "Golf Committee Meeting", "page": "2026-10-13-golf-committee-meeting.html", "issues": [], "also": [{"page": "2026-10-13-golf-committee-notice.html", "label": "Original notice →"}], "strip_extra": ["2026-10-13-golf-committee-zoom.html"]}
-    ]},
-    "committee-reports": { "dateline_listen": true, "listen_title": true, "title": "Committee Report Archives", "hub_label": "Committee Report Archives", "prev": "Committee Report Archives →", "past": "Committee Report Archives →", "strip_listen": true, "lead": "Every committee report the newsletter has carried, newest meeting first.", "items": [
-      {"date": "2026-11-10", "title": "Golf Advisory Committee Report", "page": "2026-11-10-golf-advisory-committee-report.html", "listen": "2026-11-29-listen-golf-advisory-committee-report.html", "issues": ["2026-11-29"]},
-      {"date": "2026-11-09", "title": "Communications Committee Report", "page": "2026-11-09-communications-committee-report.html", "listen": "2026-11-22-listen-communications-committee-report.html", "issues": ["2026-11-22"]},
-      {"date": "2026-10-12", "title": "Communications Committee Report", "page": "2026-10-12-communications-committee-report.html", "listen": "2026-11-01-listen-communications-committee-report.html", "issues": ["2026-11-01"]},
-      {"date": "2026-10-14", "title": "Planning and Environmental Committee Report", "page": "2026-10-14-planning-and-environmental-committee-report.html", "listen": "2026-10-25-listen-planning-environmental-committee-report.html", "issues": ["2026-10-25"]},
-      {"date": "2026-10-13", "title": "Golf Advisory Committee Report", "page": "2026-10-13-golf-advisory-committee-report.html", "listen": "2026-10-18-listen-golf-advisory-committee-report.html", "issues": ["2026-10-18"]},
-      {"date": "2026-09-21", "title": "Communications Committee Report", "page": "2026-09-21-communications-committee-report.html", "listen": "2026-10-04-listen-communications-committee-report.html", "issues": ["2026-09-27", "2026-10-04", "2026-10-18"]},
-      {"date": "2026-09-09", "title": "Planning and Environmental Committee Report", "page": "2026-09-16-planning-and-environmental-committee-report.html", "listen": "2026-10-04-listen-planning-environmental-committee-report.html", "issues": ["2026-09-21", "2026-09-27", "2026-10-04"]},
-      {"date": "2026-09-08", "title": "Golf Advisory Committee Report", "page": "2026-09-08-golf-advisory-committee-report.html", "listen": "2026-10-04-listen-golf-advisory-committee-report.html", "issues": ["2026-09-27", "2026-10-04"]},
-      {"date": "2026-08-26", "title": "Real Estate Committee Report", "page": "2026-08-26-real-estate-committee-report.html", "listen": "2026-10-04-listen-real-estate-committee-report.html", "issues": ["2026-08-30", "2026-09-08", "2026-09-13", "2026-09-21", "2026-09-27", "2026-10-04"]},
-      {"date": "2026-08-26", "title": "Golf Advisory Committee Report", "page": "2026-08-26-golf-advisory-committee-report.html", "issues": ["2026-08-30", "2026-09-08", "2026-09-13"]},
-      {"date": "2026-08-17", "title": "Communications Committee Report", "page": "2026-08-17-communications-committee-report-aug-17.html", "issues": ["2026-08-30", "2026-09-08", "2026-09-13"]},
-      {"date": "2026-08-10", "title": "Rules and Regulations Committee Report", "page": "2026-08-10-rules-and-regulations-committee-report.html", "listen": "2026-10-04-listen-rules-regulations-committee-report.html", "issues": ["2026-08-30", "2026-09-08", "2026-09-13", "2026-09-21", "2026-09-27", "2026-10-04"]},
-      {"date": "2026-07-29", "title": "Real Estate Committee Report", "page": "2026-07-29-real-estate-committee-report.html", "issues": ["2026-08-11"]},
-      {"date": "2026-05-11", "title": "Rules and Regulations Committee Report", "page": "2026-05-11-rules-and-regulations-committee-report.html", "listen": "2026-05-11-listen-rules-regulations-committee-report.html", "issues": []},
-      {"date": "2026-03-23", "title": "Rules and Regulations Committee Report", "page": "2026-03-23-rules-and-regulations-committee-report.html", "listen": "2026-03-23-listen-rules-regulations-committee-report.html", "issues": []}
-    ]},
-    "manager-reports": {"title": "Monthly Shareholders Reports", "hub_label": "Shareholders Report Archives", "prev": "Shareholders Report Archives →", "past": "Shareholders Report Archives →", "lead": "Megan Leftwich's monthly report to shareholders, prepared for each Board meeting, newest first. Her weekly office updates are under Weekly Manager Updates.", "story_nav": true, "story_nav_back": true, "items": [
-      {"date": "2026-09-30", "title": "Shareholders Report", "byline": "Megan Leftwich", "page": "2026-09-30-shareholders-report.html", "pdf": "shareholders-report/2026-09-30-Shareholders-Report.pdf", "issues": ["2026-10-18"]},
-      {"date": "2026-08-26", "title": "Shareholders Report", "byline": "Megan Leftwich", "page": "2026-08-26-shareholders-report.html", "pdf": "shareholders-report/2026-08-26-Shareholders-Report.pdf", "issues": []},
-      {"date": "2026-07-29", "title": "Shareholders Report", "byline": "Megan Leftwich", "page": "2026-07-29-shareholders-report.html", "pdf": "shareholders-report/2026-07-29-Shareholders-Report.pdf", "issues": []},
-      {"date": "2026-06-24", "title": "Shareholders Report", "byline": "Megan Leftwich", "page": "2026-07-15-monthly-management-and-maintenance-report-2026-07-.html", "pdf": "shareholders-report/2026-06-24-Shareholders-Report.pdf", "issues": ["2026-07-21", "2026-08-03", "2026-08-11", "2026-08-17", "2026-09-21"]}
-    ]},
-    "weekly-manager-updates": {"title": "Weekly Manager Updates", "hub_label": "Weekly Manager Report Archives", "prev": "Weekly Manager Report Archives →", "past": "Weekly Manager Report Archives →", "lead": "Megan Leftwich's weekly updates from the Palm Hill office, newest first. Her monthly report to shareholders is under Monthly Shareholders Reports.", "story_nav": true, "story_nav_back": true, "items": [
-      {"date": "2026-11-13", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-11-13-weekly-manager-update.html", "issues": ["2026-11-22"]},
-      {"date": "2026-11-06", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-11-06-weekly-manager-update.html", "issues": ["2026-11-08"]},
-      {"date": "2026-10-30", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-10-30-weekly-manager-update.html", "issues": ["2026-11-01"]},
-      {"date": "2026-10-23", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-10-23-weekly-manager-update.html", "issues": ["2026-10-25"]},
-      {"date": "2026-10-16", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-10-16-weekly-manager-update.html", "issues": ["2026-10-18"]},
-      {"date": "2026-10-09", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-10-09-weekly-manager-update.html", "issues": ["2026-10-11"]},
-      {"date": "2026-09-18", "title": "Weekly Manager Report", "byline": "Megan Leftwich", "page": "2026-09-18-weekly-manager-report.html", "issues": ["2026-09-27"]},
-      {"date": "2026-08-21", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-08-21-weekly-manager-update-2026-08-21.html", "issues": ["2026-08-30", "2026-09-08", "2026-09-13", "2026-09-21"]},
-      {"date": "2026-07-31", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-07-31-weekly-manager-update.html", "issues": []},
-      {"date": "2026-07-22", "title": "Weekly Manager Update", "byline": "Megan Leftwich", "page": "2026-07-27-weekly-manager-update-2026-07-27.html", "issues": ["2026-08-03", "2026-08-11", "2026-08-17"]}
-    ]},
-    "events": {"title": "Special Events", "hub_label": "Event Archives", "prev": "Event Archives →", "past": "Event Archives →", "lead": "Special events from past newsletters, newest event date first. Always confirm times on the official Palm Hill calendar.", "items": [
-      {"date": "2026-08-13", "title": "Card Game (North Clubhouse)", "page": "2026-08-13-card-game-n.html", "issues": ["2026-08-03"]},
-      {"date": "2026-08-13", "title": "Quilt Club (South Clubhouse)", "page": "2026-08-13-quilt-club-s.html", "issues": ["2026-08-03"]},
-      {"date": "2026-08-26", "title": "Scallop Shell Crafting", "page": "2026-08-26-scallop-shell-crafting.html", "issues": ["2026-08-24"]},
-      {"date": "2026-09-02", "title": "Creative Writing", "page": "2026-09-02-creative-writing.html", "issues": ["2026-08-30", "2026-09-08"]},
-      {"date": "2026-09-16", "title": "Creative Writing", "page": "2026-09-16-creative-writing.html", "issues": ["2026-08-30", "2026-09-13"]},
-      {"date": "2026-09-16", "title": "Ladies Luncheon", "page": "2026-09-16-ladies-luncheon.html", "issues": ["2026-09-08", "2026-09-13"]},
-      {"date": "2026-09-18", "title": "Karaoke Obi-Time", "page": "2026-09-18-karaoke-obi-time.html", "issues": ["2026-08-24", "2026-08-30", "2026-09-08", "2026-09-13"]},
-      {"date": "2026-10-07", "title": "Creative Writing", "page": "2026-10-07-creative-writing.html", "issues": ["2026-09-13"]},
-      {"date": "2026-10-24", "title": "Halloween Golf Cart Parade", "page": "2026-10-24-halloween-golf-cart-parade.html", "issues": ["2026-09-27"]},
-      {"date": "2026-10-31", "title": "Halloween Dance", "page": "2026-10-31-halloween-dance.html", "issues": ["2026-09-27", "2026-10-18"]},
-      {"date": "2026-11-07", "title": "North Clubhouse Craft Fair", "page": "2026-11-07-north-clubhouse-craft-fair.html", "issues": ["2026-09-27"]},
-      {"date": "2026-11-13", "title": "PHLGA", "page": "2026-11-13-phlga.html", "issues": ["2026-09-27"]},
-      {"date": "2026-11-14", "title": "Pancake Breakfast", "page": "2026-11-14-pancakes-breakfast.html", "issues": ["2026-09-27"]},
-      {"date": "2026-11-21", "title": "Travel Tag Distribution", "page": "2026-11-21-travel-tag-distribution.html", "issues": ["2026-09-27"]}
-    ]},
-    "community-notices": {"title": "Community Notices", "hub_label": "Notice Archives", "prev": "Notice Archives →", "past": "Notice Archives →", "lead": "Neighborhood announcements from past newsletters, newest first. Notices that never had their own page are shown here in full.", "items": [
-      {"date": "2026-12-13", "id": "2026-12-11-election-candidates", "title": "2027 Election Candidates", "text": "The following people are your candidates for the upcoming 2026 Board election. Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure, Gordon Sanford, Charles Silcox.", "page": "2026-12-11-election-candidates-notice.html", "source": "Resource Property Management message, Dec 11", "issues": ["2026-12-13"]},
-      {"date": "2026-12-13", "id": "2026-12-11-golf-course-closed", "title": "Golf Course Closed", "text": "The Golf Course will be closed starting at 4PM, Wednesday, December 16, 2026 through 7AM Thursday, December 17, 2026.", "page": "2026-12-11-golf-course-closed-notice.html", "source": "Palm Hill Webmaster notice, Dec 11", "issues": ["2026-12-13"]},
-      {"date": "2026-12-13", "id": "2026-12-06-want-to-be-involved-in-candidates-night", "title": "Want to be involved in Candidates Night?", "text": "Shareholders are invited to be involved in the candidates’ night event. There will be a box placed in each clubhouse, accepting questions to be asked of the board candidates.", "page": "2026-12-06-want-to-be-involved-in-candidates-night-notice.html", "source": "Palm Hill Webmaster notice, Dec 6", "issues": ["2026-12-13"]},
-      {"date": "2026-12-13", "id": "2026-12-05-corn-hole-equipment", "title": "Corn Hole Equipment", "text": "If you want to practice or just play cornhole you can anytime! Palm Hill has cornhole courts located behind the tennis courts.", "page": "2026-12-05-corn-hole-equipment-notice.html", "source": "Palm Hill Webmaster notice, Dec 5", "issues": ["2026-12-13"]},
-      {"date": "2026-12-06", "id": "2026-12-05-hoph-board-candidate-deadline", "title": "Thinking of Running for the HOPH Board?", "text": "If you'd like to run for the Board, you must give the Association written notice of your intent to run by Friday, December 11 at 4:00 PM. The easiest way is the \"Submit an Intent to Run Form\" button in the Association's \"Call for Candidates\" email from GetQuorum, sent November 21. You can also upload a one-page information sheet with your qualifications or platform. Candidates Night is Wednesday, January 6 at 6:30 PM in the North Clubhouse, and the election is Wednesday, January 20.", "page": "2026-12-05-hoph-board-candidate-deadline-notice.html", "source": "Email from Tony Ciaramitaro, Dec 5", "issues": ["2026-12-06"]},
-      {"date": "2026-12-06", "id": "2026-12-05-holiday-cruisers-luggage-drop-off", "title": "Holiday Cruisers luggage drop off and shuttle volunteers", "text": "Hoping that you can help out the community on Monday morning when we have two busses loading up everyone who will be departing on the Jewell of the Seas from Tampa.", "page": "2026-12-05-holiday-cruisers-luggage-drop-off-notice.html", "source": "Palm Hill Webmaster notice, Dec 5", "issues": ["2026-12-06"]},
-      {"date": "2026-12-06", "id": "2026-12-05-mahjong-cancelled-for-december", "title": "Mahjong cancelled for December", "text": "There will be no Mahjong for the month of December. See you the first Wednesday of January.", "page": "2026-12-05-mahjong-cancelled-for-december-notice.html", "source": "Palm Hill Webmaster notice, Dec 5", "issues": ["2026-12-06"]},
-      {"date": "2026-12-06", "id": "2026-10-19-holiday-card", "title": "Must drop off your holiday cards by Friday, December 18th", "text": "Hanukkah cards by Friday, December 18th. Christmas cards by Friday, December 18th.", "page": "2026-10-19-holiday-card-notice.html", "source": "Palm Hill Webmaster notice, Oct 19 (drop-off date updated Dec 4)", "issues": ["2026-12-06"]},
-      {"date": "2026-12-06", "id": "2026-12-06-christmas-greeting-reminder", "title": "Christmas Greeting Reminder", "text": "The Holiday Greeting program will close 12/18 in order to to facilitate sorting & distribution before Christmas", "page": "2026-12-04-christmas-greeting-reminder-notice.html", "source": "Email from Bill Bender, Dec 4", "issues": ["2026-12-06"]},
-      {"date": "2026-12-06", "id": "2026-12-06-recycling", "title": "Recycling", "text": "I hope this might be helpful.If we recycle correctly we can save and make money for the community.", "page": "2026-12-04-recycling-notice.html", "source": "Palm Hill Webmaster notice, Dec 4", "issues": ["2026-12-06"]},
-      {"date": "2026-12-06", "id": "2026-12-06-election-inspectors", "title": "Election Inspectors", "text": "The list of election inspectors (aka ballot counters) is being compiled for Board approval at the December 30th meeting.", "page": "2026-12-04-election-inspectors-notice.html", "source": "Resource Property Management message, Dec 4", "issues": ["2026-12-06"]},
-      {"date": "2026-12-06", "id": "2026-12-06-holiday-guests-and-overnight-parking", "title": "Holiday Guests and Overnight Parking", "text": "If you are having guests over the holidays please remember to not park a car in front of your home overnight to avoid being towed away.", "page": "2026-12-01-holiday-guests-and-overnight-parking-notice.html", "source": "Email note from David Bates, Dec 1", "issues": ["2026-12-06"]},
-      {"date": "2026-11-22", "id": "2026-11-22-holiday-schedule-trash-sanitation-field", "title": "Thanksgiving Holiday Schedule", "text": "Due to the Thanksgiving Holiday, Maintenance & Administrative offices will be off/closed Thursday, November 26 & Friday, November 27, 2026. The sanitation field will be closed both days.", "page": "2026-11-20-holiday-schedule-trash-sanitation-field-notice.html", "source": "Resource Property Management message, Nov 20", "issues": ["2026-11-22"]},
-      {"date": "2026-11-22", "id": "2026-11-22-spectrum-fiber-upgrade", "title": "Spectrum Fiber Upgrade", "text": "Palm Hill has upgraded its Spectrum service to a Fiber solution, which is now fully operational, enhancing service quality and reliability in the community. If you have not called to schedule a professional installation to upgrade your equipment, call 855-326-5115 by December 1, 2026, to prevent any service interruptions. Effective December 8, 2026, all accounts that have not been upgraded will be disconnected.", "page": "2026-11-20-spectrum-fiber-upgrade-notice.html", "source": "Resource Property Management message, Nov 20", "issues": ["2026-11-22"]},
-      {"date": "2026-11-22", "id": "2026-11-22-pianist-needed-for-cantata-ensemble", "title": "Pianist Needed for Cantata Ensemble", "text": "The Cantata Ensemble is seeking a pianist to accompany our performance on Sunday, December 6th. If you are interested, please text me at 269-317-6890.", "page": "2026-11-19-pianist-needed-for-cantata-ensemble-notice.html", "source": "Palm Hill Webmaster notice, Nov 19", "issues": ["2026-11-22"]},
-      {"date": "2026-11-22", "id": "2026-11-22-cornhole-tournament", "title": "Cornhole Tournament", "text": "There are still a few openings for our first cornhole tournament on Saturday, November 28, 2026. Sign up sheets & details are located in both clubhouses. All levels welcome, let's fill this tournament up!", "page": "2026-10-31-cornhole-tournament-notice.html", "source": "Palm Hill Webmaster notice, Nov 16 (reminder); copy page is the Oct 31 notice", "issues": ["2026-11-22"]},
-      {"date": "2026-11-22", "id": "2026-11-22-new-valet-trash-service", "title": "New Valet Trash Service", "text": "Effective December 1, 2026, Palm Hill will begin a new valet trash and recycling service with Fed Up Trash Valet LLC.", "page": "2026-11-17-new-valet-trash-service-notice.html", "source": "Resource Property Management message, Nov 17; clear-bags sentence from Webmaster notice (Bob Newport), Nov 18", "issues": ["2026-11-22"]},
-      {"date": "2026-11-15", "id": "2026-11-15-correction-i-got-it-game-night", "title": "Correction: I got it Game Night", "text": "Correction:  I got it Game Night is this Wednesday at 6:30 in the North Clubhouse.", "page": "2026-11-14-correction-i-got-it-game-night-notice.html", "source": "Palm Hill Webmaster notice, Nov 14", "issues": ["2026-11-15"]},
-      {"date": "2026-11-15", "id": "2026-11-15-singing-ensemble-christmas-cantata", "title": "Singing Ensemble for Christmas Cantata", "text": "Share your singing talents with us as the Palm Hill Christmas Cantata Ensemble begins rehearsing this Sunday!", "page": "2026-11-13-singing-ensemble-christmas-cantata-notice.html", "source": "Palm Hill Webmaster notice, Nov 13", "issues": ["2026-11-15"]},
-      {"date": "2026-11-15", "id": "2026-11-15-palm-hill-annual-golf-cart-parade", "title": "Palm Hill Annual Golf Cart Parade", "text": "December 12th, 2026. Line up 5:30 PM in front of the North Clubhouse. Ending at South Clubhouse. Batteries should be fully charged. Parade takes 1.5 hours to complete.", "page": "2026-11-13-palm-hill-annual-golf-cart-parade-notice.html", "source": "Palm Hill Webmaster notice, Nov 13", "issues": ["2026-11-15"]},
-      {"date": "2026-11-15", "id": "2026-11-15-christmas-golf-cart-route", "title": "Christmas Golf Cart Route", "text": "Palm Hill Country Club, 1800 Seminole Boulevard, Largo, Florida 33778. Office: (727) 581-8729.", "page": "2026-11-13-christmas-golf-cart-route-notice.html", "source": "Palm Hill Webmaster notice, Nov 13", "issues": ["2026-11-15"]},
-      {"date": "2026-11-15", "id": "2026-11-15-amazon-scam-email", "title": "Amazon Scam Email", "text": "You may have received an email from Bob Newport today requesting you to purchase an Amazon Gift Card for him. It is a SCAM.", "page": "2026-11-12-amazon-scam-email-notice.html", "source": "Palm Hill Webmaster notice, Nov 12", "issues": ["2026-11-15"]},
-      {"date": "2026-11-15", "id": "2026-11-15-north-irrigation-down", "title": "North Irrigation Down", "text": "The irrigation system in the North section has been temporarily shut down due to a damaged riser. Our maintenance team is assessing the damage and will make repairs as soon as possible.", "page": "2026-11-12-north-irrigation-down-notice.html", "source": "Resource Property Management message, Nov 12", "issues": ["2026-11-15"]},
-      {"date": "2026-11-15", "id": "2026-11-15-exercise-class", "title": "Exercise Class", "text": "The winter session of the Exercise Class will begin on Tuesday, November 17, 2026 at 9am, North Clubhouse.", "page": "2026-11-10-exercise-class-beginning-notice.html", "source": "Palm Hill Webmaster notice, Nov 10", "issues": ["2026-11-15"]},
-      {"date": "2026-11-15", "id": "2026-11-15-taste-of-golf-instructions", "title": "Taste of Golf Instructions", "text": "These are the initial instructions for all participants of Taste of Golf.", "page": "2026-11-10-taste-of-golf-instructions-notice.html", "source": "Palm Hill Webmaster notice, Nov 10", "issues": ["2026-11-15"]},
-      {"date": "2026-11-15", "id": "2026-11-15-ladies-christmas-luncheon", "title": "Ladies Christmas Luncheon", "text": "If you would like to purchase tickets for the 12/2/26 Ladies Christmas Luncheon at The Bayou Club, please contact me ASAP before they are sold out.", "page": "2026-11-09-ladies-christmas-luncheon-notice.html", "source": "Palm Hill Webmaster notice, Nov 9", "issues": ["2026-11-15"]},
-      {"date": "2026-11-08", "id": "2026-11-08-chair-yoga-class-canceled", "title": "Chair Yoga class canceled", "text": "The chair yoga class for Monday, November 9, is cancelled.", "page": "2026-11-07-chair-yoga-class-canceled-notice.html", "source": "Palm Hill Webmaster notice, Nov 7", "issues": ["2026-11-08"]},
-      {"date": "2026-11-08", "id": "2026-11-08-south-potable-water-shut-off-rescheduled", "title": "South Potable Water Shut off (rescheduled)", "text": "South Potable Water Shut off scheduled for Wednesday, November 11th @ 10:00am has been rescheduled", "page": "2026-11-06-south-potable-water-shut-off-rescheduled-notice.html", "source": "Resource Property Management message, Nov 6", "issues": ["2026-11-08"]},
-      {"date": "2026-10-25", "id": "2026-10-25-north-clubhouse-ice-machine-moved", "title": "North Clubhouse Ice Machine Moved", "text": "The ice machine in the North Clubhouse was moved out of the North meeting room and into the pool table room.", "page": "2026-10-24-north-clubhouse-ice-machine-moved-notice.html", "source": "Oct P&E Committee Report (Elaine Cole); details confirmed by Steven Leonowicz", "issues": ["2026-10-25"]},
-      {"date": "2026-10-25", "id": "2026-10-25-holiday-greeting-distribution-plan", "title": "A convenient way to send holiday cards for Palm Hill residents", "text": "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community.", "page": "2026-10-23-holiday-greeting-distribution-plan.html", "source": "Flyer from Bill Bender, Oct 23", "issues": ["2026-10-25"]},
-      {"date": "2026-10-25", "id": "2026-10-25-library-closed", "title": "Library Closed starting the week of October 26th", "text": "The Library will be closed beginning MONDAY, OCTOBER 26TH through SUNDAY, NOVEMBER 1ST. If you would like to pick up a book, please do so by Sunday the 25th.", "page": "2026-10-22-library-closed-notice.html", "source": "Palm Hill Webmaster notice, Oct 22", "issues": ["2026-10-25"]},
-      {"date": "2026-10-25", "id": "2026-10-25-stop-sign-rules", "title": "Please observe important stop sign rules", "text": "Please observe the posted speed limits and come to a complete stop at all stop signs throughout our community.", "page": "2026-10-21-stop-sign-rules-notice.html", "source": "Palm Hill Webmaster notice, Oct 21", "issues": ["2026-10-25"]},
-      {"date": "2026-10-25", "id": "2026-10-25-south-rec-club-seeking-officers", "title": "2027 South Rec Club Seeking Officers", "text": "The South Recreation Club has the following positions available for the 2027 election: Inside Entertainment, Outside Entertainment, Bazaar Director.", "page": "2026-10-21-south-rec-club-seeking-officers-notice.html", "source": "Palm Hill Webmaster notice, Oct 21", "issues": ["2026-10-25"]},
-      {"date": "2026-10-25", "id": "2026-10-25-sanitation-field", "title": "Help with Maintaining the Sanitation Field", "text": "The brush dumpster is designated for brush and yard waste ONLY. Broken pavers should be placed in the construction dumpster.", "page": "2026-10-22-sanitation-field-notice.html", "source": "Palm Hill Webmaster notice, Oct 22", "issues": ["2026-10-25"]},
-      {"date": "2026-10-25", "id": "2026-10-25-couples-golf-league", "title": "Couples Golf League", "text": "Couples Golf League will be starting November 5th. Couples League needs Hosting Volunteers.", "page": "2026-10-20-couples-golf-league-notice.html", "source": "Palm Hill Webmaster notice, Oct 20", "issues": ["2026-10-25"]},
-      {"date": "2026-10-04", "id": "2026-10-04-calendar-new-look", "title": "Palm Hill Calendar Has a New Look", "text": "The club says its new calendar now reflects the booking system. After signing in, residents can use Upcoming, Month, or Week views, search activities, and tap an item for its time, room, and contact details.", "source": "Communications Committee announcement, Sep 30", "issues": ["2026-10-04"]},
-      {"date": "2026-10-04", "id": "2026-10-04-largo-library-outreach", "title": "Largo Library Outreach: Home Delivery", "text": "Residents who cannot get to the library may be eligible for delivery and pickup of library books. For details, call the Largo Public Library Outreach Liaison at 727-587-6715, extension 2560.", "source": "Palm Hill Webmaster notice, Oct 1", "issues": ["2026-10-04"]},
-      {"date": "2026-10-04", "id": "2026-10-04-october-mowing", "title": "Oct Mowing Dates", "text": "BrightView reported tentative resident mowing dates of Tuesday, Oct 13 and Tuesday, Oct 27. The schedule may change.", "source": "Resource Property Management message relaying BrightView, Sep 29", "issues": ["2026-10-04"]},
-      {"date": "2026-09-27", "id": "2026-09-27-block-captain-nov-dec", "title": "Block Captain Needed for Nov & Dec", "text": "A volunteer is needed to deliver LINK booklets on Palm Forest 13–16, 41–49, 51 and 67–68. Call or text Cindy Peitz at 314-359-1953 or email CSP194@yahoo.com.", "source": "Palm Hill Webmaster notice, Sep 25", "issues": ["2026-09-27", "2026-10-04"]},
-      {"date": "2026-09-27", "id": "2026-09-27-early-election-volunteers", "title": "Early Election Volunteers Needed", "text": "Paid volunteers are needed for six-hour early-election shifts ahead of the Nov 3 election. Call 727-464-6110 for information.", "source": "Palm Hill Webmaster notice, Sep 25", "issues": ["2026-09-27", "2026-10-04"]},
-      {"date": "2026-09-27", "id": "2026-09-27-lost-cat", "title": "Lost Cat", "text": "A gray cat wearing a blue collar and bell was seen between 63 and 65 Pindo Palm W. If you have lost a cat, please check that area.", "source": "Palm Hill Webmaster email", "issues": ["2026-09-27"]},
-      {"date": "2026-09-13", "title": "Taco Dinner Tickets Available", "page": "2026-09-25-taco-dinner-tickets-available.html", "issues": ["2026-09-13", "2026-09-21"]},
-      {"date": "2026-09-13", "title": "Road Closure — Fern Street", "page": "2026-09-09-road-closure.html", "issues": ["2026-09-13", "2026-09-21"]},
-      {"date": "2026-09-08", "title": "RPM Offices Closed — Labor Day", "page": "2026-09-07-rpm-offices-closed-in-observance-of-labor-day.html", "issues": ["2026-08-30", "2026-09-08"]},
-      {"date": "2026-09-08", "id": "2026-09-08-helping-hands-tv", "title": "Helping Hands: Temporary TV Assistance Needed", "text": "Temporary early-evening help is needed 4–5 times a week through Oct 18 to turn on a resident’s TV. (The rest of this notice, including the contact, was shortened in the newsletter and its detail page was never published.)", "source": "Newsletter of Sep 8", "issues": ["2026-08-30", "2026-09-08"]},
-      {"date": "2026-09-08", "title": "Block Captain Needed — Thatch Way", "page": "2026-08-13-block-captain-is-needed.html", "issues": ["2026-08-17", "2026-08-24", "2026-08-30", "2026-09-08"]},
-      {"date": "2026-09-08", "title": "Bingo Volunteers Needed", "page": "2026-08-10-bingo-volunteers-needed.html", "issues": ["2026-08-17", "2026-08-24", "2026-08-30", "2026-09-08", "2026-09-13"]},
-      {"date": "2026-09-07", "title": "Holiday Weekend Schedule", "page": "2026-09-07-holiday-weekend-schedule.html", "issues": ["2026-09-08"]},
-      {"date": "2026-07-20", "title": "Message from Linda Keehl", "page": "2026-07-20-message-from-linda-keehl.html", "issues": ["2026-07-21", "2026-07-26"]},
-      {"date": "2026-07-18", "title": "Jigsaw Puzzles", "page": "2026-07-18-jigsaw-puzzles.html", "issues": ["2026-07-21"]},
-      {"date": "2026-07-16", "title": "Small Medical Cooler", "page": "2026-07-16-small-medical-cooler.html", "issues": ["2026-07-21"]},
-      {"date": "2026-07-06", "title": "Missing Item and Pickup of Things Left", "page": "2026-07-06-missing-item-and-pickup-of-things-left.html", "issues": ["2026-07-21", "2026-08-03"]},
-      {"date": "2026-07-31", "title": "An Evening Dinner Cruise — You’re Invited", "page": "2026-07-31-you-re-invited-an-evening-dinner-cruise-aboard-the.html", "issues": ["2026-07-26"]},
-      {"date": "2026-07-27", "title": "Produce Available — South Clubhouse Lobby", "page": "2026-07-27-produce-available-south-clubhouse-lobby-milk-on-mo.html", "issues": ["2026-07-26"]},
-      {"date": "2026-07-31", "title": "To All Residents: Coaxial Cable Service Ending", "page": "2026-07-31-to-all-residents.html", "issues": ["2026-07-26"]},
-      {"date": "2026-06-28", "title": "Block Captains Needed — Thatch Palm East & West", "page": "2026-06-28-block-captains-for-thatch-palm-east-west-needed.html", "issues": ["2026-08-03"]},
-      {"date": "2026-07-24", "title": "Spectrum Fiber Connections", "page": "2026-07-24-spectrum-fiber-connections.html", "issues": ["2026-08-03"]},
-      {"date": "2026-08-07", "title": "Alert for Palm Hill Residents", "page": "2026-08-07-alert-for-palm-hill-residents.html", "issues": ["2026-08-11"]},
-      {"date": "2026-08-17", "title": "South Clubhouse Closed for Voting", "page": "2026-08-17-south-clubhouse-closed-for-voting.html", "issues": ["2026-08-11"]},
-      {"date": "2026-08-04", "title": "Bring Your Clubhouse Fob", "page": "2026-08-04-bring-your-clubhouse-fob.html", "issues": ["2026-08-11"]},
-      {"date": "2026-08-03", "title": "Spectrum Outage — Aug 3", "page": "2026-08-03-spectrum-outage-aug-3.html", "issues": ["2026-08-11", "2026-08-17"]},
-      {"date": "2026-08-04", "title": "Palm Hill Community Notices — Aug 2026", "page": "2026-08-04-palm-hill-community-notices-august-2026.html", "issues": ["2026-08-17", "2026-08-30"]}
-    ]},
-    "did-you-know": {"title_band": "A", "title": "Did You Know Archives", "hub_label": "Did You Know Archives", "prev": "Did You Know Archives →", "past": "Did You Know Archives →", "lead": "Helpful how-tos from past newsletters.", "items": [
-      {"date": "2026-12-06", "id": "holiday-decorations", "title": "HOLIDAY DECORATIONS", "text": "Christmas period holiday decorations may be displayed only from November 15 to January 10.", "page": "2026-12-06-did-you-know-holiday-decorations.html", "issues": ["2026-12-06"], "source_label": "Home Owners of Palm Hill, Inc."},
-      {"date": "2026-11-22", "id": "use-of-common-grounds-golf-course", "title": "USE OF COMMON GROUNDS AND RECREATIONAL FACILITIES", "text": "Use of the golf course is restricted to Members, lessees, or guests of either who pay greens fees.", "page": "2026-11-22-did-you-know-use-of-common-grounds-golf-course.html", "issues": ["2026-11-22"], "source_label": "Dave Bates, Board VP"},
-      {"date": "2026-11-15", "id": "homesites-care-and-maintenance", "title": "HOMESITES AND CARE & MAINTENANCE OF PREMISES", "text": "All homes and homesites must be maintained in a clean, orderly, and well-kept condition.", "page": "2026-11-15-did-you-know-homesites-care-and-maintenance.html", "issues": ["2026-11-15"], "source_label": "Dave Bates, Board VP"},
-      {"date": "2026-11-08", "id": "email-for-sunshine-directors", "title": "EMAIL for SUNSHINE DIRECTORS", "text": "If you know of anyone who is sick, passed away or just needs a “pick-me-up”, a card can be sent to them through the Sunshine Directors;", "page": "2026-11-08-did-you-know-email-for-sunshine-directors.html", "issues": ["2026-11-08"], "source_label": "From Barb Starkweather and Carolyn Hooper, Sunshine Directors"},
-      {"date": "2026-10-25", "id": "assessments-due", "title": "Assessments Due To The Corporation", "text": "Information on home transfer fees, monthly maintenance fee due dates, and late fees.", "page": "2026-10-25-did-you-know-assessments-due-to-the-corporation.html", "source_label": "David Bates", "issues": ["2026-10-25"]},
-      {"date": "2026-10-25", "id": "spectrum-information", "title": "Spectrum Support Phone Number", "text": "SPECTRUM SUPPORT PHONE NUMBER: 877-647-7732 is the Community Solutions Line for Bulk Owners Customer Support. This phone number is setup for Communities like Palm Hill.", "page": "2026-10-25-did-you-know-spectrum-information.html", "issues": ["2026-10-25"]},
-      {"date": "2026-10-25", "id": "spectrum-music-channels", "title": "Spectrum Music Channels", "text": "Did you know with our new Spectrum set up we have access to several music channels? Simply turn on your TV then select the Spectrum app.", "page": "2026-10-25-did-you-know-spectrum-music-channels.html", "issues": ["2026-10-25"], "source_label": "Tony Ciaramitaro, Chair Communications Committee"},
-      {"date": "2026-10-18", "id": "traffic-rules", "title": "Traffic Rules", "text": "Information on the speed limit, stop signs, lights after dark, operators under 16, motorcycles, and golf cart registration.", "page": "2026-10-18-did-you-know-traffic-rules.html", "source_label": "David Bates", "issues": ["2026-10-18"]},
-      {"date": "2026-10-18", "id": "facebook-residents-group", "title": "Palm Hill Residents Facebook Group", "text": "Did you know Palm Hill has a private, residents-only Facebook group? Park news, events and photos. Search \"Palm Hill Country Club - Residents Only Group\" on Facebook and answer all 3 questions.", "external": "https://www.facebook.com/groups/720846344400510", "external_label": "https://www.facebook.com/groups/720846344400510", "issues": []},
-      {"date": "2026-10-04", "title": "How to Access Board and Committee Meeting Videos", "text": "Log in to the Palm Hill website, open “Committees of Palm Hill,” then choose Board Meeting Videos or Committee Meeting Videos. Contact the webmaster if you need a site account; allow time after each meeting for videos to be posted.", "external": "https://palmhillnews.vercel.app/pages/archive/videos.html", "external_label": "Latest Board and committee recordings →", "source_label": "Palm Hill Webmaster notice, September 27", "issues": ["2026-10-04", "2026-10-11"]},
-      {"date": "2026-09-08", "id": "vantaca-service-request", "title": "How to submit a service request in VANTACA", "text": "If you notice potholes, broken gates, lights out, or irrigation issues, send the request directly through the VANTACA dashboard.", "external": "https://1drv.ms/v/c/e0092a6f69ebf15a/IQBzytqUf0OISZk_4alhRSJ4AcXuMlzU2-mfo5edSJeGYxw", "external_label": "Watch the three-minute tutorial video →", "issues": ["2026-07-21", "2026-07-26", "2026-08-03", "2026-08-11", "2026-08-17", "2026-08-24", "2026-08-30", "2026-09-08", "2026-09-13", "2026-09-21", "2026-09-27", "2026-10-04"]},
-      {"date": "2026-09-08", "id": "zoom-how-to", "title": "How to view a meeting on Zoom", "text": "To watch a Palm Hill meeting from home, use the Zoom meeting link provided in the meeting notice.", "external": "https://1drv.ms/v/c/e0092a6f69ebf15a/IQCBOm7PC8QQSKHU9xcxrotVAbkE0riOGGlxxQPsUnSZZ4A", "external_label": "Watch the tutorial video →", "issues": ["2026-07-21", "2026-07-26", "2026-08-03", "2026-08-11", "2026-08-17", "2026-08-24", "2026-08-30", "2026-09-08", "2026-09-13", "2026-09-21", "2026-09-27", "2026-10-04"]}
-    ]},
-    "stay-safe-online": {"title": "Stay Safe Online Archives", "hub_label": "Stay Safe Online Archives", "prev": "Stay Safe Online Archives →", "past": "Stay Safe Online Archives →", "lead": "Stay Safe Online tips from past newsletters, newest first.", "items": [
-      {"date": "2026-12-20", "title": "Stay Safe Online, Tip #1: Lock down your mobile phone number.", "summary": "A scammer can ask your phone company to move your number to a phone they hold.", "page": "2026-12-20-stay-safe-online-tip-1.html", "listen": "2026-12-20-stay-safe-online-tip-1.html", "issues": ["2026-12-20"]}
-    ]},
-    "videos": {"title": "Latest Board and Committee Meeting Videos", "hub_label": "Latest Board and Committee Meeting Videos", "prev": "Meeting Video Archives →", "past": "Meeting Video Archives →", "lead": "Newest Board and committee meeting recordings. Tap a meeting to open it in Google Drive.", "snapshot": "Committees of Palm Hill Webpage", "items": [
-      {"group": "Buildings & Grounds Committee", "date": "2026-12-09", "url": "https://drive.google.com/file/d/1gVeRv4ZeJ4I9TRk87MgSvzfmh5cDs9w6/view?usp=sharing"},
-      {"group": "Planning & Environmental Committee", "date": "2026-12-09", "url": "https://drive.google.com/file/d/19KvEx91xmU7GmaNWpdYn4sKg8JLebm86/view?usp=sharing"},
-      {"group": "Golf Committee", "date": "2026-12-08", "url": "https://drive.google.com/file/d/1ETRGmVi7SMAOG1z1HjGU9bbcrWnrzLVn/view?usp=sharing"},
-      {"group": "Communications Committee", "date": "2026-12-04", "url": "https://drive.google.com/file/d/1Ema-PbRO_tMoKwMXRuISpI6ohB-3xO6u/view?usp=sharing"},
-      {"group": "Board Meeting", "date": "2026-11-20", "url": "https://drive.google.com/file/d/1TRCtlllbCWyI48W3J9_PCXLY4Gje1yQr/view?usp=sharing"},
-      {"group": "Finance Committee", "date": "2026-11-16", "url": "https://drive.google.com/file/d/1Glug0BTEAayBnuq7r_iJb6Jmte-7CwHh/view?usp=sharing"},
-      {"group": "Rules & Regulations Committee", "date": "2026-08-10", "url": "https://drive.google.com/file/d/1rXk1lDEmGtcAxA4eK7YAKTkp4elPAA8R/view?usp=sharing"},
-      {"group": "Real Estate Committee", "date": "2026-03-31", "url": "https://drive.google.com/file/d/1QPY_R4aZSbpipZLkFQqp11EXP15JGJS-/view?usp=sharing"}
-    ]}
+    "community-stories": {
+      "clean_listen": true,
+      "title": "Community Stories",
+      "hub_label": "Story Archives",
+      "prev": "Story Archives →",
+      "past": "Story Archives →",
+      "lead": "Stories about Palm Hill neighbors and park life. The current story comes first, then earlier stories, newest first. Each story has a read-aloud version.",
+      "strip_listen": true,
+      "plain_rows": true,
+      "story_nav": true,
+      "story_nav_back": true,
+      "feature_latest": true,
+      "feature_label": "Current Story",
+      "feature_read": "Read the story →",
+      "feature_rest": "Story Archives",
+      "items": [
+        {
+          "date": "2026-06-01",
+          "date_label": "Jun 2026",
+          "title": "Palm Hill Bandits, By Dawn’s Early Light",
+          "byline": "By Susan Kerr",
+          "summary": "On the Cover: Many Palm Hill Bandits are pictured on the LINK cover as they gathered April 6 for their traditional annual last hurrah round of golf and end-of-year awards party before their snowbird members headed north.",
+          "page": "2026-06-palm-hill-bandits-by-dawns-early-light.html",
+          "listen": "2026-06-listen-palm-hill-bandits-by-dawns-early-light.html",
+          "issues": [
+            "2026-12-20"
+          ],
+          "listen_v": 2
+        },
+        {
+          "date": "2026-08-01",
+          "date_label": "Aug 2026",
+          "title": "Expecting? Story of the Month",
+          "summary": "We all dream of moments filled with unexpected surprises.",
+          "page": "2026-08-expecting-story-of-the-month.html",
+          "listen": "2026-08-listen-expecting-story-of-the-month.html",
+          "issues": [
+            "2026-12-13"
+          ],
+          "listen_v": 2
+        },
+        {
+          "date": "2026-12-01",
+          "date_label": "Dec 2026",
+          "title": "Story of the Month: Carolyn Hooper, Still Serving",
+          "summary": "Carolyn Hooper was born on an Easter Sunday morning in Ocean Grove, New Jersey, where cars were not allowed to park on the town streets, or drive through the town on Sundays.",
+          "page": "2026-12-carolyn-hooper-still-serving.html",
+          "listen": "2026-12-listen-carolyn-hooper-still-serving.html",
+          "issues": [
+            "2026-12-06"
+          ],
+          "listen_v": 2
+        },
+        {
+          "date": "2026-11-01",
+          "date_label": "Nov 2026",
+          "title": "Smiling @ the Ladies Luncheon",
+          "summary": "Volunteering for the first time appeared daunting. Sure, everyone says, “It’s easy, you’ll be fine.”",
+          "page": "2026-11-smiling-at-the-ladies-luncheon.html",
+          "listen": "2026-11-listen-smiling-at-the-ladies-luncheon.html",
+          "issues": [
+            "2026-11-29"
+          ],
+          "listen_v": 2
+        },
+        {
+          "date": "2026-11-01",
+          "date_label": "Nov 2026",
+          "title": "Way Back When",
+          "summary": "Forty years ago this month, on November 7, 1986, the State declared Home Owners of Palm Hill, Inc. officially a cooperative.",
+          "page": "2026-11-way-back-when.html",
+          "listen": "2026-11-listen-way-back-when.html",
+          "issues": [
+            "2026-11-22"
+          ],
+          "listen_v": 2
+        },
+        {
+          "date": "2026-11-01",
+          "date_label": "Nov 2026",
+          "title": "Serving on the Palm Hill Board of Directors",
+          "summary": "A board member is the guardian of your community, assets, and lifestyle.",
+          "page": "2026-11-carolyn-story-serving-on-the-board.html",
+          "listen": "2026-11-listen-carolyn-story-serving-on-the-board.html",
+          "issues": [
+            "2026-11-15"
+          ],
+          "listen_v": 2
+        },
+        {
+          "date": "2026-11-01",
+          "date_label": "Nov 2026",
+          "title": "Story of the Month: A Life Well Lived",
+          "summary": "I’m currently in search of Palm Hill Residents who fit into what I believe is a rare category.",
+          "page": "2026-11-tom-palladino-a-life-well-lived.html",
+          "listen": "2026-11-listen-tom-palladino-story.html",
+          "issues": [
+            "2026-11-08"
+          ],
+          "listen_v": 2
+        },
+        {
+          "date": "2026-02-01",
+          "date_label": "Feb 2026",
+          "title": "Katra Peck’s Painting Chosen for Display in Horizon West Bay Complex in Downtown Largo",
+          "summary": "The 30 by 40-inch abstract painting purchased by the City of Largo was inspired by the rocks at Sand Key, said Katra.",
+          "page": "2026-02-katra-peck-painting-horizon-west-bay.html",
+          "listen": "2026-02-listen-katra-peck-story.html",
+          "issues": [
+            "2026-11-01"
+          ],
+          "listen_v": 2
+        },
+        {
+          "date": "2026-10-01",
+          "date_label": "Oct 2026",
+          "title": "Joe Clay - Keeper of The Course",
+          "summary": "Joe started his life in St Louis, Missouri, and dutifully served in The United States Air Force. Upon leaving the military, he earned his college degree in Golf Course Operations.",
+          "page": "2026-10-joe-clay-keeper-of-the-course.html",
+          "listen": "2026-10-listen-joe-clay-story.html",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-04",
+          "title": "97½ and Still Chasing Birdies Instead of Birthdays",
+          "byline": "Carolyn M. Story, as told by Mary Leslie",
+          "summary": "Mary Leslie, 97½, on nearly four decades at Palm Hill, eleven holes-in-one here, and why she counts fairways, not years.",
+          "page": "2026-10-04-mary-leslie-chasing-birdies.html",
+          "listen": "2026-10-04-listen-mary-leslie-story.html",
+          "source": "Palm Hill Link, Oct 2026 (pages 9–10)",
+          "issues": [
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-09-01",
+          "date_label": "Palm Hill Link, Sep 2026",
+          "title": "For the Love of the Game: Marge Taylor",
+          "byline": "Carolyn M. Story, as told by Marge Taylor",
+          "summary": "Marge Taylor, 90, a Palm Hill resident since 1991, on 17 holes-in-one, the day a tornado crossed Hole #6, and earning the title “Queen of the Greens.”",
+          "page": "2026-09-marge-taylor-love-of-the-game.html",
+          "listen": "2026-09-listen-marge-taylor-story.html",
+          "source": "Palm Hill Link, Sep 2026 (pages 10–12)",
+          "issues": [
+            "2026-10-18"
+          ]
+        },
+        {
+          "date": "2026-01-01",
+          "date_label": "Palm Hill Link, Jan 2026",
+          "title": "Going Strong: Couples Golf Celebrates 17 Years",
+          "byline": "Carolyn Story with Mac McElhinney",
+          "summary": "How Couples Golf began in 2008 to bring “Yes” and “No” neighbors back together (rule #4: no talking about Palm Hill), and its 17th-anniversary party.",
+          "page": "2026-01-couples-golf-17-years.html",
+          "listen": "2026-01-listen-couples-golf-story.html",
+          "source": "Palm Hill Link, Jan 2026 (cover story, pages 2 and 4)",
+          "issues": []
+        }
+      ]
+    },
+    "presidents-message": {
+      "clean_listen": true,
+      "title": "President's Message",
+      "hub_label": "President's Message Archives",
+      "prev": "President's Message Archives →",
+      "story_nav": true,
+      "story_nav_read": "Read the Message →",
+      "past": "President's Message Archives →",
+      "strip_listen": true,
+      "lead": "Messages from Palm Hill Board Presidents, newest first.",
+      "items": [
+        {
+          "date": "2026-12-17",
+          "title": "Holiday Message from our President Henry Klain",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "As we enter the Christmas season and the holidays ahead, may the coming weeks bring peace, joy, and opportunities for celebration to people everywhere.",
+          "source": "Email from Henry Klain, Dec 17, 2026",
+          "page": "2026-12-17-henry-klain-holiday-message.html",
+          "listen": "2026-12-17-listen-henry-klain-holiday-message.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-10-10",
+          "title": "President's Message — October 2026",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "Land purchase initiative: on Sep 30 the Board unanimously formed a Land Advisory Team (Dave Kohli, Craig Mayer, Greg Lockwood) to study buying the leased land; any purchase needs a two-thirds shareholder vote.",
+          "source": "Email from Henry Klain, Oct 10, 2026",
+          "also_in": {
+            "label": "Palm Hill Link, December 2026",
+            "url": "https://palmhillnews.vercel.app/pages/archive/link/Link-2026-12.pdf"
+          },
+          "page": "2026-10-10-henry-klain-presidents-message-october.html",
+          "listen": "2026-10-10-listen-henry-klain-presidents-message-october.html",
+          "issues": [
+            "2026-10-11",
+            "2026-10-18"
+          ]
+        },
+        {
+          "date": "2026-10-04",
+          "title": "Status Update",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "page": "2026-10-04-henry-klain-status-update.html",
+          "listen": "2026-10-04-listen-henry-klain-message.html",
+          "issues": [
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-08-21",
+          "title": "Looking Forward",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "Reflections on what makes Palm Hill special: a shareholder-built retirement cooperative sustained by volunteers, worth protecting for generations.",
+          "source": "Email to Palm Hill residents, Aug 21, 2026",
+          "page": "2026-08-21-henry-klain-looking-forward.html",
+          "listen": "2026-08-21-listen-henry-klain-looking-forward.html",
+          "issues": []
+        },
+        {
+          "date": "2026-04-11",
+          "title": "Community Update on Property Management Review",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "After 200+ survey responses, the Board chose to work on improvements with RPM: a 30-item deficiencies report, a corrective action plan, and a further review later this year.",
+          "source": "Email to Palm Hill residents, Apr 11, 2026",
+          "page": "2026-04-11-henry-klain-property-management-review.html",
+          "listen": "2026-04-11-listen-henry-klain-property-management-review.html",
+          "issues": []
+        },
+        {
+          "date": "2026-03-15",
+          "title": "Attention Shareholders: Value of Co-operative Shares",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "Questions about the value of co-operative shares? Read the Finance Committee’s Aug 2024 “Share Price Article” on the Palm Hill website.",
+          "source": "Email to Palm Hill residents, Mar 15, 2026",
+          "page": "2026-03-15-henry-klain-share-value.html",
+          "listen": "2026-03-15-listen-henry-klain-share-value.html",
+          "issues": []
+        },
+        {
+          "date": "2026-01-23",
+          "title": "Interest in Chairing Committees",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "The 2026 officers are confirmed; committee chairs will be appointed Jan 30, 2026. Expressions of interest due Jan 26.",
+          "source": "Email to Palm Hill residents, Jan 23, 2026",
+          "page": "2026-01-23-henry-klain-interest-in-chairing-committees.html",
+          "listen": "2026-01-23-listen-henry-klain-interest-in-chairing-committees.html",
+          "issues": []
+        },
+        {
+          "date": "2026-01-20",
+          "title": "Message from the President of the HOPH",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "A call to treat Palm Hill volunteers with respect and to seek accurate information through proper channels instead of spreading misinformation.",
+          "source": "Email to Palm Hill residents, Jan 20, 2026",
+          "page": "2026-01-20-henry-klain-message-from-the-president.html",
+          "listen": "2026-01-20-listen-henry-klain-message.html",
+          "issues": []
+        },
+        {
+          "date": "2025-12-07",
+          "title": "From our Board of Directors: Holiday Greetings",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "Holiday greetings on behalf of the Board: joy, togetherness and a renewed appreciation for the place we call home.",
+          "source": "Email to Palm Hill residents, Dec 7, 2025",
+          "page": "2025-12-07-henry-klain-holiday-greetings.html",
+          "listen": "2025-12-07-listen-henry-klain-holiday-greetings.html",
+          "issues": []
+        },
+        {
+          "date": "2025-08-12",
+          "title": "Important Letter from President Henry Klain",
+          "byline": "Henry Klain, President",
+          "summary": "The Board backs solar panels on the clubhouse roofs to cut electricity costs; shareholders vote at a special meeting on Friday, Sep 26, 2025, before federal tax credits expire Dec 31, 2025.",
+          "source": "Email to Palm Hill residents, Aug 12, 2025",
+          "page": "2025-08-12-henry-klain-solar-panels-letter.html",
+          "listen": "2025-08-12-listen-henry-klain-solar-panels-letter.html",
+          "issues": []
+        },
+        {
+          "date": "2025-06-26",
+          "title": "Revised Notice from the President Henry Klain",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "The Second Amendment to the Palm Hill land lease with the Taylors is signed, supporting 15 years of financial stability; it takes effect Jul 1, 2025.",
+          "source": "Email to Palm Hill residents, Jun 26, 2025",
+          "page": "2025-06-26-henry-klain-revised-notice-lease-amendment.html",
+          "listen": "2025-06-26-listen-henry-klain-revised-notice.html",
+          "issues": []
+        },
+        {
+          "date": "2025-06-25",
+          "title": "Palm Hill: A Community at a Crossroads",
+          "byline": "Henry Klain, President, Palm Hill Board of Directors",
+          "summary": "Why Palm Hill should rethink duplicate North/South amenities, put aging pipes first, and plan its future together with shareholders.",
+          "source": "Email to Palm Hill residents, Jun 25, 2025",
+          "page": "2025-06-25-henry-klain-community-at-a-crossroads.html",
+          "listen": "2025-06-25-listen-henry-klain-crossroads.html",
+          "issues": []
+        },
+        {
+          "date": "2025-06-20",
+          "title": "Notice from President Henry Klain: Board Resolves Land Lease and Approves Revised Budget",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "The 15-year land lease is resolved at $45 million; a revised budget would cut the monthly fee from $677 to $554 starting Aug 1, 2025, with $50 a month going to the Reserve Fund.",
+          "source": "Email to Palm Hill residents, Jun 20, 2025",
+          "page": "2025-06-20-henry-klain-land-lease-resolved.html",
+          "listen": "2025-06-20-listen-henry-klain-land-lease-resolved.html",
+          "issues": []
+        },
+        {
+          "date": "2025-06-06",
+          "title": "Pleased to Share Some Positive News Regarding Land Lease",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "The Taylor family agreed to a final land value of $45,000,000, $3,000,000 below the appraisal; a revised budget aims to lower fees from Aug 1, 2025.",
+          "source": "Email to Palm Hill residents, Jun 6, 2025",
+          "page": "2025-06-06-henry-klain-land-lease-news.html",
+          "listen": "2025-06-06-listen-henry-klain-land-lease-news.html",
+          "issues": []
+        },
+        {
+          "date": "2025-06-04",
+          "title": "Announcement: Land Lease Reduction and Budget Update",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "A reduced land lease valuation of $48,000,000 was achieved; the Board commits to passing the savings on through lower monthly fees.",
+          "source": "Email to Palm Hill residents, Jun 4, 2025",
+          "page": "2025-06-04-henry-klain-land-lease-reduction.html",
+          "listen": "2025-06-04-listen-henry-klain-land-lease-reduction.html",
+          "issues": []
+        },
+        {
+          "date": "2025-01-24",
+          "title": "President’s Message: 2025 Officers and Committees",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "The 2025 officers and new directors, and a call for committee volunteers before the Jan 29 appointments meeting.",
+          "source": "Email to Palm Hill residents, Jan 24, 2025",
+          "page": "2025-01-24-henry-klain-presidents-message.html",
+          "listen": "2025-01-24-listen-henry-klain-presidents-message.html",
+          "issues": []
+        },
+        {
+          "date": "2024-12-20",
+          "title": "Message of our HOPH Board President: Happy Holidays",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "Holiday wishes from the Board, committees and volunteers: Merry Christmas, Happy Holidays and a Happy New Year to all.",
+          "source": "Email to Palm Hill residents, Dec 20, 2024",
+          "page": "2024-12-20-henry-klain-holiday-message.html",
+          "listen": "2024-12-20-listen-henry-klain-holiday-message.html",
+          "issues": []
+        },
+        {
+          "date": "2024-11-28",
+          "title": "Message from our Palm Hill Board of Director’s President: Happy Thanksgiving",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "A Thanksgiving message: reach out to those less fortunate and celebrate together. Happy Thanksgiving to all.",
+          "source": "Email to Palm Hill residents, Nov 28, 2024",
+          "page": "2024-11-28-henry-klain-thanksgiving.html",
+          "listen": "2024-11-28-listen-henry-klain-thanksgiving.html",
+          "issues": []
+        },
+        {
+          "date": "2024-10-11",
+          "title": "Message from Home Owners of Palm Hill, Inc - President’s Message - Post Hurricane Milton",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "After Hurricane Milton: thanks for a safe evacuation, damage cataloguing led by Park Manager Megan, and updates by email, Vantaca and Channel 732. Palm Hill Strong!",
+          "source": "Email from Resource Property Management to Palm Hill residents, Oct 11, 2024",
+          "page": "2024-10-11-henry-klain-post-hurricane-milton.html",
+          "listen": "2024-10-11-listen-henry-klain-post-hurricane-milton.html",
+          "issues": []
+        },
+        {
+          "date": "2024-10-07",
+          "title": "President’s Message - Hurricane Milton",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "Before Hurricane Milton: secure your home, follow evacuation orders, check on neighbors. Safety and protection of life remains paramount.",
+          "source": "Email from Resource Property Management to Palm Hill residents, Oct 7, 2024",
+          "page": "2024-10-07-henry-klain-hurricane-milton.html",
+          "listen": "2024-10-07-listen-henry-klain-hurricane-milton.html",
+          "issues": []
+        },
+        {
+          "date": "2024-06-24",
+          "title": "Message from the President of the HOPH: Jun 2024",
+          "byline": "Henry Klain, President, HOPH Inc",
+          "summary": "A Jun 2024 update on infrastructure, contracts and the land lease, and why the Board will not rebid the property management contract now.",
+          "source": "Email to Palm Hill residents, Jun 24, 2024",
+          "page": "2024-06-24-henry-klain-june-2024-message.html",
+          "listen": "2024-06-24-listen-henry-klain-june-2024-message.html",
+          "issues": []
+        },
+        {
+          "date": "2024-01-28",
+          "title": "Welcome to 2024: Message from the President of the HOPH",
+          "byline": "Henry Klain, President, HOPH Inc.",
+          "summary": "Henry Klain’s first message as President: committee co-chairs appointed, and 2024 priorities including infrastructure, rules compliance, communications, the Taylor land lease reset and Vantaca.",
+          "source": "Email to Palm Hill residents, Jan 28, 2024",
+          "page": "2024-01-28-henry-klain-welcome-to-2024.html",
+          "listen": "2024-01-28-listen-henry-klain-welcome-to-2024.html",
+          "issues": []
+        },
+        {
+          "date": "2024-01-10",
+          "title": "President’s Report: Election Ballots and South Rec Hall Camera",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "An unauthorized camera was removed from the South Rec Hall lobby, and ballot and proxy handling changes ahead of the Jan 17, 2024 election.",
+          "source": "Email to Palm Hill residents, Jan 10, 2024",
+          "page": "2024-01-10-pat-foor-presidents-report.html",
+          "listen": "2024-01-10-listen-pat-foor-presidents-report.html",
+          "issues": []
+        },
+        {
+          "date": "2023-12-30",
+          "title": "President’s Corner: Looking Ahead to 2024",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "An apology for contributing to negativity in the community and a call to work more collaboratively in 2024.",
+          "source": "Email to Palm Hill residents, Dec 30, 2023",
+          "page": "2023-12-30-pat-foor-presidents-corner.html",
+          "listen": "2023-12-30-listen-pat-foor-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2023-12-20",
+          "title": "Important Information from President Pat Foor",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "A police report was filed about golf pro shop funds; from Jan 1, 2024, cash is no longer accepted at the pro shop or office.",
+          "source": "Email to Palm Hill residents, Dec 20, 2023",
+          "page": "2023-12-20-pat-foor-important-information.html",
+          "listen": "2023-12-20-listen-pat-foor-important-information.html",
+          "issues": []
+        },
+        {
+          "date": "2023-05-27",
+          "title": "President’s Corner May 2023",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "Treasurer Dan Avery resigns from the Board, and how the Bylaws let the Board fill the vacancy until the Jan 2024 election.",
+          "source": "Email to Palm Hill residents, May 27, 2023",
+          "page": "2023-05-27-pat-foor-presidents-corner.html",
+          "listen": "2023-05-27-listen-pat-foor-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2023-04-27",
+          "title": "Apr President’s Report",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "Who is coordinating the big projects (North Well, Spectrum, land lease, RV expansion, solar, water leaks), and how to report rule infractions.",
+          "source": "Email to Palm Hill residents, Apr 27, 2023",
+          "page": "2023-04-27-pat-foor-april-presidents-report.html",
+          "listen": "2023-04-27-listen-pat-foor-april-presidents-report.html",
+          "issues": []
+        },
+        {
+          "date": "2022-12-10",
+          "title": "President’s Corner - Dec 2022",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "Why the Board sometimes holds closed executive sessions under Florida law, the south sewer re-lining, and the north side water over-usage investigation.",
+          "source": "Email to Palm Hill residents, Dec 10, 2022",
+          "page": "2022-12-10-pat-foor-presidents-corner.html",
+          "listen": "2022-12-10-listen-pat-foor-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2022-10-10",
+          "title": "President’s Corner - Oct 2022",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "Thanks after Hurricane Ian, why evacuation orders matter, and two budget concerns: north side water bills and overfilled construction dumpsters.",
+          "source": "Email to Palm Hill residents, Oct 10, 2022",
+          "page": "2022-10-10-pat-foor-presidents-corner.html",
+          "listen": "2022-10-10-listen-pat-foor-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2022-08-27",
+          "title": "President’s Corner - Aug 2022",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "The first in-person Board meeting since 2020, healthy finances, the RV parking expansion, senior food distribution, south sewer repairs and new recycling rules.",
+          "source": "Email to Palm Hill residents, Aug 27, 2022",
+          "page": "2022-08-27-pat-foor-presidents-corner.html",
+          "listen": "2022-08-27-listen-pat-foor-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2022-05-04",
+          "title": "President’s Corner - May 4, 2022: Insurance and Liability Facts Related to Dog Bites",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "Why dog bite liability matters to Palm Hill, what our insurer will and won’t cover, and the limited sub-limit coverage now in place.",
+          "source": "Email to Palm Hill residents, May 4, 2022",
+          "page": "2022-05-04-pat-foor-presidents-corner.html",
+          "listen": "2022-05-04-listen-pat-foor-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2022-04-14",
+          "title": "President’s Message - Apr 2022: The Dog Park Question",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "The history of the 16th Avenue corridor and garden area, why the Board rescinded the 2021 dog park motion, and the insurance and legal concerns behind it.",
+          "source": "Email to Palm Hill residents, Apr 14, 2022",
+          "page": "2022-04-14-pat-foor-presidents-message-dog-park.html",
+          "listen": "2022-04-14-listen-pat-foor-presidents-message-dog-park.html",
+          "issues": []
+        },
+        {
+          "date": "2022-03-27",
+          "title": "President’s Corner - Mar 2022",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "Spring visitors and permits, driving safely, flea spraying, the toilet repair program, volunteers, hybrid committee meetings and web blasts.",
+          "source": "Email to Palm Hill residents, Mar 27, 2022",
+          "page": "2022-03-27-pat-foor-presidents-corner.html",
+          "listen": "2022-03-27-listen-pat-foor-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2022-01-22",
+          "title": "A Message from the New HOPH Board President",
+          "byline": "Pat Foor, President, HOPH Inc",
+          "summary": "Pat Foor’s first message as President: the 2022 officers and committee chairs, and a commitment to listening and respectful dialogue.",
+          "source": "Email to Palm Hill residents, Jan 22, 2022",
+          "page": "2022-01-22-pat-foor-new-hoph-board-president.html",
+          "listen": "2022-01-22-listen-pat-foor-new-hoph-board-president.html",
+          "issues": []
+        },
+        {
+          "date": "2021-06-03",
+          "title": "President’s Corner - Jun 3, 2021",
+          "byline": "Dave Kohli, President, HOPH Inc",
+          "summary": "Clearing up Mesco’s shutdown and its options, plus updates on online voting, the Reserve Study and infrastructure plan, and pickleball and bocce courts.",
+          "source": "Email to Palm Hill residents, Jun 3, 2021",
+          "page": "2021-06-03-dave-kohli-presidents-corner.html",
+          "listen": "2021-06-03-listen-dave-kohli-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2021-03-24",
+          "title": "President’s Corner - Mar 23, 2021",
+          "byline": "Dave Kohli, President, HOPH Inc",
+          "summary": "Board results: finances, the 2021-22 budget at $396 a month, insurance, a new Reserve Study, online voting, flea spraying, and the 718 Sugar home.",
+          "source": "Email to Palm Hill residents, Mar 24, 2021",
+          "page": "2021-03-24-dave-kohli-presidents-corner.html",
+          "listen": "2021-03-24-listen-dave-kohli-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2021-02-17",
+          "title": "President’s Corner - Feb 2021",
+          "byline": "Dave Kohli, President, HOPH Inc",
+          "summary": "Results of the first full Board meeting: the 2021-22 budget pre-approval, new committee members, office renovations, and a planned Town Hall.",
+          "source": "Email to Palm Hill residents, Feb 17, 2021",
+          "page": "2021-02-17-dave-kohli-presidents-corner.html",
+          "listen": "2021-02-17-listen-dave-kohli-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2021-02-01",
+          "title": "First President’s Corner from HOPH President-Elect Dave Kohli",
+          "byline": "Dave Kohli, President, HOPH Inc",
+          "summary": "Dave Kohli’s first message as President: the new Executive Committee and Board, a call for committee chairs, and his goals for 2021.",
+          "source": "Email to Palm Hill residents, Feb 1, 2021",
+          "page": "2021-02-01-dave-kohli-first-presidents-corner.html",
+          "listen": "2021-02-01-listen-dave-kohli-first-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2020-07-29",
+          "title": "The President’s Corner - Jul 29, 2020",
+          "byline": "Craig Mayer, President, HOPH Inc",
+          "summary": "The Park Manager stays on and gets an assistant, an update on the Jackson lawsuit, the Executive Committee’s authority, and Covid-19 protocols.",
+          "source": "Email to Palm Hill residents, Jul 29, 2020",
+          "page": "2020-07-29-craig-mayer-presidents-corner.html",
+          "listen": "2020-07-29-listen-craig-mayer-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2020-05-25",
+          "title": "A Message from the President: Proposed Memorial Day Service",
+          "byline": "Craig Mayer, President, HOPH Inc",
+          "summary": "A Vietnam veteran asks residents not to attend an unapproved Memorial Day gathering during Covid-19, and to honor the Fallen quietly at home.",
+          "source": "Email to Palm Hill residents, May 25, 2020",
+          "page": "2020-05-25-craig-mayer-memorial-day-message.html",
+          "listen": "2020-05-25-listen-craig-mayer-memorial-day-message.html",
+          "issues": []
+        },
+        {
+          "date": "2020-04-30",
+          "title": "President’s Corner - Apr 30, 2020: Covid-19 Reopening Guidelines",
+          "byline": "Craig Mayer, President, HOPH Inc",
+          "summary": "After Covid-19 claimed two residents, guiding principles for reopening Palm Hill’s amenities and operations safely.",
+          "source": "Email to Palm Hill residents, Apr 30, 2020",
+          "page": "2020-04-30-craig-mayer-presidents-corner.html",
+          "listen": "2020-04-30-listen-craig-mayer-presidents-corner.html",
+          "issues": []
+        },
+        {
+          "date": "2020-01-28",
+          "title": "The President’s Corner - Jan 2020",
+          "byline": "Craig Mayer, President, HOPH Inc",
+          "summary": "The first President’s Corner: thanks after a record election turnout, why member directory emails were hidden, and upcoming Board meetings.",
+          "source": "Email to Palm Hill residents, Jan 28, 2020",
+          "page": "2020-01-28-craig-mayer-presidents-corner.html",
+          "listen": "2020-01-28-listen-craig-mayer-presidents-corner.html",
+          "issues": []
+        }
+      ]
+    },
+    "meetings": {
+      "title": "Committee & Board Meetings",
+      "hub_label": "Meeting Archives",
+      "prev": "Meeting Archives →",
+      "past": "Meeting Archives →",
+      "lead": "Committee and Board meeting pages from past newsletters, newest meeting first. Zoom links are not listed here.",
+      "items": [
+        {
+          "date": "2026-07-22",
+          "title": "Finance Committee Meeting",
+          "page": "2026-07-22-finance-committee-meeting.html",
+          "issues": [
+            "2026-07-21"
+          ]
+        },
+        {
+          "date": "2026-08-10",
+          "title": "Rules & Regulations Committee Meeting",
+          "page": "2026-08-10-rules-and-regulations-committee-meeting.html",
+          "issues": [
+            "2026-08-11"
+          ]
+        },
+        {
+          "date": "2026-08-11",
+          "title": "Golf Committee Meeting — Cancelled",
+          "page": "2026-08-11-golf-committee-meeting-cancelled.html",
+          "issues": [
+            "2026-08-03",
+            "2026-08-11"
+          ],
+          "also": [
+            {
+              "page": "2026-08-11-golf-committee.html",
+              "label": "First listing →"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-12",
+          "title": "Buildings & Grounds Committee Meeting",
+          "page": "2026-08-12-buildings-and-grounds-committee-meeting.html",
+          "issues": [
+            "2026-08-03",
+            "2026-08-11"
+          ],
+          "also": [
+            {
+              "page": "2026-08-12-building-grounds-committee.html",
+              "label": "First listing →"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-12",
+          "title": "Planning & Environmental Committee Meeting",
+          "page": "2026-08-12-planning-and-environmental-meeting.html",
+          "issues": [
+            "2026-08-03",
+            "2026-08-11"
+          ],
+          "also": [
+            {
+              "page": "2026-08-12-planning-environmental-committee.html",
+              "label": "First listing →"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-17",
+          "title": "Communications Committee Meeting",
+          "page": "2026-08-17-communications-committee-meeting.html",
+          "issues": [
+            "2026-08-03",
+            "2026-08-11",
+            "2026-08-17"
+          ],
+          "also": [
+            {
+              "page": "2026-08-17-communications-committee.html",
+              "label": "First listing →"
+            }
+          ]
+        },
+        {
+          "date": "2026-08-19",
+          "title": "Finance Committee Meeting",
+          "page": "2026-08-19-finance-committee-meeting.html",
+          "issues": [
+            "2026-08-17"
+          ]
+        },
+        {
+          "date": "2026-08-27",
+          "title": "Compliance Committee Meeting",
+          "page": "2026-08-27-compliance-committee-meeting.html",
+          "issues": [
+            "2026-08-17"
+          ]
+        },
+        {
+          "date": "2026-09-09",
+          "title": "Buildings & Grounds Committee Meeting",
+          "page": "2026-09-09-buildings-and-grounds-committee-meeting.html",
+          "issues": [
+            "2026-09-08"
+          ]
+        },
+        {
+          "date": "2026-09-09",
+          "title": "Planning & Environmental Committee Meeting",
+          "page": "2026-09-09-planning-and-environmental-committee-meeting.html",
+          "issues": [
+            "2026-09-08"
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "title": "Communications Committee Meeting",
+          "page": "2026-10-12-communications-committee-meeting.html",
+          "issues": [],
+          "also": [
+            {
+              "page": "2026-10-12-communications-committee-notice.html",
+              "label": "Original notice →"
+            }
+          ],
+          "strip_extra": [
+            "2026-10-12-communications-committee-zoom.html"
+          ]
+        },
+        {
+          "date": "2026-10-13",
+          "title": "Golf Committee Meeting",
+          "page": "2026-10-13-golf-committee-meeting.html",
+          "issues": [],
+          "also": [
+            {
+              "page": "2026-10-13-golf-committee-notice.html",
+              "label": "Original notice →"
+            }
+          ],
+          "strip_extra": [
+            "2026-10-13-golf-committee-zoom.html"
+          ]
+        }
+      ]
+    },
+    "committee-reports": {
+      "dateline_listen": true,
+      "listen_title": true,
+      "title": "Committee Report Archives",
+      "hub_label": "Committee Report Archives",
+      "prev": "Committee Report Archives →",
+      "past": "Committee Report Archives →",
+      "strip_listen": true,
+      "lead": "Every committee report the newsletter has carried, newest meeting first.",
+      "items": [
+        {
+          "date": "2026-12-09",
+          "title": "Planning and Environmental Committee Report",
+          "page": "2026-12-09-planning-and-environmental-committee-report.html",
+          "listen": "2026-12-20-listen-planning-environmental-committee-report.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-11-10",
+          "title": "Golf Advisory Committee Report",
+          "page": "2026-11-10-golf-advisory-committee-report.html",
+          "listen": "2026-11-29-listen-golf-advisory-committee-report.html",
+          "issues": [
+            "2026-11-29"
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "title": "Communications Committee Report",
+          "page": "2026-11-09-communications-committee-report.html",
+          "listen": "2026-11-22-listen-communications-committee-report.html",
+          "issues": [
+            "2026-11-22"
+          ]
+        },
+        {
+          "date": "2026-10-12",
+          "title": "Communications Committee Report",
+          "page": "2026-10-12-communications-committee-report.html",
+          "listen": "2026-11-01-listen-communications-committee-report.html",
+          "issues": [
+            "2026-11-01"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "title": "Planning and Environmental Committee Report",
+          "page": "2026-10-14-planning-and-environmental-committee-report.html",
+          "listen": "2026-10-25-listen-planning-environmental-committee-report.html",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-13",
+          "title": "Golf Advisory Committee Report",
+          "page": "2026-10-13-golf-advisory-committee-report.html",
+          "listen": "2026-10-18-listen-golf-advisory-committee-report.html",
+          "issues": [
+            "2026-10-18"
+          ]
+        },
+        {
+          "date": "2026-09-21",
+          "title": "Communications Committee Report",
+          "page": "2026-09-21-communications-committee-report.html",
+          "listen": "2026-10-04-listen-communications-committee-report.html",
+          "issues": [
+            "2026-09-27",
+            "2026-10-04",
+            "2026-10-18"
+          ]
+        },
+        {
+          "date": "2026-09-09",
+          "title": "Planning and Environmental Committee Report",
+          "page": "2026-09-16-planning-and-environmental-committee-report.html",
+          "listen": "2026-10-04-listen-planning-environmental-committee-report.html",
+          "issues": [
+            "2026-09-21",
+            "2026-09-27",
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "title": "Golf Advisory Committee Report",
+          "page": "2026-09-08-golf-advisory-committee-report.html",
+          "listen": "2026-10-04-listen-golf-advisory-committee-report.html",
+          "issues": [
+            "2026-09-27",
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-08-26",
+          "title": "Real Estate Committee Report",
+          "page": "2026-08-26-real-estate-committee-report.html",
+          "listen": "2026-10-04-listen-real-estate-committee-report.html",
+          "issues": [
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13",
+            "2026-09-21",
+            "2026-09-27",
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-08-26",
+          "title": "Golf Advisory Committee Report",
+          "page": "2026-08-26-golf-advisory-committee-report.html",
+          "issues": [
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13"
+          ]
+        },
+        {
+          "date": "2026-08-17",
+          "title": "Communications Committee Report",
+          "page": "2026-08-17-communications-committee-report-aug-17.html",
+          "issues": [
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13"
+          ]
+        },
+        {
+          "date": "2026-08-10",
+          "title": "Rules and Regulations Committee Report",
+          "page": "2026-08-10-rules-and-regulations-committee-report.html",
+          "listen": "2026-10-04-listen-rules-regulations-committee-report.html",
+          "issues": [
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13",
+            "2026-09-21",
+            "2026-09-27",
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-07-29",
+          "title": "Real Estate Committee Report",
+          "page": "2026-07-29-real-estate-committee-report.html",
+          "issues": [
+            "2026-08-11"
+          ]
+        },
+        {
+          "date": "2026-05-11",
+          "title": "Rules and Regulations Committee Report",
+          "page": "2026-05-11-rules-and-regulations-committee-report.html",
+          "listen": "2026-05-11-listen-rules-regulations-committee-report.html",
+          "issues": []
+        },
+        {
+          "date": "2026-03-23",
+          "title": "Rules and Regulations Committee Report",
+          "page": "2026-03-23-rules-and-regulations-committee-report.html",
+          "listen": "2026-03-23-listen-rules-regulations-committee-report.html",
+          "issues": []
+        }
+      ]
+    },
+    "manager-reports": {
+      "title": "Monthly Shareholders Reports",
+      "hub_label": "Shareholders Report Archives",
+      "prev": "Shareholders Report Archives →",
+      "past": "Shareholders Report Archives →",
+      "lead": "Megan Leftwich's monthly report to shareholders, prepared for each Board meeting, newest first. Her weekly office updates are under Weekly Manager Updates.",
+      "story_nav": true,
+      "story_nav_back": true,
+      "items": [
+        {
+          "date": "2026-09-30",
+          "title": "Shareholders Report",
+          "byline": "Megan Leftwich",
+          "page": "2026-09-30-shareholders-report.html",
+          "pdf": "shareholders-report/2026-09-30-Shareholders-Report.pdf",
+          "issues": [
+            "2026-10-18"
+          ]
+        },
+        {
+          "date": "2026-08-26",
+          "title": "Shareholders Report",
+          "byline": "Megan Leftwich",
+          "page": "2026-08-26-shareholders-report.html",
+          "pdf": "shareholders-report/2026-08-26-Shareholders-Report.pdf",
+          "issues": []
+        },
+        {
+          "date": "2026-07-29",
+          "title": "Shareholders Report",
+          "byline": "Megan Leftwich",
+          "page": "2026-07-29-shareholders-report.html",
+          "pdf": "shareholders-report/2026-07-29-Shareholders-Report.pdf",
+          "issues": []
+        },
+        {
+          "date": "2026-06-24",
+          "title": "Shareholders Report",
+          "byline": "Megan Leftwich",
+          "page": "2026-07-15-monthly-management-and-maintenance-report-2026-07-.html",
+          "pdf": "shareholders-report/2026-06-24-Shareholders-Report.pdf",
+          "issues": [
+            "2026-07-21",
+            "2026-08-03",
+            "2026-08-11",
+            "2026-08-17",
+            "2026-09-21"
+          ]
+        }
+      ]
+    },
+    "weekly-manager-updates": {
+      "title": "Weekly Manager Updates",
+      "hub_label": "Weekly Manager Report Archives",
+      "prev": "Weekly Manager Report Archives →",
+      "past": "Weekly Manager Report Archives →",
+      "lead": "Megan Leftwich's weekly updates from the Palm Hill office, newest first. Her monthly report to shareholders is under Monthly Shareholders Reports.",
+      "story_nav": true,
+      "story_nav_back": true,
+      "items": [
+        {
+          "date": "2026-12-11",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-12-11-weekly-manager-update.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-11-13",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-11-13-weekly-manager-update.html",
+          "issues": [
+            "2026-11-22"
+          ]
+        },
+        {
+          "date": "2026-11-06",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-11-06-weekly-manager-update.html",
+          "issues": [
+            "2026-11-08"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-10-30-weekly-manager-update.html",
+          "issues": [
+            "2026-11-01"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-10-23-weekly-manager-update.html",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-10-16-weekly-manager-update.html",
+          "issues": [
+            "2026-10-18"
+          ]
+        },
+        {
+          "date": "2026-10-09",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-10-09-weekly-manager-update.html",
+          "issues": [
+            "2026-10-11"
+          ]
+        },
+        {
+          "date": "2026-09-18",
+          "title": "Weekly Manager Report",
+          "byline": "Megan Leftwich",
+          "page": "2026-09-18-weekly-manager-report.html",
+          "issues": [
+            "2026-09-27"
+          ]
+        },
+        {
+          "date": "2026-08-21",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-08-21-weekly-manager-update-2026-08-21.html",
+          "issues": [
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13",
+            "2026-09-21"
+          ]
+        },
+        {
+          "date": "2026-07-31",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-07-31-weekly-manager-update.html",
+          "issues": []
+        },
+        {
+          "date": "2026-07-22",
+          "title": "Weekly Manager Update",
+          "byline": "Megan Leftwich",
+          "page": "2026-07-27-weekly-manager-update-2026-07-27.html",
+          "issues": [
+            "2026-08-03",
+            "2026-08-11",
+            "2026-08-17"
+          ]
+        }
+      ]
+    },
+    "events": {
+      "title": "Special Events",
+      "hub_label": "Event Archives",
+      "prev": "Event Archives →",
+      "past": "Event Archives →",
+      "lead": "Special events from past newsletters, newest event date first. Always confirm times on the official Palm Hill calendar.",
+      "items": [
+        {
+          "date": "2026-12-21",
+          "title": "Christmas Social and Sing-a-Long",
+          "page": "2026-12-16-christmas-social-and-sing-a-long-notice.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-08-13",
+          "title": "Card Game (North Clubhouse)",
+          "page": "2026-08-13-card-game-n.html",
+          "issues": [
+            "2026-08-03"
+          ]
+        },
+        {
+          "date": "2026-08-13",
+          "title": "Quilt Club (South Clubhouse)",
+          "page": "2026-08-13-quilt-club-s.html",
+          "issues": [
+            "2026-08-03"
+          ]
+        },
+        {
+          "date": "2026-08-26",
+          "title": "Scallop Shell Crafting",
+          "page": "2026-08-26-scallop-shell-crafting.html",
+          "issues": [
+            "2026-08-24"
+          ]
+        },
+        {
+          "date": "2026-09-02",
+          "title": "Creative Writing",
+          "page": "2026-09-02-creative-writing.html",
+          "issues": [
+            "2026-08-30",
+            "2026-09-08"
+          ]
+        },
+        {
+          "date": "2026-09-16",
+          "title": "Creative Writing",
+          "page": "2026-09-16-creative-writing.html",
+          "issues": [
+            "2026-08-30",
+            "2026-09-13"
+          ]
+        },
+        {
+          "date": "2026-09-16",
+          "title": "Ladies Luncheon",
+          "page": "2026-09-16-ladies-luncheon.html",
+          "issues": [
+            "2026-09-08",
+            "2026-09-13"
+          ]
+        },
+        {
+          "date": "2026-09-18",
+          "title": "Karaoke Obi-Time",
+          "page": "2026-09-18-karaoke-obi-time.html",
+          "issues": [
+            "2026-08-24",
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13"
+          ]
+        },
+        {
+          "date": "2026-10-07",
+          "title": "Creative Writing",
+          "page": "2026-10-07-creative-writing.html",
+          "issues": [
+            "2026-09-13"
+          ]
+        },
+        {
+          "date": "2026-10-24",
+          "title": "Halloween Golf Cart Parade",
+          "page": "2026-10-24-halloween-golf-cart-parade.html",
+          "issues": [
+            "2026-09-27"
+          ]
+        },
+        {
+          "date": "2026-10-31",
+          "title": "Halloween Dance",
+          "page": "2026-10-31-halloween-dance.html",
+          "issues": [
+            "2026-09-27",
+            "2026-10-18"
+          ]
+        },
+        {
+          "date": "2026-11-07",
+          "title": "North Clubhouse Craft Fair",
+          "page": "2026-11-07-north-clubhouse-craft-fair.html",
+          "issues": [
+            "2026-09-27"
+          ]
+        },
+        {
+          "date": "2026-11-13",
+          "title": "PHLGA",
+          "page": "2026-11-13-phlga.html",
+          "issues": [
+            "2026-09-27"
+          ]
+        },
+        {
+          "date": "2026-11-14",
+          "title": "Pancake Breakfast",
+          "page": "2026-11-14-pancakes-breakfast.html",
+          "issues": [
+            "2026-09-27"
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "title": "Travel Tag Distribution",
+          "page": "2026-11-21-travel-tag-distribution.html",
+          "issues": [
+            "2026-09-27"
+          ]
+        }
+      ]
+    },
+    "community-notices": {
+      "title": "Community Notices",
+      "hub_label": "Notice Archives",
+      "prev": "Notice Archives →",
+      "past": "Notice Archives →",
+      "lead": "Neighborhood announcements from past newsletters, newest first. Notices that never had their own page are shown here in full.",
+      "items": [
+        {
+          "date": "2026-12-20",
+          "id": "2026-12-19-candidate-information-sheets-2027",
+          "title": "2027 Candidate Information Sheets",
+          "text": "Here are your Candidate Information Sheets. Get to know them! Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure,",
+          "page": "2026-12-19-candidate-information-sheets-2027-notice.html",
+          "source": "Palm Hill Website Administrator notice, Dec 19",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "id": "2026-12-18-annual-membership-meeting-second-notice",
+          "title": "Annual Membership Meeting (Second Notice)",
+          "text": "NOTICE IS HEREBY GIVEN of the Annual Membership Meeting of the Home Owners of Palm Hill, Inc. to be held:",
+          "page": "2026-12-18-annual-membership-meeting-second-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 18",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "id": "2026-12-17-replacement-payment-coupon-booklets",
+          "title": "Important Update: Replacement Payment Coupon Booklets",
+          "text": "Beginning January 1, 2027, Resource Property Management will be using a new payment processing lockbox address. Because of this change, some homeowners will be receiving new payment coupon booklets to replace their existing ones.",
+          "page": "2026-12-17-replacement-payment-coupon-booklets-notice.html",
+          "source": "Resource Property Management message, Dec 17",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "id": "2026-12-17-north-clubhouse-rooms-closed",
+          "title": "North Clubhouse rooms closed",
+          "text": "The North Main Hall and the Pool Room North will be closed from 10 AM to 4 PM on Monday, Dec 28, Tuesday, Dec 29 and Wednesday, Dec 30 while ceiling repairs are made. Ping Pong on Tuesday, Dec 29 is canceled for that day.",
+          "page": "2026-12-17-north-clubhouse-rooms-closed-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 17",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "id": "2026-12-16-2nd-christmas-golf-cart-parade",
+          "title": "2nd Christmas Golf Cart Parade",
+          "text": "We can have another parade on Wednesday, December 23rd. Line up at 5:45 PM in front of the North Clubhouse. Start at 6:00 PM.",
+          "page": "2026-12-16-2nd-christmas-golf-cart-parade-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 16",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "id": "2026-12-14-landscaping-service-delayed",
+          "title": "Landscaping Service Delayed Due to Weather",
+          "text": "Due to recent weather conditions, your landscaping service will be pushed back to December 22nd. The landscapers will resume their regular mowing schedule once the new year starts.",
+          "page": "2026-12-14-landscaping-service-delayed-notice.html",
+          "source": "Resource Property Management message, Dec 14",
+          "issues": [
+            "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "id": "2026-12-11-election-candidates",
+          "title": "2027 Election Candidates",
+          "text": "The following people are your candidates for the upcoming 2026 Board election. Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure, Gordon Sanford, Charles Silcox.",
+          "page": "2026-12-11-election-candidates-notice.html",
+          "source": "Resource Property Management message, Dec 11",
+          "issues": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "id": "2026-12-11-golf-course-closed",
+          "title": "Golf Course Closed",
+          "text": "The Golf Course will be closed starting at 4PM, Wednesday, December 16, 2026 through 7AM Thursday, December 17, 2026.",
+          "page": "2026-12-11-golf-course-closed-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 11",
+          "issues": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "id": "2026-12-06-want-to-be-involved-in-candidates-night",
+          "title": "Want to be involved in Candidates Night?",
+          "text": "Shareholders are invited to be involved in the candidates’ night event. There will be a box placed in each clubhouse, accepting questions to be asked of the board candidates.",
+          "page": "2026-12-06-want-to-be-involved-in-candidates-night-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 6",
+          "issues": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "id": "2026-12-05-corn-hole-equipment",
+          "title": "Corn Hole Equipment",
+          "text": "If you want to practice or just play cornhole you can anytime! Palm Hill has cornhole courts located behind the tennis courts.",
+          "page": "2026-12-05-corn-hole-equipment-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 5",
+          "issues": [
+            "2026-12-13"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "id": "2026-12-05-hoph-board-candidate-deadline",
+          "title": "Thinking of Running for the HOPH Board?",
+          "text": "If you'd like to run for the Board, you must give the Association written notice of your intent to run by Friday, December 11 at 4:00 PM. The easiest way is the \"Submit an Intent to Run Form\" button in the Association's \"Call for Candidates\" email from GetQuorum, sent November 21. You can also upload a one-page information sheet with your qualifications or platform. Candidates Night is Wednesday, January 6 at 6:30 PM in the North Clubhouse, and the election is Wednesday, January 20.",
+          "page": "2026-12-05-hoph-board-candidate-deadline-notice.html",
+          "source": "Email from Tony Ciaramitaro, Dec 5",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "id": "2026-12-05-holiday-cruisers-luggage-drop-off",
+          "title": "Holiday Cruisers luggage drop off and shuttle volunteers",
+          "text": "Hoping that you can help out the community on Monday morning when we have two busses loading up everyone who will be departing on the Jewell of the Seas from Tampa.",
+          "page": "2026-12-05-holiday-cruisers-luggage-drop-off-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 5",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "id": "2026-12-05-mahjong-cancelled-for-december",
+          "title": "Mahjong cancelled for December",
+          "text": "There will be no Mahjong for the month of December. See you the first Wednesday of January.",
+          "page": "2026-12-05-mahjong-cancelled-for-december-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 5",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "id": "2026-10-19-holiday-card",
+          "title": "Must drop off your holiday cards by Friday, December 18th",
+          "text": "Hanukkah cards by Friday, December 18th. Christmas cards by Friday, December 18th.",
+          "page": "2026-10-19-holiday-card-notice.html",
+          "source": "Palm Hill Webmaster notice, Oct 19 (drop-off date updated Dec 4)",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "id": "2026-12-06-christmas-greeting-reminder",
+          "title": "Christmas Greeting Reminder",
+          "text": "The Holiday Greeting program will close 12/18 in order to to facilitate sorting & distribution before Christmas",
+          "page": "2026-12-04-christmas-greeting-reminder-notice.html",
+          "source": "Email from Bill Bender, Dec 4",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "id": "2026-12-06-recycling",
+          "title": "Recycling",
+          "text": "I hope this might be helpful.If we recycle correctly we can save and make money for the community.",
+          "page": "2026-12-04-recycling-notice.html",
+          "source": "Palm Hill Webmaster notice, Dec 4",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "id": "2026-12-06-election-inspectors",
+          "title": "Election Inspectors",
+          "text": "The list of election inspectors (aka ballot counters) is being compiled for Board approval at the December 30th meeting.",
+          "page": "2026-12-04-election-inspectors-notice.html",
+          "source": "Resource Property Management message, Dec 4",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-12-06",
+          "id": "2026-12-06-holiday-guests-and-overnight-parking",
+          "title": "Holiday Guests and Overnight Parking",
+          "text": "If you are having guests over the holidays please remember to not park a car in front of your home overnight to avoid being towed away.",
+          "page": "2026-12-01-holiday-guests-and-overnight-parking-notice.html",
+          "source": "Email note from David Bates, Dec 1",
+          "issues": [
+            "2026-12-06"
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "id": "2026-11-22-holiday-schedule-trash-sanitation-field",
+          "title": "Thanksgiving Holiday Schedule",
+          "text": "Due to the Thanksgiving Holiday, Maintenance & Administrative offices will be off/closed Thursday, November 26 & Friday, November 27, 2026. The sanitation field will be closed both days.",
+          "page": "2026-11-20-holiday-schedule-trash-sanitation-field-notice.html",
+          "source": "Resource Property Management message, Nov 20",
+          "issues": [
+            "2026-11-22"
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "id": "2026-11-22-spectrum-fiber-upgrade",
+          "title": "Spectrum Fiber Upgrade",
+          "text": "Palm Hill has upgraded its Spectrum service to a Fiber solution, which is now fully operational, enhancing service quality and reliability in the community. If you have not called to schedule a professional installation to upgrade your equipment, call 855-326-5115 by December 1, 2026, to prevent any service interruptions. Effective December 8, 2026, all accounts that have not been upgraded will be disconnected.",
+          "page": "2026-11-20-spectrum-fiber-upgrade-notice.html",
+          "source": "Resource Property Management message, Nov 20",
+          "issues": [
+            "2026-11-22"
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "id": "2026-11-22-pianist-needed-for-cantata-ensemble",
+          "title": "Pianist Needed for Cantata Ensemble",
+          "text": "The Cantata Ensemble is seeking a pianist to accompany our performance on Sunday, December 6th. If you are interested, please text me at 269-317-6890.",
+          "page": "2026-11-19-pianist-needed-for-cantata-ensemble-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 19",
+          "issues": [
+            "2026-11-22"
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "id": "2026-11-22-cornhole-tournament",
+          "title": "Cornhole Tournament",
+          "text": "There are still a few openings for our first cornhole tournament on Saturday, November 28, 2026. Sign up sheets & details are located in both clubhouses. All levels welcome, let's fill this tournament up!",
+          "page": "2026-10-31-cornhole-tournament-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 16 (reminder); copy page is the Oct 31 notice",
+          "issues": [
+            "2026-11-22"
+          ]
+        },
+        {
+          "date": "2026-11-22",
+          "id": "2026-11-22-new-valet-trash-service",
+          "title": "New Valet Trash Service",
+          "text": "Effective December 1, 2026, Palm Hill will begin a new valet trash and recycling service with Fed Up Trash Valet LLC.",
+          "page": "2026-11-17-new-valet-trash-service-notice.html",
+          "source": "Resource Property Management message, Nov 17; clear-bags sentence from Webmaster notice (Bob Newport), Nov 18",
+          "issues": [
+            "2026-11-22"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-correction-i-got-it-game-night",
+          "title": "Correction: I got it Game Night",
+          "text": "Correction:  I got it Game Night is this Wednesday at 6:30 in the North Clubhouse.",
+          "page": "2026-11-14-correction-i-got-it-game-night-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 14",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-singing-ensemble-christmas-cantata",
+          "title": "Singing Ensemble for Christmas Cantata",
+          "text": "Share your singing talents with us as the Palm Hill Christmas Cantata Ensemble begins rehearsing this Sunday!",
+          "page": "2026-11-13-singing-ensemble-christmas-cantata-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 13",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-palm-hill-annual-golf-cart-parade",
+          "title": "Palm Hill Annual Golf Cart Parade",
+          "text": "December 12th, 2026. Line up 5:30 PM in front of the North Clubhouse. Ending at South Clubhouse. Batteries should be fully charged. Parade takes 1.5 hours to complete.",
+          "page": "2026-11-13-palm-hill-annual-golf-cart-parade-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 13",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-christmas-golf-cart-route",
+          "title": "Christmas Golf Cart Route",
+          "text": "Palm Hill Country Club, 1800 Seminole Boulevard, Largo, Florida 33778. Office: (727) 581-8729.",
+          "page": "2026-11-13-christmas-golf-cart-route-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 13",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-amazon-scam-email",
+          "title": "Amazon Scam Email",
+          "text": "You may have received an email from Bob Newport today requesting you to purchase an Amazon Gift Card for him. It is a SCAM.",
+          "page": "2026-11-12-amazon-scam-email-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 12",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-north-irrigation-down",
+          "title": "North Irrigation Down",
+          "text": "The irrigation system in the North section has been temporarily shut down due to a damaged riser. Our maintenance team is assessing the damage and will make repairs as soon as possible.",
+          "page": "2026-11-12-north-irrigation-down-notice.html",
+          "source": "Resource Property Management message, Nov 12",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-exercise-class",
+          "title": "Exercise Class",
+          "text": "The winter session of the Exercise Class will begin on Tuesday, November 17, 2026 at 9am, North Clubhouse.",
+          "page": "2026-11-10-exercise-class-beginning-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 10",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-taste-of-golf-instructions",
+          "title": "Taste of Golf Instructions",
+          "text": "These are the initial instructions for all participants of Taste of Golf.",
+          "page": "2026-11-10-taste-of-golf-instructions-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 10",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-15",
+          "id": "2026-11-15-ladies-christmas-luncheon",
+          "title": "Ladies Christmas Luncheon",
+          "text": "If you would like to purchase tickets for the 12/2/26 Ladies Christmas Luncheon at The Bayou Club, please contact me ASAP before they are sold out.",
+          "page": "2026-11-09-ladies-christmas-luncheon-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 9",
+          "issues": [
+            "2026-11-15"
+          ]
+        },
+        {
+          "date": "2026-11-08",
+          "id": "2026-11-08-chair-yoga-class-canceled",
+          "title": "Chair Yoga class canceled",
+          "text": "The chair yoga class for Monday, November 9, is cancelled.",
+          "page": "2026-11-07-chair-yoga-class-canceled-notice.html",
+          "source": "Palm Hill Webmaster notice, Nov 7",
+          "issues": [
+            "2026-11-08"
+          ]
+        },
+        {
+          "date": "2026-11-08",
+          "id": "2026-11-08-south-potable-water-shut-off-rescheduled",
+          "title": "South Potable Water Shut off (rescheduled)",
+          "text": "South Potable Water Shut off scheduled for Wednesday, November 11th @ 10:00am has been rescheduled",
+          "page": "2026-11-06-south-potable-water-shut-off-rescheduled-notice.html",
+          "source": "Resource Property Management message, Nov 6",
+          "issues": [
+            "2026-11-08"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "2026-10-25-north-clubhouse-ice-machine-moved",
+          "title": "North Clubhouse Ice Machine Moved",
+          "text": "The ice machine in the North Clubhouse was moved out of the North meeting room and into the pool table room.",
+          "page": "2026-10-24-north-clubhouse-ice-machine-moved-notice.html",
+          "source": "Oct P&E Committee Report (Elaine Cole); details confirmed by Steven Leonowicz",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "2026-10-25-holiday-greeting-distribution-plan",
+          "title": "A convenient way to send holiday cards for Palm Hill residents",
+          "text": "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community.",
+          "page": "2026-10-23-holiday-greeting-distribution-plan.html",
+          "source": "Flyer from Bill Bender, Oct 23",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "2026-10-25-library-closed",
+          "title": "Library Closed starting the week of October 26th",
+          "text": "The Library will be closed beginning MONDAY, OCTOBER 26TH through SUNDAY, NOVEMBER 1ST. If you would like to pick up a book, please do so by Sunday the 25th.",
+          "page": "2026-10-22-library-closed-notice.html",
+          "source": "Palm Hill Webmaster notice, Oct 22",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "2026-10-25-stop-sign-rules",
+          "title": "Please observe important stop sign rules",
+          "text": "Please observe the posted speed limits and come to a complete stop at all stop signs throughout our community.",
+          "page": "2026-10-21-stop-sign-rules-notice.html",
+          "source": "Palm Hill Webmaster notice, Oct 21",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "2026-10-25-south-rec-club-seeking-officers",
+          "title": "2027 South Rec Club Seeking Officers",
+          "text": "The South Recreation Club has the following positions available for the 2027 election: Inside Entertainment, Outside Entertainment, Bazaar Director.",
+          "page": "2026-10-21-south-rec-club-seeking-officers-notice.html",
+          "source": "Palm Hill Webmaster notice, Oct 21",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "2026-10-25-sanitation-field",
+          "title": "Help with Maintaining the Sanitation Field",
+          "text": "The brush dumpster is designated for brush and yard waste ONLY. Broken pavers should be placed in the construction dumpster.",
+          "page": "2026-10-22-sanitation-field-notice.html",
+          "source": "Palm Hill Webmaster notice, Oct 22",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "2026-10-25-couples-golf-league",
+          "title": "Couples Golf League",
+          "text": "Couples Golf League will be starting November 5th. Couples League needs Hosting Volunteers.",
+          "page": "2026-10-20-couples-golf-league-notice.html",
+          "source": "Palm Hill Webmaster notice, Oct 20",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-04",
+          "id": "2026-10-04-calendar-new-look",
+          "title": "Palm Hill Calendar Has a New Look",
+          "text": "The club says its new calendar now reflects the booking system. After signing in, residents can use Upcoming, Month, or Week views, search activities, and tap an item for its time, room, and contact details.",
+          "source": "Communications Committee announcement, Sep 30",
+          "issues": [
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-10-04",
+          "id": "2026-10-04-largo-library-outreach",
+          "title": "Largo Library Outreach: Home Delivery",
+          "text": "Residents who cannot get to the library may be eligible for delivery and pickup of library books. For details, call the Largo Public Library Outreach Liaison at 727-587-6715, extension 2560.",
+          "source": "Palm Hill Webmaster notice, Oct 1",
+          "issues": [
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-10-04",
+          "id": "2026-10-04-october-mowing",
+          "title": "Oct Mowing Dates",
+          "text": "BrightView reported tentative resident mowing dates of Tuesday, Oct 13 and Tuesday, Oct 27. The schedule may change.",
+          "source": "Resource Property Management message relaying BrightView, Sep 29",
+          "issues": [
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-09-27",
+          "id": "2026-09-27-block-captain-nov-dec",
+          "title": "Block Captain Needed for Nov & Dec",
+          "text": "A volunteer is needed to deliver LINK booklets on Palm Forest 13–16, 41–49, 51 and 67–68. Call or text Cindy Peitz at 314-359-1953 or email CSP194@yahoo.com.",
+          "source": "Palm Hill Webmaster notice, Sep 25",
+          "issues": [
+            "2026-09-27",
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-09-27",
+          "id": "2026-09-27-early-election-volunteers",
+          "title": "Early Election Volunteers Needed",
+          "text": "Paid volunteers are needed for six-hour early-election shifts ahead of the Nov 3 election. Call 727-464-6110 for information.",
+          "source": "Palm Hill Webmaster notice, Sep 25",
+          "issues": [
+            "2026-09-27",
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-09-27",
+          "id": "2026-09-27-lost-cat",
+          "title": "Lost Cat",
+          "text": "A gray cat wearing a blue collar and bell was seen between 63 and 65 Pindo Palm W. If you have lost a cat, please check that area.",
+          "source": "Palm Hill Webmaster email",
+          "issues": [
+            "2026-09-27"
+          ]
+        },
+        {
+          "date": "2026-09-13",
+          "title": "Taco Dinner Tickets Available",
+          "page": "2026-09-25-taco-dinner-tickets-available.html",
+          "issues": [
+            "2026-09-13",
+            "2026-09-21"
+          ]
+        },
+        {
+          "date": "2026-09-13",
+          "title": "Road Closure — Fern Street",
+          "page": "2026-09-09-road-closure.html",
+          "issues": [
+            "2026-09-13",
+            "2026-09-21"
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "title": "RPM Offices Closed — Labor Day",
+          "page": "2026-09-07-rpm-offices-closed-in-observance-of-labor-day.html",
+          "issues": [
+            "2026-08-30",
+            "2026-09-08"
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "id": "2026-09-08-helping-hands-tv",
+          "title": "Helping Hands: Temporary TV Assistance Needed",
+          "text": "Temporary early-evening help is needed 4–5 times a week through Oct 18 to turn on a resident’s TV. (The rest of this notice, including the contact, was shortened in the newsletter and its detail page was never published.)",
+          "source": "Newsletter of Sep 8",
+          "issues": [
+            "2026-08-30",
+            "2026-09-08"
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "title": "Block Captain Needed — Thatch Way",
+          "page": "2026-08-13-block-captain-is-needed.html",
+          "issues": [
+            "2026-08-17",
+            "2026-08-24",
+            "2026-08-30",
+            "2026-09-08"
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "title": "Bingo Volunteers Needed",
+          "page": "2026-08-10-bingo-volunteers-needed.html",
+          "issues": [
+            "2026-08-17",
+            "2026-08-24",
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13"
+          ]
+        },
+        {
+          "date": "2026-09-07",
+          "title": "Holiday Weekend Schedule",
+          "page": "2026-09-07-holiday-weekend-schedule.html",
+          "issues": [
+            "2026-09-08"
+          ]
+        },
+        {
+          "date": "2026-07-20",
+          "title": "Message from Linda Keehl",
+          "page": "2026-07-20-message-from-linda-keehl.html",
+          "issues": [
+            "2026-07-21",
+            "2026-07-26"
+          ]
+        },
+        {
+          "date": "2026-07-18",
+          "title": "Jigsaw Puzzles",
+          "page": "2026-07-18-jigsaw-puzzles.html",
+          "issues": [
+            "2026-07-21"
+          ]
+        },
+        {
+          "date": "2026-07-16",
+          "title": "Small Medical Cooler",
+          "page": "2026-07-16-small-medical-cooler.html",
+          "issues": [
+            "2026-07-21"
+          ]
+        },
+        {
+          "date": "2026-07-06",
+          "title": "Missing Item and Pickup of Things Left",
+          "page": "2026-07-06-missing-item-and-pickup-of-things-left.html",
+          "issues": [
+            "2026-07-21",
+            "2026-08-03"
+          ]
+        },
+        {
+          "date": "2026-07-31",
+          "title": "An Evening Dinner Cruise — You’re Invited",
+          "page": "2026-07-31-you-re-invited-an-evening-dinner-cruise-aboard-the.html",
+          "issues": [
+            "2026-07-26"
+          ]
+        },
+        {
+          "date": "2026-07-27",
+          "title": "Produce Available — South Clubhouse Lobby",
+          "page": "2026-07-27-produce-available-south-clubhouse-lobby-milk-on-mo.html",
+          "issues": [
+            "2026-07-26"
+          ]
+        },
+        {
+          "date": "2026-07-31",
+          "title": "To All Residents: Coaxial Cable Service Ending",
+          "page": "2026-07-31-to-all-residents.html",
+          "issues": [
+            "2026-07-26"
+          ]
+        },
+        {
+          "date": "2026-06-28",
+          "title": "Block Captains Needed — Thatch Palm East & West",
+          "page": "2026-06-28-block-captains-for-thatch-palm-east-west-needed.html",
+          "issues": [
+            "2026-08-03"
+          ]
+        },
+        {
+          "date": "2026-07-24",
+          "title": "Spectrum Fiber Connections",
+          "page": "2026-07-24-spectrum-fiber-connections.html",
+          "issues": [
+            "2026-08-03"
+          ]
+        },
+        {
+          "date": "2026-08-07",
+          "title": "Alert for Palm Hill Residents",
+          "page": "2026-08-07-alert-for-palm-hill-residents.html",
+          "issues": [
+            "2026-08-11"
+          ]
+        },
+        {
+          "date": "2026-08-17",
+          "title": "South Clubhouse Closed for Voting",
+          "page": "2026-08-17-south-clubhouse-closed-for-voting.html",
+          "issues": [
+            "2026-08-11"
+          ]
+        },
+        {
+          "date": "2026-08-04",
+          "title": "Bring Your Clubhouse Fob",
+          "page": "2026-08-04-bring-your-clubhouse-fob.html",
+          "issues": [
+            "2026-08-11"
+          ]
+        },
+        {
+          "date": "2026-08-03",
+          "title": "Spectrum Outage — Aug 3",
+          "page": "2026-08-03-spectrum-outage-aug-3.html",
+          "issues": [
+            "2026-08-11",
+            "2026-08-17"
+          ]
+        },
+        {
+          "date": "2026-08-04",
+          "title": "Palm Hill Community Notices — Aug 2026",
+          "page": "2026-08-04-palm-hill-community-notices-august-2026.html",
+          "issues": [
+            "2026-08-17",
+            "2026-08-30"
+          ]
+        }
+      ]
+    },
+    "did-you-know": {
+      "title_band": "A",
+      "title": "Did You Know Archives",
+      "hub_label": "Did You Know Archives",
+      "prev": "Did You Know Archives →",
+      "past": "Did You Know Archives →",
+      "lead": "Helpful how-tos from past newsletters.",
+      "items": [
+        {
+          "date": "2026-12-06",
+          "id": "holiday-decorations",
+          "title": "HOLIDAY DECORATIONS",
+          "text": "Christmas period holiday decorations may be displayed only from November 15 to January 10.",
+          "page": "2026-12-06-did-you-know-holiday-decorations.html",
+          "issues": [
+            "2026-12-06"
+          ],
+          "source_label": "Home Owners of Palm Hill, Inc."
+        },
+        {
+          "date": "2026-11-22",
+          "id": "use-of-common-grounds-golf-course",
+          "title": "USE OF COMMON GROUNDS AND RECREATIONAL FACILITIES",
+          "text": "Use of the golf course is restricted to Members, lessees, or guests of either who pay greens fees.",
+          "page": "2026-11-22-did-you-know-use-of-common-grounds-golf-course.html",
+          "issues": [
+            "2026-11-22"
+          ],
+          "source_label": "Dave Bates, Board VP"
+        },
+        {
+          "date": "2026-11-15",
+          "id": "homesites-care-and-maintenance",
+          "title": "HOMESITES AND CARE & MAINTENANCE OF PREMISES",
+          "text": "All homes and homesites must be maintained in a clean, orderly, and well-kept condition.",
+          "page": "2026-11-15-did-you-know-homesites-care-and-maintenance.html",
+          "issues": [
+            "2026-11-15"
+          ],
+          "source_label": "Dave Bates, Board VP"
+        },
+        {
+          "date": "2026-11-08",
+          "id": "email-for-sunshine-directors",
+          "title": "EMAIL for SUNSHINE DIRECTORS",
+          "text": "If you know of anyone who is sick, passed away or just needs a “pick-me-up”, a card can be sent to them through the Sunshine Directors;",
+          "page": "2026-11-08-did-you-know-email-for-sunshine-directors.html",
+          "issues": [
+            "2026-11-08"
+          ],
+          "source_label": "From Barb Starkweather and Carolyn Hooper, Sunshine Directors"
+        },
+        {
+          "date": "2026-10-25",
+          "id": "assessments-due",
+          "title": "Assessments Due To The Corporation",
+          "text": "Information on home transfer fees, monthly maintenance fee due dates, and late fees.",
+          "page": "2026-10-25-did-you-know-assessments-due-to-the-corporation.html",
+          "source_label": "David Bates",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "spectrum-information",
+          "title": "Spectrum Support Phone Number",
+          "text": "SPECTRUM SUPPORT PHONE NUMBER: 877-647-7732 is the Community Solutions Line for Bulk Owners Customer Support. This phone number is setup for Communities like Palm Hill.",
+          "page": "2026-10-25-did-you-know-spectrum-information.html",
+          "issues": [
+            "2026-10-25"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "id": "spectrum-music-channels",
+          "title": "Spectrum Music Channels",
+          "text": "Did you know with our new Spectrum set up we have access to several music channels? Simply turn on your TV then select the Spectrum app.",
+          "page": "2026-10-25-did-you-know-spectrum-music-channels.html",
+          "issues": [
+            "2026-10-25"
+          ],
+          "source_label": "Tony Ciaramitaro, Chair Communications Committee"
+        },
+        {
+          "date": "2026-10-18",
+          "id": "traffic-rules",
+          "title": "Traffic Rules",
+          "text": "Information on the speed limit, stop signs, lights after dark, operators under 16, motorcycles, and golf cart registration.",
+          "page": "2026-10-18-did-you-know-traffic-rules.html",
+          "source_label": "David Bates",
+          "issues": [
+            "2026-10-18"
+          ]
+        },
+        {
+          "date": "2026-10-18",
+          "id": "facebook-residents-group",
+          "title": "Palm Hill Residents Facebook Group",
+          "text": "Did you know Palm Hill has a private, residents-only Facebook group? Park news, events and photos. Search \"Palm Hill Country Club - Residents Only Group\" on Facebook and answer all 3 questions.",
+          "external": "https://www.facebook.com/groups/720846344400510",
+          "external_label": "https://www.facebook.com/groups/720846344400510",
+          "issues": []
+        },
+        {
+          "date": "2026-10-04",
+          "title": "How to Access Board and Committee Meeting Videos",
+          "text": "Log in to the Palm Hill website, open “Committees of Palm Hill,” then choose Board Meeting Videos or Committee Meeting Videos. Contact the webmaster if you need a site account; allow time after each meeting for videos to be posted.",
+          "external": "https://palmhillnews.vercel.app/pages/archive/videos.html",
+          "external_label": "Latest Board and committee recordings →",
+          "source_label": "Palm Hill Webmaster notice, September 27",
+          "issues": [
+            "2026-10-04",
+            "2026-10-11"
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "id": "vantaca-service-request",
+          "title": "How to submit a service request in VANTACA",
+          "text": "If you notice potholes, broken gates, lights out, or irrigation issues, send the request directly through the VANTACA dashboard.",
+          "external": "https://1drv.ms/v/c/e0092a6f69ebf15a/IQBzytqUf0OISZk_4alhRSJ4AcXuMlzU2-mfo5edSJeGYxw",
+          "external_label": "Watch the three-minute tutorial video →",
+          "issues": [
+            "2026-07-21",
+            "2026-07-26",
+            "2026-08-03",
+            "2026-08-11",
+            "2026-08-17",
+            "2026-08-24",
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13",
+            "2026-09-21",
+            "2026-09-27",
+            "2026-10-04"
+          ]
+        },
+        {
+          "date": "2026-09-08",
+          "id": "zoom-how-to",
+          "title": "How to view a meeting on Zoom",
+          "text": "To watch a Palm Hill meeting from home, use the Zoom meeting link provided in the meeting notice.",
+          "external": "https://1drv.ms/v/c/e0092a6f69ebf15a/IQCBOm7PC8QQSKHU9xcxrotVAbkE0riOGGlxxQPsUnSZZ4A",
+          "external_label": "Watch the tutorial video →",
+          "issues": [
+            "2026-07-21",
+            "2026-07-26",
+            "2026-08-03",
+            "2026-08-11",
+            "2026-08-17",
+            "2026-08-24",
+            "2026-08-30",
+            "2026-09-08",
+            "2026-09-13",
+            "2026-09-21",
+            "2026-09-27",
+            "2026-10-04"
+          ]
+        }
+      ]
+    },
+    "stay-safe-online": {
+      "title": "Stay Safe Online Archives",
+      "hub_label": "Stay Safe Online Archives",
+      "prev": "Stay Safe Online Archives →",
+      "past": "Stay Safe Online Archives →",
+      "lead": "Stay Safe Online tips from past newsletters, newest first.",
+      "items": [
+        {
+          "date": "2026-12-20",
+          "title": "Stay Safe Online, Tip #1: Lock down your mobile phone number.",
+          "summary": "A scammer can ask your phone company to move your number to a phone they hold.",
+          "page": "2026-12-20-stay-safe-online-tip-1.html",
+          "listen": "2026-12-20-stay-safe-online-tip-1.html",
+          "issues": [
+            "2026-12-20"
+          ]
+        }
+      ]
+    },
+    "videos": {
+      "title": "Latest Board and Committee Meeting Videos",
+      "hub_label": "Latest Board and Committee Meeting Videos",
+      "prev": "Meeting Video Archives →",
+      "past": "Meeting Video Archives →",
+      "lead": "Newest Board and committee meeting recordings. Tap a meeting to open it in Google Drive.",
+      "snapshot": "Committees of Palm Hill Webpage",
+      "items": [
+        {
+          "group": "Buildings & Grounds Committee",
+          "date": "2026-12-09",
+          "url": "https://drive.google.com/file/d/1gVeRv4ZeJ4I9TRk87MgSvzfmh5cDs9w6/view?usp=sharing"
+        },
+        {
+          "group": "Planning & Environmental Committee",
+          "date": "2026-12-09",
+          "url": "https://drive.google.com/file/d/19KvEx91xmU7GmaNWpdYn4sKg8JLebm86/view?usp=sharing"
+        },
+        {
+          "group": "Golf Committee",
+          "date": "2026-12-08",
+          "url": "https://drive.google.com/file/d/1ETRGmVi7SMAOG1z1HjGU9bbcrWnrzLVn/view?usp=sharing"
+        },
+        {
+          "group": "Communications Committee",
+          "date": "2026-12-04",
+          "url": "https://drive.google.com/file/d/1Ema-PbRO_tMoKwMXRuISpI6ohB-3xO6u/view?usp=sharing"
+        },
+        {
+          "group": "Board Meeting",
+          "date": "2026-11-20",
+          "url": "https://drive.google.com/file/d/1TRCtlllbCWyI48W3J9_PCXLY4Gje1yQr/view?usp=sharing"
+        },
+        {
+          "group": "Finance Committee",
+          "date": "2026-11-16",
+          "url": "https://drive.google.com/file/d/1Glug0BTEAayBnuq7r_iJb6Jmte-7CwHh/view?usp=sharing"
+        },
+        {
+          "group": "Rules & Regulations Committee",
+          "date": "2026-08-10",
+          "url": "https://drive.google.com/file/d/1rXk1lDEmGtcAxA4eK7YAKTkp4elPAA8R/view?usp=sharing"
+        },
+        {
+          "group": "Real Estate Committee",
+          "date": "2026-03-31",
+          "url": "https://drive.google.com/file/d/1QPY_R4aZSbpipZLkFQqp11EXP15JGJS-/view?usp=sharing"
+        }
+      ]
+    }
   }
 }
