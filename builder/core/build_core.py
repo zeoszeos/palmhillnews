@@ -954,6 +954,57 @@ print(f"R18b summary_trim: {len(_um)} saved trim(s) not in this issue" + "".join
 for _pre, _u, _c in _um:
     if _c: _todo(f"R18b: saved trim {_pre[:60]!r} no longer matches its item ({_u}); update summary_trim.SHORT")
 s = _st.trim(s)
+# R204/R205/R206 (Steven, Dec 24 2026 12:22 PM ET, voice: "I like it. Make it so."): special series sections.
+# Content file SERIES = [dict(key, heading, intro, part, of_parts, title, teaser, source, page, date_line)]. Each series renders as
+# its OWN section directly above Community Notices with the skeleton: standard dark-green banner, short intro line, the content
+# (title row with Listen icon, date line, teaser + More -> its detail page, Source), then "<Series> Archives ->".
+# The flag registers the part in archive/archive-items.json under the series key; build_archive.js (end of build) writes the
+# series archive page and its hub tile. When the last part has run, the series is marked complete and the NEXT issue shows one
+# Community Notices fold-in row instead (R206). A Community Notices section with no rows is hidden (R104).
+import style_rules as _srS
+_SERIES = list(globals().get("SERIES") or [])
+_sp_decl = _srS.series_decl_problems(_SERIES)
+if _sp_decl: raise SystemExit("; ".join(_sp_decl))
+for _sd in _SERIES:
+    for _chg in _srS.series_register(REPO, _sd, ISSUE):
+        print("R205:", _chg)
+_FOLDS = _srS.series_foldins(REPO, ISSUE, _SERIES) if ISSUE >= _srS.SERIES_FROM else []
+if _FOLDS:
+    _cn_a, _cn_b = section_span(s, "Community Notices")
+    _cn_sec = s[_cn_a:_cn_b]
+    _t0 = _cn_sec.find('<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">')
+    assert _t0 > 0, "R206: Community Notices table not found"
+    _t0 += len('<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">')
+    if not NOTICES:
+        # the fold-in row is the only row: drop the old (possibly dropped-notice) rows
+        _t1 = _cn_sec.find("</table>", _t0)
+        _cn_sec = _cn_sec[:_t0] + _cn_sec[_t1:]
+    _cn_sec = _cn_sec[:_t0] + "".join(_srS.series_fold_row(f) for f in _FOLDS) + _cn_sec[_t0:]
+    s = s[:_cn_a] + _cn_sec + s[_cn_b:]
+    print("R206: completed series folded into Community Notices:", [f["heading"] for f in _FOLDS])
+if ISSUE >= _srS.SERIES_FROM and not NOTICES and not _FOLDS and ">Community Notices</span>" in s:
+    _cn_a, _cn_b = section_span(s, "Community Notices")
+    s = s[:_cn_a] + s[_cn_b:]
+    print("R104 hidden section: Community Notices (no rows this issue)")
+if _SERIES:
+    # R205: write the series archive page + hub tile now, so the R205 guard in run_checks (before the end-of-build archive refresh) sees them.
+    import subprocess as _spS
+    _baS = _spS.run(["node", "scripts/build_archive.js"], cwd=str(REPO), capture_output=True, text=True)
+    assert _baS.returncode == 0, "R205: build_archive.js failed: " + (_baS.stderr or "")[-400:]
+for _sd in reversed(_SERIES):
+    _pgS = PAGES / _sd["page"]
+    assert _pgS.exists(), f"R205: series detail page {_sd['page']} missing (declare it in WM_COPIES or supply it)"
+    _secS = _srS.series_section(_sd)
+    if ">Community Notices</span>" in s:
+        _aS, _bS = section_span(s, "Community Notices")
+    else:
+        _hS = s.find(">Weekly Manager Update</span>"); assert _hS > 0, "R204: neither Community Notices nor Weekly Manager Update found"
+        _aS = max(s.rfind('<div class="canonical-section">', 0, _hS), s.rfind('<div class="section04">', 0, _hS))
+    s = s[:_aS] + _secS + s[_aS:]
+    print(f"R204: series section {_sd['heading']!r} (part {_sd['part']} of {_sd['of_parts']}) placed above Community Notices")
+if _SERIES or _FOLDS or ISSUE >= _srS.SERIES_FROM:
+    _pS = _srS.series_problems(ISSUE, s, _SERIES, None, "build")
+    if _pS: raise SystemExit("; ".join(_pS))
 # R156 (Steven, Dec 1 2026 11:05 PM ET, voice): the content file's PRESIDENT dict = the From the Board President item shown again as a summary
 # of the existing October message (teaser in Henry's words, R131 icon). Applied after the saved trims; a guard stops the build on any miss.
 if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in (globals().get("HIDE_SECTIONS") or {}):

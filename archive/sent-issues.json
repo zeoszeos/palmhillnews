@@ -18,6 +18,22 @@
       "sha256": "54ade17ac78ae2d7837af33e6c2bc8f61abe9f30a94d2fda12183a60e6a75b8a"
     },
     {
+      "date": "2026-12-13",
+      "volume": 1,
+      "number": 22,
+      "label": "Week of Dec 13, 2026",
+      "sent": "2026-12-12T20:00:00-05:00",
+      "file_dated": "2026-12-11T19:22:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (43,686 bytes), the Dec 11 pre-fix build (masthead 7:22 PM, Calendar check December 11, 7:22 PM; main e9c74024 after PRs #200/#201, approved-look backup D:\\PHNEWS\\dec13-final-20261212, byte-identical) queued in MyNetWire as Batch 1181134 once to Active All Users (1,378 recipients), sent Saturday, Dec 12, 2026 at 8:00 PM ET (arrived in gotwicz at 8:01 PM ET). Drafts 228353 and 228365 were not sent.",
+      "nas": "02-Issues/2026-12/2026-12-13/sent-final/PHNEWS-2026-12-13-FINAL.html",
+      "as_sent_path": "archive/sent-final/2026-12-13/PHNEWS-2026-12-13-SEND.html",
+      "status": "shipped",
+      "archive_page": "pages/archive/issues/2026-12-13.html",
+      "bytes": 43686,
+      "sha256": "edc8ac9e6a77b6d57c6858f9df577789eb7b11daa95a41f39dd61dc850e43486"
+    },
+    {
       "date": "2026-12-06",
       "volume": 1,
       "number": 21,

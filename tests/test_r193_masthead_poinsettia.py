@@ -31,7 +31,7 @@ RED = "Merry Christmas and Happy Holidays"
 
 def test_dec20_keeps_the_gold_bar_and_adds_a_red_greeting_row():
     assert sr.masthead_theme("2026-12-20")["id"] == "christmas-2026"
-    assert sr.masthead_theme("2026-12-27")["greeting"] == RED
+    assert sr.masthead_theme("2026-12-27")["greeting"] == "Happy New Year 2027"  # R193 New Year theme (Steven, Dec 18 2026)
     out = sr.apply_masthead_theme(BANNER, "2026-12-20")
     assert out.count(sr.MASTHEAD_POINSETTIA_LEFT) == 1
     assert out.count(sr.MASTHEAD_POINSETTIA_RIGHT) == 1

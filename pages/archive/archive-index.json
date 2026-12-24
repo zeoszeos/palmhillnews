@@ -6,6 +6,28 @@
   "archive_main": "https://palmhillnews.vercel.app/pages/archive/main.html",
   "issues": [
     {
+      "date": "2026-12-20",
+      "volume": 1,
+      "number": 23,
+      "issue_number": "Vol. 1, No. 23",
+      "label": "Week of Dec 20, 2026",
+      "sent": "2026-12-20T03:00:00-05:00",
+      "file_dated": "2026-12-19T23:30:00-05:00",
+      "format": "Email newsletter",
+      "url": "https://palmhillnews.vercel.app/pages/archive/issues/2026-12-20.html"
+    },
+    {
+      "date": "2026-12-13",
+      "volume": 1,
+      "number": 22,
+      "issue_number": "Vol. 1, No. 22",
+      "label": "Week of Dec 13, 2026",
+      "sent": "2026-12-12T20:00:00-05:00",
+      "file_dated": "2026-12-11T19:22:00-05:00",
+      "format": "Email newsletter",
+      "url": "https://palmhillnews.vercel.app/pages/archive/issues/2026-12-13.html"
+    },
+    {
       "date": "2026-12-06",
       "volume": 1,
       "number": 21,
@@ -332,6 +354,15 @@
           "listen_url": "https://palmhillnews.vercel.app/pages/2026-06-listen-palm-hill-bandits-by-dawns-early-light.html",
           "issues": [
             "2026-12-20"
+          ]
+        },
+        {
+          "date": "2026-04-01",
+          "title": "New Quilt Club Offers Friendship and Learning",
+          "url": "https://palmhillnews.vercel.app/pages/2026-04-new-quilt-club-offers-friendship-and-learning.html",
+          "listen_url": "https://palmhillnews.vercel.app/pages/2026-04-listen-new-quilt-club-offers-friendship-and-learning.html",
+          "issues": [
+            "2026-12-27"
           ]
         },
         {
@@ -1951,6 +1982,23 @@
           "listen_url": "https://palmhillnews.vercel.app/pages/2026-12-20-stay-safe-online-tip-1.html",
           "issues": [
             "2026-12-20"
+          ]
+        }
+      ]
+    },
+    "how-palm-hill-elects-its-board": {
+      "title": "How Palm Hill Elects Its Board Archives",
+      "url": "https://palmhillnews.vercel.app/pages/archive/how-palm-hill-elects-its-board.html",
+      "email_link_label": "How Palm Hill Elects Its Board Archives →",
+      "page_link_label": "How Palm Hill Elects Its Board Archives →",
+      "items": [
+        {
+          "date": "2026-12-27",
+          "title": "How Palm Hill Elects Its Board, Part 1 of 3: Who can run, and how they get on the ballot",
+          "url": "https://palmhillnews.vercel.app/pages/2026-12-24-how-palm-hill-elects-its-board-part-1-notice.html",
+          "listen_url": "https://palmhillnews.vercel.app/pages/2026-12-24-how-palm-hill-elects-its-board-part-1-notice.html",
+          "issues": [
+            "2026-12-27"
           ]
         }
       ]

@@ -48,10 +48,10 @@ def test_dec20_preview_in_repo_carries_the_egg():
 
 
 def test_dec27_and_other_themes_do_not_get_the_lights_link():
-    assert sr.masthead_theme("2026-12-27")["id"] == "christmas-2026"
+    assert sr.masthead_theme("2026-12-27")["id"] == "new-year-2027"  # R193 New Year theme (Steven, Dec 18 2026)
     dec27 = sr.apply_masthead_theme(BANNER, "2026-12-27")
     assert URL not in dec27 and TIP not in dec27 and "<a " not in dec27
-    assert RED in dec27
+    assert "Happy New Year 2027" in dec27 and RED not in dec27
     assert sr.masthead_theme_problems(dec27, "2026-12-27") == []
     # re-theming an egg page for Dec 27 removes the links again
     egg = sr.apply_masthead_theme(BANNER, "2026-12-20")

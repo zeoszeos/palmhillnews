@@ -9,6 +9,8 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # Dec 27: Tony's election series intro + Part 1; teaser = Tony's opening sentence, More -> the copied email (R23/R47)
+ ('Every January we elect neighbors to the HOPH Board of Directors, and this year&#x27;s election is Wednesday, January 20.', 'Every January we elect neighbors to the HOPH Board of Directors, and this year&#x27;s election is Wednesday, January 20.', B + '2026-12-24-how-palm-hill-elects-its-board-part-1-notice.html'),
  # Saturday late items (Steven, Dec 19 2026): Candidate Information Sheets and Annual Membership Meeting second notice; source wording, More → the copied email
  # R199 (Steven, Dec 19 2026 8:32 PM ET, phone: "Try and squeeze all the candidates names on the main page"): all six names, as listed in the Website Administrator notice
  ('Here are your Candidate Information Sheets. Get to know them!', 'Here are your Candidate Information Sheets. Get to know them! Philip Bloom, Carmen Foti, Theresa MacGilvray, Lisa McClure, Gordon Sanford, Charles Silcox.', B + '2026-12-19-candidate-information-sheets-2027-notice.html', ("2026-12-20",)),
