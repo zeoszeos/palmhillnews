@@ -65,11 +65,9 @@ elif C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board Pr
     ORDER.remove("From the Board President")
     ORDER.insert(ORDER.index("Committee Chair Reports") + 1, "From the Board President")
 # R204 (Steven, Dec 24 2026 12:22 PM ET, voice: "I like it. Make it so."): special series sections sit directly above
-# Community Notices (L03, generic). A Community Notices section with no rows is hidden (R104).
+# Community Notices (L03, generic). A Community Notices section with no rows keeps its heading (R207, Dec 24 2026).
 _SER = list(getattr(C, "SERIES", None) or [])
 ORDER = _sr83.series_order(ORDER, _SER)
-if not (lc.NOTICES_EXPECTED or []) and "Community Notices" in ORDER and ">Community Notices</span>" not in page:
-    ORDER.remove("Community Notices")
 L.ok("L03", got == ORDER, f"section order {got}")
 for bad in ("Block Captain", "Test Meeting", "Private Event", "Real Estate Committee Report", "Rules and Regulations Committee Report"):
     L.ok("L04", bad not in page, f'"{bad}" absent')
@@ -1112,6 +1110,22 @@ if C.ISSUE >= getattr(_sr83, "SERIES_FROM", "2026-12-27"):
         L.ok("R204", not [x for x in _pS if x.startswith("R204")], f"{_nS}: special series sections follow the skeleton (own section above Community Notices, intro, content, series Archives link)" + (f" {_pS}" if _pS else ""))
         L.ok("R205", not [x for x in _pS if x.startswith("R205")], f"{_nS}: SERIES flag registered the part; series archive page and hub tile exist" + (f" {_pS}" if _pS else ""))
         L.ok("R206", not [x for x in _pS if x.startswith("R206")], f"{_nS}: completed series fold into Community Notices on the next issue only" + (f" {_pS}" if _pS else ""))
+
+# R207/R208 (Steven, Dec 24 2026 2:33-2:36 PM ET, voice): Community Notices heading always visible ("No notices this week." +
+# Notice Archives link when empty); special series sections have no permanent placeholder.
+if C.ISSUE >= getattr(_sr83, "R207_FROM", "2026-12-27"):
+    _repo7 = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    for _n7, _x7 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p207 = _sr83.notices_always_visible_problems(C.ISSUE, _x7, lc.NOTICES_EXPECTED, label=_n7)
+        L.ok("R207", not _p207, f"{_n7}: Community Notices heading always shown; empty = 'No notices this week.' + Notice Archives link" + (f" {_p207}" if _p207 else ""))
+        _p208 = _sr83.series_no_placeholder_problems(C.ISSUE, _x7, _SER, _repo7, label=_n7)
+        L.ok("R208", not _p208, f"{_n7}: no series heading or placeholder when no series part runs" + (f" {_p208}" if _p208 else ""))
+
+# R209 (Steven, Dec 24 2026 2:53 PM ET, voice: "let's make that a rule."): Series archive lifecycle -- no Community Notices
+# archive entry for a series during its run; exactly one entry linking to the series archive page after the run ends.
+if C.ISSUE >= getattr(_sr83, "SERIES_FROM", "2026-12-27"):
+    _p209 = _sr83.series_archive_lifecycle_problems(Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)), C.ISSUE)
+    L.ok("R209", not _p209, "series archive lifecycle: parts only in the series archive during the run; one Community Notices archive entry linking the series page after it ends" + (f" {_p209}" if _p209 else ""))
 
 # R198 (Steven, Dec 19 2026): Stay Safe Online section (after Community Stories, just above the Residents Reference Guide; hidden
 # when no tip) and the permanent Stay Safe Online link in Helpful Webpages.

@@ -65,7 +65,7 @@ def test_r204_dec27_preview_has_series_section_not_in_notices():
     pv = ROOT / "pages/previews/2026-12-27/PHNEWS-2026-12-27-preview.html"
     s = pv.read_text(encoding="utf-8")
     assert s.count('class="canonical-section ph-series-section"') == 1
-    assert ">Community Notices</span>" not in s  # no rows on Dec 27 -> hidden (R104)
+    assert ">Community Notices</span>" in s  # no rows on Dec 27 -> heading kept with placeholder (R207, supersedes the R204 hide)
     assert "ph-election-series" not in s  # ad-hoc R204 code removed
 
 

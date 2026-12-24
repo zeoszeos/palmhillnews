@@ -8,9 +8,7 @@ import summary_trim as _st
 
 def section(s):
     h = s.find(">Community Notices</span>")
-    if h < 0:
-        return ""   # R104 (Steven Nov 1 2026 11:55 AM): Community Notices with no rows is hidden, so there is no section to check
-    assert h > 0, "R60: Community Notices section not found"
+    assert h > 0, "R60/R207: Community Notices section not found (its heading is always shown, R207)"
     e = min([x for x in (s.find('<div class="canonical-section">', h + 1), s.find('<div class="section04">', h + 1)) if x > 0] or [len(s)])
     return s[h:e]
 
