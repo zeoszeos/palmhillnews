@@ -293,6 +293,8 @@ function sectionPage(k) {
       ? `<span class="ph-row-title">${esc(it.title)}</span>`
       : it.page
       ? `<a class="ph-row-title" href="${pageUrl(it.page)}">${esc(it.title)} →</a>`
+      : it.series_archive
+      ? `<a class="ph-row-title" href="${esc(it.series_archive)}">${esc(it.title)} →</a>`  // R209: the one Community Notices archive entry of a finished series links to its series archive page
       : `<span class="ph-row-title">${esc(it.title)}</span>`;
     // clean_listen archive rows (President's Message, Community Stories): speaker + Listen on the TITLE line,
     // right-justified, same font size as .ph-row-title (15px bold). Date/byline stay on the meta line below.

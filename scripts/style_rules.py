@@ -5527,3 +5527,172 @@ def series_order(order, series, foldins=()):
         i = order.index("Community Notices") if "Community Notices" in order else (order.index("Weekly Manager Update") if "Weekly Manager Update" in order else len(order))
         order.insert(i, hh)
     return order
+
+
+# ---------------------------------------------------------------------------
+# R207/R208 (Steven, Dec 24 2026 2:33-2:36 PM ET, voice: "I think it should have, show with a link to the archives. 'Cause ...
+# the archives aren't available unless we have a link on the main page to them."; relayed confirmation: "Correct. Locking that in.").
+# R207: the Community Notices heading is always visible; with no rows the body is "No notices this week." + the Notice Archives link,
+# styled exactly like the R104b Chair Reports placeholder.
+# R208: special series sections get no permanent placeholder; they show only while a part runs, then fold into Community Notices (R206).
+# ---------------------------------------------------------------------------
+R207_FROM = "2026-12-27"
+NOTICES_NONE = "No notices this week."
+NOTICES_ARCHIVE_LABEL = "Notice Archives \u2192"  # R41 label used by archive-items.json community-notices prev/past
+NOTICES_ARCHIVE_URL = "https://palmhillnews.vercel.app/pages/archive/community-notices.html"
+R207_TABLE = '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">'
+
+
+def notices_empty_section_body(arch_base, green, row_bg="#FFFFFF"):
+    """R207: Community Notices body when the issue has no notice rows (same markup as the R104b chair placeholder)."""
+    return (R207_TABLE
+            + f'<tr style="background:{row_bg};page-break-inside:avoid;break-inside:avoid;"><td style="padding:10px 10px;border-bottom:1px solid #ddd;">'
+            + f'<div class="ph-notices-none" style="font-size:15px;color:#333333;">{NOTICES_NONE}</div></td></tr>'
+            + f'<tr><td style="padding:6px 8px;font-size:14px;"><a href="{arch_base}community-notices.html" style="color:{green};">{NOTICES_ARCHIVE_LABEL}</a></td></tr>'
+            + '</table></div>')
+
+
+def _r207_notices_section(h):
+    a = h.find(">Community Notices</span>")
+    if a < 0:
+        return None
+    start = max(h.rfind('<div class="canonical-section', 0, a), 0)
+    ends = [x for x in (h.find('<div class="canonical-section', a), h.find('<div class="section04">', a)) if x > 0]
+    return h[start:min(ends) if ends else len(h)]
+
+
+def notices_always_visible_problems(issue, html, notices_expected, label=""):
+    """R207 guard: the Community Notices heading is always present from R207_FROM; with no rows (locked list empty) the
+    placeholder line and the Notice Archives link are present; with rows the placeholder is absent."""
+    if not issue or issue < R207_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    h = html or ""
+    hits = []
+    sec = _r207_notices_section(h)
+    if sec is None:
+        return [f"R207: Community Notices heading missing (it is always shown){where}"]
+    _before = sec.split(">Community Notices</span>")[0]
+    _banner = _before[_before.rfind('<div class="section-title"'):] if '<div class="section-title"' in _before else ""
+    if "background:#2D5016" not in _banner:
+        hits.append(f"R207: Community Notices heading is not the usual dark-green section header{where}")
+    if not (notices_expected or []):
+        if NOTICES_NONE not in sec:
+            hits.append(f"R207: empty Community Notices has no '{NOTICES_NONE}' line{where}")
+        if NOTICES_ARCHIVE_URL not in sec or NOTICES_ARCHIVE_LABEL not in sec:
+            hits.append(f"R207: empty Community Notices has no '{NOTICES_ARCHIVE_LABEL}' link to {NOTICES_ARCHIVE_URL}{where}")
+        if NOTICES_NONE in sec and NOTICES_ARCHIVE_URL in sec and sec.find(NOTICES_NONE) > sec.find(NOTICES_ARCHIVE_URL):
+            hits.append(f"R207: the Notice Archives link must follow the '{NOTICES_NONE}' line{where}")
+    elif NOTICES_NONE in sec:
+        hits.append(f"R207: '{NOTICES_NONE}' shown while Community Notices has rows{where}")
+    return hits
+
+
+def series_no_placeholder_problems(issue, html, series, repo=None, label=""):
+    """R208 guard: a series heading appears only on an issue that runs one of its parts (declared in SERIES). No empty standing
+    slot, placeholder line or heading is kept for a series when no part is running."""
+    if not issue or issue < SERIES_FROM:
+        return []
+    where = f" in {label}" if label else ""
+    h = html or ""
+    from html import escape as _e
+    heads = [m.group(1) for m in re.finditer(r'<span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;">([^<]+)</span>', h)]
+    running = {_e(sd.get("heading", "")) for sd in (series or [])}
+    known = {}
+    if repo:
+        for k, sec in series_registry(repo).items():
+            known[_e(sec.get("heading", ""))] = k
+    for sd in series or []:
+        known.setdefault(_e(sd.get("heading", "")), sd.get("key"))
+    hits = []
+    for hh in known:
+        if not hh:
+            continue
+        if hh in heads and hh not in running:
+            hits.append(f"R208: series heading {hh!r} shown although no part runs this issue (no standing series slot){where}")
+        if hh in running and heads.count(hh) != 1:
+            hits.append(f"R208: series heading {hh!r} appears {heads.count(hh)} times{where}")
+    for m in re.finditer(r'class="canonical-section ph-series-section" data-series="([^"]+)"', h):
+        key = m.group(1)
+        if key not in {sd.get("key") for sd in (series or [])}:
+            hits.append(f"R208: series section {key!r} rendered without a part this issue{where}")
+    if "ph-series-none" in h or "No series this week" in h:
+        hits.append(f"R208: a series placeholder is shown{where}")
+    return hits
+
+
+# ---------------------------------------------------------------------------
+# R209 (Steven, Dec 24 2026 2:53 PM ET, voice: "let's make that a rule."): Series archive lifecycle.
+# (1) own series archive page, parts appended (R205); (2) own main-page section while running (R204);
+# (3) no Community Notices archive entry during the run; once the final part has published and the series section has left the
+#     main page (the following week, the R206 fold-in issue), exactly ONE Community Notices archive entry for the series;
+# (4) that entry links to the series archive page; parts are never copied into the Community Notices archive.
+# R206 keeps its one-issue main-page row ("All N parts are in the archive"); R209 governs the archive entry.
+# Stay Safe Online (R198) is not in scope.
+# ---------------------------------------------------------------------------
+def series_notices_archive_row(key, sec):
+    """R209: the single Community Notices archive entry for a finished series; its title links to the series archive page."""
+    heading = sec.get("heading") or key
+    return {"date": sec["fold_in_issue"], "id": f"series-{key}", "title": heading,
+            "text": series_fold_text(sec.get("of_parts")), "series_archive": series_archive_url(key),
+            "issues": [sec["fold_in_issue"]]}
+
+
+def series_archive_lifecycle_sync(repo, issue):
+    """R209: add the one Community Notices archive entry for each finished series once this issue reaches its fold-in issue
+    (idempotent). Removes nothing. Returns changes."""
+    import sys as _sys
+    _sys.path.insert(0, str(_Path(repo) / "scripts"))
+    import archive_items as _aj
+    changes = []
+    for key, sec in series_registry(repo).items():
+        if not sec.get("fold_in_issue") or issue < sec["fold_in_issue"]:
+            continue
+        t, d = _aj.load(repo)
+        row = series_notices_archive_row(key, sec)
+        if any(it.get("id") == row["id"] for it in d["sections"]["community-notices"]["items"]):
+            continue
+        _aj.add_rows(repo, "community-notices", [row], key="id")
+        changes.append(f"R209: added the Community Notices archive entry for finished series {key}")
+    return changes
+
+
+def series_archive_lifecycle_problems(repo, issue):
+    """R209 guard on the archive data and pages."""
+    rp = _Path(repo)
+    d = _json.loads((rp / "archive" / "archive-items.json").read_text(encoding="utf-8"))
+    cn_items = d["sections"]["community-notices"]["items"]
+    cn_html_p = rp / "pages" / "archive" / "community-notices.html"
+    cn_html = cn_html_p.read_text(encoding="utf-8") if cn_html_p.exists() else ""
+    hits = []
+    for key, sec in _series_sections(d).items():
+        heading = sec.get("heading") or key
+        parts = {it.get("page") for it in sec.get("items", []) if it.get("page")}
+        entries = [it for it in cn_items if it.get("id") == f"series-{key}" or it.get("series_archive") == series_archive_url(key)]
+        copied = [it for it in cn_items if it.get("page") in parts or (it.get("title") == heading and not it.get("series_archive"))]
+        ended = bool(sec.get("fold_in_issue")) and issue >= sec["fold_in_issue"]
+        surl = series_archive_url(key)
+        if copied:
+            hits.append(f"R209: series {heading!r} parts/entries copied into the Community Notices archive: {[c.get('title') for c in copied]}")
+        if not ended:
+            if entries:
+                hits.append(f"R209: series {heading!r} has a Community Notices archive entry while it is still running")
+            if surl in cn_html or f'id="series-{key}"' in cn_html:
+                hits.append(f"R209: community-notices.html links to or lists the running series {heading!r}")
+            sp = rp / "pages" / "archive" / f"{key}.html"
+            if sec.get("items") and not sp.exists():
+                hits.append(f"R209: series archive page pages/archive/{key}.html missing")
+            elif sp.exists():
+                st = sp.read_text(encoding="utf-8")
+                for pg in parts:
+                    if pg not in st:
+                        hits.append(f"R209: part {pg} missing from the series archive page {key}.html")
+        else:
+            if len(entries) != 1:
+                hits.append(f"R209: finished series {heading!r} must have exactly one Community Notices archive entry (found {len(entries)})")
+            elif entries[0].get("series_archive") != surl:
+                hits.append(f"R209: the Community Notices archive entry for {heading!r} does not link to {surl}")
+            n = cn_html.count(f'href="{surl}"')
+            if n != 1:
+                hits.append(f"R209: community-notices.html links to {surl} {n} times (expected exactly one)")
+    return hits

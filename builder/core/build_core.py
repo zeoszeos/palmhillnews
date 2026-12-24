@@ -960,7 +960,7 @@ s = _st.trim(s)
 # (title row with Listen icon, date line, teaser + More -> its detail page, Source), then "<Series> Archives ->".
 # The flag registers the part in archive/archive-items.json under the series key; build_archive.js (end of build) writes the
 # series archive page and its hub tile. When the last part has run, the series is marked complete and the NEXT issue shows one
-# Community Notices fold-in row instead (R206). A Community Notices section with no rows is hidden (R104).
+# Community Notices fold-in row instead (R206). A Community Notices section with no rows keeps its heading (R207).
 import style_rules as _srS
 _SERIES = list(globals().get("SERIES") or [])
 _sp_decl = _srS.series_decl_problems(_SERIES)
@@ -982,10 +982,22 @@ if _FOLDS:
     _cn_sec = _cn_sec[:_t0] + "".join(_srS.series_fold_row(f) for f in _FOLDS) + _cn_sec[_t0:]
     s = s[:_cn_a] + _cn_sec + s[_cn_b:]
     print("R206: completed series folded into Community Notices:", [f["heading"] for f in _FOLDS])
-if ISSUE >= _srS.SERIES_FROM and not NOTICES and not _FOLDS and ">Community Notices</span>" in s:
+# R207 (Steven, Dec 24 2026 2:33-2:36 PM ET, voice: "I think it should have, show with a link to the archives."; "Correct. Locking
+# that in."): the Community Notices heading is ALWAYS visible. With no notice rows (and no R206 fold-in row) the section keeps its
+# heading and shows the one line "No notices this week." plus the Notice Archives link, styled exactly like the R104b Chair
+# Reports placeholder. It replaces the Dec 24 R204 behaviour that hid an empty Community Notices section.
+if ISSUE >= _srS.R207_FROM and not NOTICES and not _FOLDS and ">Community Notices</span>" in s:
     _cn_a, _cn_b = section_span(s, "Community Notices")
-    s = s[:_cn_a] + s[_cn_b:]
-    print("R104 hidden section: Community Notices (no rows this issue)")
+    _cn_sec = s[_cn_a:_cn_b]
+    _t0 = _cn_sec.find(_srS.R207_TABLE)
+    assert _t0 > 0, "R207: Community Notices table not found"
+    _cn_sec = _cn_sec[:_t0] + _srS.notices_empty_section_body(ARCH, G, bg(0))
+    s = s[:_cn_a] + _cn_sec + s[_cn_b:]
+    print("R207: Community Notices kept with 'No notices this week.' and the Notice Archives link (no rows this issue)")
+if ISSUE >= _srS.SERIES_FROM:
+    # R209: a finished series gets its ONE Community Notices archive entry once its fold-in issue is reached.
+    for _chg9 in _srS.series_archive_lifecycle_sync(REPO, ISSUE):
+        print(_chg9)
 if _SERIES:
     # R205: write the series archive page + hub tile now, so the R205 guard in run_checks (before the end-of-build archive refresh) sees them.
     import subprocess as _spS
