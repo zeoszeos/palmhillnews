@@ -64,6 +64,12 @@ if _sr83.president_leads(C.ISSUE) and "From the Board President" in ORDER:
 elif C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in ORDER and "Committee Chair Reports" in ORDER:
     ORDER.remove("From the Board President")
     ORDER.insert(ORDER.index("Committee Chair Reports") + 1, "From the Board President")
+# R204 (Steven, Dec 24 2026 12:22 PM ET, voice: "I like it. Make it so."): special series sections sit directly above
+# Community Notices (L03, generic). A Community Notices section with no rows is hidden (R104).
+_SER = list(getattr(C, "SERIES", None) or [])
+ORDER = _sr83.series_order(ORDER, _SER)
+if not (lc.NOTICES_EXPECTED or []) and "Community Notices" in ORDER and ">Community Notices</span>" not in page:
+    ORDER.remove("Community Notices")
 L.ok("L03", got == ORDER, f"section order {got}")
 for bad in ("Block Captain", "Test Meeting", "Private Event", "Real Estate Committee Report", "Rules and Regulations Committee Report"):
     L.ok("L04", bad not in page, f'"{bad}" absent')
@@ -1096,6 +1102,16 @@ if C.ISSUE == getattr(_sr83, "R199_ISSUE", "2026-12-20"):
     for _n199, _x199 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p199 = _sr83.r199_problems(_repo199, _x199, C.ISSUE)
         L.ok("R199", not _p199, f"{_n199}: 2027 Candidate Information Sheets entry names all six candidates (notice spelling) with More →" + (f" {_p199}" if _p199 else ""))
+
+# R204/R205/R206 (Steven, Dec 24 2026 12:22 PM ET, voice: "I like it. Make it so."): special series sections -- skeleton
+# (R204), SERIES flag + series archive page/hub tile (R205), completion fold-in into Community Notices (R206).
+if C.ISSUE >= getattr(_sr83, "SERIES_FROM", "2026-12-27"):
+    _repoS = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    for _nS, _xS in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _pS = _sr83.series_problems(C.ISSUE, _xS, _SER, _repoS, label=_nS)
+        L.ok("R204", not [x for x in _pS if x.startswith("R204")], f"{_nS}: special series sections follow the skeleton (own section above Community Notices, intro, content, series Archives link)" + (f" {_pS}" if _pS else ""))
+        L.ok("R205", not [x for x in _pS if x.startswith("R205")], f"{_nS}: SERIES flag registered the part; series archive page and hub tile exist" + (f" {_pS}" if _pS else ""))
+        L.ok("R206", not [x for x in _pS if x.startswith("R206")], f"{_nS}: completed series fold into Community Notices on the next issue only" + (f" {_pS}" if _pS else ""))
 
 # R198 (Steven, Dec 19 2026): Stay Safe Online section (after Community Stories, just above the Residents Reference Guide; hidden
 # when no tip) and the permanent Stay Safe Online link in Helpful Webpages.

@@ -1393,7 +1393,7 @@ def masthead_single_paint_problems(html):
 # and does not rewrite HTML, so already-sent issues stay byte for byte.
 # Add a future celebration by appending a dict to MASTHEAD_THEMES
 # (from/through and/or issues, images, greeting, optional greeting_color).
-# Christmas 2026 (Dec 20 through Dec 27): identical poinsettias. The right
+# Christmas 2026 (Dec 20; Dec 27 uses new-year-2027): identical poinsettias. The right
 # file is a horizontal flip of the left file (Outlook and Gmail often strip
 # CSS scaleX). Greeting: "Merry Christmas and Happy Holidays" in #9B1B1B.
 # ---------------------------------------------------------------------------
@@ -1401,6 +1401,8 @@ MASTHEAD_SIDE_BASE = "https://palmhillnews.vercel.app/assets/images/phnews/v2/"
 MASTHEAD_PALM_FILE = "masthead-palm-hd-320x334-v1.png"
 MASTHEAD_POINSETTIA_LEFT = "masthead-poinsettia-hd-320x334-v1.png"
 MASTHEAD_POINSETTIA_RIGHT = "masthead-poinsettia-hd-320x334-v1-mirror.png"
+MASTHEAD_FIREWORK_LEFT = "masthead-fw-willow-white-hd-320x334-v1.png"
+MASTHEAD_FIREWORK_RIGHT = "masthead-fw-willow-white-hd-320x334-v1-mirror.png"
 MASTHEAD_STANDARD_GREETING = (
     "A look at upcoming events, meetings, maintenance notices, useful resources and helpful links"
 )
@@ -1419,7 +1421,7 @@ MASTHEAD_THEMES = (
     {
         "id": "christmas-2026",
         "from": "2026-12-20",
-        "through": "2026-12-27",
+        "through": "2026-12-20",  # Dec 27 moves to new-year-2027 (Steven, Dec 18 2026: Style 5W)
         "issues": (),
         "left": MASTHEAD_POINSETTIA_LEFT,
         "right": MASTHEAD_POINSETTIA_RIGHT,
@@ -1434,6 +1436,20 @@ MASTHEAD_THEMES = (
             "href": "https://holidaylightcontest.com/pinellas-county-christmas-lights-map-and-driving-routes/",
             "title": "Pinellas County Christmas Lights Driving Routes",
         },
+    },
+    {
+        # R193 New Year 2027 (Steven, Dec 18 2026): Style 5W, the multicolored chrysanthemum willow firework
+        # with white core and tips, on both sides (right file = pixel-exact mirror), greeting "Happy New Year 2027"
+        # in #8B6914. Dec 27 2026 only. No Easter egg.
+        "id": "new-year-2027",
+        "from": "2026-12-27",
+        "through": "2026-12-27",
+        "issues": (),
+        "left": MASTHEAD_FIREWORK_LEFT,
+        "right": MASTHEAD_FIREWORK_RIGHT,
+        "css_flip_right": False,
+        "greeting": "Happy New Year 2027",
+        "greeting_color": "#8B6914",
     },
 )
 R193_FROM = "2026-12-20"  # first configured holiday issue; matching is MASTHEAD_THEMES
@@ -1823,7 +1839,12 @@ def masthead_theme_repo_problems(repo):
         except OSError:
             continue
         rel = path.relative_to(repo).as_posix()
-        for problem in masthead_theme_problems(html, issue):
+        problems = masthead_theme_problems(html, issue)
+        if rel.startswith("pages/archive/issues/") and masthead_easter_egg(issue):
+            # R10: a frozen archive issue page is the as-sent copy. The Dec 20 as-sent SEND (Batch 1181647) carries no
+            # Easter-egg links, so the egg requirement applies to the issue's preview/SEND, not to its archive page.
+            problems = [x for x in problems if not x.startswith("R193 Easter egg")]
+        for problem in problems:
             hits.append(f"{rel}: {problem}")
     # R193 Easter egg: archived as-sent issues never carry an egg link unless that issue is listed for it.
     if archive.is_dir():
@@ -5203,3 +5224,306 @@ def r199_problems(repo, issue_html, issue=R199_ISSUE):
     if "2026-12-19-candidate-information-sheets-2027-notice.html" not in entry or "More →" not in text:
         hits.append("R199: main-page entry lost its More → link to the notice page")
     return hits
+
+
+# ---------------------------------------------------------------------------
+# R204/R205/R206 (Steven, Dec 24 2026 12:22 PM ET, voice: "I like it. Make it so."): special series sections.
+# Generalized from the R198 Stay Safe Online machinery (standard dark-green banner, italic intro line, Listen icon on the
+# title row, "<Series> Archives ->" link, archive section + hub tile). Stay Safe Online itself is NOT migrated (R198 as-is).
+# Content file declares SERIES = [dict(key, heading, intro, part, of_parts, title, teaser, source, page, date_line, ...)].
+# ---------------------------------------------------------------------------
+SERIES_FROM = "2026-12-27"
+SERIES_BASE = "https://palmhillnews.vercel.app/pages/"
+SERIES_ARCH_BASE = "https://palmhillnews.vercel.app/pages/archive/"
+SERIES_BANNER = ('<div class="section-title" data-heading-variant="standard" align="center" '
+                 'style="background:#2D5016;color:#FFFFFF;padding:8px 12px;margin:0 0 6px 0;border-radius:3px;font-size:19px;font-weight:bold">'
+                 '<span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;">{h}</span></div>')
+SERIES_REQUIRED = ("key", "heading", "part", "of_parts", "title", "teaser", "source", "page")
+
+
+def series_archive_url(key):
+    return f"{SERIES_ARCH_BASE}{key}.html"
+
+
+def series_archive_label(heading):
+    return f"{heading} Archives \u2192"
+
+
+def series_decl_problems(series):
+    """R205: the SERIES declaration is complete and consistent."""
+    hits, keys = [], set()
+    for i, sd in enumerate(series or []):
+        miss = [k for k in SERIES_REQUIRED if sd.get(k) in (None, "")]
+        if miss:
+            hits.append(f"R205: SERIES[{i}] is missing {miss}")
+            continue
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", sd["key"]):
+            hits.append(f"R205: SERIES key {sd['key']!r} must be a lowercase slug")
+        if sd["key"] in keys:
+            hits.append(f"R205: SERIES key {sd['key']!r} declared twice")
+        keys.add(sd["key"])
+        if not (isinstance(sd["part"], int) and isinstance(sd["of_parts"], int) and 1 <= sd["part"] <= sd["of_parts"]):
+            hits.append(f"R205: SERIES {sd['key']!r} part {sd.get('part')!r} of {sd.get('of_parts')!r} is not valid")
+    return hits
+
+
+def _series_title_row(title, listen_href):
+    return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>'
+            f'<td valign="top" align="left" style="font-size:15px;line-height:18px;font-weight:bold;color:#333333;text-align:left;padding-right:8px;">{title}</td>'
+            '<td valign="top" align="right" style="font-size:13px;line-height:18px;text-align:right;white-space:nowrap;width:1%;">'
+            + R198_LISTEN_LINK.format(href=listen_href) + '</td></tr></table>')
+
+
+def series_section(sd):
+    """R204 skeleton: standard dark-green banner heading, short intro line, the content (title row with Listen icon, date line,
+    teaser + More -> to its own detail page, Source line), then the "<Series> Archives ->" link to the series archive page."""
+    from html import escape as _e
+    key, heading = sd["key"], sd["heading"]
+    page = SERIES_BASE + sd["page"]
+    intro = (f'<div class="ph-series-intro" style="font-size:15px;font-style:italic;color:#333333;padding:2px 8px 4px 8px;">{_e(sd["intro"])}</div>'
+             if sd.get("intro") else "")
+    date = (f'<div class="ph-notice-date" style="font-size:14px;color:#666666;text-align:left;padding-top:2px;">{_e(sd["date_line"])}</div>'
+            if sd.get("date_line") else "")
+    more = f' <a href="{page}" style="color:#3A6B1A;white-space:nowrap;">More \u2192</a>'
+    archive = ('<div class="ph-series-archive" style="margin-top:4px;padding:0 8px;font-size:14px;line-height:1.6;">'
+               f'<a href="{series_archive_url(key)}" style="color:#3A6B1A;white-space:nowrap;">{_e(series_archive_label(heading))}</a></div>')
+    return (f'<div class="canonical-section ph-series-section" data-series="{_e(key)}">' + SERIES_BANNER.format(h=_e(heading))
+            + intro
+            + '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">'
+            '<tr style="background:#FFFFFF;page-break-inside:avoid;break-inside:avoid;"><td style="padding:6px 8px;border-bottom:1px solid #ddd;">'
+            + _series_title_row(_e(sd["title"]), f"{page}?listen=1") + date
+            + f'<div style="font-size:15px;color:#333333;margin-top:3px;">{_e(sd["teaser"])}{more}</div>'
+            + f'<div style="font-size:13px;color:#666666;margin-top:5px;">Source: <a href="{page}" style="color:#3A6B1A;">{_e(sd["source"])}</a></div>'
+            '</td></tr></table>' + archive + '</div>')
+
+
+def series_fold_text(of_parts):
+    """R206 fold-in wording (pending Steven's approval of the wording): factual, N from the series flag."""
+    return f"All {of_parts} parts are in the archive"
+
+
+def series_fold_row(sec):
+    """R206: ONE Community Notices row for a completed series: series title, the fold-in line, link to the series archive page."""
+    from html import escape as _e
+    url = series_archive_url(sec["key"])
+    heading = sec["heading"]
+    return ('<tr class="ph-series-foldin" data-series="' + _e(sec["key"]) + '" style="background:#FFFFFF;page-break-inside:avoid;break-inside:avoid;">'
+            '<td style="padding:6px 8px;border-bottom:1px solid #ddd;">'
+            f'<div style="font-size:15px;line-height:18px;font-weight:bold;color:#333333;text-align:left;"><a href="{url}" style="color:#333333;text-decoration:none;">{_e(heading)}</a></div>'
+            f'<div style="font-size:15px;color:#333333;margin-top:3px;">{_e(series_fold_text(sec["of_parts"]))} <a href="{url}" style="color:#3A6B1A;white-space:nowrap;">{_e(series_archive_label(heading))}</a></div>'
+            '</td></tr>')
+
+
+def _series_sections(items):
+    return {k: v for k, v in (items.get("sections") or {}).items() if isinstance(v, dict) and v.get("series")}
+
+
+def series_registry(repo):
+    """R205/R206: series sections recorded in archive/archive-items.json (key -> section dict)."""
+    d = _json.loads((_Path(repo) / "archive" / "archive-items.json").read_text(encoding="utf-8"))
+    return _series_sections(d)
+
+
+def series_next_issue(issue):
+    from datetime import timedelta as _td
+    return (_date.fromisoformat(issue) + _td(days=7)).isoformat()
+
+
+def series_register(repo, sd, issue):
+    """R205: register this part in archive/archive-items.json under the series key; create the series section (archive page +
+    hub tile come from scripts/build_archive.js) when it is first seen. Idempotent. Returns the list of changes made."""
+    import sys as _sys
+    _sys.path.insert(0, str(_Path(repo) / "scripts"))
+    import archive_items as _aj
+    changes = []
+    t, d = _aj.load(repo)
+    key = sd["key"]
+    if key not in d["sections"]:
+        heading = sd["heading"]
+        sec = {"series": True, "heading": heading, "of_parts": sd["of_parts"], "started": issue,
+               "title": f"{heading} Archives", "hub_label": f"{heading} Archives",
+               "prev": series_archive_label(heading), "past": series_archive_label(heading),
+               "lead": f"{heading}: every part from past newsletters, newest first.", "items": []}
+        anchor = '    "videos": {'
+        if t.count(anchor) != 1:
+            raise SystemExit("R205: cannot place the new series section in archive-items.json (videos anchor not found once)")
+        body = _json.dumps(sec, ensure_ascii=False, indent=2)
+        body = "\n".join(("    " + ln) if ln else ln for ln in body.split("\n"))
+        block = f'    "{key}": ' + body.lstrip() + ",\n"
+        want = _json.loads(t)
+        want["sections"][key] = sec
+        t = _aj._check(t.replace(anchor, block + anchor, 1), want)
+        _aj.save_text(repo, t, want)
+        changes.append(f"created series archive section {key}")
+        t, d = _aj.load(repo)
+    elif not d["sections"][key].get("series"):
+        raise SystemExit(f"R205: archive section {key!r} exists but is not a series section")
+    row = {"date": sd.get("date") or issue, "part": sd["part"], "title": sd["title"], "summary": sd["teaser"],
+           "page": sd["page"], "listen": sd["page"], "source": sd["source"], "issues": [issue]}
+    if sd.get("id"):
+        row = {"date": row["date"], "id": sd["id"], **{k: v for k, v in row.items() if k != "date"}}
+    have = [it for it in d["sections"][key]["items"] if it.get("page") == sd["page"]]
+    if not have:
+        items = sorted(d["sections"][key]["items"] + [row], key=lambda it: it.get("part", 0))
+        _series_set_items(repo, key, items)
+        changes.append(f"registered part {sd['part']} of {key}")
+    # R206: the last part marks the series complete; the fold-in row shows on the next weekly issue only.
+    last = sd["part"] == sd["of_parts"] or bool(sd.get("complete"))
+    t, d = _aj.load(repo)
+    sec = d["sections"][key]
+    if last and not sec.get("complete_issue"):
+        for field, value in (("complete_issue", issue), ("fold_in_issue", series_next_issue(issue))):
+            t, d = _aj.load(repo)
+            want = _json.loads(t)
+            want["sections"][key][field] = value
+            needle = f'"{key}": {{'
+            i = t.index(needle) + len(needle)
+            t = _aj._check(t[:i] + f'\n      "{field}": ' + _json.dumps(value) + "," + t[i:], want)
+            _aj.save_text(repo, t, want)
+        changes.append(f"series {key} complete on {issue}; fold-in on {series_next_issue(issue)}")
+    return changes
+
+
+def _series_set_items(repo, key, items):
+    """R205: replace a series section's items (handles an empty `"items": []` list, which archive_items.set_items cannot)."""
+    import sys as _sys
+    _sys.path.insert(0, str(_Path(repo) / "scripts"))
+    import archive_items as _aj
+    t, d = _aj.load(repo)
+    want = _json.loads(t)
+    want["sections"][key]["items"] = list(items)
+    k = t.index(f'"{key}": {{')
+    i = t.index('"items":', k)
+    j = t.index('[', i)
+    depth, e = 0, j
+    while True:
+        c = t[e]
+        if c == '[':
+            depth += 1
+        elif c == ']':
+            depth -= 1
+            if depth == 0:
+                break
+        e += 1
+    body = "[" + "".join("\n      " + _json.dumps(v, ensure_ascii=False) + ("," if n < len(items) - 1 else "") for n, v in enumerate(items)) + ("\n      ]" if items else "]")
+    out = _aj._check(t[:j] + body + t[e + 1:], want)
+    return _aj.save_text(repo, out, want)
+
+
+def series_foldins(repo, issue, series_now=()):
+    """R206: completed series whose fold-in issue is this issue (and that are not rendered as a section this issue)."""
+    now = {sd["key"] for sd in (series_now or [])}
+    out = []
+    for k, sec in series_registry(repo).items():
+        if sec.get("fold_in_issue") == issue and k not in now:
+            out.append(dict(sec, key=k))
+    return out
+
+
+def _series_span(h, heading_html):
+    a = h.find(f">{heading_html}</span>")
+    if a < 0:
+        return None
+    start = max(h.rfind('<div class="canonical-section', 0, a), 0)
+    ends = [x for x in (h.find('<div class="canonical-section', a), h.find('<div class="section04">', a)) if x > 0]
+    return h[start:min(ends) if ends else len(h)]
+
+
+def series_problems(issue, html, series, repo=None, label=""):
+    """R204/R205/R206 guard for one rendered issue (preview or SEND)."""
+    where = f" in {label}" if label else ""
+    from html import escape as _e
+    h = html or ""
+    hits = list(series_decl_problems(series))
+    heads = [m.group(1) for m in re.finditer(r'<span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;">([^<]+)</span>', h)]
+    reg = series_registry(repo) if repo else {}
+    for sd in series or []:
+        if series_decl_problems([sd]):
+            continue
+        hh = _e(sd["heading"])
+        n = heads.count(hh)
+        if n != 1:
+            hits.append(f"R204: series section {sd['heading']!r} appears {n} times (expected once, its own section){where}")
+            continue
+        sec = _series_span(h, hh) or ""
+        if 'class="canonical-section ph-series-section"' not in sec:
+            hits.append(f"R204: {sd['heading']!r} is not rendered as a series section{where}")
+        if "background:#2D5016" not in sec.split("</div>", 1)[0] + "</div>":
+            hits.append(f"R204: {sd['heading']!r} banner is not the standard dark-green #2D5016 banner{where}")
+        if sd.get("intro") and f'class="ph-series-intro"' not in sec:
+            hits.append(f"R204: {sd['heading']!r} intro line missing{where}")
+        elif sd.get("intro") and _e(sd["intro"]) not in sec:
+            hits.append(f"R204: {sd['heading']!r} intro line is not the source wording{where}")
+        page = SERIES_BASE + sd["page"]
+        for what, needle in (("title", _e(sd["title"])), ("teaser", _e(sd["teaser"])),
+                             ("Listen icon (?listen=1)", f'href="{page}?listen=1"'), ("More link", f'<a href="{page}" style="color:#3A6B1A;white-space:nowrap;">More \u2192</a>'),
+                             ("Source", f'Source: <a href="{page}"')):
+            if needle not in sec:
+                hits.append(f"R204: {sd['heading']!r} section is missing its {what}{where}")
+        if sd.get("date_line") and _e(sd["date_line"]) not in sec:
+            hits.append(f"R204: {sd['heading']!r} date line {sd['date_line']!r} missing{where}")
+        arch = f'href="{series_archive_url(sd["key"])}"'
+        lab = _e(series_archive_label(sd["heading"]))
+        if arch not in sec or lab not in sec:
+            hits.append(f"R204: {sd['heading']!r} section is missing its {series_archive_label(sd['heading'])!r} link{where}")
+        else:
+            order = [sec.find('ph-series-intro') if sd.get("intro") else 0, sec.find(_e(sd["title"])), sec.find(lab)]
+            if order != sorted(order):
+                hits.append(f"R204: {sd['heading']!r} skeleton order must be intro, content, archive link{where}")
+        # placement: directly above Community Notices (or in its slot when Community Notices is hidden, R104)
+        i = heads.index(hh)
+        later = heads[i + 1:]
+        if "Community Notices" in later and later[0] != "Community Notices":
+            hits.append(f"R204: {sd['heading']!r} must sit directly above Community Notices (order: {heads}){where}")
+        if "Community Notices" not in later and later and later[0] != "Weekly Manager Update":
+            hits.append(f"R204: {sd['heading']!r} is not in the Community Notices slot (order: {heads}){where}")
+        # not duplicated in Community Notices
+        cn = _series_span(h, "Community Notices") or ""
+        if sd["page"] in cn:
+            hits.append(f"R204: {sd['heading']!r} is duplicated in Community Notices{where}")
+        if repo:
+            rs = reg.get(sd["key"])
+            if not rs:
+                hits.append(f"R205: series {sd['key']!r} is not registered in archive/archive-items.json{where}")
+            else:
+                if not any(it.get("page") == sd["page"] for it in rs.get("items", [])):
+                    hits.append(f"R205: part {sd['part']} ({sd['page']}) is not registered in the {sd['key']} archive{where}")
+                rp = _Path(repo)
+                if not (rp / "pages" / "archive" / f"{sd['key']}.html").exists():
+                    hits.append(f"R205: series archive page pages/archive/{sd['key']}.html missing{where}")
+                hub = rp / "pages" / "archive" / "main.html"
+                if not hub.exists() or f'href="{sd["key"]}.html"' not in hub.read_text(encoding="utf-8"):
+                    hits.append(f"R205: archive hub has no tile for {sd['key']}{where}")
+            if not (rp / "pages" / sd["page"]).exists():
+                hits.append(f"R205: detail page pages/{sd['page']} missing{where}")
+    # R206: a completed series never renders its own section again; its fold-in row shows on the fold-in issue only.
+    now = {sd["key"] for sd in (series or [])}
+    for k, rs in reg.items():
+        hh = _e(rs.get("heading", ""))
+        if rs.get("complete_issue") and issue > rs["complete_issue"] and k not in now and hh in heads:
+            hits.append(f"R206: completed series {rs.get('heading')!r} still renders its own section{where}")
+        fold = f'class="ph-series-foldin" data-series="{k}"'
+        want = rs.get("fold_in_issue") == issue and k not in now
+        if want and fold not in h:
+            hits.append(f"R206: fold-in row for completed series {rs.get('heading')!r} missing from Community Notices{where}")
+        if not want and fold in h:
+            hits.append(f"R206: fold-in row for {rs.get('heading')!r} shown outside its one fold-in issue{where}")
+        if want and fold in h:
+            cn = _series_span(h, "Community Notices") or ""
+            if fold not in cn:
+                hits.append(f"R206: fold-in row for {rs.get('heading')!r} is not in Community Notices{where}")
+            if _e(series_fold_text(rs.get("of_parts"))) not in cn:
+                hits.append(f"R206: fold-in row text is not {series_fold_text(rs.get('of_parts'))!r}{where}")
+    return hits
+
+
+def series_order(order, series, foldins=()):
+    """L03: series sections sit directly above Community Notices, in declaration order."""
+    order = list(order)
+    for sd in series or []:
+        hh = sd["heading"].replace("&", "&amp;")
+        if hh in order:
+            continue
+        i = order.index("Community Notices") if "Community Notices" in order else (order.index("Weekly Manager Update") if "Weekly Manager Update" in order else len(order))
+        order.insert(i, hh)
+    return order

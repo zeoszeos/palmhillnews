@@ -8,6 +8,28 @@
   },
   "issues": [
     {
+      "date": "2026-12-20",
+      "volume": 1,
+      "number": 23,
+      "label": "Week of Dec 20, 2026",
+      "sent": "2026-12-20T03:00:00-05:00",
+      "file_dated": "2026-12-19T23:30:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (53,508 bytes; 53,392 chars), PR #209 build (bbad49d5, Batch 1181639 11:32 PM ET review copy) pasted unchanged into MyNetWire and queued once to Active All Users (1,375 recipients, Batch 1181647) Sunday, Dec 20, 2026 at 3:00 AM ET: /workspace/mynetwire-proof/PHNEWS-2026-12-20-SEND-BATCH-1181639.html.",
+      "nas": "02-Issues/2026-12/2026-12-20/sent-final/PHNEWS-2026-12-20-FINAL.html"
+    },
+    {
+      "date": "2026-12-13",
+      "volume": 1,
+      "number": 22,
+      "label": "Week of Dec 13, 2026",
+      "sent": "2026-12-12T20:00:00-05:00",
+      "file_dated": "2026-12-11T19:22:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (43,686 bytes), the Dec 11 pre-fix build (masthead 7:22 PM, Calendar check December 11, 7:22 PM; main e9c74024 after PRs #200/#201, approved-look backup D:\\PHNEWS\\dec13-final-20261212, byte-identical) queued in MyNetWire as Batch 1181134 once to Active All Users (1,378 recipients), sent Saturday, Dec 12, 2026 at 8:00 PM ET (arrived in gotwicz at 8:01 PM ET). Drafts 228353 and 228365 were not sent.",
+      "nas": "02-Issues/2026-12/2026-12-13/sent-final/PHNEWS-2026-12-13-FINAL.html"
+    },
+    {
       "date": "2026-12-06",
       "volume": 1,
       "number": 21,
@@ -276,6 +298,18 @@
       "feature_read": "Read the story →",
       "feature_rest": "Story Archives",
       "items": [
+        {
+          "date": "2026-04-01",
+          "date_label": "Jun 2026",
+          "title": "New Quilt Club Offers Friendship and Learning",
+          "summary": "Despite the name, the Quilt Club welcomes a variety of hand art practitioners. Every week someone brings a different project, said member Jan Kronemeyer.",
+          "page": "2026-04-new-quilt-club-offers-friendship-and-learning.html",
+          "listen": "2026-04-listen-new-quilt-club-offers-friendship-and-learning.html",
+          "issues": [
+            "2026-12-27"
+          ],
+          "listen_v": 2
+        },
         {
           "date": "2026-06-01",
           "date_label": "Jun 2026",
@@ -2366,6 +2400,20 @@
             "2026-12-20"
           ]
         }
+      ]
+    },
+    "how-palm-hill-elects-its-board": {
+      "series": true,
+      "heading": "How Palm Hill Elects Its Board",
+      "of_parts": 3,
+      "started": "2026-12-27",
+      "title": "How Palm Hill Elects Its Board Archives",
+      "hub_label": "How Palm Hill Elects Its Board Archives",
+      "prev": "How Palm Hill Elects Its Board Archives →",
+      "past": "How Palm Hill Elects Its Board Archives →",
+      "lead": "How Palm Hill Elects Its Board: every part from past newsletters, newest first.",
+      "items": [
+      {"date": "2026-12-27", "id": "2026-12-24-how-palm-hill-elects-its-board-part-1", "part": 1, "title": "How Palm Hill Elects Its Board, Part 1 of 3: Who can run, and how they get on the ballot", "summary": "Every January we elect neighbors to the HOPH Board of Directors, and this year's election is Wednesday, January 20.", "page": "2026-12-24-how-palm-hill-elects-its-board-part-1-notice.html", "listen": "2026-12-24-how-palm-hill-elects-its-board-part-1-notice.html", "source": "Tony Ciaramitaro, Chair, Communications Committee", "issues": ["2026-12-27"]}
       ]
     },
     "videos": {
