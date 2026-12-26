@@ -9,6 +9,12 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ # Dec 25 2026 Friday build: five notices sent since Dec 20; source wording, cut never reworded; trim adds the inline More → (R23/R47)
+ ('The Vantaca app and web portal are now inaccessible from outside North America.', 'The Vantaca app and web portal are now inaccessible from outside North America. RPM cannot restore access at this time.', B + '2026-12-23-vantaca-web-portal-access-outside-n-america-notice.html', ("2026-12-27",)),
+ ('There will be no Exercise Class on Friday, December 25th', 'There will be no Exercise Class on Tuesday, December 29th and Friday, January 1, 2027.', B + '2026-12-22-exercise-class-holiday-cancellation-notice.html', ("2026-12-27",)),
+ ('The North Laundry Room has new equipment installed', 'The North Laundry Room has new equipment installed and is open for use. Access Hours: 8:00 AM - 10:00 PM.', B + '2026-12-22-north-laundry-room-now-open-notice.html', ("2026-12-27",)),
+ ('Cornhole sign up sheets', 'Cornhole sign up sheets &amp; information are up in both clubhouses. Registration starts at 11:15.', B + '2026-12-21-cornhole-tournament-2-notice.html', ("2026-12-27",)),
+ ('There will be no Intermediate Yoga', 'There will be no Intermediate Yoga 12/23 or 12/30.', B + '2026-12-21-no-intermediate-yoga-notice.html', ("2026-12-27",)),
  # Dec 27: Tony's election series intro + Part 1; teaser = Tony's opening sentence, More -> the copied email (R23/R47)
  ('Every January we elect neighbors to the HOPH Board of Directors, and this year&#x27;s election is Wednesday, January 20.', 'Every January we elect neighbors to the HOPH Board of Directors, and this year&#x27;s election is Wednesday, January 20.', B + '2026-12-24-how-palm-hill-elects-its-board-part-1-notice.html'),
  # Saturday late items (Steven, Dec 19 2026): Candidate Information Sheets and Annual Membership Meeting second notice; source wording, More → the copied email

@@ -1521,6 +1521,10 @@
       "past": "Notice Archives →",
       "lead": "Neighborhood announcements from past newsletters, newest first. Notices that never had their own page are shown here in full.",
       "items": [
+      {"date": "2026-12-27", "id": "2026-12-23-vantaca-web-portal-access-outside-n-america", "title": "Vantaca Web Portal Access Outside N. America", "text": "The Vantaca app and web portal are now inaccessible from outside North America. RPM cannot restore access at this time, and Vantaca remains on heightened security.", "page": "2026-12-23-vantaca-web-portal-access-outside-n-america-notice.html", "source": "Resource Property Management message, Dec 23", "issues": ["2026-12-27"]},
+      {"date": "2026-12-27", "id": "2026-12-22-exercise-class-holiday-cancellation", "title": "Exercise Class - Holiday Cancellation", "text": "There will be no Exercise Class on Friday, December 25th, Tuesday, December 29th and Friday, January 1, 2027. Classes will resume on Tuesday, January 5, 2027, 9am, North Clubhouse.", "page": "2026-12-22-exercise-class-holiday-cancellation-notice.html", "source": "Palm Hill Webmaster notice, Dec 22", "issues": ["2026-12-27"]},
+      {"date": "2026-12-27", "id": "2026-12-22-north-laundry-room-now-open", "title": "North Laundry Room Now Open", "text": "The North Laundry Room has new equipment installed and is open for use. Access Hours: 8:00 AM - 10:00 PM.", "page": "2026-12-22-north-laundry-room-now-open-notice.html", "source": "Resource Property Management message, Dec 22", "issues": ["2026-12-27"]},
+      {"date": "2026-12-27", "id": "2026-12-21-no-intermediate-yoga", "title": "No Intermediate Yoga", "text": "There will be no Intermediate Yoga 12/23 or 12/30. Class will resume Wednesday, 1/6 - 8am NCH.", "page": "2026-12-21-no-intermediate-yoga-notice.html", "source": "Palm Hill Webmaster notice, Dec 21", "issues": ["2026-12-27"]},
         {
           "date": "2026-12-20",
           "id": "2026-12-19-candidate-information-sheets-2027",

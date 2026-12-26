@@ -45,7 +45,12 @@ def test_r207_guard():
 
 def test_r207_dec27_preview_and_check_notices():
     s = (ROOT / "pages/previews/2026-12-27/PHNEWS-2026-12-27-preview.html").read_text(encoding="utf-8")
-    assert ">Community Notices</span>" in s and "No notices this week." in s
+    assert ">Community Notices</span>" in s
+    # Dec 25 2026 Friday build: Dec 27 has notice rows now, so the placeholder shows only while the content file expects none.
+    issue = (ROOT / "builder/issues/2026-12-27.py").read_text(encoding="utf-8")
+    expected = re.findall(r"^        '(.+)',$", issue.split('"NOTICES_EXPECTED": [', 1)[1].split("\n    ],", 1)[0], re.M)
+    assert ("No notices this week." in s) == (not expected)
+    assert sr.notices_always_visible_problems("2026-12-27", s, expected) == []
     assert s.index("ph-series-section") < s.index(">Community Notices</span>") < s.index(">Weekly Manager Update</span>")
     cn = (ROOT / "scripts/check_notices.py").read_text(encoding="utf-8")
     assert "hidden, so there is no section to check" not in cn
