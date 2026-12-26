@@ -1127,6 +1127,20 @@ if C.ISSUE >= getattr(_sr83, "SERIES_FROM", "2026-12-27"):
     _p209 = _sr83.series_archive_lifecycle_problems(Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)), C.ISSUE)
     L.ok("R209", not _p209, "series archive lifecycle: parts only in the series archive during the run; one Community Notices archive entry linking the series page after it ends" + (f" {_p209}" if _p209 else ""))
 
+# R210-R213 (Steven, Dec 26 2026, review batch: "All 5 pls"): series banner icon slot (R210), standardized bottom-row section
+# archive links (R211), All Archives hub Community Notice tile + standard tile labels (R212), detail-page/archive return links (R213).
+if C.ISSUE >= getattr(_sr83, "SECTION_ARCHIVE_ROW_FROM", "2026-12-27"):
+    _repo21 = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    for _n21, _x21 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+        _p210 = _sr83.series_icon_problems(_x21, _repo21, f" ({_n21})")
+        L.ok("R210", not _p210, f"{_n21}: special-series banner has its 36px icon slot (ballot box icon for How Palm Hill Elects Its Board)" + (f" {_p210}" if _p210 else ""))
+        _p211 = _sr83.section_archive_row_problems(C.ISSUE, _x21, f" ({_n21})")
+        L.ok("R211", not _p211, f"{_n21}: every content section archive link is on the shared bottom row (<Name> Archives →; Community Notice Archives →)" + (f" {_p211}" if _p211 else ""))
+    _p212 = _sr83.hub_tile_problems(_repo21)
+    L.ok("R212", not _p212, "All Archives hub lists the Community Notice Archives tile with standardized tile labels (Did You Know → kept)" + (f" {_p212}" if _p212 else ""))
+    _p213 = _sr83.detail_return_link_problems(_repo21)
+    L.ok("R213", not _p213, "detail pages carry <Section> Archives → and All Archives →; how-to-videos.html carries All Archives → (R10-locked pages exempt)" + (f" {_p213}" if _p213 else ""))
+
 # R198 (Steven, Dec 19 2026): Stay Safe Online section (after Community Stories, just above the Residents Reference Guide; hidden
 # when no tip) and the permanent Stay Safe Online link in Helpful Webpages.
 if C.ISSUE >= getattr(_sr83, "R198_FROM", "2026-12-20"):

@@ -25,7 +25,7 @@ def test_r207_empty_body_matches_chair_placeholder_styling():
     assert '<div class="ph-notices-none" style="font-size:15px;color:#333333;">No notices this week.</div>' in body
     assert '<td style="padding:10px 10px;border-bottom:1px solid #ddd;">' in body
     assert ('<tr><td style="padding:6px 8px;font-size:14px;"><a href="https://palmhillnews.vercel.app/pages/archive/community-notices.html" '
-            'style="color:#3A6B1A;">Notice Archives →</a></td></tr>') in body
+            'style="color:#3A6B1A;">Community Notice Archives →</a></td></tr>') in body
     core = (ROOT / "builder/core/build_core.py").read_text(encoding="utf-8")
     assert '<div style="font-size:15px;color:#333333;">No reports this week.</div>' in core  # R104b styling reused
     assert '<tr><td style="padding:6px 8px;font-size:14px;"><a href="{ARCH}committee-reports.html" style="color:{G};">Committee Report Archives →</a></td></tr>' in core
@@ -38,7 +38,7 @@ def test_r207_guard():
     noline = page.replace("No notices this week.", "")
     assert any("No notices this week." in h for h in sr.notices_always_visible_problems("2026-12-27", noline, []))
     nolink = page.replace("community-notices.html", "x.html")
-    assert any("Notice Archives" in h for h in sr.notices_always_visible_problems("2026-12-27", nolink, []))
+    assert any("Community Notice Archives" in h for h in sr.notices_always_visible_problems("2026-12-27", nolink, []))
     assert any("shown while" in h for h in sr.notices_always_visible_problems("2026-12-27", page, ["Some notice"]))
     assert sr.notices_always_visible_problems("2026-12-20", _bar("Weekly Manager Update"), []) == []  # earlier issues unchanged
 

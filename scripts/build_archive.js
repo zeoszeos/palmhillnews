@@ -366,6 +366,7 @@ function howToVideosPage() {
 </head><body style="font:18px/1.6 Arial,Helvetica,sans-serif;margin:24px">
 <!-- ph-redirect-stub (STYLE-RULES R37): How To was folded into Did You Know -->
 <p>This page has moved to <a href="${DYK_TILE_HREF}" style="color:#3A6B1A">Did You Know →</a></p>
+<p><a href="${HUB}" style="color:#3A6B1A">All Archives →</a></p>
 </body></html>
 `;
 }
@@ -523,6 +524,7 @@ ${issueContents(latest) ? `<p class="pa-in">In this issue: ${esc(issueContents(l
 // section, Weekly Manager Updates. Fail closed if a weekly item lands in the monthly section or vice versa.
 const HUB_KEEP = ['community-stories', 'presidents-message', 'committee-reports', 'manager-reports', 'weekly-manager-updates', 'stay-safe-online'];  // R198b (Steven, Dec 19 2026): Stay Safe Online archive
 HUB_KEEP.push(...SERIES_KEYS);  // R205: series archive tiles on the hub
+HUB_KEEP.push('community-notices');  // R212: Community Notice Archives tile
 const HUB_VIDEO_KEYS = ['videos'];
 const HUB_LISTED = [...HUB_KEEP, ...HUB_VIDEO_KEYS];
 const HUB_EXCLUDE = SECTION_ORDER.filter((k) => !HUB_LISTED.includes(k));
@@ -533,11 +535,19 @@ const HUB_GROUPS = [
   ['From the Newsletter — Reports & Stories Archives', HUB_KEEP],
   ['Video Archives', HUB_VIDEO_KEYS],
 ];
+
+// R212 (Steven, Dec 26 2026, "All 5 pls"): hub tile labels are "<Name> Archives →".
+function hubTileLabel(k) {
+  if (k === 'community-notices') return 'Community Notice Archives';
+  const sec = S[k] || {};
+  const base = sec.hub_label || sec.title || k;
+  return /Archives$/.test(base) ? base : `${base} Archives`;
+}
 function mainPage() {
   const all = issuesDesc(); const latest = all[0]; const first = all[all.length - 1];
   const tile = (k) => {
     const items = S[k].items; const newest = items.map((x) => x.date).sort().pop();
-    const label = k === 'videos' ? 'Latest Board and Committee Meeting Videos' : S[k].title;
+    const label = k === 'videos' ? 'Latest Board and Committee Meeting Videos' : hubTileLabel(k);
     const unit = k === 'videos' ? (items.length === 1 ? 'video' : 'videos') : (items.length === 1 ? 'item' : 'items');
     return `<a class="pa-tile" href="${k}.html"><b>${esc(label)} →</b><span>${items.length} ${unit} · newest ${shortDate(newest)}</span></a>`;
   };
@@ -686,13 +696,18 @@ const DATED = new Set(['community-stories', 'presidents-message', 'committee-rep
 const pageItem = new Map();
 for (const k of DATED) for (const it of S[k].items) for (const pg of [it.page, it.listen]) if (pg && !pageItem.has(pg)) pageItem.set(pg, it);
 // No dateline when the page's own <header> already shows that full date (e.g. chair-report pages).
+function detailPrev(k) {
+  // R213: Community Notice detail pages say "Community Notice Archives →".
+  if (k === 'community-notices') return 'Community Notice Archives →';
+  return S[k].prev;
+}
 function stripFor(k, page, headerText = '', selfListen = false) {
   const sec = S[k];
   const it = DATED.has(k) ? pageItem.get(page) : null;
   const dateline = it && it.date && !headerText.includes(midDate(it.date)) ? `\n<p class="ph-dateline" style="display:block;margin:0;padding:10px 14px 0;box-sizing:border-box;background:none;border:0;color:#1a1a1a;font:18px/1.5 Arial,Helvetica,sans-serif;text-align:center;letter-spacing:0;text-transform:none">${fullDate(it)}</p>` : '';
   if (sec.story_nav && it) return `<!-- ph-archive-nav:start -->\n${storyNav(k, page, it, !headerText.includes(midDate(it.date)), selfListen)}\n<!-- ph-archive-nav:end -->`;
-  if (sec.dateline_listen && it && it.date && page === it.page) return `<!-- ph-archive-nav:start -->\n${navBar([[archUrl(`${k}.html`), sec.prev], [archUrl(HUB), HUB_LABEL]])}\n${listenDateline(it, selfListen)}\n<!-- ph-archive-nav:end -->`;
-  return `<!-- ph-archive-nav:start -->\n${navBar([[archUrl(`${k}.html`), sec.prev], [archUrl(HUB), HUB_LABEL]])}${dateline}\n<!-- ph-archive-nav:end -->`;
+  if (sec.dateline_listen && it && it.date && page === it.page) return `<!-- ph-archive-nav:start -->\n${navBar([[archUrl(`${k}.html`), detailPrev(k)], [archUrl(HUB), HUB_LABEL]])}\n${listenDateline(it, selfListen)}\n<!-- ph-archive-nav:end -->`;
+  return `<!-- ph-archive-nav:start -->\n${navBar([[archUrl(`${k}.html`), detailPrev(k)], [archUrl(HUB), HUB_LABEL]])}${dateline}\n<!-- ph-archive-nav:end -->`;
 }
 // "dateline_listen" sections (Committee Chair Reports), Steven Oct 10: the full date LEFT-justified and the
 // newsletter's green/gold speaker icon + "Listen" RIGHT-justified on the same row (links to the item's listen page).
@@ -733,7 +748,9 @@ function storyNav(k, page, it, showDate, selfListen = false) {
   // "story_nav_back" (Community Stories, Steven Oct 9 — archive-structure pattern): no Story Archives · Newsletter
   // Archive pair on the detail page; ONE "← Back" link instead. It goes back in browser history when the reader came
   // from another page, and falls back to the section archive (href) when opened fresh (e.g. from the email).
-  if (sec.story_nav_back) {
+  // R213 (Steven, Dec 26 2026, "All 5 pls"): Community Stories and Weekly Manager Updates use the standard
+  // "<Section> Archives → · All Archives →" pair, not the single ← Back link. Monthly Shareholders Reports keep ← Back.
+  if (sec.story_nav_back && k !== 'community-stories' && k !== 'weekly-manager-updates') {
     const back = `<div class="ph-story-back" style="margin:6px 0 0"><a href="${archUrl(`${k}.html`)}" onclick="if(document.referrer&&history.length>1){history.back();return false}" style="${A}">← Back</a></div>`;
     return `<div class="ph-story-nav" role="navigation" aria-label="Story date and back" style="display:block;max-width:790px;margin:0 auto;padding:12px 20px 10px;box-sizing:border-box;background:none;border:0;border-bottom:2px solid #2d5016;text-align:left;letter-spacing:0;text-transform:none">${row1}${back}</div>`;
   }
@@ -744,7 +761,10 @@ function addStrip(page, k) {
   const file = path.join(PAGES, page);
   const src = fs.readFileSync(file, 'utf8');
   // Pages marked <!-- ph-archive-nav:none --> (original-notice pages, Steven Oct 9) get no bar: title only.
-  if (src.includes('<!-- ph-archive-nav:none')) return;
+  // R213: Community Notices, meetings/Zoom, events, and series detail pages that were marked title-only
+  // still get the standard return bar. Other ph-archive-nav:none pages stay unchanged.
+  const R213_NONE_OK = new Set(['community-notices', 'meetings', 'events', ...SERIES_KEYS]);
+  if (src.includes('<!-- ph-archive-nav:none') && !R213_NONE_OK.has(k)) return;
   // Drop any earlier strip (footer v1 or header-top), then put the one bar at the top.
   let next = src.replace(/\n?<!-- ph-archive-nav-top:start -->[\s\S]*?<!-- ph-archive-nav-top:end -->\n?/g, '')
     .replace(/\n?<!-- ph-archive-nav:start -->[\s\S]*?<!-- ph-archive-nav:end -->\n?/g, (m0, off, all) => (/\n$/.test(m0) && all[off + m0.length] !== undefined ? '\n' : ''));
@@ -828,6 +848,14 @@ for (const k of SECTION_ORDER) for (const it of S[k].items) for (const p of [...
 // (Chair Report, President's Message and Community Story listen pages are excepted: they are rebuilt from the clean
 // item page below.)
 for (const k of SECTION_ORDER) if (S[k].strip_listen) for (const it of S[k].items) if (it.listen && !stripped.has(it.listen) && !((S[k].dateline_listen || S[k].clean_listen) && it.page)) stripped.set(it.listen, k);
+// R213: meeting/Zoom pages and the All Events / Recurring Activities list pages get the standard return bar.
+for (const f of fs.readdirSync(PAGES)) {
+  if (!f.endsWith('.html')) continue;
+  if (/-zoom\.html$/.test(f) && !stripped.has(f)) stripped.set(f, 'meetings');
+  if (/-all-events-by-(date|location|name)\.html$/.test(f) && !stripped.has(f)) stripped.set(f, 'events');
+  if (/-recurring-activities-by-(date|location|name)\.html$/.test(f) && !stripped.has(f)) stripped.set(f, 'events');
+  if (/-regularly-scheduled-activities-by-(activity|date)\.html$/.test(f) && !stripped.has(f)) stripped.set(f, 'events');
+}
 for (const [p, k] of stripped) addStrip(p, k);
 
 // ---------- Chair Report Listen: clean report page, no player (Steven, Oct 11) ----------

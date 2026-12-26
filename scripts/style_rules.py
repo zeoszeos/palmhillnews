@@ -2937,6 +2937,25 @@ def _r154_omit_keys(omit_list):
     return keys
 
 
+def _r154_newer_card_only(sec, name, dt):
+    """True when every card for `name` in the chair section carries a date line and none is the omitted date `dt`."""
+    import re as _re
+    from datetime import date as _date
+    try:
+        d = _date.fromisoformat(dt)
+    except ValueError:
+        return False
+    want = f"{d.strftime('%b')} {d.day}, {d.year}"
+    spots = [m.end() for m in _re.finditer(_re.escape(f">{name}</td>"), sec)] + [m.end() for m in _re.finditer(_re.escape(f">{name}</span>"), sec)]
+    if not spots:
+        return False
+    for e in spots:
+        m = _re.search(r">(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), ([A-Z][a-z]{2} \d{1,2}, \d{4})<", sec[e:e + 2500])
+        if not m or m.group(1) == want:
+            return False
+    return True
+
+
 def chair_main_omit_problems(html, omit_list, label=""):
     """R154: an omitted chair card's committee heading must not appear on the main page."""
     if not html or not omit_list:
@@ -2955,6 +2974,9 @@ def chair_main_omit_problems(html, omit_list, label=""):
     hits = []
     for name, dt in _r154_omit_keys(omit_list):
         if f">{name}</td>" in sec or f">{name}</span>" in sec:
+            if dt and _r154_newer_card_only(sec, name, dt):
+                # Dec 26 2026 review batch: a NEWER report from the same committee (Communications Dec 4) is not the omitted card.
+                continue
             hits.append(f"R154: {name}{(' ('+dt+')') if dt else ''} is on CHAIR_MAIN_OMIT but still on the main page{where}")
     return hits
 
@@ -5287,7 +5309,12 @@ def series_section(sd):
     more = f' <a href="{page}" style="color:#3A6B1A;white-space:nowrap;">More \u2192</a>'
     archive = ('<div class="ph-series-archive" style="margin-top:4px;padding:0 8px;font-size:14px;line-height:1.6;">'
                f'<a href="{series_archive_url(key)}" style="color:#3A6B1A;white-space:nowrap;">{_e(series_archive_label(heading))}</a></div>')
-    return (f'<div class="canonical-section ph-series-section" data-series="{_e(key)}">' + SERIES_BANNER.format(h=_e(heading))
+    _banner = SERIES_BANNER.format(h=_e(heading))
+    _icon = series_icon_html(key)
+    if _icon:
+        _banner = _banner.replace('<span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;">{h}</span>'.format(h=_e(heading)),
+                                  _icon + '<span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;">' + _e(heading) + '</span>', 1)
+    return (f'<div class="canonical-section ph-series-section" data-series="{_e(key)}">' + _banner
             + intro
             + '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">'
             '<tr style="background:#FFFFFF;page-break-inside:avoid;break-inside:avoid;"><td style="padding:6px 8px;border-bottom:1px solid #ddd;">'
@@ -5538,7 +5565,7 @@ def series_order(order, series, foldins=()):
 # ---------------------------------------------------------------------------
 R207_FROM = "2026-12-27"
 NOTICES_NONE = "No notices this week."
-NOTICES_ARCHIVE_LABEL = "Notice Archives \u2192"  # R41 label used by archive-items.json community-notices prev/past
+NOTICES_ARCHIVE_LABEL = "Community Notice Archives →"  # R211 (Dec 26 2026 review batch): was the R41 "Notice Archives →"
 NOTICES_ARCHIVE_URL = "https://palmhillnews.vercel.app/pages/archive/community-notices.html"
 R207_TABLE = '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">'
 
@@ -5695,4 +5722,270 @@ def series_archive_lifecycle_problems(repo, issue):
             n = cn_html.count(f'href="{surl}"')
             if n != 1:
                 hits.append(f"R209: community-notices.html links to {surl} {n} times (expected exactly one)")
+    return hits
+
+
+# R211 (Steven, Dec 26 2026, "All 5 pls"): every content section on the main newsletter puts its archive link
+# on the same bottom-of-section row. Markup matches the Committee Chair Reports bottom row:
+# <tr><td style="padding:6px 8px;font-size:14px;"><a ... style="color:#3A6B1A;">NAME Archives →</a></td></tr>
+SECTION_ARCHIVE_ROW_FROM = "2026-12-27"
+SECTION_ARCHIVE_ROW_STYLE = 'padding:6px 8px;font-size:14px;'
+
+
+def section_archive_row(href, label):
+    """R211: one shared bottom-of-section archive link row."""
+    return (f'<tr class="ph-section-archive-row"><td style="{SECTION_ARCHIVE_ROW_STYLE}">'
+            f'<a href="{href}" style="color:#3A6B1A;">{label}</a></td></tr>')
+
+
+def _section_starts(html, start=0, end=None):
+    # SEND adds a style attribute to the section wrappers (<div class="canonical-section" style="...">), so match the class prefix.
+    import re as _re
+    seg = html if end is None else html[:end]
+    return [m.start() for m in _re.finditer(r'<div class="(?:canonical-section(?: ph-series-section)?|section04)"[ >]', seg) if m.start() >= start]
+
+
+def _section_bounds(html, heading):
+    h = html.find(f">{heading}</span>")
+    if h < 0:
+        return None
+    _before = _section_starts(html, 0, h)
+    a = _before[-1] if _before else -1
+    # The Residents Reference Guide banner is a plain table (not a canonical-section); it ends the last content section.
+    _rr = html.find('>Residents Reference Guide</span>', h)
+    if _rr > 0:
+        _rr = html.rfind('<table', h, _rr)
+    nxt = [x for x in _section_starts(html, h) + [_rr] if x > 0]
+    b = min(nxt) if nxt else len(html)
+    return a, b
+
+
+def apply_section_archive_rows(html, issue):
+    """R211: move each content section's archive link onto the shared bottom row."""
+    if issue < SECTION_ARCHIVE_ROW_FROM:
+        return html
+    import re as _re
+    # President's Message and Weekly Manager Update: drop the inline " · Archives" placement.
+    html = _re.sub(
+        r'<span style="color:#999999;"> · </span><a href="([^"]*pages/archive/presidents-message\.html)"[^>]*>President\'s Message Archives →</a>',
+        '', html, count=1)
+    html = _re.sub(
+        r'<span style="color:#999999;"> · </span><a href="([^"]*pages/archive/weekly-manager-updates\.html)"[^>]*>Weekly Manager Report Archives →</a>',
+        '', html, count=1)
+
+    specs = [
+        ("From the Board President", "https://palmhillnews.vercel.app/pages/archive/presidents-message.html", "President's Message Archives →"),
+        ("How Palm Hill Elects Its Board", "https://palmhillnews.vercel.app/pages/archive/how-palm-hill-elects-its-board.html", "How Palm Hill Elects Its Board Archives →"),
+        ("Community Notices", "https://palmhillnews.vercel.app/pages/archive/community-notices.html", "Community Notice Archives →"),
+        ("Weekly Manager Update", "https://palmhillnews.vercel.app/pages/archive/weekly-manager-updates.html", "Weekly Manager Report Archives →"),
+        ("Community Stories", "https://palmhillnews.vercel.app/pages/archive/community-stories.html", "Story Archives →"),
+        ("Stay Safe Online", "https://palmhillnews.vercel.app/pages/archive/stay-safe-online.html", "Stay Safe Online Archives →"),
+        ("Did You Know", "https://palmhillnews.vercel.app/pages/archive/did-you-know.html", "Did You Know Archives →"),
+    ]
+    for heading, href, label in specs:
+        bounds = _section_bounds(html, heading)
+        if not bounds:
+            continue
+        a, b = bounds
+        sec = html[a:b]
+        # Remove any existing archive link for this section so it is not duplicated, then place the shared row at the bottom.
+        sec = _re.sub(
+            r'<div class="ph-series-archive"[^>]*>\s*<a href="[^"]+"[^>]*>' + _re.escape(label) + r'</a>\s*</div>',
+            '', sec)
+        sec = _re.sub(
+            r'<div style="margin-top:4px;font-size:14px;line-height:1.6;"><a href="[^"]+"[^>]*>' + _re.escape(label) + r'</a></div>',
+            '', sec)
+        sec = _re.sub(
+            r'<tr(?: class="ph-section-archive-row")?><td style="padding:6px 8px;font-size:14px;"><a href="[^"]+"[^>]*>' + _re.escape(label) + r'</a></td></tr>',
+            '', sec)
+        if heading == "Community Notices":
+            for _old in ("Notice Archives →",):
+                sec = _re.sub(
+                    r'<tr(?: class="ph-section-archive-row")?><td style="padding:6px 8px;font-size:14px;"><a href="[^"]+"[^>]*>' + _re.escape(_old) + r'</a></td></tr>',
+                    '', sec)
+                sec = _re.sub(
+                    r'<div style="margin-top:4px;font-size:14px;line-height:1.6;"><a href="[^"]+"[^>]*>' + _re.escape(_old) + r'</a></div>',
+                    '', sec)
+        row = section_archive_row(href, label)
+        # Prefer inserting as the last row of the section's last table.
+        close = sec.rfind('</table>')
+        if close >= 0:
+            sec = sec[:close] + row + sec[close:]
+        else:
+            # series section ends with </div>; put a one-row table before the section close
+            end = sec.rfind('</div>')
+            table = '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px 0;">' + row + '</table>'
+            sec = sec[:end] + table + sec[end:] if end >= 0 else sec + table
+        html = html[:a] + sec + html[b:]
+    return html
+
+
+def section_archive_row_problems(issue, html, where=""):
+    """R211 guard: shown content sections end with the shared bottom archive row, and inline · archive links are gone."""
+    if issue < SECTION_ARCHIVE_ROW_FROM:
+        return []
+    hits = []
+    if '· </span><a href="https://palmhillnews.vercel.app/pages/archive/presidents-message.html"' in html:
+        hits.append(f"R211: President's Message Archives is still inline{where}")
+    if '· </span><a href="https://palmhillnews.vercel.app/pages/archive/weekly-manager-updates.html"' in html:
+        hits.append(f"R211: Weekly Manager Report Archives is still inline{where}")
+    specs = [
+        ("Committee Chair Reports", "Committee Report Archives →"),
+        ("From the Board President", "President's Message Archives →"),
+        ("How Palm Hill Elects Its Board", "How Palm Hill Elects Its Board Archives →"),
+        ("Community Notices", "Community Notice Archives →"),
+        ("Weekly Manager Update", "Weekly Manager Report Archives →"),
+        ("Community Stories", "Story Archives →"),
+        ("Stay Safe Online", "Stay Safe Online Archives →"),
+        ("Did You Know", "Did You Know Archives →"),
+    ]
+    for heading, label in specs:
+        bounds = _section_bounds(html, heading)
+        if not bounds:
+            continue
+        sec = html[bounds[0]:bounds[1]]
+        needle = f'<tr class="ph-section-archive-row"><td style="{SECTION_ARCHIVE_ROW_STYLE}"><a '
+        if label not in sec:
+            hits.append(f"R211: {heading} is missing {label}{where}")
+            continue
+        if 'ph-section-archive-row' not in sec and heading != "Committee Chair Reports":
+            hits.append(f"R211: {heading} archive link is not on the shared bottom row{where}")
+        if sec.count(label) != 1:
+            hits.append(f"R211: {heading} has {sec.count(label)} copies of {label}{where}")
+    return hits
+
+
+# R210 (Steven, Dec 26 2026, "All 5 pls"): the special-series banner has an icon slot. "How Palm Hill Elects Its Board"
+# shows the green-and-gold ballot box icon, same 36px header treatment as the other section icons.
+SERIES_ICON = {
+    "how-palm-hill-elects-its-board": "https://palmhillnews.vercel.app/assets/images/phnews/2026-12/how-palm-hill-elects-its-board-ballot-512-v1.png",
+}
+SERIES_ICON_REL = {
+    "how-palm-hill-elects-its-board": "public/assets/images/phnews/2026-12/how-palm-hill-elects-its-board-ballot-512-v1.png",
+}
+
+
+def series_icon_html(key):
+    url = SERIES_ICON.get(key)
+    if not url:
+        return ""
+    return ('<span class="ph-series-icon" style="display:inline-block;margin-right:8px">'
+            f'<img alt="" src="{url}" width="36" height="36" '
+            'style="display:inline-block;vertical-align:middle;border:0;outline:none;text-decoration:none;max-width:none;"></span>')
+
+
+def series_icon_problems(html, repo=None, where=""):
+    hits = []
+    if "How Palm Hill Elects Its Board" not in html:
+        return hits
+    url = SERIES_ICON["how-palm-hill-elects-its-board"]
+    i = html.find(">How Palm Hill Elects Its Board</span>")
+    window = html[max(0, i - 500):i]
+    if url not in window or 'width="36"' not in window:
+        hits.append(f"R210: How Palm Hill Elects Its Board banner is missing the 36px ballot box icon{where}")
+    if repo:
+        from pathlib import Path as _P
+        f = _P(repo) / SERIES_ICON_REL["how-palm-hill-elects-its-board"]
+        if not f.exists():
+            hits.append(f"R210: ballot box icon file missing{where}")
+    return hits
+
+
+# R212 (Steven, Dec 26 2026, "All 5 pls"): the All Archives hub (pages/archive/main.html) lists a
+# "Community Notice Archives →" tile (community-notices.html) and hub tile labels use the section archive names.
+# The Did You Know tile keeps its approved "Did You Know →" label (the hub guard keeps the did-you-know title off main.html).
+R212_HUB_TILES = {
+    "community-stories.html": "Story Archives →",
+    "presidents-message.html": "President's Message Archives →",
+    "committee-reports.html": "Committee Report Archives →",
+    "manager-reports.html": "Shareholders Report Archives →",
+    "weekly-manager-updates.html": "Weekly Manager Report Archives →",
+    "stay-safe-online.html": "Stay Safe Online Archives →",
+    "community-notices.html": "Community Notice Archives →",
+    "did-you-know.html": "Did You Know →",
+}
+
+
+def hub_tile_problems(repo, where=""):
+    from pathlib import Path as _P
+    import re as _re
+    f = _P(repo) / "pages" / "archive" / "main.html"
+    if not f.exists():
+        return [f"R212: pages/archive/main.html missing{where}"]
+    h = f.read_text(encoding="utf-8")
+    hits = []
+    tiles = dict((m.group(1), m.group(2)) for m in _re.finditer(r'<a class="pa-tile" href="([^"]+)"><b>([^<]*)</b>', h))
+    for href, label in R212_HUB_TILES.items():
+        if href not in tiles:
+            hits.append(f"R212: main.html has no {href} tile{where}")
+        elif tiles[href] != label:
+            hits.append(f"R212: main.html tile {href} reads '{tiles[href]}' (expected '{label}'){where}")
+    if "Did You Know Archives" in h:
+        hits.append(f"R212: main.html must not list the did-you-know section title{where}")
+    return hits
+
+
+# R213 (Steven, Dec 26 2026, "All 5 pls"): every detail page carries the standard return bar
+# "<Section> Archives → · All Archives →" (All Archives = pages/archive/main.html), and the retired
+# how-to-videos.html stub carries "All Archives →". R10 locked pages stay byte for byte as sent.
+R213_ALL_ARCHIVES = "https://palmhillnews.vercel.app/pages/archive/main.html"
+R213_LOCKED = ("pages/2026-09-30-shareholders-report.html", "pages/2026-10-09-weekly-manager-update.html")
+R213_SECTION_LABEL = {
+    "community-notices": "Community Notice Archives →",
+}
+
+
+def _r213_targets(repo):
+    import json as _json, re as _re
+    from pathlib import Path as _P
+    repo = _P(repo)
+    data = _json.loads((repo / "archive" / "archive-items.json").read_text(encoding="utf-8"))
+    S = data.get("sections", data)
+    out = {}  # page -> (section key, expected section label)
+    keys = ["community-notices", "community-stories", "weekly-manager-updates", "meetings", "events", "committee-reports",
+            "presidents-message", "stay-safe-online", "did-you-know"] + [k for k, v in S.items() if isinstance(v, dict) and v.get("series")]
+    for k in keys:
+        sec = S.get(k)
+        if not isinstance(sec, dict):
+            continue
+        label = R213_SECTION_LABEL.get(k) or sec.get("prev")
+        for it in sec.get("items", []):
+            pages = [it.get("page"), it.get("listen")] + [a.get("page") for a in (it.get("also") or []) if isinstance(a, dict)] + list(it.get("strip_extra") or [])
+            for p in pages:
+                if p and p not in out:
+                    out[p] = (k, label)
+    for f in sorted((repo / "pages").glob("*.html")):
+        n = f.name
+        if n in out:
+            continue
+        if n.endswith("-zoom.html"):
+            out[n] = ("meetings", S["meetings"].get("prev"))
+        elif _re.search(r"-(all-events|recurring-activities|regularly-scheduled-activities)-by-", n):
+            out[n] = ("events", S["events"].get("prev"))
+    return out
+
+
+def detail_return_link_problems(repo, where=""):
+    from pathlib import Path as _P
+    repo = _P(repo)
+    hits = []
+    for p, (k, label) in _r213_targets(repo).items():
+        rel = f"pages/{p}"
+        if rel in R213_LOCKED:
+            continue
+        f = repo / rel
+        if not f.exists():
+            continue
+        h = f.read_text(encoding="utf-8")
+        if k == "did-you-know" and "<!-- ph-archive-nav:none" in h:
+            continue  # title-only Did You Know pages are outside this batch
+        if R213_ALL_ARCHIVES not in h or "All Archives →" not in h:
+            hits.append(f"R213: {rel} ({k}) has no 'All Archives →' link{where}")
+        if label and label not in h:
+            hits.append(f"R213: {rel} ({k}) has no '{label}' link{where}")
+        if "← Back" in h and k in ("community-stories", "weekly-manager-updates"):
+            hits.append(f"R213: {rel} ({k}) still uses the single ← Back link{where}")
+    stub = repo / "pages" / "archive" / "how-to-videos.html"
+    if stub.exists() and "All Archives →" not in stub.read_text(encoding="utf-8"):
+        hits.append(f"R213: pages/archive/how-to-videos.html has no 'All Archives →' link{where}")
     return hits
