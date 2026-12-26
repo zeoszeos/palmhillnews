@@ -128,7 +128,11 @@ NOTICES_KEEP_APPROVED = 'R130 as written (Dec 27): no Dec 20 notice kept by name
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
 LOCKED = {
-    "NOTICES_EXPECTED": [   # Dec 27: none -- the election series has its own series section (R204); Dec 20 notices drop under R130.
+    "NOTICES_EXPECTED": [   # Dec 25 Friday build: four notices sent since Dec 20; Dec 20 notices drop under R130; the series has its own section (R204).
+        'Vantaca Web Portal Access Outside N. America',
+        'Exercise Class - Holiday Cancellation',
+        'North Laundry Room Now Open',
+        'No Intermediate Yoga',
     ],
     # Dec 6 (Steven Nov 30 2026 ~6:55 AM ET, then Dec 5 2026 ~2:48 AM ET, voice):
     # main-page Chair Reports keeps the heading and the Committee Report Archives link only.
@@ -968,7 +972,87 @@ ELECTION_BLOCKS = [
 ELECTION_TEASER = "Every January we elect neighbors to the HOPH Board of Directors, and this year's election is Wednesday, January 20."  # R18: Tony's opening sentence
 ELECTION_SOURCE = "Tony Ciaramitaro, Chair, Communications Committee"
 
+# ---------- Dec 25 Friday build: five notices sent since the Dec 20 issue (verbatim from gotwicz; newest first) ----------
+# RPM "Vantaca Web Portal Access Outside N. America": gotwicz 1a2a492e2c6d8485, Wed Dec 23 2026 3:23 PM ET.
+WM_COPY_VANTACA = "2026-12-23-vantaca-web-portal-access-outside-n-america-notice.html"
+VANTACA_TITLE = "Vantaca Web Portal Access Outside N. America"
+VANTACA_SUBJECT = "[#XN10110725] Message from Home Owners of Palm Hill, Inc - Vantaca Web Portal Access Outside N. America"
+VANTACA_SENT = "Wednesday, Dec 23, 2026, 3:23 PM ET"
+VANTACA_BLOCKS = [
+    ("p", "Dear Homeowner,"),
+    ("p", "The Vantaca app and web portal are now inaccessible from outside North America. This is a result of tighter security measures introduced after last week's potential breach. RPM cannot restore access at this time, and Vantaca remains on heightened security. We are working with Vantaca on a solution and appreciate your patience."),
+    ("p", "Homeowners: If you are traveling abroad and need to make a payment, please call our corporate headquarters at 727-581-2662 or email customerservice@resourcepropertymgmt.com. A member of our Accounts Receivable team will review your options with you."),
+    ("p", "Board members: If you are traveling abroad and cannot access the portal to approve invoices, please contact your manager to approve them for you."),
+    ("p", "We will keep you updated when this status changes. Thank you for your patience and understanding while Vantaca works diligently to keep our managed associations and their owners information safeguarded."),
+    ("p", "Sincerely,"),
+    ("p", "Resource Property Management, Inc. on behalf of Home Owners of Palm Hill, Inc"),
+    ("p", "(727) 581-2662 | www.resourcepropertymgmt.com"),
+]
+VANTACA_TEASER = "The Vantaca app and web portal are now inaccessible from outside North America. RPM cannot restore access at this time, and Vantaca remains on heightened security."   # R18: source sentences
+VANTACA_DATE = "Sent: Wednesday, Dec 23, 2026"
+
+# Webmaster "Exercise Class - Holiday Cancellation": gotwicz 1a2a0dd560acb2cb, Tue Dec 22 2026 10:06 PM ET. Calendar agrees (Dec 29, Jan 1 cancelled).
+WM_COPY_EXHOL = "2026-12-22-exercise-class-holiday-cancellation-notice.html"
+EXHOL_TITLE = "Exercise Class - Holiday Cancellation"
+EXHOL_SENT = "Tuesday, Dec 22, 2026, 10:06 PM ET"
+EXHOL_P = "There will be no Exercise Class on Friday, December 25th, Tuesday, December 29th and Friday, January 1, 2027. Classes will resume on Tuesday, January 5, 2027, 9am, North Clubhouse."
+EXHOL_BLOCKS = [("p", EXHOL_P), ("p", "Connie Paxhia"), ("p", "727-586-0313")]
+EXHOL_DATE = "Classes resume: Tuesday, January 5, 2027, 9am, North Clubhouse"
+
+# RPM "North Laundry Room Now Open": gotwicz 1a29dd05a4a1db83, Tue Dec 22 2026 7:53 AM ET.
+WM_COPY_LAUNDRY = "2026-12-22-north-laundry-room-now-open-notice.html"
+LAUNDRY_TITLE = "North Laundry Room Now Open"
+LAUNDRY_SUBJECT = "[#XN10081927] Message from Home Owners of Palm Hill, Inc - North Laundry Room Now Open"
+LAUNDRY_SENT = "Tuesday, Dec 22, 2026, 7:53 AM ET"
+LAUNDRY_BLOCKS = [
+    ("p", "Dear Residents,"),
+    ("p", "We are pleased to announce that the North Laundry Room has new equipment installed and is open for use, effective this morning."),
+    ("p", "Laundry Room Details:"),
+    ("ul", ["Cost: $ 2.50 per load.",
+            "Payment Options: Coins or the PayRange App (instructions are on the bulletin board by the entrance)",
+            "Access Hours: 8:00 AM - 10:00 PM."]),
+    ("p", "We kindly ask all residents to treat the machines and the laundry room with care so that it remains clean and functional for everyone's enjoyment."),
+    ("p", "Thank you for your cooperation."),
+    ("p", "Sincerely,"),
+    ("p", "Resource Property Management, Inc. on behalf of Home Owners of Palm Hill, Inc"),
+    ("p", "(727) 581-2662 | www.resourcepropertymgmt.com"),
+]
+LAUNDRY_TEASER = "The North Laundry Room has new equipment installed and is open for use. Access Hours: 8:00 AM - 10:00 PM."   # R18: source wording, lead-in trimmed
+LAUNDRY_DATE = "Sent: Tuesday, Dec 22, 2026"
+
+# Webmaster "Cornhole Tournament #2": gotwicz 1a29af0598128f66, Mon Dec 21 2026 6:29 PM ET (an empty first copy went out Dec 20).
+WM_COPY_CORNHOLE2 = "2026-12-21-cornhole-tournament-2-notice.html"
+CORNHOLE2_TITLE = "Cornhole Tournament #2"
+CORNHOLE2_SENT = "Monday, Dec 21, 2026, 6:29 PM ET"
+CORNHOLE2_P = "Just wanted to let everyone know the January 9, 2027 Cornhole sign up sheets & information are up in both clubhouses. PLEASE note there is a time change for the start. Registration starts at 11:15."
+CORNHOLE2_BLOCKS = [("p", CORNHOLE2_P), ("p", "See you there!"), ("p", "Sandy & Earl Sullivan 518-866-2079. Let's fill it up!")]
+CORNHOLE2_TEASER = "Cornhole sign up sheets & information are up in both clubhouses. PLEASE note there is a time change for the start. Registration starts at 11:15."   # R18: source wording, lead-in trimmed
+CORNHOLE2_DATE = "Tournament: January 9, 2027"
+
+# Webmaster "No Intermediate Yoga": gotwicz 1a299a0585caad0c, Mon Dec 21 2026 12:22 PM ET. Copy page keeps the sender's spelling as sent.
+WM_COPY_YOGA = "2026-12-21-no-intermediate-yoga-notice.html"
+YOGA_TITLE = "No Intermediate Yoga"
+YOGA_SENT = "Monday, Dec 21, 2026, 12:22 PM ET"
+YOGA_BLOCKS = [
+    ("p", "There will be no Intermediate Yoga 12/23 or 12/30 (NCH ceiing maintenance). Class will resume Wednesday, 1/6 - 8am NCH."),
+    ("p", "Merry Christmas and Happy New Year to all!"), ("p", "Namaste'"), ("p", "Peggy Novara")]
+YOGA_TEASER = "There will be no Intermediate Yoga 12/23 or 12/30. Class will resume Wednesday, 1/6 - 8am NCH."   # R18: source sentences, parenthetical trimmed
+YOGA_DATE = "Class resumes: Wednesday, 1/6"   # R148: time/place stay in the full notice
+
 WM_COPIES = [
+    # Dec 25 Friday build: five notices sent since Dec 20.
+    (WM_COPY_VANTACA, VANTACA_SUBJECT, VANTACA_SENT, VANTACA_BLOCKS,
+        dict(source="Source: Resource Property Management message to residents, copied as sent.",
+             sender="Resource Property Management", title=VANTACA_TITLE)),
+    (WM_COPY_EXHOL, EXHOL_TITLE, EXHOL_SENT, EXHOL_BLOCKS,
+        dict(title=EXHOL_TITLE)),
+    (WM_COPY_LAUNDRY, LAUNDRY_SUBJECT, LAUNDRY_SENT, LAUNDRY_BLOCKS,
+        dict(source="Source: Resource Property Management message to residents, copied as sent.",
+             sender="Resource Property Management", title=LAUNDRY_TITLE)),
+    (WM_COPY_CORNHOLE2, CORNHOLE2_TITLE, CORNHOLE2_SENT, CORNHOLE2_BLOCKS,
+        dict(title=CORNHOLE2_TITLE)),
+    (WM_COPY_YOGA, YOGA_TITLE, YOGA_SENT, YOGA_BLOCKS,
+        dict(title=YOGA_TITLE)),
     # Dec 27: Tony's election series intro + Part 1 (Dec 24), with his 10:00 AM ET correction.
     (WM_COPY_ELECTION, ELECTION_SUBJECT, ELECTION_SENT, ELECTION_BLOCKS,
         dict(source="Source: Tony Ciaramitaro, Chair, Communications Committee, copied as sent (with his Dec 24 correction).",
@@ -1394,6 +1478,12 @@ SOUTHREC_TEASER = "The South Recreation Club has positions available for the 202
 HOLIDAY_TITLE = "A convenient way to send holiday cards for Palm Hill residents"  # Steven correction Oct 24 11:39 AM: exact main-page title (R60b guard)
 HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community."  # flyer's own words, verbatim
 NOTICES = [
+    # Dec 25 Friday build: four notices sent since Dec 20, newest first.
+    (VANTACA_TITLE, VANTACA_TEASER, "RPM", BASE + WM_COPY_VANTACA),
+    (EXHOL_TITLE, EXHOL_P, "Webmaster", BASE + WM_COPY_EXHOL),
+    (LAUNDRY_TITLE, LAUNDRY_TEASER, "RPM", BASE + WM_COPY_LAUNDRY),
+    # Cornhole Tournament #2 (Jan 9) is on the club calendar, so R143 keeps it out of Community Notices. Steven, Dec 26 2026 12:04 PM ET: keep it out (no R143 exception). Copy page kept: pages/2026-12-21-cornhole-tournament-2-notice.html.
+    (YOGA_TITLE, YOGA_TEASER, "Webmaster", BASE + WM_COPY_YOGA),
     # Dec 27: Tony's election series is its own series section (R204/R205), not a Community Notice.
     # Saturday late items (Steven, Dec 19 2026): newest first, above the Dec 17 coupon booklets.
     (CANDSHEETS_TITLE, CANDSHEETS_TEASER, "Website Administrator", BASE + WM_COPY_CANDSHEETS),
@@ -1533,6 +1623,11 @@ NOTICE_TITLE_DATE_APPROVED = {
 }
 NOTICE_TITLE_ONLY = {CARD_TITLE}  # R170: title + More → only; no date line, no teaser
 NOTICE_DATE_LINE = {
+    VANTACA_TITLE: VANTACA_DATE,  # Dec 23 RPM: sent date (no event date in the source)
+    EXHOL_TITLE: EXHOL_DATE,  # Dec 22 Webmaster: source wording
+    LAUNDRY_TITLE: LAUNDRY_DATE,  # Dec 22 RPM: sent date (open "effective this morning")
+    CORNHOLE2_TITLE: CORNHOLE2_DATE,  # Dec 21 Webmaster: source date
+    YOGA_TITLE: YOGA_DATE,  # Dec 21 Webmaster: source wording
     ELECTION_TITLE: "Sent: Thursday, Dec 24, 2026, 6:26 AM ET",  # R93: source Sent line (Tony, Dec 24); no event date for the series itself
     AMM_TITLE: AMM_DATE,  # Dec 18 Webmaster second notice: source date, time and place
     COUPON_TITLE: COUPON_DATE,  # Dec 17 RPM: source date only
@@ -2001,6 +2096,14 @@ R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
 NOTICE_ARCHIVE_ROWS = [
                 # Dec 27: the election series Part 1 is archived in its own series archive (R205), not in Community Notices.
+                dict(date="2026-12-27", id="2026-12-23-vantaca-web-portal-access-outside-n-america", title=VANTACA_TITLE,
+                     text=VANTACA_TEASER, page=WM_COPY_VANTACA, source="Resource Property Management message, Dec 23", issues=["2026-12-27"]),
+                dict(date="2026-12-27", id="2026-12-22-exercise-class-holiday-cancellation", title=EXHOL_TITLE,
+                     text=EXHOL_P, page=WM_COPY_EXHOL, source="Palm Hill Webmaster notice, Dec 22", issues=["2026-12-27"]),
+                dict(date="2026-12-27", id="2026-12-22-north-laundry-room-now-open", title=LAUNDRY_TITLE,
+                     text=LAUNDRY_TEASER, page=WM_COPY_LAUNDRY, source="Resource Property Management message, Dec 22", issues=["2026-12-27"]),
+                dict(date="2026-12-27", id="2026-12-21-no-intermediate-yoga", title=YOGA_TITLE,
+                     text=YOGA_TEASER, page=WM_COPY_YOGA, source="Palm Hill Webmaster notice, Dec 21", issues=["2026-12-27"]),
                 dict(date="2026-12-20", id="2026-12-19-candidate-information-sheets-2027", title=CANDSHEETS_TITLE,
                      text=CANDSHEETS_TEASER, page=WM_COPY_CANDSHEETS, source="Palm Hill Website Administrator notice, Dec 19", issues=["2026-12-20"]),
                 dict(date="2026-12-20", id="2026-12-18-annual-membership-meeting-second-notice", title=AMM_TITLE,

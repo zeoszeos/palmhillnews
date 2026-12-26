@@ -34,6 +34,32 @@ SOURCES = {
         notice_title="Annual Membership Meeting (Second Notice)", use_existing_page=True,
         sections=[dict(heading="Annual Membership Meeting January 20, 2027, 1:00 PM, North Clubhouse Recreation Hall",
                        keys=["Annual Membership Meeting", "January 20, 2027"])], approved_omit=[]),
+    # Dec 25 2026 Friday build: five notices sent since Dec 20; one source email = one notice.
+    "2026-12-23-vantaca-web-portal-access-outside-n-america-notice.html": dict(
+        subject="[#XN10110725] Message from Home Owners of Palm Hill, Inc - Vantaca Web Portal Access Outside N. America",
+        notice_title="Vantaca Web Portal Access Outside N. America", use_existing_page=True,
+        sections=[dict(heading="Vantaca app and web portal inaccessible from outside North America",
+                       keys=["outside North America", "traveling abroad"])], approved_omit=[]),
+    "2026-12-22-exercise-class-holiday-cancellation-notice.html": dict(
+        subject="Exercise Class - Holiday Cancellation",
+        notice_title="Exercise Class - Holiday Cancellation", use_existing_page=True,
+        sections=[dict(heading="No Exercise Class Dec 25, Dec 29 and Jan 1; classes resume January 5",
+                       keys=["December 29th", "January 5, 2027"])], approved_omit=[]),
+    "2026-12-22-north-laundry-room-now-open-notice.html": dict(
+        subject="[#XN10081927] Message from Home Owners of Palm Hill, Inc - North Laundry Room Now Open",
+        notice_title="North Laundry Room Now Open", use_existing_page=True,
+        sections=[dict(heading="North Laundry Room open with new equipment",
+                       keys=["North Laundry Room", "PayRange App"])], approved_omit=[]),
+    "2026-12-21-cornhole-tournament-2-notice.html": dict(
+        subject="Cornhole Tournament #2",
+        notice_title="Cornhole Tournament #2", use_existing_page=True,
+        sections=[dict(heading="January 9 Cornhole sign up sheets and registration time",
+                       keys=["January 9, 2027", "11:15"])], approved_omit=[]),
+    "2026-12-21-no-intermediate-yoga-notice.html": dict(
+        subject="No Intermediate Yoga",
+        notice_title="No Intermediate Yoga", use_existing_page=True,
+        sections=[dict(heading="No Intermediate Yoga 12/23 or 12/30; class resumes 1/6",
+                       keys=["12/30", "1/6 - 8am NCH"])], approved_omit=[]),
     # Dec 20 additions (Steven Dec 18 2026 7:09 PM ET): four new Community Notices; one source email = one notice.
     "2026-12-17-replacement-payment-coupon-booklets-notice.html": dict(
         subject="[#XN9997150] Message from Home Owners of Palm Hill, Inc - Important Update: Replacement Payment Coupon Booklets",
