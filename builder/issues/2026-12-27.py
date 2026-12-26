@@ -140,6 +140,7 @@ LOCKED = {
     # R179 narrowed (Steven, Dec 19 2026): a fresh chair report inside the 30-day window shows its card (R77).
     "CHAIR_EXPECTED": {
         'Planning and Environmental Committee': "The laundry is just about ready for the machines to go in.",  # Elaine Cole, Dec 9 report (R18)
+        'Communications Committee': "Facebook: the committee approved, 7 to 1, a motion recommending that the Board adopt the Palm Hill Facebook Page and the Residents Only Group as official Palm Hill communications channels, alongside the weekly e-newsletter and the Community Channel.",  # Tony Ciaramitaro, Dec 4 report (R18); added Dec 26 review batch
     },
 }
 
@@ -1887,6 +1888,31 @@ GOLF_1110 = [
     ("p", "Carolyn M. Story, Board Liaison"),
 ]
 GOLF_1110_TEASER = "During winter play, use the cart path to allow grass to grow. The 90-degree rule is enforced."  # minutes wording (R18)
+# R77 (Dec 27 review batch, Steven Dec 26 2026 "All 5 pls"): Communications Committee Report, meeting of Friday Dec 4, 2026 --
+# Tony Ciaramitaro (tonysee99@outlook.com) to Chuck Silcox, "Communications Committee Report - December 4, 2026 Meeting",
+# Mon Dec 21 2026 1:37 PM ET (message 1a299e492dc3bf09), Word attachment "2026-12-04 Communications Committee Report to the Board (DRAFT).docx".
+# The .docx report text matches the email body word for word (heading + 11 bullets). The .docx also carries the signature
+# "Thank you!" / "Tony Ciaramitaro" / "Communications Committee Chair", the same closing used on the Nov 9 Communications page.
+# The email greeting and "Thanks Chuck!" are not part of the report. Title drops "- Meeting of December 4, 2026" (date goes on the date line, R77).
+COMMS_1204_PAGE = "2026-12-04-communications-committee-report.html"
+COMMS_1204_LISTEN = "2026-12-27-listen-communications-committee-report.html"
+COMMS_1204 = [
+    ("ul", ["Eight of nine members attended, and the November 9 minutes were approved.",
+            "Facebook: the committee approved, 7 to 1, a motion recommending that the Board adopt the Palm Hill Facebook Page and the Residents Only Group as official Palm Hill communications channels, alongside the weekly e-newsletter and the Community Channel. The motion is already on the Board's agenda. Comments are off and only admins post.",
+            "Board election: a three-part series in our channels and a four-page January LINK article will explain the election from end to end. The Board Election 2027 page is on the website.",
+            "Website: a Volunteers section and a Palm Hill Says Thank You box are coming in January. The platform renews February 8 at $577.50; the committee has no objection to renewing.",
+            "Calendar: Teri Bach is our calendar and booking administrator, at calendar@palmhillcountryclub.net. The residents-only note is now on the public calendar.",
+            "Domain email and filing system: a full presentation comes at our January meeting.",
+            "Webmaster: 73 email blasts to 1,374 residents since November 9.",
+            "Community Channel: slides now go up about twice a week, with RPM's help.",
+            "Cross training: members will begin writing how-to's for their roles, with a plan set in January.",
+            "Candidates Night: Wednesday, January 6, at 6:30 p.m., on track.",
+            "Next meeting: Monday, January 11, 2027 at 10:00 a.m."]),
+    ("p", "Thank you!"),
+    ("p", "Tony Ciaramitaro"),
+    ("p", "Communications Committee Chair"),
+]
+COMMS_1204_TEASER = "Facebook: the committee approved, 7 to 1, a motion recommending that the Board adopt the Palm Hill Facebook Page and the Residents Only Group as official Palm Hill communications channels, alongside the weekly e-newsletter and the Community Channel."  # Tony's wording (R18)
 # Chair reports with a generated full page (scripts/chair_report_page.py); the core writes the page (never overwriting a published
 # one), seeds its listen-* page and puts the card at the top of CHAIR, in this order (so the last one listed ends up first).
 # R77 (Dec 20 draft): Planning and Environmental Committee report, meeting of Wednesday Dec 9, 2026 -- Elaine Cole
@@ -1929,6 +1955,10 @@ CHAIR_REPORTS = [
          source="Source: Golf Advisory Committee Report (Carolyn Story)",
          card=("Golf Advisory Committee", "2026-11-10", GOLF_1110_TEASER,
         BASE + GOLF_1110_PAGE, BASE + GOLF_1110_LISTEN)),
+    dict(page=COMMS_1204_PAGE, listen=COMMS_1204_LISTEN, title="Communications Committee Report", blocks=COMMS_1204,
+         source="Source: Communications Committee Report (Tony Ciaramitaro)",
+         card=("Communications Committee", "2026-12-04", COMMS_1204_TEASER,
+        BASE + COMMS_1204_PAGE, BASE + COMMS_1204_LISTEN)),
     dict(page=PE_1209_PAGE, listen=PE_1209_LISTEN, title="Planning and Environmental Committee Report", blocks=PE_1209,
          source="Source: Planning and Environmental Committee Report (Elaine Cole)",
          card=("Planning and Environmental Committee", "2026-12-09", PE_1209_TEASER,
@@ -1946,6 +1976,8 @@ ARCHIVE_ROWS = [
                                     "listen": GOLF_1110_LISTEN, "issues": ["2026-11-29"]}),
     ("committee-reports", {"date": "2026-12-09", "title": "Planning and Environmental Committee Report", "page": PE_1209_PAGE,
                                     "listen": PE_1209_LISTEN, "issues": ["2026-12-20"]}),
+    ("committee-reports", {"date": "2026-12-04", "title": "Communications Committee Report", "page": COMMS_1204_PAGE,
+                                    "listen": COMMS_1204_LISTEN, "issues": ["2026-12-27"]}),
 ]
 # Rules and Regulations (Bob Newport, palmhillblast "Re: Committee Chair Reports Archive", Sat Oct 17 12:05 PM ET): the three
 # attached reports are Mar 23, May 11 and Aug 10, 2026 -- all older than the 30-day retention cutoff (Sep 18), and Aug 10 is
@@ -2203,7 +2235,7 @@ ICE_SOURCE_LABEL = "Oct P&E Committee Report"         # R60c linked Source wordi
 # R92 (Steven Oct 30 2026 11:40 AM): Events - Next Week (Nov 8-14) directly under This Week; label derived from ISSUE (L08).
 NEXT_WEEK_SECTION = True
 UPCOMING_LABEL_EXPECTED = None   # unused with NEXT_WEEK_SECTION (was stale Oct 25 carry-over "November 1 through November 22")
-CHAIR_DATES_EXPECTED = ["Wednesday, Dec 9, 2026"]   # L14 chair report dates (R179 narrowed Dec 19 2026)
+CHAIR_DATES_EXPECTED = ["Wednesday, Dec 9, 2026", "Friday, Dec 4, 2026"]   # L14 chair report dates (R179 narrowed Dec 19 2026); Dec 4 Communications added Dec 26
 CHAIR_DATES_LABEL = "chair date Planning and Environmental Dec 9 (3-letter months)"
 RECURRING_CHECK_LABEL = "Recurring: Dec 27 through January 25, 2027, By Date/Name/Location pages"
 # R154: Communications Nov 9 off the main page only; report page and archive row stay.

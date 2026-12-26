@@ -1108,6 +1108,12 @@ if ISSUE >= "2026-11-15":
 s = _sr.apply_masthead_theme(s, ISSUE)
 _bad193 = _sr.masthead_theme_problems(s, ISSUE)
 if _bad193: raise SystemExit("R193: " + "; ".join(_bad193))
+# R211 (Steven, Dec 26 2026): every content section archive link uses the shared bottom row.
+s = _sr.apply_section_archive_rows(s, ISSUE)
+_bad211 = _sr.section_archive_row_problems(ISSUE, s, "build")
+if _bad211: raise SystemExit("; ".join(_bad211))
+_bad210 = _sr.series_icon_problems(s, REPO, "build")
+if _bad210: raise SystemExit("; ".join(_bad210))
 OUTF.write_text(s, encoding="utf-8")
 _cn.check(str(OUTF))  # R60 rendered 3-line guard at 390/660px
 # STYLE-RULES R76 (Steven, Oct 25 2026 9:29 AM): from listen_settings v2_from on, every page this NL links with ?listen=1
