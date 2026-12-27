@@ -1141,6 +1141,14 @@ if C.ISSUE >= getattr(_sr83, "SECTION_ARCHIVE_ROW_FROM", "2026-12-27"):
     _p213 = _sr83.detail_return_link_problems(_repo21)
     L.ok("R213", not _p213, "detail pages carry <Section> Archives → and All Archives →; how-to-videos.html carries All Archives → (R10-locked pages exempt)" + (f" {_p213}" if _p213 else ""))
 
+# R214 (Steven, Dec 26 2026): recurring-activity pages regenerate from the latest calendar snapshot and exclude CANCELLED events.
+if C.ISSUE >= getattr(_sr83, "R214_FROM", "2026-12-27"):
+    _repo214 = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _cals214 = sorted((ROOT / "data").glob("cal-2*.json"))
+    _cal214 = json.load(open(_cals214[-1], encoding="utf-8"))["events"] if _cals214 else json.load(open(audit["calendar_file"], encoding="utf-8"))["events"]
+    _p214 = _sr83.cancelled_recurring_problems(C.ISSUE, _cal214, _repo214 / "pages", C.WINDOWS["RECURRING"])
+    L.ok("R214", not _p214, "recurring-activity pages (by date, name, location) exclude all CANCELLED events from the latest calendar snapshot" + (f" {_p214}" if _p214 else ""))
+
 # R198 (Steven, Dec 19 2026): Stay Safe Online section (after Community Stories, just above the Residents Reference Guide; hidden
 # when no tip) and the permanent Stay Safe Online link in Helpful Webpages.
 if C.ISSUE >= getattr(_sr83, "R198_FROM", "2026-12-20"):
