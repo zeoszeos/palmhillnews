@@ -43,6 +43,14 @@ OUTF = ROOT / f"PHNEWS-{ISSUE}-preview.html"
 # Recurring 0-29, Meetings 0-30 days inclusive.
 THIS_WEEK, UPCOMING, RECURRING, MEETINGS = (C.WINDOWS[k] for k in ("THIS_WEEK", "UPCOMING", "RECURRING", "MEETINGS"))
 assert CAL_WINDOW == C.WINDOWS["CAL_WINDOW"], "R21b: calendar window must come from ISSUE"
+# R214 (Steven, Dec 26 2026): regenerate Recurring and All Events pages from the latest calendar snapshot on every build
+# so CANCELLED events never linger from an earlier ungrouped source copy.
+import subprocess as _sp214
+_env214 = dict(os.environ, PHNEWS_ISSUE=ISSUE, PHNEWS_REPO=str(REPO), PHNEWS_WORK=str(ROOT))
+for _cmd214 in ([sys.executable, str(HERE / "recurring.py")], [sys.executable, str(HERE / "recurring_grouped.py"), str(REPO), ISSUE]):
+    _r214 = _sp214.run(_cmd214, env=_env214, capture_output=True, text=True)
+    if _r214.returncode != 0:
+        raise SystemExit(f"R214: {Path(_cmd214[1]).name} failed: {(_r214.stderr or _r214.stdout)[-400:]}")
 BASE = "https://palmhillnews.vercel.app/pages/"; CAL = "https://www.palmhillcountryclub.net/calendar-1/"
 ARCH = BASE + "archive/"
 SPK = "https://palmhillnews.vercel.app/assets/images/phnews/v4/speaker-read-aloud-green-gold-48-v1.png"  # R131: small 48px icon for Gmail iOS (was 2026-10-04/...-512-v3.png, still published for archived issues)

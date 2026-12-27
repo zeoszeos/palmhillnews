@@ -5989,3 +5989,124 @@ def detail_return_link_problems(repo, where=""):
     if stub.exists() and "All Archives →" not in stub.read_text(encoding="utf-8"):
         hits.append(f"R213: pages/archive/how-to-videos.html has no 'All Archives →' link{where}")
     return hits
+
+
+# --- R214 (Steven, Dec 26 2026): recurring-activity pages must exclude CANCELLED calendar events ---
+R214_FROM = "2026-12-27"
+_R214_MONTHS = {
+    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
+    "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+}
+
+
+def _r214_time12(start_str):
+    if not start_str:
+        return "Time not listed"
+    s = str(start_str).strip()
+    m = re.fullmatch(r"(\d{1,2}):(\d{2})", s)
+    if not m:
+        return s
+    h, mi = int(m.group(1)), int(m.group(2))
+    ampm = "AM" if h < 12 else "PM"
+    return f"{(h % 12) or 12}:{mi:02d} {ampm}"
+
+
+def _r214_parse_date(text, window):
+    m = re.search(r"([A-Za-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?", text or "")
+    if not m:
+        return None
+    mon = _R214_MONTHS.get(m.group(1).lower())
+    if not mon:
+        return None
+    day = int(m.group(2))
+    if m.group(3):
+        return f"{int(m.group(3)):04d}-{mon:02d}-{day:02d}"
+    y0 = int(window[0][:4])
+    y1 = int(window[1][:4])
+    for y in (y0, y1):
+        cand = f"{y:04d}-{mon:02d}-{day:02d}"
+        if window[0] <= cand <= window[1]:
+            return cand
+    return f"{y0:04d}-{mon:02d}-{day:02d}"
+
+
+def _r214_parse_recurring_rows(sort_key, html_text, window):
+    import html as _html
+    rows = set()
+    if sort_key == "date":
+        cur_date = None
+        for m in re.finditer(r'<h2 class="gx-h">([^<]+)<span|<div class="ph-row-title">([^<]+)</div>', html_text):
+            if m.group(1) is not None:
+                cur_date = _r214_parse_date(_html.unescape(m.group(1)), window)
+            elif cur_date:
+                t = _html.unescape(m.group(2)).strip()
+                parts = t.split(" · ", 1)
+                if len(parts) == 2:
+                    rows.add((cur_date, parts[0].strip(), parts[1].strip()))
+    elif sort_key == "name":
+        cur_name = None
+        for m in re.finditer(r'<h2 class="gx-h">([^<]+)<span|<div class="ph-row-title">([^<]+)</div>', html_text):
+            if m.group(1) is not None:
+                cur_name = _html.unescape(m.group(1)).strip()
+            elif cur_name:
+                t = _html.unescape(m.group(2)).strip()
+                parts = t.split(" • ", 1)
+                if len(parts) == 2:
+                    d = _r214_parse_date(parts[0], window)
+                    if d:
+                        rows.add((d, parts[1].strip(), cur_name))
+    elif sort_key == "location":
+        for m in re.finditer(
+            r'<div class="ph-row-title">([^<]+)</div>\s*<div class="ph-row-loc">([^<]+)</div>',
+            html_text,
+        ):
+            name = _html.unescape(m.group(1)).strip()
+            loc_meta = _html.unescape(m.group(2)).strip()
+            parts = loc_meta.split(" • ", 1)
+            if len(parts) == 2:
+                d = _r214_parse_date(parts[0], window)
+                if d:
+                    rows.add((d, parts[1].strip(), name))
+    return rows
+
+
+def cancelled_recurring_problems(issue, cal_events, pages_dir, window=None, where=""):
+    from datetime import date as _d, timedelta as _td
+    from pathlib import Path as _P
+    pages_dir = _P(pages_dir)
+    if window is None:
+        d0 = _d.fromisoformat(issue)
+        window = (issue, (d0 + _td(days=29)).isoformat())
+    confirmed = {
+        (e.get("date", ""), _r214_time12(e.get("start")), (e.get("name") or "").strip())
+        for e in cal_events
+        if window[0] <= e.get("date", "") <= window[1]
+        and (e.get("status") or "").upper() == "CONFIRMED"
+    }
+    cancelled = []
+    seen = set()
+    for e in cal_events:
+        d = e.get("date", "")
+        if not (window[0] <= d <= window[1]):
+            continue
+        if (e.get("status") or "").upper() != "CANCELLED":
+            continue
+        key = (d, _r214_time12(e.get("start")), (e.get("name") or "").strip())
+        if key in confirmed or key in seen:
+            continue
+        seen.add(key)
+        cancelled.append(key)
+    hits = []
+    for sort_key in ("date", "name", "location"):
+        fname = f"{issue}-recurring-activities-by-{sort_key}.html"
+        fpath = pages_dir / fname
+        if not fpath.exists():
+            hits.append(f"R214: missing recurring page {fname}{where}")
+            continue
+        rendered = _r214_parse_recurring_rows(sort_key, fpath.read_text(encoding="utf-8"), window)
+        for d, t12, name in sorted(cancelled):
+            if (d, t12, name) in rendered:
+                hits.append(f"R214: cancelled event {name!r} on {d} ({t12}) still appears on {fname}{where}")
+    return hits
