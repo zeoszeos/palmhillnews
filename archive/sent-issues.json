@@ -2,6 +2,22 @@
   "_about": "Source of truth for which PHNEWS issues have shipped (STYLE-RULES R127/R128). The public archive index may only list issues with status=shipped whose date is before the current week's issue (style_rules.current_issue()). Add a shipped row only after the blast (or web-only publish) has gone out, and add that issue to the archive the following week from the as-sent HTML. Never invent as-sent copy. The current week's issue stays out until the following week.",
   "issues": [
     {
+      "date": "2026-12-27",
+      "volume": 1,
+      "number": 24,
+      "label": "Week of Dec 27, 2026",
+      "sent": "2026-12-27T07:43:00-05:00",
+      "file_dated": "2026-12-26T19:29:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (46,652 bytes; 46,552 chars), Saturday Dec 26 build after PR #217 (758e3db7; masthead Calendar check - December 26, 7:21 PM) pasted unchanged into MyNetWire and queued once to Active All Users (1,376 recipients, Batch 1183806) Sunday, Dec 27, 2026 at 7:43 AM ET: /workspace/mynetwire-proof/PHNEWS-2026-12-27-SEND.html.",
+      "nas": "02-Issues/2026-12/2026-12-27/sent-final/PHNEWS-2026-12-27-FINAL.html",
+      "as_sent_path": "archive/sent-final/2026-12-27/PHNEWS-2026-12-27-SEND.html",
+      "status": "shipped",
+      "archive_page": "pages/archive/issues/2026-12-27.html",
+      "bytes": 46652,
+      "sha256": "eec9e24dedfda947416e8d939d0a3d0fafdd9f165ac77b3346cf20d8bb536516"
+    },
+    {
       "date": "2026-12-20",
       "volume": 1,
       "number": 23,
