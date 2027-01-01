@@ -200,6 +200,9 @@ def main():
             fails += listen_checks(pg.evaluate(LISTEN_JS), view)
             fails += calcheck_checks(pg.evaluate(CALCHECK_JS), view)
             fails += svc_checks(pg.evaluate(SVC_JS), view)
+            import new_videos as _nv215  # R215: a full weekday is shown only where the video line does not wrap
+            if ">New Videos</span>" in (html or ""):
+                fails += _nv215.render_problems(pg, view)
             if view == "mobile":  # R18: item summaries max 3 lines at 390px (and 660px below). R118: the Sunshine email card may pass 3.
                 _ex118 = sunshine_main_card_problem(html or "") == ""
                 fails += [f"R18 [390px] {x['sec'][:30]} / {x['title'][:40]}: summary is {x['lines']} lines (max 3)" for x in pg.evaluate(SUMMARY_JS) if x["lines"] > 3 and not (_ex118 and x["title"].startswith(SUNSHINE_DYK_TITLE))]  # R18 (R39 phone exception removed Oct 17 6:32 PM: framing teaser fits)
