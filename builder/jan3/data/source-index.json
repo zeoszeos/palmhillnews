@@ -1,0 +1,24 @@
+{
+  "notices": [
+    {
+      "title": "Jigsaw Puzzles",
+      "page": "2026-12-29-jigsaw-puzzles-notice.html",
+      "show": true
+    },
+    {
+      "title": "Golf Information",
+      "page": "2026-12-29-golf-information-notice.html",
+      "show": true
+    },
+    {
+      "title": "Candidates Night",
+      "page": "2026-12-29-candidates-night-notice.html",
+      "show": false
+    },
+    {
+      "title": "Updates from Linda Keehl",
+      "page": "2026-12-28-updates-from-linda-keehl-notice.html",
+      "show": true
+    }
+  ]
+}

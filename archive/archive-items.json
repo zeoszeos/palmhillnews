@@ -8,6 +8,17 @@
   },
   "issues": [
     {
+      "date": "2026-12-27",
+      "volume": 1,
+      "number": 24,
+      "label": "Week of Dec 27, 2026",
+      "sent": "2026-12-27T07:43:00-05:00",
+      "file_dated": "2026-12-26T19:29:00-05:00",
+      "format": "Email newsletter",
+      "source": "As-sent SEND (46,652 bytes; 46,552 chars), Saturday Dec 26 build after PR #217 (758e3db7; masthead Calendar check - December 26, 7:21 PM) pasted unchanged into MyNetWire and queued once to Active All Users (1,376 recipients, Batch 1183806) Sunday, Dec 27, 2026 at 7:43 AM ET: /workspace/mynetwire-proof/PHNEWS-2026-12-27-SEND.html.",
+      "nas": "02-Issues/2026-12/2026-12-27/sent-final/PHNEWS-2026-12-27-FINAL.html"
+    },
+    {
       "date": "2026-12-20",
       "volume": 1,
       "number": 23,
@@ -1522,6 +1533,9 @@
       "past": "Notice Archives →",
       "lead": "Neighborhood announcements from past newsletters, newest first. Notices that never had their own page are shown here in full.",
       "items": [
+      {"date": "2027-01-03", "id": "2026-12-29-jigsaw-puzzles", "title": "Jigsaw Puzzles", "text": "Well, the puzzles are now in the North Laundry Room thanks to help from Elroy Bontrager, Greg Lockwood and Ted Silva - they did all the work, including taking the bookcases off my carport, stacking the pavers and sweeping!!!!", "page": "2026-12-29-jigsaw-puzzles-notice.html", "source": "Palm Hill Webmaster notice, Dec 29", "issues": ["2027-01-03"]},
+      {"date": "2027-01-03", "id": "2026-12-29-golf-information", "title": "Golf Information", "text": "There will not be a Golf Adversary Meeting on Tuesday, January 5, 2027. Golf Lessons will resume this Sunday, January 3rd at 2:30pm. Please bring all clubs to the pro shop.", "page": "2026-12-29-golf-information-notice.html", "source": "Palm Hill Webmaster notice, Dec 29", "issues": ["2027-01-03"]},
+      {"date": "2027-01-03", "id": "2026-12-28-updates-from-linda-keehl", "title": "Updates from Linda Keehl", "text": "Chili Cook-Off and Feed. Celebration of Life- Gary Groom. Super Bowl Party.", "page": "2026-12-28-updates-from-linda-keehl-notice.html", "source": "Palm Hill Webmaster notice, Dec 28", "issues": ["2027-01-03"]},
       {"date": "2026-12-27", "id": "2026-12-23-vantaca-web-portal-access-outside-n-america", "title": "Vantaca Web Portal Access Outside N. America", "text": "The Vantaca app and web portal are now inaccessible from outside North America. RPM cannot restore access at this time, and Vantaca remains on heightened security.", "page": "2026-12-23-vantaca-web-portal-access-outside-n-america-notice.html", "source": "Resource Property Management message, Dec 23", "issues": ["2026-12-27"]},
       {"date": "2026-12-27", "id": "2026-12-22-exercise-class-holiday-cancellation", "title": "Exercise Class - Holiday Cancellation", "text": "There will be no Exercise Class on Friday, December 25th, Tuesday, December 29th and Friday, January 1, 2027. Classes will resume on Tuesday, January 5, 2027, 9am, North Clubhouse.", "page": "2026-12-22-exercise-class-holiday-cancellation-notice.html", "source": "Palm Hill Webmaster notice, Dec 22", "issues": ["2026-12-27"]},
       {"date": "2026-12-27", "id": "2026-12-22-north-laundry-room-now-open", "title": "North Laundry Room Now Open", "text": "The North Laundry Room has new equipment installed and is open for use. Access Hours: 8:00 AM - 10:00 PM.", "page": "2026-12-22-north-laundry-room-now-open-notice.html", "source": "Resource Property Management message, Dec 22", "issues": ["2026-12-27"]},

@@ -18,6 +18,11 @@
       "permanent": false
     },
     {
+      "source": "/pages/archive/link/Link-2027-01.pdf",
+      "destination": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@9cc4e8ef7a064489da0989ad61e7dad9ef8e0c46/Link-2027-01.pdf",
+      "permanent": false
+    },
+    {
       "source": "/pages/archive/link/Link-2026-12.pdf",
       "destination": "https://cdn.jsdelivr.net/gh/zeoszeos/palmhillnews@69bf32d52cc97787e0660b4d2358309a3215d34d/Link-2026-12.pdf",
       "permanent": false

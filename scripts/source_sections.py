@@ -17,6 +17,11 @@ Usage: python3 scripts/source_sections.py ISSUE.html [...]   (exit 1 on any fail
 import re, sys, html as H
 BASE = "https://palmhillnews.vercel.app/pages/"
 SOURCES = {
+    # Jan 3, 2027 Friday build.
+    '2026-12-29-jigsaw-puzzles-notice.html': dict(subject='Jigsaw Puzzles', notice_title='Jigsaw Puzzles', use_existing_page=True, sections=[{'heading': 'Jigsaw Puzzles', 'keys': ['puzzles']}], approved_omit=[]),
+    '2026-12-29-golf-information-notice.html': dict(subject='Golf Information', notice_title='Golf Information', use_existing_page=True, sections=[{'heading': 'Golf Adversary Meeting', 'keys': ['Golf Adversary Meeting']}, {'heading': 'Golf Lessons', 'keys': ['Golf Lessons']}], approved_omit=[]),
+    '2026-12-29-candidates-night-notice.html': dict(subject='Reminder Candidates Night - January 6th', notice_title='Candidates Night', use_existing_page=True, sections=[{'heading': 'Candidates Night', 'keys': ['Candidates Night'], 'calendar_row': 'Candidates Night'}], approved_omit=[]),
+    '2026-12-28-updates-from-linda-keehl-notice.html': dict(subject='Updates from Linda Keehl', notice_title='Updates from Linda Keehl', use_existing_page=True, sections=[{'heading': 'Chili Cook-Off and Feed', 'keys': ['Chili Cook-Off']}, {'heading': 'Celebration of Life- Gary Groom', 'keys': ['Celebration of Life']}, {'heading': 'Super Bowl Party', 'keys': ['Super Bowl Party']}], approved_omit=[]),
     # Dec 27: Tony Ciaramitaro's election series, intro + Part 1 (Dec 24 2026), one source email = one notice.
     "2026-12-24-how-palm-hill-elects-its-board-part-1-notice.html": dict(
         subject="For the e-newsletter: new election series, intro + Part 1",
