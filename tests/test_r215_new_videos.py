@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R215 (Steven, Jan 1 2027: "35 and a cool video icon on the section title"): New Videos section
+"""R215 (Steven, Jan 1 2027: "35 and a cool video icon on the section title"): New Palm Hill Meeting Videos section
 directly after Committee Chair Reports, up to 7 videos from archive/committee-videos.json dated
 within 35 days of the issue, newest first, weekday shortened only where the line would wrap."""
 import json
@@ -48,7 +48,7 @@ def page_with(repo, issue=ISSUE):
 
 
 def test_r215_constants_match_steven():
-    assert (nv.FROM, nv.MAX_VIDEOS, nv.WINDOW_DAYS, nv.TITLE) == ("2027-01-03", 7, 35, "New Videos")
+    assert (nv.FROM, nv.MAX_VIDEOS, nv.WINDOW_DAYS, nv.TITLE) == ("2027-01-03", 7, 35, "New Palm Hill Meeting Videos")
     assert nv.ARCHIVE == "https://palmhillnews.vercel.app/pages/archive/meeting-videos.html"
     assert nv.ARCHIVE_LABEL == "Committee Meeting Video Archives →"
     assert nv.EMPTY == "No new meeting videos this week."
@@ -143,3 +143,11 @@ def test_r215_real_archive_jan_3_lines_and_file_untouched():
     assert nv.problems(ISSUE, page, ROOT) == []
     assert src.read_bytes() == before
     assert (ROOT / nv.ICON_REL).is_file()
+
+
+def test_r215_guard_requires_new_title(tmp_path):
+    repo = repo_with(tmp_path, SAMPLE)
+    page = page_with(repo)
+    assert ">New Palm Hill Meeting Videos</span>" in page
+    old = page.replace(">New Palm Hill Meeting Videos</span>", ">New Videos</span>")
+    assert any("New Palm Hill Meeting Videos" in h for h in nv.problems(ISSUE, old, repo))

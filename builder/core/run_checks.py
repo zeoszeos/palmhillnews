@@ -65,9 +65,9 @@ if _sr83.president_leads(C.ISSUE) and "From the Board President" in ORDER:
 elif C.ISSUE >= getattr(_sr83, "R180_FROM", "2026-12-06") and "From the Board President" in ORDER and "Committee Chair Reports" in ORDER:
     ORDER.remove("From the Board President")
     ORDER.insert(ORDER.index("Committee Chair Reports") + 1, "From the Board President")
-# R215 (Steven, Jan 1 2027): New Videos sits directly after Committee Chair Reports (before From the Board President).
+# R215 (Steven, Jan 1 2027): New Palm Hill Meeting Videos sits directly after Committee Chair Reports (before From the Board President).
 if C.ISSUE >= _nv215.FROM and "Committee Chair Reports" in ORDER:
-    ORDER.insert(ORDER.index("Committee Chair Reports") + 1, "New Videos")
+    ORDER.insert(ORDER.index("Committee Chair Reports") + 1, "New Palm Hill Meeting Videos")
 # R204 (Steven, Dec 24 2026 12:22 PM ET, voice: "I like it. Make it so."): special series sections sit directly above
 # Community Notices (L03, generic). A Community Notices section with no rows keeps its heading (R207, Dec 24 2026).
 _SER = list(getattr(C, "SERIES", None) or [])
@@ -1153,7 +1153,7 @@ if C.ISSUE >= getattr(_sr83, "R214_FROM", "2026-12-27"):
     _p214 = _sr83.cancelled_recurring_problems(C.ISSUE, _cal214, _repo214 / "pages", C.WINDOWS["RECURRING"])
     L.ok("R214", not _p214, "recurring-activity pages (by date, name, location) exclude all CANCELLED events from the latest calendar snapshot" + (f" {_p214}" if _p214 else ""))
 
-# R215 (Steven, Jan 1 2027): New Videos section directly after Committee Chair Reports; 36px video icon; up to 7 videos from
+# R215 (Steven, Jan 1 2027): New Palm Hill Meeting Videos section directly after Committee Chair Reports; 36px video icon; up to 7 videos from
 # archive/committee-videos.json dated within 35 days of the issue, newest first; each line links its video; bottom-row
 # "Committee Meeting Video Archives →"; empty weeks say "No new meeting videos this week."; preview/SEND/web copies agree; links 200.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts")); import new_videos as _nv215
@@ -1162,7 +1162,7 @@ if C.ISSUE >= _nv215.FROM:
     _pages215 = _nv215.issue_pages(C.ISSUE, page, _repo215, ROOT, build_phase=_bp70)
     _pages215["preview"] = page
     _p215 = _nv215.consistency_problems(C.ISSUE, _pages215, _repo215, links=True)
-    L.ok("R215", not _p215, f"New Videos directly after Committee Chair Reports with its video icon; entries match archive/committee-videos.json (max 7, 35 days, newest first); archive row; copies agree ({', '.join(_pages215)}); links 200" + (f" {_p215}" if _p215 else ""))
+    L.ok("R215", not _p215, f"New Palm Hill Meeting Videos directly after Committee Chair Reports with its video icon; entries match archive/committee-videos.json (max 7, 35 days, newest first); archive row; copies agree ({', '.join(_pages215)}); links 200" + (f" {_p215}" if _p215 else ""))
 
 # R198 (Steven, Dec 19 2026): Stay Safe Online section (after Community Stories, just above the Residents Reference Guide; hidden
 # when no tip) and the permanent Stay Safe Online link in Helpful Webpages.

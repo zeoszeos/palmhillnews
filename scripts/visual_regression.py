@@ -201,7 +201,7 @@ def main():
             fails += calcheck_checks(pg.evaluate(CALCHECK_JS), view)
             fails += svc_checks(pg.evaluate(SVC_JS), view)
             import new_videos as _nv215  # R215: a full weekday is shown only where the video line does not wrap
-            if ">New Videos</span>" in (html or ""):
+            if ">New Palm Hill Meeting Videos</span>" in (html or ""):
                 fails += _nv215.render_problems(pg, view)
             if view == "mobile":  # R18: item summaries max 3 lines at 390px (and 660px below). R118: the Sunshine email card may pass 3.
                 _ex118 = sunshine_main_card_problem(html or "") == ""

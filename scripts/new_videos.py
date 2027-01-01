@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R215 New Videos main-page section (from January 3, 2027). Read-only on the video archive."""
+"""R215 New Palm Hill Meeting Videos main-page section (from January 3, 2027). Read-only on the video archive."""
 import argparse, functools, html, json, math, os, re, sys, urllib.error, urllib.request
 from datetime import date, timedelta
 from html.parser import HTMLParser
@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FROM = "2027-01-03"
-TITLE = "New Videos"
+TITLE = "New Palm Hill Meeting Videos"
 MAX_VIDEOS = 7
 WINDOW_DAYS = 35
 ARCHIVE = "https://palmhillnews.vercel.app/pages/archive/meeting-videos.html"
@@ -163,7 +163,7 @@ def insert(page, issue, repo=None):
     if issue < FROM:
         return page
     if extract(page):
-        raise SystemExit("R215: New Videos section already present")
+        raise SystemExit("R215: New Palm Hill Meeting Videos section already present")
     chair = extract(page, "Committee Chair Reports")
     if not chair:
         raise SystemExit("R215: Committee Chair Reports section not found")
@@ -267,25 +267,25 @@ def problems(issue, page, repo=None, where="", links=False, fetch=None):
     sec = extract(page)
     chair = extract(page, "Committee Chair Reports")
     if not sec:
-        return [f"R215: New Videos section missing{w}"]
+        return [f"R215: New Palm Hill Meeting Videos section missing{w}"]
     if page.count(f">{TITLE}</span>") != 1:
-        bad("expected exactly one New Videos heading")
+        bad("expected exactly one New Palm Hill Meeting Videos heading")
     if not chair:
         bad("Committee Chair Reports section missing")
     else:
         between = page[chair[1]:sec[0]] if sec[0] >= chair[1] else None
         if between is None or STYLE_RE.sub("", between).strip():
-            bad("New Videos must sit directly after Committee Chair Reports")
+            bad("New Palm Hill Meeting Videos must sit directly after Committee Chair Reports")
 
     # Catch duplicate rows/markers even if a malformed section lost its heading.
     p = _Section(sec[2])
     if len(p.imgs) != 1 or (p.imgs[0].get("src"), p.imgs[0].get("width"), p.imgs[0].get("height")) != (ICON, "36", "36"):
-        bad("section title must have the 36px New Videos camera icon")
+        bad("section title must have the 36px New Palm Hill Meeting Videos camera icon")
     if not (repo / ICON_REL).is_file():
-        bad("New Videos camera icon file is missing")
+        bad("New Palm Hill Meeting Videos camera icon file is missing")
     title = re.search(r'<div class="section-title".*?</span>\s*</div>', sec[2], re.S)
     if not title or ICON not in title.group(0) or title.group(0).find(ICON) > title.group(0).find(f">{TITLE}</span>"):
-        bad("camera icon must appear directly before the New Videos title")
+        bad("camera icon must appear directly before the New Palm Hill Meeting Videos title")
 
     rows = p.rows
     if not rows or rows[-1]["attrs"].get("class") != "ph-section-archive-row":
@@ -300,7 +300,7 @@ def problems(issue, page, repo=None, where="", links=False, fetch=None):
     chosen = select(issue, load(repo))
     videos = [r for r in content if r["attrs"].get("class") == "ph-new-video"]
     if len(videos) > MAX_VIDEOS or page.count('class="ph-new-video"') != len(videos):
-        bad("expected at most 7 video rows, all inside New Videos")
+        bad("expected at most 7 video rows, all inside New Palm Hill Meeting Videos")
     dates = [r["attrs"].get("data-video-date", "") for r in videos]
     if dates != sorted(dates, reverse=True):
         bad("videos are not newest first")
@@ -380,13 +380,13 @@ def consistency_problems(issue, pages, repo=None, links=False, fetch=None):
     for n, (name, page) in enumerate(pages.items()):
         hits += problems(issue, page, repo, name, links=links and n == 0, fetch=fetch)
         if n and signature(page) != base:
-            hits.append(f"R215: New Videos differs between {base_name} and {name}")
+            hits.append(f"R215: New Palm Hill Meeting Videos differs between {base_name} and {name}")
     return hits
 
 
 RENDER_JS = r"""() => {
  const bars=[...document.querySelectorAll('.section-title')];
- const bar=bars.find(e=>e.innerText.trim()==='New Videos');
+ const bar=bars.find(e=>e.innerText.trim()==='New Palm Hill Meeting Videos');
  if(!bar) return {missing:true, rows:[]};
  const sec=bar.parentElement;
  const rows=[...sec.querySelectorAll('tr.ph-new-video')].map(r=>{
@@ -406,7 +406,7 @@ RENDER_JS = r"""() => {
 def render_problems(page, view):
     data = page.evaluate(RENDER_JS)
     if data["missing"]:
-        return [f"R215 [{view}]: New Videos section missing"]
+        return [f"R215 [{view}]: New Palm Hill Meeting Videos section missing"]
     hits = []
     for r in data["rows"]:
         if r["responsive"]:
