@@ -66,3 +66,14 @@ def set_items_text(t, section, items):
     return _check(out, d)
 def set_items(repo, section, items):
     t, _ = load(repo); out = set_items_text(t, section, items); return save_text(repo, out, json.loads(out))
+
+def add_issue(repo, issue):
+    """Add a shipped issue to the front of the archive's issue list (R127/R128); idempotent."""
+    t, d = load(repo)
+    if any(i.get("date") == issue["date"] for i in d["issues"]): return False
+    start = t.find('"issues": [')
+    if start < 0: raise SystemExit("archive-items.json has no issues list")
+    start += len('"issues": [')
+    body = "\n".join("    " + line for line in json.dumps(issue, indent=2, ensure_ascii=False).splitlines())
+    d["issues"].insert(0, issue)
+    return save_text(repo, t[:start] + "\n" + body + "," + t[start:], d)

@@ -27,6 +27,8 @@ CM = re.compile(r"\bcommittee\b.*\bmeeting\b|\bboard of directors\b", re.I)
 # STYLE-RULES R21 (Oct 17 additions-2): use the newest calendar re-pull snapshot, not the Oct 15 one (Nov 4 Coffee 8:00-9:00)
 CALSNAP = sorted((ROOT / "data").glob("cal-2*.json"))[-1]; print("recurring_oct18: calendar", CALSNAP.name)
 events = json.load(open(CALSNAP))["events"]
+import conflict_decisions as _cd216
+events = _cd216.resolve(events, Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)), ISSUE, C.SHORT)
 k = lambda e: (e["date"], e.get("start") or "99:99", e["name"])
 rec = sorted([e for e in events if e.get("status") == "CONFIRMED" and e.get("name") != "Private Event"
               and not reserved_only_name(e.get("name"))

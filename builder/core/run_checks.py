@@ -220,6 +220,8 @@ if getattr(C, "ALL_EVENTS_PAGE", False):
              f"All Events {_o} page exists, note verbatim, sort tabs to all three: {_p.name}")
         if _o == "date": _aeh = _h
     _cal = json.load(open(ROOT / "data" / audit["calendar_file"]))["events"] if (ROOT / "data" / audit["calendar_file"]).exists() else json.load(open(audit["calendar_file"]))["events"]
+    import conflict_decisions as _cd216
+    _cal = _cd216.resolve(_cal, Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)), C.ISSUE, C.SHORT)
     _w = C.WINDOWS["RECURRING"]; _asr = {"Hand and Foot Cards", "Ukulele Group", "Ear Wax Removal", "I Got It", "Karaoke Obi-Time", "Writing Club"}
     _cre = re.compile(r"\bcommittee\b|\bboard of directors\b", re.I)
     _base = [e for e in _cal if e.get("status") == "CONFIRMED" and e["name"] != "Private Event" and not _sr83.reserved_only_name(e.get("name")) and "test" not in e["name"].lower() and _w[0] <= e["date"] <= _w[1]]
@@ -805,6 +807,8 @@ if C.ISSUE >= _sr83.R150_FROM:
     import glob as _glob150
     _cals150 = sorted(_glob150.glob(str(ROOT / "data" / "cal-*.json")))
     _evs150 = (__import__("json").load(open(_cals150[-1], encoding="utf-8")).get("events") or []) if _cals150 else []
+    import conflict_decisions as _cd216
+    _evs150 = _cd216.resolve(_evs150, Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO)), C.ISSUE, C.SHORT)
     _ok150 = getattr(C, "LOCATION_CALENDAR_OVERRIDE_APPROVED", None) or {}
     _titles150 = getattr(C, "TITLE", None) or {}
     for _n150, _x150 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
@@ -1170,6 +1174,23 @@ if C.ISSUE >= getattr(_sr83, "R198_FROM", "2026-12-20"):
     for _n198, _x198 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
         _p198 = _sr83.stay_safe_problems(C.ISSUE, _x198, getattr(C, "STAY_SAFE", None), label=_n198)
         L.ok("R198", not _p198, f"{_n198}: Stay Safe Online section placement/wording and permanent reference link" + (f" {_p198}" if _p198 else ""))
+
+# R216 (Steven, Jan 1, 2027): conflicting-source decisions and the internal per-issue decision record.
+if C.ISSUE >= "2027-01-03":
+    import conflict_decisions as _cd216
+    _repo216 = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _p216 = _cd216.problems(_repo216, C.ISSUE, C.SHORT)
+    if not _p216:
+        _dec216 = _cd216.applicable(_cd216.load(_repo216)[0], C.ISSUE)
+        for _label216, _page216 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+            _p216 += [f"{_label216}: {x}" for x in _cd216.rendered_problems(_page216, _dec216, C.WINDOWS, _sr83.CALENDAR_VENUE_DISPLAY, _repo216, C.ISSUE)]
+    L.ok("R216", not _p216, "conflicting-source decisions are complete, well-formed, and applied" + (f" {_p216}" if _p216 else ""))
+    sys.path.insert(0, str(_repo216 / "scripts")); import decision_record as _dr216
+    try:
+        _pr216 = _dr216.guard(_repo216, ROOT, C, page)
+    except (Exception, SystemExit) as _ex216:
+        _pr216 = [f"decision record check failed: {_ex216}"]
+    L.ok("R216", not _pr216, "internal decision record exists for this issue and is not deployed" + (f" {_pr216}" if _pr216 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)
