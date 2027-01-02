@@ -1,0 +1,134 @@
+{
+  "rule": "R216",
+  "decisions": [
+    {
+      "id": "cornhole-2027-01-09",
+      "issue_date": "2027-01-03",
+      "item": "Cornhole Tournament, Sat Jan 9, 2027",
+      "conflicting_sources": [
+        {
+          "source": "Club calendar, South Shuffleboard Building; organizer Sandy Sullivan; recurring, also Feb 13, 2027",
+          "value": "10:00–15:00"
+        },
+        {
+          "source": "Club calendar, South Shuffleboard Outside Courts; organizer Earl Sullivan",
+          "value": "11:00–15:00"
+        },
+        {
+          "source": "Webmaster email \"Cornhole Tournament\", Jan 1, 2027, 5:02 PM ET",
+          "value": "registration starting at 11:00"
+        },
+        {
+          "source": "Webmaster notice \"Cornhole Tournament #2\", Dec 21, 2026",
+          "value": "Registration starts at 11:15."
+        }
+      ],
+      "decision": "List Cornhole once at 11:00 AM at the South Shuffleboard Outside Courts.",
+      "decided_by": "Steven",
+      "decided_at": "2027-01-01T21:05:00-05:00",
+      "reasoning": "The calendar's 11 AM entry matches the newest email. The 10 AM building booking is treated as a likely standing room hold, and the older 11:15 is superseded. Tony Ciaramitaro, Chair of the Palm Hill Communications Committee and builder of the club calendar, gave a standing instruction in Nov 2026: when the newsletter sees a mismatch, print the calendar date and email him for clarification, and default to the calendar if there's no time to clarify.",
+      "calendar": {
+        "date": "2027-01-09",
+        "name": "Cornhole Tournament",
+        "action": "select",
+        "keep": {
+          "start": "11:00",
+          "venue": "South Shuffleboard Outside Courts"
+        },
+        "drop": [
+          {
+            "start": "10:00",
+            "venue": "South Shuffleboard Building"
+          }
+        ]
+      },
+      "consultation": "Steven decided as editor without checking with the organizers, to keep the issue on schedule, since the calendar is the agreed source. No time to clarify before the Jan 2 proof, so we used the calendar per Tony's standing instruction."
+    },
+    {
+      "id": "gary-groom-2027-01-15",
+      "issue_date": "2027-01-03",
+      "item": "Celebration of Life for Gary Groom, Fri Jan 15, 2027",
+      "conflicting_sources": [
+        {
+          "source": "Club calendar, South Main Hall/South Clubhouse",
+          "value": "12:00 to 16:45"
+        },
+        {
+          "source": "Linda Keehl's Webmaster notice, Dec 28, 2026",
+          "value": "from 3-5:30 at the south clubhouse"
+        }
+      ],
+      "decision": "Keep the calendar time of 12:00 PM.",
+      "decided_by": "Steven",
+      "decided_at": "2027-01-01T15:30:00-05:00",
+      "decided_at_approximate": true,
+      "reasoning": "Steven chose the calendar booking (\"keep cal time\"), with the calendar as the sole source of truth. Tony Ciaramitaro, Chair of the Palm Hill Communications Committee and builder of the club calendar, gave a standing instruction in Nov 2026: when the newsletter sees a mismatch, print the calendar date and email him for clarification, and default to the calendar if there's no time to clarify.",
+      "notes": "The linked Dec 28 notice (pages/2026-12-28-updates-from-linda-keehl-notice.html) still shows 3–5:30 because the notice is copied as sent.",
+      "calendar": {
+        "date": "2027-01-15",
+        "name": "Celebration of Life for Gary Groom",
+        "action": "expect",
+        "keep": {
+          "start": "12:00",
+          "venue": "South Main Hall"
+        }
+      },
+      "consultation": "Steven chose the calendar booking over Linda Keehl's notice without contacting her before the deadline. No time to clarify before the Jan 2 proof, so we used the calendar per Tony's standing instruction."
+    },
+    {
+      "id": "organizational-meeting-2027-01",
+      "issue_date": "2027-01-03",
+      "item": "Organizational meeting",
+      "conflicting_sources": [
+        {
+          "source": "Board agendas, Dec 30, 2026",
+          "value": "1/22/2026"
+        },
+        {
+          "source": "Club calendar pulled Jan 1, 2027 at 6:17 PM ET",
+          "value": "No January Board or organizational meeting on the calendar.",
+          "description": true
+        }
+      ],
+      "decision": "Leave the organizational meeting out until the calendar or an agenda email confirms the date.",
+      "decided_by": "Steven",
+      "decided_at": "2027-01-01T21:05:00-05:00",
+      "reasoning": "The agenda date \"1/22/2026\" is likely a year typo, and no January Board or organizational meeting is on the calendar, so the date is not confirmed.",
+      "calendar": {
+        "date": "2027-01-22",
+        "name": "Organizational",
+        "action": "omit",
+        "match": "organizational"
+      },
+      "consultation": "Steven decided as editor without checking with the organizers, to keep the issue on schedule, since the calendar is the agreed source."
+    },
+    {
+      "id": "golf-advisory-2027-01",
+      "issue_date": "2027-01-03",
+      "item": "Golf Advisory, January 2027",
+      "conflicting_sources": [
+        {
+          "source": "Caroline's email, Dec 29, 2026",
+          "value": "There is no meeting on Tue Jan 5.",
+          "description": true
+        },
+        {
+          "source": "Club calendar, Jan 12, 2027, cancelled",
+          "value": "Caroline has cancelled the January meeting."
+        }
+      ],
+      "decision": "No Golf Advisory meeting is listed.",
+      "decided_by": "build (sources agree)",
+      "decided_at": null,
+      "decided_at_note": "No exact decision time was recorded. The Jan 1, 2027 Friday build used the calendar pulled at 6:17 PM ET.",
+      "reasoning": "Both sources agree there's no January meeting.",
+      "calendar": {
+        "date": "2027-01-12",
+        "name": "Golf Advisory",
+        "action": "omit",
+        "match": "golf advis"
+      },
+      "consultation": "No consultation was needed because the sources agree."
+    }
+  ]
+}

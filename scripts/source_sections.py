@@ -321,6 +321,7 @@ SOURCES = {
     "2026-10-07-puzzle-library-notice.html": dict(
         subject="Puzzles at 1 Thatch Palm E", notice_title="Puzzle Library Closed October 10–16",
         sections=[dict(heading="Puzzle library closed", keys=["puzzle"])], approved_omit=[]),
+    '2027-01-01-cornhole-tournament-notice.html': dict(subject='Cornhole Tournament', notice_title='Cornhole Tournament', use_existing_page=True, sections=[dict(heading='Cornhole Tournament', keys=['cornhole tournament'], calendar_row='Cornhole Tournament')], approved_omit=[]),
 }
 
 def existing_page(title):

@@ -9,6 +9,7 @@ MORE = '<a href="{u}" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
 # (never the short 2026-10-18-notice-*.html page); style_rules.assert_webmaster_more checks every build.
 # full-text prefix -> (short text in source wording, full-text page or None when the row already links to it)
 SHORT = [
+ ('There is a cornhole tournament on Saturday, January 9, 2027, registration starting at 11:00. Details are in both clubhouses. There are still a few openings on the sign up sheet in the north.', 'There is a cornhole tournament on Saturday, January 9, 2027, registration starting at 11:00.', B + '2027-01-01-cornhole-tournament-notice.html', ("2027-01-03",)),
  # Jan 3 2027 Friday build: source wording; carried notices above reuse their published pages.
  ('Well, the puzzles are now in the North Laundry Room thanks to help from Elroy Bontrager, Greg Lockwood and Ted Silva - they did all the work, including taking the bookcases off my carport, stacking the pavers and sweeping!!!!', 'Well, the puzzles are now in the North Laundry Room thanks to help from Elroy Bontrager, Greg Lockwood and Ted Silva', B + '2026-12-29-jigsaw-puzzles-notice.html', ("2027-01-03",)),
  ('There will not be a Golf Adversary Meeting on Tuesday, January 5, 2027. Golf Lessons will resume this Sunday, January 3rd at 2:30pm. Please bring all clubs to the pro shop.', 'There will not be a Golf Adversary Meeting on Tuesday, January 5, 2027. Golf Lessons will resume this Sunday, January 3rd', B + '2026-12-29-golf-information-notice.html', ("2027-01-03",)),

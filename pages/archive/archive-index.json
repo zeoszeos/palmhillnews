@@ -1303,6 +1303,14 @@
       "items": [
         {
           "date": "2027-01-03",
+          "title": "Cornhole Tournament",
+          "url": "https://palmhillnews.vercel.app/pages/2027-01-01-cornhole-tournament-notice.html",
+          "issues": [
+            "2027-01-03"
+          ]
+        },
+        {
+          "date": "2027-01-03",
           "title": "Jigsaw Puzzles",
           "url": "https://palmhillnews.vercel.app/pages/2026-12-29-jigsaw-puzzles-notice.html",
           "issues": [

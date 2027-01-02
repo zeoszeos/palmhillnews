@@ -26,7 +26,7 @@ STORY_PICK_APPROVED_DEC27 = "Steven Leonowicz, Dec 17, 2026: locked New Quilt Cl
 STORY_PICK_APPROVED = "Steven Leonowicz, Dec 17, 2026 11:04 AM ET: Yes (Dec 20 Community Story = Palm Hill Bandits, By Dawn’s Early Light, June 2026 Link, PR #193 staging)"
 STORY_OMIT_DRYRUN_NOTE = None         # Dec 20 has a story (Bandits, June 2026 Link)         # Dec 13 has a story (Expecting?, Aug 2026 Link)
 # Carry policy (set up Oct 24 2026 8:3x PM; Steven confirms Friday): keep notices still valid on/after Nov 1, drop Oct 25 one-offs.
-NOTICES_DROPPED = ['2027 Candidate Information Sheets', 'Annual Membership Meeting (Second Notice)', 'Important Update: Replacement Payment Coupon Booklets', 'North Clubhouse rooms closed', '2nd Christmas Golf Cart Parade', 'Landscaping Service Delayed Due to Weather', '2027 Election Candidates', 'Golf Course Closed', 'Want to be involved in Candidates Night?', 'Corn Hole Equipment', 'Thinking of Running for the HOPH Board?', 'Holiday Cruisers luggage drop off and shuttle volunteers', 'Mahjong cancelled for December', 'Must drop off your holiday cards by Friday, December 18th', 'Recycling', 'Election Inspectors', 'Holiday Guests and Overnight Parking', 'South Coffee and Christmas Breakfast', 'Thanksgiving Holiday Schedule', 'Spectrum Fiber Upgrade', 'Pianist Needed for Cantata Ensemble', 'New Valet Trash Service', 'Cornhole Tournament', 'Serving on the Palm Hill Board of Directors', 'Correction: I got it Game Night', 'Singing Ensemble for Christmas Cantata', 'Palm Hill Annual Golf Cart Parade', 'Christmas Golf Cart Route', 'Amazon Scam Email', 'North Irrigation Down', 'Exercise Class', 'Taste of Golf Instructions', 'Ladies Christmas Luncheon', 'Chair Yoga class canceled', 'South Potable Water Shut off (rescheduled)', 'December Link Deadline', 'Senior Empowerment Lunch & Learn', 'Worship Service', 'How to access the Palm Hill Community Channel', 'Missing Amazon Package', 'South Potable Water Shut off', 'Social Shuffle', "Palm Hill Men's Golf Association Meeting", 'Spaghetti Tickets - Still Available', 'A convenient way to send holiday cards for Palm Hill residents', 'North Clubhouse Ice Machine Moved', 'Library Closed starting the week of October 26th', 'Help with maintaining Sanitation Field', 'Please observe important stop sign rules', '2027 South Rec Club Seeking Officers', 'Couples Golf League', 'Swimming Pool Food and Beverage Rules', 'November Coffee and Pancake Volunteers', 'Shuffleboard Season Reminders', 'Taste of Golf', 'Info from Linda', 'Fireside Chat']                             # Dec 4 letter; ran Dec 6 (R177)
+NOTICES_DROPPED = ['2027 Candidate Information Sheets', 'Annual Membership Meeting (Second Notice)', 'Important Update: Replacement Payment Coupon Booklets', 'North Clubhouse rooms closed', '2nd Christmas Golf Cart Parade', 'Landscaping Service Delayed Due to Weather', '2027 Election Candidates', 'Golf Course Closed', 'Want to be involved in Candidates Night?', 'Corn Hole Equipment', 'Thinking of Running for the HOPH Board?', 'Holiday Cruisers luggage drop off and shuttle volunteers', 'Mahjong cancelled for December', 'Must drop off your holiday cards by Friday, December 18th', 'Recycling', 'Election Inspectors', 'Holiday Guests and Overnight Parking', 'South Coffee and Christmas Breakfast', 'Thanksgiving Holiday Schedule', 'Spectrum Fiber Upgrade', 'Pianist Needed for Cantata Ensemble', 'New Valet Trash Service', 'Serving on the Palm Hill Board of Directors', 'Correction: I got it Game Night', 'Singing Ensemble for Christmas Cantata', 'Palm Hill Annual Golf Cart Parade', 'Christmas Golf Cart Route', 'Amazon Scam Email', 'North Irrigation Down', 'Exercise Class', 'Taste of Golf Instructions', 'Ladies Christmas Luncheon', 'Chair Yoga class canceled', 'South Potable Water Shut off (rescheduled)', 'December Link Deadline', 'Senior Empowerment Lunch & Learn', 'Worship Service', 'How to access the Palm Hill Community Channel', 'Missing Amazon Package', 'South Potable Water Shut off', 'Social Shuffle', "Palm Hill Men's Golf Association Meeting", 'Spaghetti Tickets - Still Available', 'A convenient way to send holiday cards for Palm Hill residents', 'North Clubhouse Ice Machine Moved', 'Library Closed starting the week of October 26th', 'Help with maintaining Sanitation Field', 'Please observe important stop sign rules', '2027 South Rec Club Seeking Officers', 'Couples Golf League', 'Swimming Pool Food and Beverage Rules', 'November Coffee and Pancake Volunteers', 'Shuffleboard Season Reminders', 'Taste of Golf', 'Info from Linda', 'Fireside Chat']                             # Dec 4 letter; ran Dec 6 (R177)
 # R130 / R155 (Steven, Nov 30, 2026 7:52 AM ET, chat: "Four notices r ok"): a notice that ran in the previous
 # sent issue (Nov 29, frozen at pages/archive/issues/2026-11-29.html) stays off this issue unless Steven keeps it
 # by name. Approved keep-list: Spectrum Fiber Upgrade, New Valet Trash Service, Palm Hill Annual Golf Cart Parade,
@@ -48,7 +48,7 @@ NOTICES_KEEP_FROM_PREVIOUS = ['Vantaca Web Portal Access Outside N. America', 'E
 NOTICES_KEEP_APPROVED = 'DRAFT pending Steven (Jan 3, 2027): four still-current Dec 27 Community Notices carried for a second issue per the Jan 3 Friday build instructions; R130 keep-list approval is still pending'
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
-LOCKED = {'NOTICES_EXPECTED': ['Jigsaw Puzzles', 'Golf Information', 'Updates from Linda Keehl', 'Vantaca Web Portal Access Outside N. America', 'Exercise Class - Holiday Cancellation', 'North Laundry Room Now Open', 'No Intermediate Yoga'], 'CHAIR_EXPECTED': {'Planning and Environmental Committee': 'The laundry is just about ready for the machines to go in.', 'Communications Committee': 'Facebook: the committee approved, 7 to 1, a motion recommending that the Board adopt the Palm Hill Facebook Page and the Residents Only Group as official Palm Hill communications channels, alongside the weekly e-newsletter and the Community Channel.'}}
+LOCKED = {'NOTICES_EXPECTED': ['Cornhole Tournament', 'Jigsaw Puzzles', 'Golf Information', 'Updates from Linda Keehl', 'Vantaca Web Portal Access Outside N. America', 'Exercise Class - Holiday Cancellation', 'North Laundry Room Now Open', 'No Intermediate Yoga'], 'CHAIR_EXPECTED': {'Planning and Environmental Committee': 'The laundry is just about ready for the machines to go in.', 'Communications Committee': 'Facebook: the committee approved, 7 to 1, a motion recommending that the Board adopt the Palm Hill Facebook Page and the Residents Only Group as official Palm Hill communications channels, alongside the weekly e-newsletter and the Community Channel.'}}
 
 # =====================================================================================================================
 # CARRIED FROM OCT 25 (Steven to review) -- coding batch 5 moved every per-issue item out of builder/core/ into the content
@@ -163,6 +163,7 @@ TITLE = {"Bookclub:Foster by Claire Keegan": "Book Club: Foster by Claire Keegan
 # calendar sections, not Community Notices. These notices also describe a calendar-dated event, but
 # Steven has already approved them as Community Notices; leave them until he applies R143 to them.
 R143_KEEP_AS_NOTICE = {
+    "Cornhole Tournament",  # Steven, Jan 1, 2027 9:05 PM ET: agreed to add the new Jan 1 reminder as a Community Notice as well as the calendar event.
     "Palm Hill Annual Golf Cart Parade",  # calendar: Christmas Golf Cart Parade, Dec 12; R56 More -> existing notice. R155 approved keep (Steven Nov 30 7:52 AM ET)
 }
 
@@ -975,7 +976,14 @@ JAN3_UPDATES_FROM_LINDA_KEEHL = 'Updates from Linda Keehl'
 JAN3_UPDATES_FROM_LINDA_KEEHL_PAGE = '2026-12-28-updates-from-linda-keehl-notice.html'
 JAN3_UPDATES_FROM_LINDA_KEEHL_TEASER = 'Chili Cook-Off and Feed. Celebration of Life- Gary Groom. Super Bowl Party.'
 
+# Webmaster 'Cornhole Tournament': gotwicz 1a2d3469148c4700, Friday, Jan 1, 2027, 5:02 PM ET. Late email; Steven agreed Jan 1, 2027 to add it.
+JAN3_CORNHOLE = 'Cornhole Tournament'
+JAN3_CORNHOLE_PAGE = '2027-01-01-cornhole-tournament-notice.html'
+JAN3_CORNHOLE_TEASER = 'There is a cornhole tournament on Saturday, January 9, 2027, registration starting at 11:00. Details are in both clubhouses. There are still a few openings on the sign up sheet in the north.'
+
 WM_COPIES = [
+    (JAN3_CORNHOLE_PAGE, JAN3_CORNHOLE, 'Friday, Jan 1, 2027, 5:02 PM ET', [('p', 'Just a reminder'), ('p', 'There is a cornhole tournament on Saturday, January 9, 2027, registration starting at 11:00. Details are in both clubhouses. There are still a few openings on the sign up sheet in the north.'), ('p', 'Contact Earl & Sandy Sullivan 518-866-2079 with any questions.'), ('p', 'Hope to see you there!'), ('p', 'Please remember to let us know if you cannot make it that day! Thank you.')], dict(title=JAN3_CORNHOLE)),
+
     (JAN3_JIGSAW_PUZZLES_PAGE, 'Jigsaw Puzzles', 'Tuesday, Dec 29, 2026, 2:39 PM ET', [('p', 'Well, the puzzles are now in the North Laundry Room thanks to help from Elroy Bontrager, Greg Lockwood and Ted Silva - they did all the work, including taking the bookcases off my carport, stacking the pavers and sweeping!!!!'), ('p', "Puzzles can be returned to my carport (there will be a table) if you aren't getting more. If you are, then just leave the puzzles on the counter in the laundry room."), ('p', 'There will be a bowl in which to put any pieces that are "found". I will try to find where they belong.'), ('p', "I would prefer that you don't put away the puzzles you are returning. I like to check them out before they are put away."), ('p', 'Due to lack of room, the 1000+ piece puzzles will be in the South Clubhouse.'), ('p', 'Correction from 1st web blast - the laundry room is only available from 8am to 10pm.'), ('p', 'Jane Singer')], dict(title=JAN3_JIGSAW_PUZZLES)),
     (JAN3_GOLF_INFORMATION_PAGE, 'Golf Information', 'Tuesday, Dec 29, 2026, 2:34 PM ET', [('p', 'There will not be a Golf Adversary Meeting on Tuesday, January 5, 2027.'), ('p', 'Golf Lessons will resume this Sunday, January 3rd at 2:30pm. Please bring all clubs to the pro shop.'), ('p', 'Caroline Zimmerman')], dict(title=JAN3_GOLF_INFORMATION)),
     (JAN3_CANDIDATES_NIGHT_PAGE, 'Reminder Candidates Night - January 6th', 'Tuesday, Dec 29, 2026, 11:49 AM ET', [('p', "Reminder: Candidates' Night is Wednesday, January 6 at 6:30 PM in the North Clubhouse."), ('p', 'Come hear the candidates and ask your own questions! Name badges are required and will be checked at the door. They must be a red badge or have a red shareholder red dot sticker. If you need one made, please allow a few days.'), ('p', 'Have a question for the candidates? Drop it in the question box in either clubhouse by Sunday, January 3rd.'), ('p', 'See you there!'), ('p', 'Elaine Lantz-Winegar'), ('p', 'You are invited to a Zoom webinar!'), ('p', 'When: Jan 6, 2027 06:30 PM Eastern Time (US and Canada)'), ('p', 'Topic: Candidates Night'), ('p', 'Join from PC, Mac, iPad, or Android:'), ('a', ('https://us06web.zoom.us/j/89423676609?pwd=zH59o8dIh6znQAS7Mx7LdcgpIWUM2A.1', 'https://us06web.zoom.us/j/89423676609?pwd=zH59o8dIh6znQAS7Mx7LdcgpIWUM2A.1')), ('p', 'Passcode:829072'), ('p', 'Webinar ID: 894 2367 6609'), ('p', 'Passcode: 829072')], dict(title=JAN3_CANDIDATES_NIGHT)),
@@ -1418,6 +1426,8 @@ SOUTHREC_TEASER = "The South Recreation Club has positions available for the 202
 HOLIDAY_TITLE = "A convenient way to send holiday cards for Palm Hill residents"  # Steven correction Oct 24 11:39 AM: exact main-page title (R60b guard)
 HOLIDAY_TEASER = "A simple way for Palm Hill residents to send holiday greetings to friends and neighbors within the community."  # flyer's own words, verbatim
 NOTICES = [
+    (JAN3_CORNHOLE, JAN3_CORNHOLE_TEASER, "Webmaster", BASE + JAN3_CORNHOLE_PAGE),
+
     (JAN3_JIGSAW_PUZZLES, JAN3_JIGSAW_PUZZLES_TEASER, "Webmaster", BASE + JAN3_JIGSAW_PUZZLES_PAGE),
     (JAN3_GOLF_INFORMATION, JAN3_GOLF_INFORMATION_TEASER, "Webmaster", BASE + JAN3_GOLF_INFORMATION_PAGE),
     (JAN3_UPDATES_FROM_LINDA_KEEHL, JAN3_UPDATES_FROM_LINDA_KEEHL_TEASER, "Webmaster", BASE + JAN3_UPDATES_FROM_LINDA_KEEHL_PAGE),
@@ -1462,8 +1472,7 @@ NOTICES = [
     (PIANIST_TITLE, PIANIST_BODY, "Webmaster", BASE + WM_COPY_PIANIST),
     # R141 (Steven Nov 20 2026 5:03 PM ET): full Fed Up Trash Valet details; newest first, ahead of the keep-list.
     (VALET_TITLE, VALET_BODY, "RPM", BASE + WM_COPY_VALET),
-    # Steven Nov 20 2026 6:33 PM ET: Nov 16 reminder; More → existing Oct 31 notice page.
-    ("Cornhole Tournament", CORNHOLE_REMINDER_BODY, "Webmaster", BASE + WM_COPY_CORNHOLE),
+    # The November Cornhole reminder is retired from the main page; its Oct 31 page and archive row remain.
     # Steven Nov 12 2026 (voice): Carolyn Story's Board piece, moved from Community Stories into Community Notices.
     # Full verbatim page + Listen stay at CAROLYN_BOARD_PAGE (Link Nov 2026 p 36).
     (CAROLYN_BOARD_TITLE, CAROLYN_BOARD_BODY, "Carolyn Story", BASE + CAROLYN_BOARD_PAGE),
@@ -1604,7 +1613,7 @@ NOTICE_DATE_LINE = {
     LADIES_LUNCH_TITLE: LADIES_LUNCH_DATE,
     CHAIR_YOGA_TITLE: CHAIR_YOGA_DATE,
     WATER_1111_TITLE: WATER_1111_DATE,
-    "Cornhole Tournament": CORNHOLE_REMINDER_DATE,  # Steven Nov 20 2026 6:33 PM ET: Nov 16 reminder (tournament date from that email)
+    JAN3_CORNHOLE: "Tournament: Saturday, January 9, 2027",
     "Senior Empowerment Lunch & Learn": "When: Wednesday, November 4, 10 a.m.\u20131 p.m. · South Clubhouse",       # Webmaster Oct 31 (staged)
     "Worship Service": "Service: Sunday, November 1, 4:00 p.m. (Doors open at 3:30) · North Club House",                    # Webmaster Oct 31 (staged)
     "December Link Deadline": "Deadline: Thursday, November 5",                                                     # Webmaster Oct 30 (staged)
@@ -2074,6 +2083,8 @@ R66C_PHRASES = ["the speed limit", "stop signs", "lights after dark", "operators
 
 # ---------- Community Notices (6): archive rows added by this issue (R59) ----------
 NOTICE_ARCHIVE_ROWS = [
+    dict(date="2027-01-03", id="2027-01-01-cornhole-tournament", title=JAN3_CORNHOLE, text=JAN3_CORNHOLE_TEASER, page=JAN3_CORNHOLE_PAGE, source="Palm Hill Webmaster notice, Jan 1", issues=["2027-01-03"]),
+
     dict(date="2027-01-03", id='2026-12-29-jigsaw-puzzles', title=JAN3_JIGSAW_PUZZLES, text=JAN3_JIGSAW_PUZZLES_TEASER, page=JAN3_JIGSAW_PUZZLES_PAGE, source="Palm Hill Webmaster notice, Dec 29", issues=["2027-01-03"]),
     dict(date="2027-01-03", id='2026-12-29-golf-information', title=JAN3_GOLF_INFORMATION, text=JAN3_GOLF_INFORMATION_TEASER, page=JAN3_GOLF_INFORMATION_PAGE, source="Palm Hill Webmaster notice, Dec 29", issues=["2027-01-03"]),
     dict(date="2027-01-03", id='2026-12-28-updates-from-linda-keehl', title=JAN3_UPDATES_FROM_LINDA_KEEHL, text=JAN3_UPDATES_FROM_LINDA_KEEHL_TEASER, page=JAN3_UPDATES_FROM_LINDA_KEEHL_PAGE, source="Palm Hill Webmaster notice, Dec 28", issues=["2027-01-03"]),
