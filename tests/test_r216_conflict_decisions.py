@@ -16,13 +16,39 @@ import decision_record as dr
 ISSUE = "2027-01-03"
 
 
+PRIVATE_LOG = Path("/workspace/phnews-private/conflict-decisions.json")
+
+
+def seed_log():
+    """The R216 conflict log is private: the durable copy, else the git-ignored private-records copy."""
+    for c in (PRIVATE_LOG, REPO / cd.LOG_REPO_PRIVATE):
+        if c.exists():
+            return c
+    raise AssertionError("private R216 conflict log missing")
+
+
 @pytest.fixture
-def repo(tmp_path):
-    for rel in ("data/conflict-decisions.json", "builder/jan3/data/source-index.json", "vercel.json", ".vercelignore"):
+def repo(tmp_path, monkeypatch):
+    for rel in ("builder/jan3/data/source-index.json", "vercel.json", ".vercelignore"):
         dest = tmp_path / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(REPO / rel, dest)
+    log = tmp_path / "private" / "conflict-decisions.json"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(seed_log(), log)
+    monkeypatch.setenv(cd.LOG_ENV, str(log))
     return tmp_path
+
+
+def log_of(repo):
+    return cd.log_path(repo)
+
+
+def change_log(repo, fn):
+    p = log_of(repo)
+    d = json.loads(p.read_text())
+    fn(d)
+    p.write_text(json.dumps(d))
 
 
 def change(repo, rel, fn):
@@ -32,12 +58,34 @@ def change(repo, rel, fn):
     p.write_text(json.dumps(d))
 
 
+def test_conflict_log_is_private(repo):
+    tracked = subprocess_tracked = __import__("subprocess").run(["git", "-C", str(REPO), "ls-files", cd.LOG_TRACKED_OLD],
+                                                             capture_output=True, text=True).stdout.strip()
+    assert tracked == "", "R216 conflict log must not be tracked in the public repo"
+    assert cd.LOG_REPO_PRIVATE.startswith("private-records/")
+    assert "/private-records/" in (REPO / ".gitignore").read_text()
+
+
+def test_missing_private_log_fails(repo, monkeypatch, tmp_path):
+    monkeypatch.setenv(cd.LOG_ENV, str(tmp_path / "nowhere" / "conflict-decisions.json"))
+    assert cd.problems(repo, ISSUE, "jan3")
+    with pytest.raises(SystemExit, match="R216"):
+        cd.require(repo, ISSUE, "jan3")
+
+
+def test_log_back_in_repo_fails(repo):
+    (repo / "data").mkdir(exist_ok=True)
+    (repo / cd.LOG_TRACKED_OLD).write_text(seed_log().read_text())
+    assert any(cd.LOG_TRACKED_OLD in p for p in cd.problems(repo, ISSUE, "jan3"))
+
+
 def test_seed_log_is_valid_and_covers_source_index(repo):
     assert cd.problems(repo, ISSUE, "jan3") == []
     decisions, _ = cd.load(repo)
     assert {e["id"] for e in decisions} == {
         "cornhole-2027-01-09", "gary-groom-2027-01-15",
-        "organizational-meeting-2027-01", "golf-advisory-2027-01"}
+        "organizational-meeting-2027-01", "golf-advisory-2027-01",
+        "golf-committee-report-jan-12-2027"}
 
 
 def test_conflict_without_decision_stops_build(repo):
@@ -50,12 +98,12 @@ def test_conflict_without_decision_stops_build(repo):
 
 @pytest.mark.parametrize("field", ["id", "issue_date", "item", "conflicting_sources", "decision", "decided_by", "decided_at", "reasoning"])
 def test_every_required_field_is_checked(repo, field):
-    change(repo, cd.LOG, lambda d: d["decisions"][0].pop(field))
+    change_log(repo, lambda d: d["decisions"][0].pop(field))
     assert any(field in p for p in cd.problems(repo, ISSUE, "jan3"))
 
 
 def test_malformed_and_duplicate_entries(repo):
-    data = json.loads((repo / cd.LOG).read_text())
+    data = json.loads(log_of(repo).read_text())
     e = data["decisions"][0]
     e["reasoning"] = " "
     e["conflicting_sources"] = [{"source": "Calendar"}]
@@ -65,12 +113,12 @@ def test_malformed_and_duplicate_entries(repo):
     p = " ".join(cd.validate(data))
     for word in ("reasoning", "source", "decided_at", "consultation", "duplicate"):
         assert word in p
-    (repo / cd.LOG).write_text("{bad")
+    log_of(repo).write_text("{bad")
     assert cd.problems(repo, ISSUE, "jan3")
 
 
 def test_optional_consultation_can_be_absent(repo):
-    change(repo, cd.LOG, lambda d: d["decisions"][0].pop("consultation"))
+    change_log(repo, lambda d: d["decisions"][0].pop("consultation"))
     assert cd.problems(repo, ISSUE, "jan3") == []
 
 
@@ -152,5 +200,5 @@ def test_decision_record_exists_is_current_and_private(repo, tmp_path):
     assert any("Vercel build command" in p for p in dr.guard(repo, work, C, page))
     shutil.copy2(REPO / "vercel.json", repo / "vercel.json")
 
-    change(repo, cd.LOG, lambda d: d["decisions"][0].update(reasoning="Updated reasoning."))
+    change_log(repo, lambda d: d["decisions"][0].update(reasoning="Updated reasoning."))
     assert any("out of date" in p for p in dr.guard(repo, work, C, page))

@@ -64,7 +64,7 @@
     {
       "title": "Vantaca Web Portal Access Outside N. America",
       "page": "2026-12-23-vantaca-web-portal-access-outside-n-america-notice.html",
-      "show": true,
+      "show": false,
       "source": {
         "type": "email",
         "sender": "Resource Property Management",
@@ -72,12 +72,12 @@
         "date": "Dec 23, 2026, 3:23 PM ET",
         "gmail_id": "1a2a492e2c6d8485"
       },
-      "note": "Carried from Dec 27 as a draft. Pending Steven's keep-or-drop decision under R130 (previous-issue notices drop unless Steven keeps them by name)."
+      "note": "Carried from Dec 27. Steven did not keep it for Jan 3 (Jan 1, 2027, 10:41 PM ET, R130); left off this issue. Its detail page and archive entry stay."
     },
     {
       "title": "Exercise Class - Holiday Cancellation",
       "page": "2026-12-22-exercise-class-holiday-cancellation-notice.html",
-      "show": true,
+      "show": false,
       "source": {
         "type": "email",
         "sender": "Webmaster (Replies Not Accepted)",
@@ -85,7 +85,7 @@
         "date": "Dec 22, 2026, 10:06 PM ET",
         "gmail_id": "1a2a0dd560acb2cb"
       },
-      "note": "Carried from Dec 27 as a draft. Pending Steven's keep-or-drop decision under R130 (previous-issue notices drop unless Steven keeps them by name). The canceled dates in this notice have passed."
+      "note": "Carried from Dec 27. Steven did not keep it for Jan 3 (Jan 1, 2027, 10:41 PM ET, R130); left off this issue. Its detail page and archive entry stay."
     },
     {
       "title": "North Laundry Room Now Open",
@@ -98,12 +98,12 @@
         "date": "Dec 22, 2026, 7:53 AM ET",
         "gmail_id": "1a29dd05a4a1db83"
       },
-      "note": "Carried from Dec 27 as a draft. Pending Steven's keep-or-drop decision under R130 (previous-issue notices drop unless Steven keeps them by name)."
+      "note": "Carried from Dec 27. Steven kept it by name for Jan 3 (Jan 1, 2027, 10:41 PM ET, R130 keep-list)."
     },
     {
       "title": "No Intermediate Yoga",
       "page": "2026-12-21-no-intermediate-yoga-notice.html",
-      "show": true,
+      "show": false,
       "source": {
         "type": "email",
         "sender": "Webmaster (Replies Not Accepted)",
@@ -111,10 +111,24 @@
         "date": "Dec 21, 2026, 12:22 PM ET",
         "gmail_id": "1a299a0585caad0c"
       },
-      "note": "Carried from Dec 27 as a draft. Pending Steven's keep-or-drop decision under R130 (previous-issue notices drop unless Steven keeps them by name). The canceled dates in this notice have passed."
+      "note": "Carried from Dec 27. Steven did not keep it for Jan 3 (Jan 1, 2027, 10:41 PM ET, R130); left off this issue. Its detail page and archive entry stay."
     }
   ],
   "items": [
+    {
+      "title": "Golf Advisory Committee",
+      "section": "Committee Chair Reports",
+      "sources": [
+        {
+          "type": "email",
+          "sender": "Carolyn Story",
+          "subject": "Fwd:",
+          "date": "Jan 1, 2027, 6:09 PM ET",
+          "gmail_id": "1a2d3844379c0a70"
+        }
+      ],
+      "note": "Included as sent (Steven, Jan 1, 2027, 10:41 PM ET)."
+    },
     {
       "title": "Planning and Environmental Committee",
       "section": "Committee Chair Reports",
@@ -189,6 +203,28 @@
           "description": "Standing newsletter content carried forward in the Jan 3 issue builder from the Dec 27 issue."
         }
       ]
+    },
+    {
+      "title": "Volunteers Are the Spirit of Palm Hill",
+      "section": "Community Stories",
+      "sources": [
+        {
+          "type": "link",
+          "description": "Palm Hill Link, February 2026, printed page 9, By Susan Kerr, LINK Editor. https://palmhillnews.vercel.app/pages/archive/link/Link-2026-02.pdf"
+        }
+      ],
+      "note": "Picked by Steven, Jan 1, 2027, 10:41 PM ET."
+    },
+    {
+      "title": "Committee Meeting Video Archives",
+      "section": "New Palm Hill Meeting Videos",
+      "sources": [
+        {
+          "type": "other",
+          "description": "archive/committee-videos.json (R215): approved committee and Board meeting videos dated within 35 days of the issue, newest first, up to 7."
+        }
+      ],
+      "note": "Included (Steven, Jan 1, 2027, 10:41 PM ET; PR #219 merged)."
     }
   ],
   "related": [
@@ -238,25 +274,6 @@
         "date": "Jan 1, 2027, 1:42 AM ET",
         "gmail_id": "1a2cffc8c6fd90c3"
       }
-    },
-    {
-      "title": "Carolyn Story's Golf Committee report",
-      "reason": "Arrived after the Friday build started. Pending Steven's decision on whether to include it in Committee Chair Reports. It lists the Jan 12 meeting, which the calendar marks as cancelled.",
-      "source": {
-        "type": "email",
-        "sender": "Carolyn Story",
-        "subject": "Fwd:",
-        "date": "Jan 1, 2027, 6:09 PM ET",
-        "gmail_id": "1a2d3844379c0a70"
-      }
-    },
-    {
-      "title": "Community Story",
-      "reason": "The section is hidden because Steven has not selected a story for this issue."
-    },
-    {
-      "title": "New Palm Hill Meeting Videos",
-      "reason": "The section is in separate draft PR #219 and has not been merged into this issue."
     },
     {
       "title": "Board of Directors meeting, Dec 30, 2026",
@@ -361,6 +378,18 @@
         "date": "Dec 29, 2026, 7:02 PM ET",
         "gmail_id": "1a2c441acc8d3004"
       }
+    },
+    {
+      "title": "Vantaca Web Portal Access Outside N. America",
+      "reason": "Carried-over Dec 27 notice not kept by name for Jan 3 (Steven, Jan 1, 2027, 10:41 PM ET, R130). Detail page and archive entry stay."
+    },
+    {
+      "title": "Exercise Class - Holiday Cancellation",
+      "reason": "Carried-over Dec 27 notice not kept by name for Jan 3 (Steven, Jan 1, 2027, 10:41 PM ET, R130). Detail page and archive entry stay."
+    },
+    {
+      "title": "No Intermediate Yoga",
+      "reason": "Carried-over Dec 27 notice not kept by name for Jan 3 (Steven, Jan 1, 2027, 10:41 PM ET, R130). Detail page and archive entry stay."
     }
   ]
 }

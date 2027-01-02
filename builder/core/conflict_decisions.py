@@ -1,12 +1,39 @@
 """R216: logged resolutions of conflicting sources, reused by later builds."""
 import html
 import json
+import os
 import re
 from datetime import date, datetime
 from pathlib import Path
 
 FROM = "2027-01-03"
-LOG = "data/conflict-decisions.json"
+# R216 private (Steven, Jan 1, 2027 10:41 PM ET: "Yes, keep it private"): the conflict log holds editorial reasoning and
+# lives outside the tracked (public) repo. Location: $PHNEWS_CONFLICT_LOG if set, else the durable private copy
+# /workspace/phnews-private/conflict-decisions.json, else the git-ignored <repo>/private-records/conflict-decisions.json.
+LOG = "private conflict log (conflict-decisions.json)"
+LOG_ENV = "PHNEWS_CONFLICT_LOG"
+LOG_DEFAULT = "/workspace/phnews-private/conflict-decisions.json"
+LOG_REPO_PRIVATE = "private-records/conflict-decisions.json"
+LOG_TRACKED_OLD = "data/conflict-decisions.json"
+
+
+def log_path(repo=None):
+    import os
+    env = os.environ.get(LOG_ENV)
+    if env:
+        return Path(env)
+    durable = Path(LOG_DEFAULT)
+    if durable.exists() or repo is None:
+        return durable
+    return Path(repo) / LOG_REPO_PRIVATE
+
+
+def public_copy_problems(repo):
+    """The log must not be back in the tracked repo tree."""
+    p = []
+    if repo is not None and (Path(repo) / LOG_TRACKED_OLD).exists():
+        p.append(f"{LOG_TRACKED_OLD} is present in the repo; the R216 conflict log is private (use {LOG_ENV} or {LOG_DEFAULT})")
+    return p
 REQUIRED = ("id", "issue_date", "item", "conflicting_sources", "decision", "decided_by", "decided_at", "reasoning")
 
 
@@ -100,7 +127,7 @@ def source_index(repo, short):
 
 
 def load(repo):
-    path = Path(repo) / LOG
+    path = log_path(repo)
     data, err = read_json(path)
     if err:
         return [], [err]
@@ -114,6 +141,7 @@ def applicable(decisions, issue):
 
 def problems(repo, issue, short):
     decisions, p = load(repo)
+    p = list(p) + public_copy_problems(repo)
     index, err = source_index(repo, short)
     if err:
         p.append(err)
@@ -186,7 +214,8 @@ def plain(h):
 
 def sections(page):
     out = []
-    for part in page.split('<div class="canonical-section">')[1:]:
+    # The SEND copy carries dark-mode inline styles on the section div (class="canonical-section" style="...").
+    for part in re.split(r'<div class="canonical-section"[^>]*>', page)[1:]:
         m = re.search(r'color:#FFFFFF !important;[^>]*>([^<]+)</span>', part)
         if m:
             title = html.unescape(m.group(1)).strip()

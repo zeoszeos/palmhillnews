@@ -21,7 +21,9 @@ DEFAULT_WORK = '/workspace/phnews-jan3-work'
 # small group photo on the main-page card (R145), story and Listen pages keep the full cover (R84).
 # Dec 27 (Steven, Dec 17, 2026: locked "New Quilt Club Offers Friendship and Learning", Susan Kerr, April 2026 Link p. 9).
 # Verbatim; story + listen pages staged by builder/dec27/stage_dec27_content.py (photo + printed caption on the story pages).
-STORY = None
+# Community Story (Steven, Jan 1, 2027 10:41 PM ET): Volunteers Are the Spirit of Palm Hill, Susan Kerr, Palm Hill Link February 2026 p. 9.
+# Verbatim; story + listen pages staged by builder/jan3/stage_jan3_content.py. Opening line (teaser) is the candidate-list line.
+STORY = dict(json="builder/jan3/data/community-story-volunteers-are-the-spirit.json", listen="2026-02-listen-volunteers-are-the-spirit-of-palm-hill.html", teaser_sentences=1)
 STORY_PICK_APPROVED_DEC27 = "Steven Leonowicz, Dec 17, 2026: locked New Quilt Club Offers Friendship and Learning (Susan Kerr, April 2026 Link p. 9) for Dec 27"
 STORY_PICK_APPROVED = "Steven Leonowicz, Dec 17, 2026 11:04 AM ET: Yes (Dec 20 Community Story = Palm Hill Bandits, By Dawn’s Early Light, June 2026 Link, PR #193 staging)"
 STORY_OMIT_DRYRUN_NOTE = None         # Dec 20 has a story (Bandits, June 2026 Link)         # Dec 13 has a story (Expecting?, Aug 2026 Link)
@@ -44,11 +46,13 @@ NOTICES_NO_VOLUNTEER_APPROVED = 'Steven Leonowicz, Nov 30, 2026 7:52 AM ET, chat
 # Dec 20 DRAFT keep-list (two-issue rule; pending Steven): the Dec 13-new notices that are still current run a second week.
 # Golf Course Closed (Dec 16-17) is past. The R190 Dec 6 keep-list notices have run two issues (Dec 6, Dec 13) and drop.
 # Dec 27: R130 as written -- every Dec 20 Community Notice drops unless Steven keeps it by name. Keep-list empty (none named yet).
-NOTICES_KEEP_FROM_PREVIOUS = ['Vantaca Web Portal Access Outside N. America', 'Exercise Class - Holiday Cancellation', 'North Laundry Room Now Open', 'No Intermediate Yoga']
-NOTICES_KEEP_APPROVED = 'DRAFT pending Steven (Jan 3, 2027): four still-current Dec 27 Community Notices carried for a second issue per the Jan 3 Friday build instructions; R130 keep-list approval is still pending'
+# Steven, Jan 1, 2027 10:41 PM ET (Jan 3 proof decisions): keep only North Laundry Room Now Open. Vantaca Web Portal Access
+# Outside N. America, Exercise Class - Holiday Cancellation and No Intermediate Yoga drop from this issue (R130); their detail pages and archive entries stay.
+NOTICES_KEEP_FROM_PREVIOUS = ['North Laundry Room Now Open']
+NOTICES_KEEP_APPROVED = 'Steven Leonowicz, Jan 1, 2027 10:41 PM ET: keep North Laundry Room Now Open; drop Vantaca Web Portal Access Outside N. America, Exercise Class - Holiday Cancellation and No Intermediate Yoga'
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
-LOCKED = {'NOTICES_EXPECTED': ['Cornhole Tournament', 'Jigsaw Puzzles', 'Golf Information', 'Updates from Linda Keehl', 'Vantaca Web Portal Access Outside N. America', 'Exercise Class - Holiday Cancellation', 'North Laundry Room Now Open', 'No Intermediate Yoga'], 'CHAIR_EXPECTED': {'Planning and Environmental Committee': 'The laundry is just about ready for the machines to go in.', 'Communications Committee': 'Facebook: the committee approved, 7 to 1, a motion recommending that the Board adopt the Palm Hill Facebook Page and the Residents Only Group as official Palm Hill communications channels, alongside the weekly e-newsletter and the Community Channel.'}}
+LOCKED = {'NOTICES_EXPECTED': ['Cornhole Tournament', 'Jigsaw Puzzles', 'Golf Information', 'Updates from Linda Keehl', 'North Laundry Room Now Open'], 'CHAIR_EXPECTED': {'Planning and Environmental Committee': 'The laundry is just about ready for the machines to go in.', 'Golf Advisory Committee': 'Fairways have been seeded.', 'Communications Committee': 'Facebook: the committee approved, 7 to 1, a motion recommending that the Board adopt the Palm Hill Facebook Page and the Residents Only Group as official Palm Hill communications channels, alongside the weekly e-newsletter and the Community Channel.'}}
 
 # =====================================================================================================================
 # CARRIED FROM OCT 25 (Steven to review) -- coding batch 5 moved every per-issue item out of builder/core/ into the content
@@ -1888,6 +1892,27 @@ PE_1209 = [
     ("p", "The final meeting of its term is 1/13 at 1:00 pm."),
 ]
 PE_1209_TEASER = "The laundry is just about ready for the machines to go in."   # Elaine's wording (R18)
+
+# Steven, Jan 1, 2027 10:41 PM ET: include Carolyn Story's Golf Committee report (Carolyn Story <nystory11@gmail.com> to
+# palmhillblast, "Fwd:", Fri Jan 1 2027 6:09 PM ET, message 1a2d3844379c0a70; forwarded copy of her Dec 22, 2026 summary).
+# Her wording as sent, line by line; Gmail wrapped long lines -- joined into one bullet or paragraph each (no words changed).
+# Kept as sent although it lists "Next meeting: January 12, 2027", which the club calendar shows as cancelled (R216 log).
+# Steven's approval puts it in Committee Chair Reports, so Golf Advisory is not archive-only this issue (R179 narrowed Dec 19).
+GOLF_1208_PAGE = "2026-12-08-golf-advisory-committee-report.html"
+GOLF_1208_LISTEN = "2027-01-03-listen-golf-advisory-committee-report.html"
+GOLF_1208 = [
+    ("p", "I brought this summary to the Dec 30th board of directors meeting."),
+    ("p", "Golf Committee Summary, December 8, 2026"),
+    ("ul", ["Course: Fairways have been seeded. A closure for Dollar Weed treatment was set for December 16, with reopening December 17.",
+            "Finances: November income was $31,129.09 against a $33,640.00 budget. There are 161 golf memberships, and the proposed fiscal year change was dropped.",
+            "Golf fees: A subcommittee will begin work in January on new membership rates, with a member survey suggested.",
+            "Volunteers and upkeep: A daily sign-up schedule is being created to remind golfers to sign in and pay. The 5th hole tree trimming is out for bid.",
+            "Upcoming events: Sadie Hawkins is January 23, 2027, and Golf Fore the Cause is February 27, 2027.",
+            "Next meeting: January 12, 2027, at 1:00 PM."]),
+    ("p", "\"It Is What It Is\""),
+    ("p", "Carolyn Story"),
+]
+GOLF_1208_TEASER = "Fairways have been seeded."  # Carolyn's wording (R18)
 CHAIR_REPORTS = [
     dict(page=GOLF_1013_PAGE, listen=GOLF_1013_LISTEN, title="Golf Advisory Committee Report", blocks=GOLF_1013,
          source="Source: Golf Advisory Committee Report (Carolyn Story)",
@@ -1919,6 +1944,10 @@ CHAIR_REPORTS = [
          source="Source: Planning and Environmental Committee Report (Elaine Cole)",
          card=("Planning and Environmental Committee", "2026-12-09", PE_1209_TEASER,
         BASE + PE_1209_PAGE, BASE + PE_1209_LISTEN)),
+    dict(page=GOLF_1208_PAGE, listen=GOLF_1208_LISTEN, title="Golf Advisory Committee Report", blocks=GOLF_1208,
+         source="Source: Golf Advisory Committee Report (Carolyn Story)",
+         card=("Golf Advisory Committee", "2026-12-08", GOLF_1208_TEASER,
+        BASE + GOLF_1208_PAGE, BASE + GOLF_1208_LISTEN)),
 ]
 # Archive rows this issue adds (R59; archive/archive-items.json, idempotent on the row's page): (section, row)
 ARCHIVE_ROWS = [
@@ -1934,6 +1963,8 @@ ARCHIVE_ROWS = [
                                     "listen": PE_1209_LISTEN, "issues": ["2026-12-20"]}),
     ("committee-reports", {"date": "2026-12-04", "title": "Communications Committee Report", "page": COMMS_1204_PAGE,
                                     "listen": COMMS_1204_LISTEN, "issues": ["2026-12-27"]}),
+    ("committee-reports", {"date": "2026-12-08", "title": "Golf Advisory Committee Report", "page": GOLF_1208_PAGE,
+                                    "listen": GOLF_1208_LISTEN, "issues": ["2027-01-03"]}),
 ]
 # Rules and Regulations (Bob Newport, palmhillblast "Re: Committee Chair Reports Archive", Sat Oct 17 12:05 PM ET): the three
 # attached reports are Mar 23, May 11 and Aug 10, 2026 -- all older than the 30-day retention cutoff (Sep 18), and Aug 10 is
@@ -1961,7 +1992,7 @@ RULES_ARCHIVE_TITLE = "Rules and Regulations Committee Report"
 RULES_ARCHIVE_SOURCE = "Source: Rules and Regulations Committee Report (Bob Newport)"
 
 # ---------- Community Story archive row label (story itself: STORY above) ----------
-STORY_DATE_LABEL = "Jun 2026"   # archive "date_label" for this issue's story row (Link month, same form as Feb 2026 / Oct 2026)
+STORY_DATE_LABEL = "Feb 2026"   # archive "date_label" for this issue's story row (Link month, same form as Feb 2026 / Oct 2026)
 
 # ---------- Weekly Manager Update (page items, PDF attachment, main-page card) ----------
 # Weekly Manager Update Nov 13 (Megan Leftwich, "Weekly Update 2026.11.13", originally sent Fri Nov 13 2026
@@ -2197,7 +2228,7 @@ ICE_SOURCE_LABEL = "Oct P&E Committee Report"         # R60c linked Source wordi
 # R92 (Steven Oct 30 2026 11:40 AM): Events - Next Week (Nov 8-14) directly under This Week; label derived from ISSUE (L08).
 NEXT_WEEK_SECTION = True
 UPCOMING_LABEL_EXPECTED = None   # unused with NEXT_WEEK_SECTION (was stale Oct 25 carry-over "November 1 through November 22")
-CHAIR_DATES_EXPECTED = ["Wednesday, Dec 9, 2026", "Friday, Dec 4, 2026"]   # L14 chair report dates (R179 narrowed Dec 19 2026); Dec 4 Communications added Dec 26
+CHAIR_DATES_EXPECTED = ["Tuesday, Dec 8, 2026", "Wednesday, Dec 9, 2026", "Friday, Dec 4, 2026"]   # L14 chair report dates (R179 narrowed Dec 19 2026); Dec 4 Communications added Dec 26
 CHAIR_DATES_LABEL = "chair date Planning and Environmental Dec 9 (3-letter months)"
 RECURRING_CHECK_LABEL = 'Recurring: Jan 3 through February 1, 2027, By Date/Name/Location pages'
 # R154: Communications Nov 9 off the main page only; report page and archive row stay.
@@ -2208,7 +2239,8 @@ CHAIR_MAIN_OMIT = [("Communications Committee", "2026-11-09")]
 # R179 narrowed (Steven, Dec 19 2026): R179 was written for Dec 6; after Dec 6 it applies only to a week with no fresh chair
 # report. Elaine Cole's Dec 9 Planning and Environmental Committee report is fresh (inside the 30-day window), so its card
 # shows on the Dec 20 main page under R77. Golf Advisory Nov 10 stays off the main page.
-CHAIR_ARCHIVE_ONLY = ["Golf Advisory Committee"]
+# Steven, Jan 1, 2027 10:41 PM ET: include Carolyn's Golf report in Committee Chair Reports (was archive-only under R179).
+CHAIR_ARCHIVE_ONLY = []
 
 # R100 (Steven Oct 31 2026 6:07 PM "Drop community notice"): Tony's Facebook group notice off the main page; Did You Know item kept.
 TONY_FB_NOTICE = False
@@ -2231,7 +2263,7 @@ LETTERS = []
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.
-HIDE_SECTIONS = {'dyk': 'No new Did You Know item received for January 3; previous items are not carried (R89).', 'shareholders': 'September 30 monthly report; no newer monthly report (Steven Nov 7 2026)', 'story': 'No Community Story picked by Steven for January 3 (R159/R160).'}
+HIDE_SECTIONS = {'dyk': 'No new Did You Know item received for January 3; previous items are not carried (R89).', 'shareholders': 'September 30 monthly report; no newer monthly report (Steven Nov 7 2026)'}
 # R156 (Steven, Dec 1 2026 11:05 PM ET, voice -- counts as his decision): Henry Klain's Oct 10 land purchase message is shown again on
 # the main page as a summary linking the existing October 2026 archive entry, because the December 2026 Link (pp. 4-5) reprinted it.
 # 'president' is therefore NOT in HIDE_SECTIONS for this issue (R104 hide note "ran Oct 25 and Nov 1; no new message" retired for Dec 6).
