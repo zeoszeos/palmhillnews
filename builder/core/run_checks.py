@@ -1218,7 +1218,7 @@ if C.ISSUE >= _ce217.FROM:
         _copies217.append(("live preview", _live217.read_text(encoding="utf-8")))
     for _n217, _x217 in _copies217:
         _p217 = _ce217.problems(C.ISSUE, _x217, _n217, C)
-        L.ok("R217", not _p217, f"{_n217}: compact two-line events; no Calendar-only event Source lines; combined date ranges and links" + (f" {_p217}" if _p217 else ""))
+        L.ok("R217", not _p217, f"{_n217}: compact two-line events, each with its Calendar link on the day/time line; no standalone event Source lines; combined date ranges and links" + (f" {_p217}" if _p217 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)

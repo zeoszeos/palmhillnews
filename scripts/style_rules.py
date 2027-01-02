@@ -412,7 +412,12 @@ def event_source_violations(s, issue=None):
             title = _h.unescape(_re.sub(r"<[^>]+>", "", t.group(1))).strip() if t else "?"
             i = r.find("Source:")
             if i < 0 and issue and issue >= "2027-01-03" and hd in ("Events - This Week", "Events - Next Week"):
-                continue  # R217: Calendar-only events no longer print a Source line; R217 guard checks additional sources
+                # R217 (corrected Jan 2, 2027): source links sit at the end of the day/time line.
+                m217 = _re.search(r'<span data-r217-sources="1">(.*?)</span>', r, _re.S)
+                if m217 and _re.search(r'<a href="https://www\.palmhillcountryclub\.net/calendar-1/"[^>]*>Calendar</a>', m217.group(1)):
+                    continue
+                bad.append(f"{_h.unescape(hd)} / {title}: no Calendar link on the day/time line (R217)")
+                continue
             if i < 0: bad.append(f"{_h.unescape(hd)} / {title}: no Source line"); continue
             src = r[i:]
             labels = [_re.sub(r"<[^>]+>", "", x).strip() for _, x in _re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', src, _re.S)]
