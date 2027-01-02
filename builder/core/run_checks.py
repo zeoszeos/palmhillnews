@@ -606,8 +606,21 @@ for _lb101, _num101, _pg101 in getattr(C, "REQUIRED_TEL", []):
     _srcs101.append(("page " + _pg101, _pp101.read_text(encoding="utf-8") if _pp101.exists() else ""))
     for _n101, _x101 in _srcs101:
         L.ok("R102", _h101 in _x101 and _num101 in _x101, f"{_n101}: {_lb101} phone {_num101} is a tel: link")
+# R70d: while the builder itself is checking a new preview, an older SEND is the previous build's copy and is regenerated afterwards.
+# Standalone checks remain strict for every copy.
+def _previous_send_in_build():
+    o = __import__("os")
+    if o.environ.get("PHNEWS_BUILD_PHASE") != "1":
+        return False
+    import check_preview_send_stamp as _r
+    sd = ROOT / f"PHNEWS-{C.ISSUE}-SEND.html"
+    pv = ROOT / f"PHNEWS-{C.ISSUE}-preview.html"
+    if not sd.exists() or not pv.exists():
+        return False
+    return _r.send_is_older(C.ISSUE, sd.read_text(encoding="utf-8"), pv.read_text(encoding="utf-8"))
+
 # R104 (Steven Nov 1 2026 11:55 AM): hidden sections absent from preview + SEND; every section shown has at least one item row.
-for _n104, _x104 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+for _n104, _x104 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() and not _previous_send_in_build() else []):
     for _h in _HID: L.ok("R104", f">{html.escape(_h)}</span>" not in _x104 and f">{_h}</span>" not in _x104, f"{_n104}: hidden section '{_h}' has no header")
     if C.ISSUE >= "2026-11-08":
         _empty = [t for _, t in lc._headings(_x104) if "<tr" not in lc._section(_x104, t) and "<a " not in lc._section(_x104, t)]
@@ -844,7 +857,7 @@ if C.ISSUE >= _sr83.R153_FROM:
 # R154 (Steven Nov 30 2026 ~6:55 AM ET): CHAIR_MAIN_OMIT cards stay off the main page.
 if C.ISSUE >= _sr83.R154_FROM:
     _om154 = getattr(C, "CHAIR_MAIN_OMIT", None) or []
-    for _n154, _x154 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() else []):
+    for _n154, _x154 in [("preview", page)] + ([("SEND", (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").read_text(encoding="utf-8"))] if (ROOT / f"PHNEWS-{C.ISSUE}-SEND.html").exists() and not _previous_send_in_build() else []):
         _p154 = _sr83.chair_main_omit_problems(_x154, _om154, label=_n154)
         L.ok("R154", not _p154, f"{_n154}: omitted chair reports are not on the main page" + (f" {_p154}" if _p154 else ""))
 
@@ -1191,6 +1204,21 @@ if C.ISSUE >= "2027-01-03":
     except (Exception, SystemExit) as _ex216:
         _pr216 = [f"decision record check failed: {_ex216}"]
     L.ok("R216", not _pr216, "internal decision record exists for this issue and is not deployed" + (f" {_pr216}" if _pr216 else ""))
+
+# R217 (Steven, Jan 1, 2027): compact events in the preview, live preview and SEND; earlier issues exempt.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts")); import compact_events as _ce217
+if C.ISSUE >= _ce217.FROM:
+    _repo217 = Path(_os.environ.get("PHNEWS_REPO") or str(C.DEFAULT_REPO))
+    _copies217 = [("preview", page)]
+    _send217 = ROOT / f"PHNEWS-{C.ISSUE}-SEND.html"
+    if _send217.exists() and not _bp70:
+        _copies217.append(("SEND", _send217.read_text(encoding="utf-8")))
+    _live217 = _repo217 / f"pages/previews/{C.ISSUE}/PHNEWS-{C.ISSUE}-preview.html"
+    if _live217.exists() and not _bp70:
+        _copies217.append(("live preview", _live217.read_text(encoding="utf-8")))
+    for _n217, _x217 in _copies217:
+        _p217 = _ce217.problems(C.ISSUE, _x217, _n217, C)
+        L.ok("R217", not _p217, f"{_n217}: compact two-line events; no Calendar-only event Source lines; combined date ranges and links" + (f" {_p217}" if _p217 else ""))
 
 res = L.results + L2.results
 from explain import explain as _why  # R75: plain-English why/fix line under each FAIL (counts unchanged)

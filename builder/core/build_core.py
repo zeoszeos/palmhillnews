@@ -1136,6 +1136,11 @@ _bad211 = _sr.section_archive_row_problems(ISSUE, s, "build")
 if _bad211: raise SystemExit("; ".join(_bad211))
 _bad210 = _sr.series_icon_problems(s, REPO, "build")
 if _bad210: raise SystemExit("; ".join(_bad210))
+# R217 (Steven, Jan 1, 2027): compact Events and Recurring sections from the Jan 3, 2027 issue on.
+# Earlier checks above have already verified every event's original source (R48); older issues are unchanged.
+import compact_events as _ce217
+s = _ce217.apply(s, ISSUE)
+s = _ce217.assert_ok(ISSUE, s, "build", C)
 OUTF.write_text(s, encoding="utf-8")
 _cn.check(str(OUTF))  # R60 rendered 3-line guard at 390/660px
 # STYLE-RULES R76 (Steven, Oct 25 2026 9:29 AM): from listen_settings v2_from on, every page this NL links with ?listen=1

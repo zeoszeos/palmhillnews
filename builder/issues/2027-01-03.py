@@ -52,7 +52,7 @@ NOTICES_KEEP_FROM_PREVIOUS = ['North Laundry Room Now Open']
 NOTICES_KEEP_APPROVED = 'Steven Leonowicz, Jan 1, 2027 10:41 PM ET: keep North Laundry Room Now Open; drop Vantaca Web Portal Access Outside N. America, Exercise Class - Holiday Cancellation and No Intermediate Yoga'
 R60C_ICE_NOTICE = False               # the ice machine notice is dropped for Nov 1
 DRYRUN_OK = True                      # PHNEWS_DRYRUN=1 lists content guards as TODOs (workspace only)
-LOCKED = {'NOTICES_EXPECTED': ['Cornhole Tournament', 'Jigsaw Puzzles', 'Golf Information', 'Updates from Linda Keehl', 'North Laundry Room Now Open'], 'CHAIR_EXPECTED': {'Planning and Environmental Committee': 'The laundry is just about ready for the machines to go in.', 'Golf Advisory Committee': 'Fairways have been seeded.', 'Communications Committee': 'Facebook: the committee approved, 7 to 1, a motion recommending that the Board adopt the Palm Hill Facebook Page and the Residents Only Group as official Palm Hill communications channels, alongside the weekly e-newsletter and the Community Channel.'}}
+LOCKED = {'NOTICES_EXPECTED': ['Cornhole Tournament', 'Jigsaw Puzzles', 'Golf Information', 'Updates from Linda Keehl', 'North Laundry Room Now Open'], 'CHAIR_EXPECTED': {'Planning and Environmental Committee': 'The laundry is just about ready for the machines to go in.', 'Golf Advisory Committee': 'Fairways have been seeded.'}}
 
 # =====================================================================================================================
 # CARRIED FROM OCT 25 (Steven to review) -- coding batch 5 moved every per-issue item out of builder/core/ into the content
@@ -2228,11 +2228,13 @@ ICE_SOURCE_LABEL = "Oct P&E Committee Report"         # R60c linked Source wordi
 # R92 (Steven Oct 30 2026 11:40 AM): Events - Next Week (Nov 8-14) directly under This Week; label derived from ISSUE (L08).
 NEXT_WEEK_SECTION = True
 UPCOMING_LABEL_EXPECTED = None   # unused with NEXT_WEEK_SECTION (was stale Oct 25 carry-over "November 1 through November 22")
-CHAIR_DATES_EXPECTED = ["Tuesday, Dec 8, 2026", "Wednesday, Dec 9, 2026", "Friday, Dec 4, 2026"]   # L14 chair report dates (R179 narrowed Dec 19 2026); Dec 4 Communications added Dec 26
+CHAIR_DATES_EXPECTED = ["Tuesday, Dec 8, 2026", "Wednesday, Dec 9, 2026"]   # L14 chair report dates (R179 narrowed Dec 19 2026); Dec 4 Communications added Dec 26
 CHAIR_DATES_LABEL = "chair date Planning and Environmental Dec 9 (3-letter months)"
 RECURRING_CHECK_LABEL = 'Recurring: Jan 3 through February 1, 2027, By Date/Name/Location pages'
 # R154: Communications Nov 9 off the main page only; report page and archive row stay.
-CHAIR_MAIN_OMIT = [("Communications Committee", "2026-11-09")]
+# Steven Leonowicz, Jan 1, 2027 11:44 PM ET final review of the Jan 3 issue: Communications Committee Dec 4 report is old.
+# Main page and SEND only; the full report, Listen page and archive entries stay online.
+CHAIR_MAIN_OMIT = [("Communications Committee", "2026-11-09"), ("Communications Committee", "2026-12-04")]
 # R179 (Steven, Dec 5 2026 ~2:48 AM ET, voice): Golf Advisory is off the main page entirely (no title
 # line). The heading and one Committee Report Archives → link stay. The Nov 10 report page and its
 # listen page stay published (R10); the committee-reports archive page is not edited.
@@ -2263,7 +2265,7 @@ LETTERS = []
 
 # R104 (Steven Nov 1 2026 11:55 AM: "if there are no current items in a section, we won't even show the section header"):
 # sections (by key: president, story, chair, manager, dyk, ...) with no current item are left out entirely (header and all). Archive pages and URLs stay live.
-HIDE_SECTIONS = {'dyk': 'No new Did You Know item received for January 3; previous items are not carried (R89).', 'shareholders': 'September 30 monthly report; no newer monthly report (Steven Nov 7 2026)'}
+HIDE_SECTIONS = {'president': 'Steven Leonowicz, Jan 1, 2027 11:44 PM ET: the Dec 17, 2026 message from the Board President is old; remove it from the Jan 3, 2027 issue. Detail and archive pages stay online.', 'dyk': 'No new Did You Know item received for January 3; previous items are not carried (R89).', 'shareholders': 'September 30 monthly report; no newer monthly report (Steven Nov 7 2026)'}
 # R156 (Steven, Dec 1 2026 11:05 PM ET, voice -- counts as his decision): Henry Klain's Oct 10 land purchase message is shown again on
 # the main page as a summary linking the existing October 2026 archive entry, because the December 2026 Link (pp. 4-5) reprinted it.
 # 'president' is therefore NOT in HIDE_SECTIONS for this issue (R104 hide note "ran Oct 25 and Nov 1; no new message" retired for Dec 6).
@@ -2289,6 +2291,9 @@ PRESIDENT = dict(
         headline="Holiday Message from our President Henry Klain",  # R176 bold headline = the email subject as sent
     ),
 )
+# Steven, Jan 1, 2027 11:44 PM ET: the Dec 17 message above is old and is hidden from the Jan 3 issue (HIDE_SECTIONS 'president').
+# The message page, its Listen page and the President's Message Archives stay online.
+PRESIDENT = None
 # Weekly Manager Update: pulled for this issue (R104/R153). Archive manager pages stay.
 # R179: Golf Advisory Committee is off the main page (no title line); the Nov 10 report stays in the archives.
 # Communications Committee Nov 9 stays in the archive only (R154).
