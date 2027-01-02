@@ -1055,6 +1055,15 @@ if globals().get("PRESIDENT") and ISSUE >= _sr.R156_FROM and "president" not in 
     _p179 = _sr.chair_archive_only_problems(ISSUE, s, REPO, "build")
     if _p179:
         raise SystemExit("R179: " + "; ".join(_p179))
+# R215 (Steven, Jan 1 2027: "35 and a cool video icon on the section title"): from Jan 3, the New Palm Hill Meeting Videos section sits directly
+# after Committee Chair Reports (after the R180 president move, so it lands between Chair Reports and From the Board President).
+# Entries come only from archive/committee-videos.json (read-only here): up to 7 videos dated within 35 days, newest first.
+sys.path.insert(0, SCRIPTS); import new_videos as _nv215
+if ISSUE >= _nv215.FROM:
+    s = _nv215.insert(s, ISSUE, REPO)
+    _bad215 = _nv215.problems(ISSUE, s, REPO, "build")
+    if _bad215: raise SystemExit("; ".join(_bad215))
+    print("R215: New Palm Hill Meeting Videos section placed directly after Committee Chair Reports")
 import check_notices as _cn; _cnf = _cn.static(s)
 if _cnf: raise SystemExit("R60: " + "; ".join(_cnf))
 # STYLE-RULES R42: one source email = one Community Notice (source-to-sections map; split / missing section fails the build)
