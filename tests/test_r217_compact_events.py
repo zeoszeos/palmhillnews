@@ -1,5 +1,5 @@
 """R217: compact Events and Recurring sections from Jan 3, 2027; archived issues unchanged."""
-import subprocess, sys
+import re, subprocess, sys
 from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
@@ -72,7 +72,17 @@ def test_compact_preview_and_send(send):
     assert "First event" in text and "Wednesday, Jan 6, 2027" in text
     assert "2 buses, 8 spaces each, arrive 9am leave 3pm" in text
     sources = [d.get_text("", strip=False).strip() for d in soup.find_all("div") if d.get_text().strip().startswith("Source:")]
-    assert sources == ["Source: Calendar, Webmaster", "Source: Calendar", "Source: Calendar"]
+    assert sources == ["Source: Calendar", "Source: Calendar"]  # Recurring and Community Notices unchanged
+    dates = [td for td in soup.select('td[colspan="2"]')]
+    assert [td.get_text("", strip=False) for td in dates] == [
+        "Wednesday, Jan 6, 2027 • 9:00 AM · More → • Calendar · Webmaster",
+        "Saturday, Jan 9, 2027 • 9:00 AM • Calendar",
+        "Friday, Jan 15, 2027 • 9:00 AM · More → • Calendar",
+    ]
+    for td in dates:
+        cal = [a for a in td.find_all("a") if a.get_text() == "Calendar"]
+        assert len(cal) == 1 and cal[0]["href"] == CAL and cal[0]["style"] == "color:#3A6B1A;"
+    assert f'<a href="{B}notice.html" style="color:#3A6B1A;">Webmaster</a>' in new
     assert new.count(">More →</a>") == 2
     # Other sections are untouched.
     assert old[old.index('<div class="section-title"><span>Community Notices'):] == new[new.index('<div class="section-title"><span>Community Notices'):]
@@ -95,8 +105,8 @@ def test_guard_catches_separated_more_and_extra_lines():
     assert any("two lines" in p for p in ce.problems(ISSUE, bad))
     link = f'<a href="{B}notice.html" style="color:#3A6B1A;white-space:nowrap;">More →</a>'
     assert "<span> · </span>" + link in new
-    moved = new.replace("<span> · </span>" + link + "</td></tr></table>",
-                        "</td></tr></table>" + f'<div style="font-size:14px;margin-top:4px;">{link}</div>', 1)
+    moved = new.replace("<span> · </span>" + link, "", 1).replace(
+        "</table>", "</table>" + f'<div style="font-size:14px;margin-top:4px;">{link}</div>', 1)
     assert any("More → must be on the day/time line" in p for p in ce.problems(ISSUE, moved))
 
 
@@ -105,10 +115,64 @@ def test_guard_requires_additional_sources():
     c = SimpleNamespace(EVENT_EXTRA_SRC={"First event": B + "notice.html"}, EVENT_LINK={"First event": ("More →", B + "notice.html")})
     new = ce.apply(sample(), ISSUE)
     assert ce.problems(ISSUE, new, content=c) == []
-    start = new.index('<div style="font-size:13px;color:#666666;margin-top:5px;">')
-    end = new.index("</div>", start) + len("</div>")
-    bad = new[:start] + new[end:]
-    assert any("additional source must remain" in p for p in ce.problems(ISSUE, bad, content=c))
+    link = f' · <a href="{B}notice.html" style="color:#3A6B1A;">Webmaster</a>'
+    assert link in new
+    bad = new.replace(link, "", 1)
+    assert any("additional Webmaster source link must remain" in p for p in ce.problems(ISSUE, bad, content=c))
+    assert ce.problems(ISSUE, new.replace(B + "notice.html\" style=\"color:#3A6B1A;\">Webmaster", "https://example.com/wrong.html\" style=\"color:#3A6B1A;\">Webmaster"), content=c)
+    separate = f'<div style="font-size:13px;color:#666666;margin-top:5px;">Source:<a href="{B}notice.html" style="color:#3A6B1A;">Webmaster</a></div>'
+    bad = bad.replace("</table>", "</table>" + separate, 1)
+    assert any("Source links belong on the day/time line" in p for p in ce.problems(ISSUE, bad, content=c))
+
+
+@pytest.mark.parametrize("change", ["remove", "wrong_url", "wrong_style", "before_more"])
+def test_guard_requires_calendar_link_at_end_of_every_date_line(change):
+    new = ce.apply(sample(), ISSUE)
+    link = f'<a href="{CAL}" style="color:#3A6B1A;">Calendar</a>'
+    part = '<span data-r217-sources="1"> • ' + link + "</span>"
+    assert new.count(part) == 2
+    if change == "remove":
+        bad = new.replace(part, "", 1)
+    elif change == "wrong_url":
+        bad = new.replace(part, part.replace(CAL, "https://example.com/"), 1)
+    elif change == "wrong_style":
+        bad = new.replace(part, part.replace("#3A6B1A", "#000000"), 1)
+    else:
+        bad = new.replace('<span> · </span>', part + '<span> · </span>', 1)
+    assert ce.problems(ISSUE, bad)
+    if change in ("remove", "wrong_url"):
+        assert sr.event_source_violations(bad, ISSUE)
+
+
+def test_section_source_removed_only_when_every_event_has_calendar():
+    source = f'<div style="font-size:13px;color:#666666;">Source: <a href="{CAL}" style="color:#3A6B1A;">Calendar</a></div>'
+    old = sample()
+    a, b = ce.spans(old, "Events - This Week")
+    sec = old[a:b]
+    end = sec.rfind("</table>") + len("</table>")
+    with_source = old[:a] + sec[:end] + source + sec[end:] + old[b:]
+    new = ce.apply(with_source, ISSUE)
+    assert new == ce.apply(old, ISSUE)
+    a, b = ce.spans(new, "Events - This Week")
+    sec = new[a:b]
+    end = sec.rfind("</table>") + len("</table>")
+    bad = new[:a] + sec[:end] + source + sec[end:] + new[b:]
+    assert any("section-level" in p for p in ce.problems(ISSUE, bad))
+    empty = sample().replace(event("Third event", "Friday, Jan 15, 2027", more=True), "")
+    a, b = ce.spans(empty, "Events - Next Week")
+    sec = empty[a:b]
+    end = sec.rfind("</table>") + len("</table>")
+    kept = empty[:a] + sec[:end] + source + sec[end:] + empty[b:]
+    assert source in ce.apply(kept, ISSUE)
+    # Recurring and all existing source links survive.
+    assert new.count(f'<a href="{CAL}"') == old.count(f'<a href="{CAL}"')
+
+
+def test_missing_original_source_fails():
+    old = sample()
+    bad = re.sub(r'<div style="font-size:13px;color:#666666;margin-top:5px;">Source:.*?</div>', "", old, count=1)
+    with pytest.raises(SystemExit):
+        ce.apply(bad, ISSUE)
 
 
 def test_guard_catches_recurring_and_header_changes():
@@ -122,6 +186,14 @@ def test_current_jan3_preview_and_removals():
     s = p.read_text(encoding="utf-8")
     c = issue_ctx.load(ISSUE)
     assert ce.problems(ISSUE, s, content=c) == []
+    current = BeautifulSoup(s, "html.parser")
+    for heading in ce.EVENTS:
+        _, sec = ce._soup_section(current, heading)
+        for row in sec.find("table", recursive=False).find_all("tr", recursive=False):
+            inner = row.find("table")
+            if inner is not None:
+                date = inner.find_all("tr", recursive=False)[1]
+                assert [a.get("href") for a in date.find_all("a") if a.get_text() == "Calendar"] == [CAL]
     assert ">From the Board President</span>" not in s
     chairs = c.CHAIR_MAIN_OMIT
     assert ("Communications Committee", "2026-12-04") in chairs

@@ -1,4 +1,5 @@
 """STYLE-RULES R217 (Steven, Jan 1, 2027 11:44 PM ET): compact event sections in new builds.
+Correction, Steven, Jan 2, 2027 12:30 AM ET: keep every source link on the day/time line.
 Earlier issues, including every archived as-sent issue, are returned unchanged."""
 import html, re
 from bs4 import BeautifulSoup, NavigableString
@@ -14,6 +15,8 @@ SOURCE = re.compile(r'<div\b[^>]*>\s*(Source:.*?)</div>', re.S)
 EVENT = re.compile(
     r'(<tr\b[^>]*><td\b[^>]*><table\b[^>]*role="presentation"[^>]*>.*?</table>)(.*?)(</td></tr>)', re.S)
 SEP = " · "
+CAL = "https://www.palmhillcountryclub.net/calendar-1/"
+ANCHOR = re.compile(r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', re.S)
 
 
 def plain(s):
@@ -87,12 +90,40 @@ def apply(s, issue):
                     head = head[:d.start()] + d.group(1) + d.group(2) + "<span> · </span>" + more + d.group(3) + head[d.end():]
                     tail = MORE.sub("", tail)
 
-                def source(x):
-                    return "" if plain(x.group(1)) == "Source: Calendar" else x.group(0)
-                tail = SOURCE.sub(source, tail)
+                sources = list(SOURCE.finditer(tail))
+                if len(sources) != 1:
+                    raise SystemExit(f"R217: {heading}: event must have one original Source line")
+                original = sources[0].group(1)
+                anchors = list(ANCHOR.finditer(original))
+                labels = [plain(x.group(2)) for x in anchors]
+                if labels not in (["Calendar"], ["Calendar", "Webmaster"]):
+                    raise SystemExit(f"R217: {heading}: unexpected event source {plain(original)!r}")
+                if html.unescape(anchors[0].group(1)) != CAL:
+                    raise SystemExit(f"R217: {heading}: Calendar link must open {CAL}")
+                d = DATE.search(head)
+                if not d:
+                    raise SystemExit(f"R217: {heading}: event date line not found")
+                restored = '<span data-r217-sources="1"> • ' + SEP.join(x.group(0) for x in anchors) + "</span>"
+                head = head[:d.start()] + d.group(1) + d.group(2) + restored + d.group(3) + head[d.end():]
+                tail = SOURCE.sub("", tail)
                 return head + tail + close
 
             sec = EVENT.sub(compact_row, sec)
+        if heading in EVENTS:
+            # Remove a redundant section-level source only when every event has its own Calendar link.
+            events = list(EVENT.finditer(sec))
+            all_linked = bool(events)
+            for row in events:
+                d = DATE.search(row.group(1))
+                if not d or not any(plain(x.group(2)) == "Calendar" and html.unescape(x.group(1)) == CAL
+                                    for x in ANCHOR.finditer(d.group(2))):
+                    all_linked = False
+            if all_linked:
+                end = sec.rfind("</table>") + len("</table>")
+                after = sec[end:]
+                after = re.sub(r'<div\b[^>]*>\s*Source:.*?</div>',
+                               lambda x: "" if plain(x.group(0)) == "Source: Calendar" else x.group(0), after, flags=re.S)
+                sec = sec[:end] + after
         s = s[:a] + sec + s[b:]
     return s
 
@@ -205,8 +236,20 @@ def problems(issue, s, label="", content=None):
             inline = [a for a in lines[1].find_all("a") if _text(a) == "More →"]
             if mores != inline or len(mores) > 1:
                 fail(f"{name} / {ev}: More → must be on the day/time line")
-            if inline and not re.search(r" · More →$", st):
-                fail(f"{name} / {ev}: day/time line must end with More →")
+            date_anchors = [(a, _text(a)) for a in second[0].find_all("a")] if len(second) == 1 else []
+            calendars = [a for a, t in date_anchors if t == "Calendar" and a.get("href") == CAL]
+            webmasters = [a for a, t in date_anchors if t == "Webmaster" and a.get("href")]
+            if len(calendars) != 1:
+                fail(f"{name} / {ev}: day/time line must end with a Calendar link to {CAL}")
+            expected_end = (r" · More →" if inline else "") + r" • Calendar" + (r" · Webmaster" if webmasters else "") + r"$"
+            if not re.search(expected_end, st):
+                fail(f"{name} / {ev}: day/time line must end with More → (when present), then Calendar and any additional source; got {st!r}")
+            for a in calendars + webmasters:
+                if "#3a6b1a" not in (a.get("style") or "").lower():
+                    fail(f"{name} / {ev}: source link must use the existing green link style")
+            all_cal = [a for a in cell.find_all("a") if _text(a) == "Calendar"]
+            if len(all_cal) > 1:
+                fail(f"{name} / {ev}: duplicate Calendar links")
 
             sources = []
             for child in cell.children:
@@ -224,21 +267,34 @@ def problems(issue, s, label="", content=None):
             for el in cell.find_all(["div", "td", "p"]):
                 if _text(el) == "Source: Calendar" and not any(_text(c) == "Source: Calendar" for c in el.find_all(["div", "td", "p"])):
                     fail(f"{name} / {ev}: Calendar-only Source line must be removed")
-            if len(sources) > 1:
-                fail(f"{name} / {ev}: more than one Source line")
+            if sources:
+                fail(f"{name} / {ev}: Source links belong on the day/time line, not on a separate line")
             if content is not None:
                 candidates = [original]
                 if ev in reverse and reverse[ev] != original:
                     candidates.append(reverse[ev])
                 mapped = next((extra[c] for c in candidates if extra.get(c)), None)
                 if mapped:
-                    if len(sources) != 1 or sources[0][1] != "Source: Calendar, Webmaster":
-                        fail(f"{name} / {ev}: additional source must remain as Source: Calendar, Webmaster")
-                elif sources and sources[0][1] != "Source: Calendar":
-                    fail(f"{name} / {ev}: Source line has no matching additional source")
+                    if len(webmasters) != 1:
+                        fail(f"{name} / {ev}: additional Webmaster source link must remain on the day/time line")
+                    else:
+                        href = webmasters[0].get("href")
+                        # R96 local review copies use relative links; live preview and SEND use absolute ones.
+                        relative_ok = not href.startswith(("http://", "https://", "/")) and href == mapped.rsplit("/", 1)[-1]
+                        if href != mapped and not relative_ok:
+                            fail(f"{name} / {ev}: Webmaster link differs from the event's source")
+                elif webmasters:
+                    fail(f"{name} / {ev}: Webmaster link has no matching additional source")
                 linked = next((links[c] for c in candidates if c in links), None)
                 if linked and not inline:
                     fail(f"{name} / {ev}: missing More → on the day/time line")
+    for heading in EVENTS:
+        _, sec = _soup_section(soup, heading)
+        if sec is None:
+            continue
+        for child in sec.find_all(recursive=False):
+            if _text(child) == "Source: Calendar":
+                fail(f"{html.unescape(heading)}: section-level Source: Calendar line is redundant; each event carries its Calendar link")
     return bad
 
 
