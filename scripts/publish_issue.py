@@ -80,7 +80,11 @@ else:
     missing = [p for p in _need if not (REPO / "pages" / p).exists()]
     if missing: raise SystemExit(f"R47 (dry run): linked source pages missing {missing}")
 s = _sr.assert_webmaster_more(s, NAME, REPO)
-s = _sr.assert_event_sources(s, NAME)  # R48
+if I >= "2027-01-03":
+    import compact_events as _ce217
+    s = _ce217.apply(s, I)
+    s = _ce217.assert_ok(I, s, "SEND", _ix.load(I))
+s = _sr.assert_event_sources(s, NAME, issue=I)  # R48, amended by R217
 if "<script" in s.lower(): raise SystemExit("R76: the SEND copy must contain no <script> (email Listen = plain links)")
 out = ROOT / f"PHNEWS-{I}-SEND.html"; out.write_text(s, encoding="utf-8")
 nas = ROOT / f"nas-layout/{I[:7]}/{I}/sent-final"; nas.mkdir(parents=True, exist_ok=True); (nas / NAME).write_text(s, encoding="utf-8")

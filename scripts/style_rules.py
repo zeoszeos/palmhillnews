@@ -403,7 +403,7 @@ def _r48_sections(s):
     for i, (a, hd) in enumerate(heads):
         if not (hd.startswith("Events") or "Meeting Schedules" in hd or hd.startswith("Meetings")): continue
         yield hd, s[a:heads[i + 1][0] if i + 1 < len(heads) else len(s)]
-def event_source_violations(s):
+def event_source_violations(s, issue=None):
     import re as _re, html as _h
     bad = []
     for hd, sec in _r48_sections(s):
@@ -411,6 +411,8 @@ def event_source_violations(s):
             t = _re.search(r'padding-right:8px;">(.*?)</td>', r, _re.S) or _re.search(r'font-weight:bold[^>]*>(.*?)</', r, _re.S)
             title = _h.unescape(_re.sub(r"<[^>]+>", "", t.group(1))).strip() if t else "?"
             i = r.find("Source:")
+            if i < 0 and issue and issue >= "2027-01-03" and hd in ("Events - This Week", "Events - Next Week"):
+                continue  # R217: Calendar-only events no longer print a Source line; R217 guard checks additional sources
             if i < 0: bad.append(f"{_h.unescape(hd)} / {title}: no Source line"); continue
             src = r[i:]
             labels = [_re.sub(r"<[^>]+>", "", x).strip() for _, x in _re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', src, _re.S)]
@@ -422,8 +424,8 @@ def event_source_violations(s):
                 why = "only source is Webmaster" if labels and all(l == "Webmaster" for l in labels) else f"Source {labels} has no Calendar/RPM/Agenda"
                 bad.append(f"{_h.unescape(hd)} / {title}: {why} (R48: event rows need an official date source)")
     return bad
-def assert_event_sources(s, name):
-    bad = event_source_violations(s)
+def assert_event_sources(s, name, issue=None):
+    bad = event_source_violations(s, issue)
     if bad: raise SystemExit(f"R48: {name}: " + "; ".join(bad))
     return s
 
